@@ -655,6 +655,12 @@ reference:
       schedules and skater box scores (nhl_pbp_game_story and pwhl_game_story)
     contents:
       - "`nhl_pbp_game_story`"
+  - title: "Player Impact"
+    desc: >
+      Player-impact analytics computed from the released play-by-play, ported
+      from sportsdataverse-py
+    contents:
+      - "`nhl_goalie_gsax`"
   - title: Included data
     desc: Data included within the package
     contents:
