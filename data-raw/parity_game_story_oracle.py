@@ -19,10 +19,18 @@ edges).
 One parquet per frame, ``game_story_<frame>_oracle.parquet`` (sdv-py's frame with ``case`` and ``league`` in front);
 inputs ``{nhl,pwhl}_game_story_<input>.parquet``.
 
-Run (PowerShell or bash, from the fastRhockey checkout)::
+Run from the fastRhockey checkout. Set the two variables first: an inline ``VAR=value cmd`` prefix does not
+apply to ``$SDV_PY_ROOT`` in the interpreter path, which bash expands before the assignment. In bash::
 
-    SDV_PY_ROOT=<sdv-py checkout> SDV_GS_DATA=<folder with the 2026 season parquets> \
-      "$SDV_PY_ROOT/.venv/Scripts/python.exe" data-raw/parity_game_story_oracle.py
+    export SDV_PY_ROOT="<sdv-py checkout>"
+    export SDV_GS_DATA="<folder with the 2026 season parquets>"
+    "$SDV_PY_ROOT/.venv/Scripts/python.exe" data-raw/parity_game_story_oracle.py
+
+In PowerShell::
+
+    $env:SDV_PY_ROOT = '<sdv-py checkout>'
+    $env:SDV_GS_DATA = '<folder with the 2026 season parquets>'
+    & "$env:SDV_PY_ROOT/.venv/Scripts/python.exe" data-raw/parity_game_story_oracle.py
 """
 
 import datetime
