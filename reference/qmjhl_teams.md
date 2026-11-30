@@ -44,7 +44,7 @@ Other QMJHL Functions:
 ``` r
  try(qmjhl_teams()) 
 #> ── QMJHL Teams from HockeyTech ──────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 22:34:41 UTC
+#> ℹ Data updated: 2026-11-30 23:37:19 UTC
 #> # A tibble: 18 × 7
 #>    team_name       team_id team_code team_nickname team_label division team_logo
 #>    <chr>           <chr>   <chr>     <chr>         <chr>      <chr>    <chr>    

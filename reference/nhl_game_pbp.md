@@ -35,7 +35,7 @@ following columns (or the raw API response list when `raw = TRUE`):
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| event_type | character | Normalized event type code. |
+| event_type | character | Normalized event type code. A scored shootout attempt is `GOAL` (see Shootouts). |
 | event | character | Human-readable event label. |
 | secondary_type | character | Secondary type (shot type or penalty type). |
 | event_team_abbr | character | Abbreviation of the team that owns the event. |
@@ -49,8 +49,8 @@ following columns (or the raw API response list when `raw = TRUE`):
 | period_time_remaining | character | Time remaining in the period (MM:SS). |
 | game_seconds | numeric | Seconds elapsed in the game. |
 | game_seconds_remaining | numeric | Seconds remaining in the game. |
-| home_score | integer | Home team score at the event. |
-| away_score | integer | Away team score at the event. |
+| home_score | integer | Home team score at the event (shootout goals not counted). |
+| away_score | integer | Away team score at the event (shootout goals not counted). |
 | event_player_1_name | character | Name of the primary event player. |
 | event_player_1_type | character | Role of the primary event player. |
 | event_player_1_id | integer | Player ID of the primary event player. |
@@ -128,6 +128,22 @@ following columns (or the raw API response list when `raw = TRUE`):
 | home_goalie_id | integer | Player ID of the home goalie on the ice. |
 | away_goalie_id | integer | Player ID of the away goalie on the ice. |
 | xg | numeric | Expected goals value for the event. |
+
+## Shootouts
+
+A game decided by a shootout logs every attempt as a row with
+`period_type` `"SHOOTOUT"` (period 5 of a regular-season or preseason
+game), `strength_state` `"1v0"` (the shooter's side; with
+`include_shifts = TRUE` and shift data returned) and no `xg`, and an
+attempt that scores has `event_type` `"GOAL"`, as the NHL API reports
+it. Those goals do not change `home_score` / `away_score` (the score
+stays level), and the goal the official final credits the shootout
+winner is on no row. To count goals, keep `period_type != "SHOOTOUT"` (a
+penalty shot is also `"1v0"`, so `strength_state` alone does not tell
+them apart); take the final score from the schedule
+([`load_nhl_schedule()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_schedule.md))
+and the attempts from
+[`load_nhl_shootout()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_shootout.md).
 
 ## Examples
 
@@ -6458,7 +6474,7 @@ following columns (or the raw API response list when `raw = TRUE`):
 # \donttest{
   try(nhl_game_pbp(game_id = 2024020001))
 #> ── NHL Game PBP from NHL.com ────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 22:33:09 UTC
+#> ℹ Data updated: 2026-11-30 23:35:26 UTC
 #> # A tibble: 850 × 93
 #>    event_type   event secondary_type event_team_abbr event_team_type description
 #>    <chr>        <chr> <chr>          <chr>           <chr>           <glue>     

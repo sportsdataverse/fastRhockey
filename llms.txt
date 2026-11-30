@@ -1001,6 +1001,32 @@ sportsdataverse-data releases
 
   **Load fastRhockey PWHL shootout summaries**
 
+### PWHL Analytics
+
+Season tables of the PWHL analytics sportsdataverse-py computes (one
+release tag per analytic)
+
+- [`pwhl_analytics_loaders`](https://fastRhockey.sportsdataverse.org/reference/pwhl_analytics_loaders.md)
+  :
+
+  **PWHL Analytics Loaders Overview**
+
+- [`load_pwhl_special_teams_value()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_special_teams_value.md)
+  :
+
+  **Load PWHL special-teams value from the SportsDataverse data repo**
+
+- [`load_pwhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_team_ratings.md)
+  :
+
+  **Load PWHL as-of team ratings from the SportsDataverse data repo**
+
+- [`load_pwhl_game_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_game_predictions.md)
+  :
+
+  **Load PWHL pregame game predictions from the SportsDataverse data
+  repo**
+
 ### Naming-parity Aliases (sportsdataverse-py)
 
 Aliases of the canonical PWHL loaders, named to match
@@ -1157,6 +1183,49 @@ NHL data
   :
 
   **Load fastRhockey NHL shootout summary**
+
+### NHL Analytics
+
+Season tables of the NHL analytics sportsdataverse-py computes (one
+release tag per analytic)
+
+- [`nhl_analytics_loaders`](https://fastRhockey.sportsdataverse.org/reference/nhl_analytics_loaders.md)
+  :
+
+  **NHL Analytics Loaders Overview**
+
+- [`load_nhl_goalie_gsax()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_goalie_gsax.md)
+  :
+
+  **Load NHL goalie GSAx from the SportsDataverse data repo**
+
+- [`load_nhl_special_teams_value()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_special_teams_value.md)
+  :
+
+  **Load NHL special-teams value from the SportsDataverse data repo**
+
+- [`load_nhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_team_ratings.md)
+  :
+
+  **Load NHL as-of team ratings from the SportsDataverse data repo**
+
+- [`load_nhl_game_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_game_predictions.md)
+  :
+
+  **Load NHL pregame game predictions from the SportsDataverse data
+  repo**
+
+- [`load_nhl_score_distribution()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_score_distribution.md)
+  :
+
+  **Load NHL final-score distributions from the SportsDataverse data
+  repo**
+
+- [`load_nhl_total_goals_distribution()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_total_goals_distribution.md)
+  :
+
+  **Load NHL total-goals distributions from the SportsDataverse data
+  repo**
 
 ### NHL Conference and Division Reference
 

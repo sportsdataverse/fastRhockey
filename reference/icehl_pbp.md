@@ -130,7 +130,7 @@ Other ICE Hockey League eSports functions:
 # \donttest{
   try(icehl_pbp(match_id = 8161))
 #> ── ICE Hockey League pbp from the eSports hokejovyzapis bucket ─────────────────
-#> ℹ Data updated: 2026-11-30 22:30:32 UTC
+#> ℹ Data updated: 2026-11-30 23:32:15 UTC
 #> # A tibble: 23 × 53
 #>    event_index period period_number  time event_type       event_id team_side
 #>          <int> <chr>          <int> <int> <chr>               <int> <chr>    
