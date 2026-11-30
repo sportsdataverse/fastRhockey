@@ -409,6 +409,13 @@ Code that upgrades from 1.0.0 may need to change.
 
 ### Tests
 
+* `nhl_game_shifts()`' HTML TOI-report fallback is tested on a real report
+  (game 2025020004's Montreal visitor report), with and without a declared
+  charset: team and player names keep their accents. Before the reports were
+  fetched through `.retry_request()` and decoded as UTF-8, `read_html(url)`
+  left the charset to libxml2, and on Linux a UTF-8 report was read as
+  latin-1. Shift rows captured that way (2024-25 to 2026-27, by installs
+  older than that change) carry double-encoded accented names.
 * Recorded API responses replay offline, so the NHL, ESPN NHL, Fox, PWHL and
   AHL / OHL / WHL / QMJHL wrappers are tested on CI without the network
   (`data-raw/http_fixtures/` records them; the fixtures are not in the
