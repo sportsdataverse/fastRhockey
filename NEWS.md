@@ -133,6 +133,16 @@ Code that upgrades from 1.0.0 may need to change.
 
 ### Bug fixes
 
+* `nhl_game_shifts()` (and so the shift rows of `nhl_game_pbp()` /
+  `nhl_game_feed()`) and `nhl_stats_misc(endpoint = "shiftcharts")` repair
+  names the NHL shiftcharts endpoint serves
+  double-encoded: UTF-8 read as latin-1 and encoded again, so
+  `Montréal Canadiens` arrived as `MontrÃ©al Canadiens` and
+  `Slafkovský` as `SlafkovskÃ½`, and a join on the team name
+  dropped every Montreal shift. A non-ASCII string is repaired only when it
+  maps back to valid UTF-8 byte for byte (repeated for text encoded more than
+  twice) and the result is Latin, Greek or Cyrillic letters and common
+  punctuation; correctly accented names are untouched (#118).
 * `nhl_game_boxscore()`: `player_name` is now always `"X. Surname"`. The API
   sends a few players unspaced (`"J.Kulich"`, `"D.Jiricek"`), which no longer
   pass through as-is; a name already containing a space (`"J.T. Compher"`) is

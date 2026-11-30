@@ -227,8 +227,14 @@ nhl_stats_misc <- function(endpoint = "glossary", game_id = NULL, lang = "en") {
                     nrow(raw$data) > 0
             ) {
                 df <- raw$data %>%
-                    janitor::clean_names() %>%
-                    make_fastRhockey_data("NHL Stats Misc", Sys.time())
+                    janitor::clean_names()
+                if (endpoint == "shiftcharts") {
+                    # the endpoint serves some names double-encoded; see .fix_mojibake()
+                    df <- dplyr::mutate(df, dplyr::across(
+                        dplyr::any_of(c("first_name", "last_name", "team_name")), .fix_mojibake
+                    ))
+                }
+                df <- make_fastRhockey_data(df, "NHL Stats Misc", Sys.time())
                 return(df)
             }
 

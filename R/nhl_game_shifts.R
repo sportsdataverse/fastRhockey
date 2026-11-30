@@ -77,6 +77,10 @@ nhl_game_shifts <- function(game_id, detailed = FALSE){
         shifts_raw <- site$data %>%
           dplyr::tibble() %>%
           janitor::clean_names() %>%
+          # shiftcharts serves some names double-encoded (UTF-8 read as latin-1 and encoded again)
+          dplyr::mutate(dplyr::across(
+            dplyr::any_of(c("first_name", "last_name", "team_name")), .fix_mojibake
+          )) %>%
           tidyr::unite("player_name", c("first_name", "last_name"), sep = " ") %>%
           dplyr::select("game_id", "player_id", "player_name", "team_abbrev", "team_id",
                         "team_name", "period", "start_time", "end_time", "duration") %>%
@@ -361,4 +365,78 @@ nhl_game_shifts <- function(game_id, detailed = FALSE){
       "end_time_ms", "end_seconds", "end_game_seconds", "duration_seconds"
     )
   raw
+}
+
+
+# The cp1252 characters at bytes 0x80-0x9F (latin-1 puts C1 controls there):
+# a double-encoded string may carry either.
+.cp1252_points <- c(
+  0x20AC, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021, 0x02C6, 0x2030, 0x0160, 0x2039,
+  0x0152, 0x017D, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x02DC, 0x2122,
+  0x0161, 0x203A, 0x0153, 0x017E, 0x0178
+)
+.cp1252_bytes <- c(
+  0x80, 0x82, 0x83, 0x84, 0x85, 0x86, 0x87, 0x88, 0x89, 0x8A, 0x8B,
+  0x8C, 0x8E, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x98, 0x99,
+  0x9A, 0x9B, 0x9C, 0x9E, 0x9F
+)
+
+# Unicode blocks a repaired string may produce: Latin-1 Supplement + Latin Extended-A/B, Greek,
+# Cyrillic, Latin Extended Additional, General Punctuation, Currency Symbols, Letterlike Symbols
+.mojibake_ok <- matrix(c(
+  0x00A0, 0x024F, 0x0370, 0x03FF, 0x0400, 0x04FF, 0x1E00, 0x1EFF,
+  0x2000, 0x206F, 0x20A0, 0x20CF, 0x2100, 0x214F
+), ncol = 2, byrow = TRUE)
+
+#' Undo UTF-8 text that was decoded as latin-1 / cp1252 and encoded again
+#'
+#' For example the bytes of `Montreal` with an e-acute, read as latin-1, come
+#' back as `Montr` + A-tilde + copyright sign + `al`. Every non-ASCII string is
+#' tried: it is repaired only when each of its characters maps back to one byte
+#' (latin-1, or cp1252 for 0x80-0x9F) and those bytes are valid UTF-8 holding a
+#' non-ASCII character. A correctly accented name fails that round trip (its
+#' accented letters alone are not valid UTF-8 bytes) and is returned unchanged,
+#' and so is a string mixing correct and broken text, or one whose round trip
+#' yields characters outside the Latin, Greek and Cyrillic letters and common
+#' punctuation (`.mojibake_ok`). Text encoded more than
+#' twice is repaired by repeating, at most three times. The NHL shiftcharts
+#' endpoint serves some names double-encoded.
+#'
+#' @param x A character vector (anything else is returned as is).
+#' @return `x` with the double-encoded strings repaired, marked UTF-8.
+#' @keywords internal
+#' @noRd
+.fix_mojibake <- function(x) {
+  if (!is.character(x)) return(x)
+  x <- enc2utf8(x)
+  # one round trip: the characters back to bytes, read as UTF-8; NULL when that is not clean
+  undo <- function(v) {
+    cp <- utf8ToInt(v)
+    if (anyNA(cp) || all(cp < 128L)) return(NULL)
+    b <- ifelse(cp < 256L, cp, .cp1252_bytes[match(cp, .cp1252_points)])
+    if (anyNA(b) || any(b == 0L)) return(NULL)
+    out <- rawToChar(as.raw(b))
+    Encoding(out) <- "UTF-8"
+    if (validUTF8(out)) out else NULL
+  }
+  # a real repair yields letters and punctuation of the scripts names are written in; a correct
+  # string that happens to round-trip ("CAFE'S" with an E-acute and a curly quote) yields IPA,
+  # Hebrew, N'Ko and the like
+  plausible <- function(v) {
+    o <- utf8ToInt(v)
+    hi <- o[o >= 128L]
+    length(hi) > 0L &&
+      all(vapply(hi, function(cp) any(cp >= .mojibake_ok[, 1] & cp <= .mojibake_ok[, 2]), logical(1)))
+  }
+  for (i in which(!is.na(x) & grepl("[^\\x01-\\x7f]", x, perl = TRUE))) {
+    # unwind up to three encodings (an intermediate step may hold C1 controls); keep the deepest
+    # plausible result, or the string as it was
+    v <- x[[i]]
+    for (pass in 1:3) {
+      v <- undo(v)
+      if (is.null(v)) break
+      if (plausible(v)) x[[i]] <- v
+    }
+  }
+  x
 }
