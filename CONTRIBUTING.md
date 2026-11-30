@@ -133,7 +133,8 @@ Three more rules apply in every family:
 - **Status before parse:** `.retry_request()` never errors on a status, so a
   helper that parses the body itself calls `check_status()` or
   `.fastRhockey_stop_for_http_status()` (`R/utils.R`) first. Both raise a
-  classed `fastRhockey_http_error` with the status and host in the message.
+  classed `fastRhockey_http_error` naming the status and the URL (without
+  its query string).
 - **ESPN ids:** a helper that pastes an id argument into a URL calls
   `.espn_check_id(<id>)` (`R/espn_nhl_helpers.R`) inside its `expr` before
   the request; a `NULL` id otherwise requests the collection endpoint.

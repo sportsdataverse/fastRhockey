@@ -13,8 +13,8 @@ The current commit is 95e7a6bf7 (`95e7a6bf76e9823c48e545742d98adb6e300924f`,
 `R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the final
 commit before upload.
 
-* GitHub Actions R-CMD-check at 95e7a6bf7, `--as-cran` with the examples
-  run under `--run-donttest`:
+* GitHub Actions R-CMD-check at 95e7a6bf7, `--as-cran --no-manual` with the
+  examples run under `--run-donttest`:
   * Weekly run, 2026-11-27
     (https://github.com/sportsdataverse/fastRhockey/actions/runs/46070723859):
     `Status: OK` on ubuntu-latest (R 4.6.2 release), ubuntu-latest
@@ -23,17 +23,17 @@ commit before upload.
   * Push run, 2026-11-26
     (https://github.com/sportsdataverse/fastRhockey/actions/runs/45903765505):
     `Status: OK` on ubuntu-latest and macos-latest (R 4.6.2 release).
-* R-hub v2, R-devel, at 2ec872410, 2026-11-26
+* R-hub v2, R-devel, `--as-cran --no-manual`, at 2ec872410, 2026-11-26
   (https://github.com/sportsdataverse/fastRhockey/actions/runs/45794532346):
   `Status: OK` on linux, windows, macos and macos-arm64. It is one commit
-  behind the current one; that commit (#109) changes only roxygen comments,
-  four help pages and NEWS.md.
+  behind the current one; that commit (#109) changes only comments in two R
+  files, four help pages and NEWS.md.
 * Local Windows 10 x64, R 4.6.0 (ucrt), at ef32934d3: `R CMD check --as-cran
   --timings --run-donttest` on the tarball built from a clean `git archive`
   export (2026-11-25, an empty user .Renviron, NOT_CRAN unset): 1 NOTE
   (example timing, see below). Since then #108 changed the R code of
   `nhl_game_boxscore()` (it spaces unspaced player names, with a test), and
-  #109 changed only roxygen comments, help pages and NEWS.md.
+  #109 changed only comments, help pages and NEWS.md.
 * win-builder: not used (unreachable since 2026-11-24).
 
 ## R CMD check results
@@ -44,9 +44,10 @@ commit before upload.
 0 errors | 0 warnings | 1 note (local R 4.6.0, ef32934d3)
 
 R-hub runs the tests as CRAN does, with the network tests skipped: 712
-pass, 1311 skip, 0 fail. In the local check, the incoming feasibility
-check, the tests (704 pass, 1311 skip, 0 fail), the PDF and HTML manuals
-and everything else are OK. The NOTE:
+pass, 1311 skip, 0 fail (eight more passes than the local check, from
+the test #108 added). In the local check, the incoming feasibility check,
+the tests (704 pass, 1311 skip, 0 fail), the PDF and HTML manuals and
+everything else are OK. The NOTE:
 
 ```
 * checking examples ... NOTE
