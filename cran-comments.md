@@ -8,8 +8,10 @@ NEWS.md.
 
 ## Test environments
 
-The current commit is 95e7a6bf7 (`95e7a6bf76e9823c48e545742d98adb6e300924f`,
-2026-11-26). Each result below names the commit it ran on. The local
+The R code, tests and help pages were last changed at 95e7a6bf7
+(`95e7a6bf76e9823c48e545742d98adb6e300924f`, 2026-11-26); the commits after
+it change only NEWS.md and build-ignored files such as this one. Each result
+below names the commit it ran on. The local
 `R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the final
 commit before upload.
 
@@ -26,7 +28,7 @@ commit before upload.
 * R-hub v2, R-devel, `--as-cran --no-manual`, at 2ec872410, 2026-11-26
   (https://github.com/sportsdataverse/fastRhockey/actions/runs/45794532346):
   `Status: OK` on linux, windows, macos and macos-arm64. It is one commit
-  behind the current one; that commit (#109) changes only comments in two R
+  behind 95e7a6bf7; that commit (#109) changes only comments in two R
   files, four help pages and NEWS.md.
 * Local Windows 10 x64, R 4.6.0 (ucrt), at ef32934d3: `R CMD check --as-cran
   --timings --run-donttest` on the tarball built from a clean `git archive`
