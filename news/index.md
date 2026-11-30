@@ -92,6 +92,36 @@ returned. Code that upgrades from 1.0.0 may need to change.
   each team’s conference and division by season (1918+, keyed by the
   season’s end year)
   ([\#70](https://github.com/sportsdataverse/fastRhockey/issues/70)).
+- [`nhl_pbp_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_pbp_game_story.md)
+  and
+  [`pwhl_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_pbp_game_story.md):
+  how the winner won it, for one or many games, from the released
+  play-by-play, schedules and skater box scores
+  ([`load_nhl_pbp_full()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_pbp_full.md)
+  /
+  [`load_nhl_schedules()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_schedules.md)
+  /
+  [`load_nhl_skater_boxscores()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_boxscores.md);
+  [`load_pwhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_pbp.md)
+  /
+  [`load_pwhl_schedules()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_schedules.md)
+  /
+  [`load_pwhl_skater_boxscores()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_skater_boxscores.md)
+  and optionally
+  [`load_pwhl_xg_pbp()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_xg_pbp.md)).
+  Six tibbles: the summary, the winner’s edges in goals (goals by
+  situation, which add up to the margin exactly with a shootout’s goal,
+  and expected-goals splits), the moment (the largest NHL in-game
+  win-probability swing; the deciding goal in the PWHL), the score by
+  period (`OT`, `OT2`, …, `SO`), each side’s longest unanswered run and
+  points leader. They match sportsdataverse-py’s
+  [`nhl_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_game_story.md)
+  /
+  [`pwhl_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_pbp_game_story.md)
+  frame for frame; a parity test replays its output on real games. The
+  NHL one is not
+  [`nhl_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_game_story.md),
+  the existing wrapper for the NHL web service’s recap of one game.
 - ESPN college hockey follow-ups: the `espn_mch_*` / `espn_wch_*`
   wrappers take the sportsdataverse-py arguments the shared helpers used
   to drop (scoreboard `week`, `season_type`, `groups`, `limit`;

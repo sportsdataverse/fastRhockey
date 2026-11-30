@@ -104,7 +104,7 @@ lists every function in this family.
 # \donttest{
   try(nl_shots(game_id = 20261105000325))
 #> ── National League Shots Information from nationalleague.ch ────────────────────
-#> ℹ Data updated: 2026-11-30 04:02:05 UTC
+#> ℹ Data updated: 2026-11-30 09:12:35 UTC
 #> # A tibble: 105 × 20
 #>    game_id team_side team_id player_id player_number player_first_name
 #>      <dbl> <chr>       <dbl>     <dbl> <chr>         <chr>            

@@ -4003,6 +4003,17 @@ request waits at least one second after the last one to the same host.
 
   **Ligue Magnus teams of a phase**
 
+## Game Stories
+
+How the winner won it, from the released NHL and PWHL play-by-play,
+schedules and skater box scores (nhl_pbp_game_story and pwhl_game_story)
+
+- [`nhl_pbp_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_pbp_game_story.md)
+  [`pwhl_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_pbp_game_story.md)
+  :
+
+  **How the winner won it: an NHL or PWHL game story in goals**
+
 ## Included data
 
 Data included within the package
