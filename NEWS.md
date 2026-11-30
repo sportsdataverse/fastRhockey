@@ -465,6 +465,12 @@ Code that upgrades from 1.0.0 may need to change.
 
 ### Documentation
 
+* `nhl_game_pbp()`, `load_nhl_pbp()` and `load_nhl_pbp_lite()` document how
+  a shootout appears in the play-by-play: each attempt is a row with `period_type` `SHOOTOUT`
+  (`1v0`, no `xg`), an attempt that scores is logged as `GOAL`, the
+  score columns do not count those goals, and the goal the official final
+  credits the winner is on no row. Count goals with
+  `period_type != "SHOOTOUT"` and take the final from the schedule (#117).
 * The DESCRIPTION title and description now cover every family the package
   wraps (NHL, PWHL, the CHL and AHL leagues, ESPN and Fox, the European
   leagues and college hockey), and the help pages are plain ASCII (#90).
@@ -987,7 +993,7 @@ tidy data frame:
 * `data-raw/nhl_missing_endpoint_function_mapping.md` -- table of every
   documented NHL API endpoint and its proposed/implemented
   fastRhockey wrapper, sourced from
-  [dfleis/nhl-api-docs](https://github.com/dfleis/nhl-api-docs),
+  [dpfle/nhl-api-docs](https://github.com/dpfle/nhl-api-docs),
   [RentoSaijo/nhlscraper](https://github.com/RentoSaijo/nhlscraper),
   and [coreyjs/nhl-api-py](https://github.com/coreyjs/nhl-api-py).
 * `data-raw/nhl_api_web_openapi.{json,yaml}` -- OpenAPI 3.0.3 spec for

@@ -181,7 +181,7 @@ Responses go through `janitor::clean_names()`.
 
 - `data-raw/` holds the NHL endpoint catalog + OpenAPI 3.0.3 specs
   (`nhl_*_openapi.{json,yaml}`) for api-web / stats-rest / records, regenerated
-  by `_gen_openapi.py` from the upstream `dfleis/nhl-api-docs` catalog
+  by `_gen_openapi.py` from the upstream `dpfle/nhl-api-docs` catalog
   (working `*.md` notes are untracked).
 - `_pkgdown.yml` reference index is hand-grouped by family — add new exports to
   the matching section.

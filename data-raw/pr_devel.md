@@ -8,7 +8,7 @@ and helper aggregators. Adds 2 internal helpers, 86 new test files,
 ## Summary
 
 Close fastRhockey's gap against the public NHL API surface documented in
-[`dfleis/nhl-api-docs`](https://github.com/dfleis/nhl-api-docs),
+[`dpfle/nhl-api-docs`](https://github.com/dpfle/nhl-api-docs),
 [`RentoSaijo/nhlscraper`](https://github.com/RentoSaijo/nhlscraper),
 and [`coreyjs/nhl-api-py`](https://github.com/coreyjs/nhl-api-py).
 Coverage delta: api-web `51 → 84 paths`, stats-rest `6 → 19 dedicated

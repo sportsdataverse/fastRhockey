@@ -1,7 +1,7 @@
 """Generate OpenAPI 3.0 specs for the three NHL APIs.
 
 Reads `_endpoints_catalog.json` (sourced from
-https://github.com/dfleis/nhl-api-docs) and emits one OpenAPI spec per
+https://github.com/dpfle/nhl-api-docs) and emits one OpenAPI spec per
 base URL in both JSON and YAML form. Re-runnable.
 """
 import json
@@ -186,7 +186,7 @@ SPECS = [
         "description": (
             "Public NHL Web API used by the official NHL.com clients. "
             "No authentication. Endpoint catalog sourced from "
-            "https://github.com/dfleis/nhl-api-docs and cross-referenced "
+            "https://github.com/dpfle/nhl-api-docs and cross-referenced "
             "with https://github.com/RentoSaijo/nhlscraper/wiki and "
             "https://github.com/coreyjs/nhl-api-py."
         ),

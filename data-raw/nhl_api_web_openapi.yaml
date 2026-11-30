@@ -3,7 +3,7 @@ info:
   title: NHL Web API (api-web.nhle.com)
   version: 1.0.0
   description: Public NHL Web API used by the official NHL.com clients. No authentication.
-    Endpoint catalog sourced from https://github.com/dfleis/nhl-api-docs and cross-referenced
+    Endpoint catalog sourced from https://github.com/dpfle/nhl-api-docs and cross-referenced
     with https://github.com/RentoSaijo/nhlscraper/wiki and https://github.com/coreyjs/nhl-api-py.
   contact:
     name: fastRhockey maintainers

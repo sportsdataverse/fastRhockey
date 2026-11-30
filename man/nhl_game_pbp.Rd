@@ -19,7 +19,7 @@ instead of the parsed data frame. Default FALSE.}
 A data frame (\code{fastRhockey_data}) with one row per event and the
 following columns (or the raw API response list when \code{raw = TRUE}):\tabular{lll}{
    col_name \tab types \tab description \cr
-   event_type \tab character \tab Normalized event type code. \cr
+   event_type \tab character \tab Normalized event type code. A scored shootout attempt is \code{GOAL} (see Shootouts). \cr
    event \tab character \tab Human-readable event label. \cr
    secondary_type \tab character \tab Secondary type (shot type or penalty type). \cr
    event_team_abbr \tab character \tab Abbreviation of the team that owns the event. \cr
@@ -33,8 +33,8 @@ following columns (or the raw API response list when \code{raw = TRUE}):\tabular
    period_time_remaining \tab character \tab Time remaining in the period (MM:SS). \cr
    game_seconds \tab numeric \tab Seconds elapsed in the game. \cr
    game_seconds_remaining \tab numeric \tab Seconds remaining in the game. \cr
-   home_score \tab integer \tab Home team score at the event. \cr
-   away_score \tab integer \tab Away team score at the event. \cr
+   home_score \tab integer \tab Home team score at the event (shootout goals not counted). \cr
+   away_score \tab integer \tab Away team score at the event (shootout goals not counted). \cr
    event_player_1_name \tab character \tab Name of the primary event player. \cr
    event_player_1_type \tab character \tab Role of the primary event player. \cr
    event_player_1_id \tab integer \tab Player ID of the primary event player. \cr
@@ -120,6 +120,22 @@ including event players, coordinates, on-ice skaters, strength states,
 shot distance/angle, and shift integration.
 Uses the new NHL API at api-web.nhle.com.
 }
+\section{Shootouts}{
+
+A game decided by a shootout logs every attempt as a row with
+\code{period_type} \code{"SHOOTOUT"} (period 5 of a regular-season or preseason game),
+\code{strength_state} \code{"1v0"} (the shooter's side; with \code{include_shifts = TRUE} and shift
+data returned) and no
+\code{xg}, and an attempt that
+scores has \code{event_type} \code{"GOAL"}, as the NHL API reports it. Those goals do
+not change \code{home_score} / \code{away_score} (the score stays level), and the
+goal the official final credits the shootout winner is on no row. To count
+goals, keep \code{period_type != "SHOOTOUT"} (a penalty shot is also \code{"1v0"}, so
+\code{strength_state} alone does not tell them apart); take the final score from
+the schedule (\code{\link[=load_nhl_schedule]{load_nhl_schedule()}}) and the attempts from
+\code{\link[=load_nhl_shootout]{load_nhl_shootout()}}.
+}
+
 \examples{
 \donttest{
   try(nhl_game_pbp(game_id = 2024020001, raw = TRUE))

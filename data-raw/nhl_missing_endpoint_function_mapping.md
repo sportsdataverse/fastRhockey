@@ -9,7 +9,7 @@ closing fastRhockey's gap against the public NHL API surface.
 
 | Source | Role |
 |---|---|
-| [dfleis/nhl-api-docs](https://github.com/dfleis/nhl-api-docs) — `data/final/ENDPOINTS.json` | Authoritative endpoint catalog (595 endpoints across 3 base URLs) |
+| [dpfle/nhl-api-docs](https://github.com/dpfle/nhl-api-docs) — `data/final/ENDPOINTS.json` | Authoritative endpoint catalog (595 endpoints across 3 base URLs) |
 | [RentoSaijo/nhlscraper wiki — pages 1, 2, 3](https://github.com/RentoSaijo/nhlscraper/wiki) | Per-endpoint descriptions for api-web, stats REST, and records APIs |
 | [coreyjs/nhl-api-py](https://github.com/coreyjs/nhl-api-py) + [endpoints wiki](https://github.com/coreyjs/nhl-api-py/wiki/NHL-API-Endpoints-2025-2026) | Peer Python client — confirms which endpoints have community demand |
 
@@ -296,7 +296,7 @@ single tidy frame. None correspond to a single API endpoint.
 This document is reproducible. The endpoint catalog was downloaded with:
 
 ```bash
-curl -sL https://raw.githubusercontent.com/dfleis/nhl-api-docs/master/data/final/ENDPOINTS.json \
+curl -sL https://raw.githubusercontent.com/dpfle/nhl-api-docs/master/data/final/ENDPOINTS.json \
   -o data-raw/_endpoints_catalog.json
 ```
 
