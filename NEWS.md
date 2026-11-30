@@ -369,6 +369,12 @@ Code that upgrades from 1.0.0 may need to change.
   host, which the function reports, instead of being parsed as data. A 404
   on the game summary or shifts that `*_pbp()` adds still leaves those
   columns `NA`.
+* `pwhl_pbp()` and the AHL / OHL / WHL / QMJHL `*_pbp()` functions keep the
+  feed's `power_play` / `short_handed` flags when the home and away team ids
+  are unknown (for example when the game summary returns a 404). The
+  power-play back-fill used to flag every shot inside a penalty window as
+  short-handed in that case; a penalty whose advantage team is unknown is
+  now skipped (#106).
 * `pwhl_game_info()`, `pwhl_player_box()`, `pwhl_team_roster()` and
   `pwhl_teams()` read the JSONP reply through the shared HockeyTech parser
   rather than a regex on the callback tail of each reply, so a reply whose
@@ -452,8 +458,9 @@ Code that upgrades from 1.0.0 may need to change.
   family index page instead (`?family_espn_nhl`, `?family_espn_mch`,
   `?family_sihf`, `?family_shl`, `?family_khl`, `?family_liiga`,
   `?family_national_league`). With the change above, the installed size in a
-  local Windows check dropped from 8.9 MB to 6.0 MB; the GitHub Actions
-  checks (Linux, macOS and Windows) report 7.5 to 7.9 MB.
+  local Windows check dropped from 8.9 MB to 6.2 MB. The GitHub Actions and
+  R-hub checks report 7.5 MB (Windows), 7.6 MB (Linux) and 8.0 to 8.7 MB
+  (macOS).
 * Help pages no longer name functions that do not exist: the
   `espn_mch_teams_site()` and `espn_mch_team_schedule()` titles drop an "alias
   for" a function the package never had, and `espn_nhl_game_scoringplays()` /

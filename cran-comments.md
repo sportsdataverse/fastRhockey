@@ -8,37 +8,48 @@ NEWS.md.
 
 ## Test environments
 
-The package checked is commit ef32934d3 (`ef32934d352a720cb014f2a73bd2b0cf9acd629d`, the R
-code of the 1.1.0 release as of 2026-11-25). The one commit after it changes
-only this file, which `.Rbuildignore` excludes, so the tarball built at the
-current commit holds the same files as the one checked. A result from an
-older commit names that commit.
+The R code, tests and help pages were last changed at 95e7a6bf7
+(`95e7a6bf76e9823c48e545742d98adb6e300924f`, 2026-11-26); the commits after
+it change only NEWS.md and build-ignored files such as this one. Each result
+below names the commit it ran on. The local
+`R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the final
+commit before upload.
 
+* GitHub Actions R-CMD-check at 95e7a6bf7, `--as-cran --no-manual` with the
+  examples run under `--run-donttest`:
+  * Weekly run, 2026-11-27
+    (https://github.com/sportsdataverse/fastRhockey/actions/runs/46070723859):
+    `Status: OK` on ubuntu-latest (R 4.6.2 release), ubuntu-latest
+    (R-devel), macos-latest (R 4.6.2 release) and windows-latest (R 4.6.2
+    release).
+  * Push run, 2026-11-26
+    (https://github.com/sportsdataverse/fastRhockey/actions/runs/45903765505):
+    `Status: OK` on ubuntu-latest and macos-latest (R 4.6.2 release).
+* R-hub v2, R-devel, `--as-cran --no-manual`, at 2ec872410, 2026-11-26
+  (https://github.com/sportsdataverse/fastRhockey/actions/runs/45794532346):
+  `Status: OK` on linux, windows, macos and macos-arm64. It is one commit
+  behind 95e7a6bf7; that commit (#109) changes only comments in two R
+  files, four help pages and NEWS.md.
 * Local Windows 10 x64, R 4.6.0 (ucrt), at ef32934d3: `R CMD check --as-cran
   --timings --run-donttest` on the tarball built from a clean `git archive`
   export (2026-11-25, an empty user .Renviron, NOT_CRAN unset): 1 NOTE
-  (example timing, see below).
-* GitHub Actions R-CMD-check at ef32934d3
-  (https://github.com/sportsdataverse/fastRhockey/actions/runs/45554387152),
-  R 4.6.2 release: `Status: OK` on ubuntu-latest and on macos-latest. The
-  macOS job failed once in its dependency-install step (a pak metadata
-  error, before the package was built) and passed on a re-run. Windows
-  release and Ubuntu R-devel run only in the weekly and manual CI and were
-  not run at ef32934d3.
-* win-builder (devel and release): not yet run (win-builder unavailable);
-  to be run before submission.
-* R-hub v2, R-devel, at f5a8543a4, an earlier commit of the release branch,
-  before the R changes of #105, #106 and #107
-  (https://github.com/sportsdataverse/fastRhockey/actions/runs/45455257204):
-  `Status: OK` on linux, windows, macos and macos-arm64. Not re-run at
-  ef32934d3.
+  (example timing, see below). Since then #108 changed the R code of
+  `nhl_game_boxscore()` (it spaces unspaced player names, with a test), and
+  #109 changed only comments, help pages and NEWS.md.
+* win-builder: not used (unreachable since 2026-11-24).
 
 ## R CMD check results
 
+0 errors | 0 warnings | 0 notes (GitHub Actions at 95e7a6bf7; R-hub at
+2ec872410)
+
 0 errors | 0 warnings | 1 note (local R 4.6.0, ef32934d3)
 
-The incoming feasibility check, the tests (704 pass, 1311 skip, 0 fail),
-the PDF and HTML manuals and everything else are OK. The NOTE:
+R-hub runs the tests as CRAN does, with the network tests skipped: 712
+pass, 1311 skip, 0 fail (eight more passes than the local check, from
+the test #108 added). In the local check, the incoming feasibility check,
+the tests (704 pass, 1311 skip, 0 fail), the PDF and HTML manuals and
+everything else are OK. The NOTE:
 
 ```
 * checking examples ... NOTE
@@ -64,8 +75,11 @@ There is one INFO:
     help   3.6Mb
   ```
 
-  The GitHub Actions checks of ef32934d3 report 7.6 Mb (Ubuntu) and 8.0 Mb
-  (macOS), so the Linux flavours may show the installed-size NOTE. The help
+  Other checks report more. GitHub Actions run 46070723859 (95e7a6bf7)
+  reports 7.5 Mb (Windows), 7.6 Mb (Ubuntu) and 8.0 Mb (macOS). R-hub run
+  45794532346 (2ec872410) reports 7.5 Mb (Windows), 7.6 Mb (Linux), 8.3 Mb
+  (macOS) and 8.7 Mb (macOS arm64). All of them show it as INFO, but the
+  CRAN flavours may show the installed-size NOTE. The help
   pages document 880 exported functions, and 729 of them carry a table of the
   columns they return; those tables are most of the help. Since the
   2026-11-05 check the local size came down from 8.9 Mb: each `espn_wch_*()`
@@ -80,8 +94,8 @@ There is one INFO:
   fails inside its `try()`. Not re-run at ef32934d3. The R changes since
   reject a missing ESPN id before any request, parse flat college rosters,
   re-raise a parsing warning (named for the function) instead of returning an
-  empty result, and name the HTTP status and URL in request errors; none adds
-  a request.
+  empty result, name the HTTP status and URL in request errors, and space
+  unspaced NHL box-score player names; none adds a request.
 
 ## Examples
 
@@ -157,8 +171,8 @@ committed fixtures and mock the HTTP layer.
 ## Reverse dependencies
 
 There are no reverse dependencies on CRAN
-(`tools::package_dependencies("fastRhockey", reverse = TRUE, db = available.packages(), which = "all")`
-is empty, 2026-11-24).
+(`tools::package_dependencies("fastRhockey", reverse = TRUE, which = "most", db = available.packages(repos = "https://cloud.r-project.org"))`
+is empty, 2026-11-29).
 
 ## Internet resources
 

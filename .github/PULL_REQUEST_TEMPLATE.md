@@ -52,6 +52,7 @@ List every change. Example rows:
 - [ ] Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`<type>(<scope>): <description>`)
 - [ ] No debug code, print statements, or TODO comments without context
 - [ ] Wrapper `tryCatch` bodies are wrapped in `.fastRhockey_with_warnings("<fn>", { ... })` with no `warning =` handler, and every `error =` handler names the cause (`{conditionMessage(e)}`)
+- [ ] A wrapper built on another wrapper calls it through `.fastRhockey_lookup()`; a helper that parses the body itself calls `check_status()` or `.fastRhockey_stop_for_http_status()` first; an ESPN helper that pastes an id into a URL calls `.espn_check_id()` before the request
 - [ ] NAMESPACE regenerated if imports/exports changed
 - [ ] DESCRIPTION version bumped (if releasing)
 
