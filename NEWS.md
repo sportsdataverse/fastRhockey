@@ -964,7 +964,7 @@ tidy data frame:
 * `data-raw/nhl_missing_endpoint_function_mapping.md` -- table of every
   documented NHL API endpoint and its proposed/implemented
   fastRhockey wrapper, sourced from
-  [dfleis/nhl-api-docs](https://github.com/dfleis/nhl-api-docs),
+  [dpfle/nhl-api-docs](https://github.com/dpfle/nhl-api-docs),
   [RentoSaijo/nhlscraper](https://github.com/RentoSaijo/nhlscraper),
   and [coreyjs/nhl-api-py](https://github.com/coreyjs/nhl-api-py).
 * `data-raw/nhl_api_web_openapi.{json,yaml}` -- OpenAPI 3.0.3 spec for
