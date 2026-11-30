@@ -65,7 +65,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_season_athletes(season = 2026, limit = 10, page = 1))
 #> ── NHL Season Athletes data from ESPN core-v2 ───────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 02:05:06 UTC
+#> ℹ Data updated: 2026-11-30 03:56:03 UTC
 #> # A tibble: 10 × 6
 #>    ref                                  athlete_id season  page count page_count
 #>    <chr>                                <chr>       <int> <int> <int>      <int>

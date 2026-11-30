@@ -71,7 +71,7 @@ Saiem Gilani
     sb <- espn_mch_scoreboard(dates = "20250110")
     espn_mch_game_leaders(event_id = sb$game_id[1])
   })
-#> ✖ 2026-11-30 02:03:59.834249: Invalid arguments or no ESPN mens-college-hockey game leaders for event 401715296 available!
+#> ✖ 2026-11-30 03:54:45.056809: Invalid arguments or no ESPN mens-college-hockey game leaders for event 401715296 available!
 #> ✖ Args: league = "mens-college-hockey", event_id = "401715296", cid = "401715296"
 #> ✖ Error: HTTP 400 Bad Request from https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/events/401715296/competitions/401715296/leaders
 #> data frame with 0 columns and 0 rows
@@ -81,7 +81,7 @@ Saiem Gilani
     sb <- espn_wch_scoreboard(dates = "20260110")
     espn_wch_game_leaders(event_id = sb$game_id[1])
   })
-#> ✖ 2026-11-30 02:04:00.031353: Invalid arguments or no ESPN womens-college-hockey game leaders for event 401814005 available!
+#> ✖ 2026-11-30 03:54:45.270834: Invalid arguments or no ESPN womens-college-hockey game leaders for event 401814005 available!
 #> ✖ Args: league = "womens-college-hockey", event_id = "401814005", cid = "401814005"
 #> ✖ Error: HTTP 400 Bad Request from https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/events/401814005/competitions/401814005/leaders
 #> data frame with 0 columns and 0 rows
