@@ -45,7 +45,8 @@ NULL
 #'   `pwhl_special_teams_value` release tag.
 #' @param seasons A vector of 4-digit season-ending years (2024 onward), or
 #'   `TRUE` for every published season.
-#' @param ... Additional arguments passed to the underlying database write.
+#' @param ... Not used; kept so the signature matches the other `load_*`
+#'   functions. The database write always appends.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
 #' @return A `fastRhockey_data` tibble, one row per skater-season:

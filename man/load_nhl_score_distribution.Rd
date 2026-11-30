@@ -15,7 +15,8 @@ load_nhl_score_distribution(
 \item{seasons}{A vector of 4-digit season-ending years (2010 onward), or
 \code{TRUE} for every published season.}
 
-\item{...}{Additional arguments passed to the underlying database write.}
+\item{...}{Not used; kept so the signature matches the other \verb{load_*}
+functions. The database write always appends.}
 
 \item{dbConnection}{A \code{DBIConnection} object, as returned by \code{\link[DBI:dbConnect]{DBI::dbConnect()}}}
 

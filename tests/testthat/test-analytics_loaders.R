@@ -100,8 +100,9 @@ test_that("NHL analytics loaders read the published release", {
   skip_on_cran()
   skip_nhl_test()
   for (tag in grep("^nhl_", names(analytics_loaders), value = TRUE)) {
-    x <- suppressWarnings(tryCatch(analytics_loaders[[tag]][[1]](2024), error = function(e) NULL))
-    if (!is.null(x) && nrow(x) > 0) {
+    # An unpublished tag returns an empty frame with a warning; any error fails.
+    x <- suppressWarnings(analytics_loaders[[tag]][[1]](2024))
+    if (nrow(x) > 0) {
       expect_identical(col_types(x), analytics_types[[tag]], label = tag)
     }
   }
@@ -111,8 +112,9 @@ test_that("PWHL analytics loaders read the published release", {
   skip_on_cran()
   skip_pwhl_test()
   for (tag in grep("^pwhl_", names(analytics_loaders), value = TRUE)) {
-    x <- suppressWarnings(tryCatch(analytics_loaders[[tag]][[1]](2025), error = function(e) NULL))
-    if (!is.null(x) && nrow(x) > 0) {
+    # An unpublished tag returns an empty frame with a warning; any error fails.
+    x <- suppressWarnings(analytics_loaders[[tag]][[1]](2025))
+    if (nrow(x) > 0) {
       expect_identical(col_types(x), analytics_types[[tag]], label = tag)
     }
   }
