@@ -51,7 +51,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_games(limit = 10))
 #> ── NHL Games data from ESPN core-v2 ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 21:09:08 UTC
+#> ℹ Data updated: 2026-11-30 22:29:32 UTC
 #> # A tibble: 6 × 4
 #>   ref                                                  event_id count page_count
 #>   <chr>                                                <chr>    <int>      <int>

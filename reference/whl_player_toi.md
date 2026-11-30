@@ -40,7 +40,7 @@ Other WHL Functions:
 ``` r
  try(whl_player_toi(game_id = 27225)) 
 #> ── WHL Player TOI from HockeyTech ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 21:19:01 UTC
+#> ℹ Data updated: 2026-11-30 22:36:09 UTC
 #> # A tibble: 0 × 6
 #> # ℹ 6 variables: player_id <int>, first_name <chr>, last_name <chr>,
 #> #   toi_seconds <int>, num_shifts <int>, avg_shift_s <dbl>

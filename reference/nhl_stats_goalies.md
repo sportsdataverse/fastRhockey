@@ -64,14 +64,14 @@ Returns a data frame with goalie statistics.
 # \donttest{
   try(nhl_stats_goalies())
 #> ── NHL Stats Goalies ────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 21:15:38 UTC
+#> ℹ Data updated: 2026-11-30 22:34:02 UTC
 #> # A tibble: 50 × 23
 #>    assists games_played games_started goalie_full_name    goals goals_against
 #>      <int>        <int>         <int> <chr>               <int>         <int>
 #>  1       0           24            24 Jesper Wallstedt        0            51
 #>  2       0           16            16 Pyotr Kochetkov         0            29
-#>  3       0           20            20 Jake Oettinger          0            43
-#>  4       0           15            15 Linus Ullmark           0            24
+#>  3       0           16            16 Linus Ullmark           0            26
+#>  4       0           20            20 Jake Oettinger          0            43
 #>  5       0           19            18 Mackenzie Blackwood     0            45
 #>  6       0           19            19 Andrei Vasilevskiy      0            47
 #>  7       1           15            15 Devon Levi              0            43

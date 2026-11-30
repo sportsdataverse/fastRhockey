@@ -66,26 +66,26 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_goalie_stats_leaders())
 #> ── NHL Goalie Stats Leaders ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 21:14:39 UTC
+#> ℹ Data updated: 2026-11-30 22:33:22 UTC
 #> # A tibble: 20 × 18
 #>         id sweater_number headshot         team_abbrev team_logo position  value
 #>      <int>          <int> <chr>            <chr>       <chr>     <chr>     <dbl>
 #>  1 8482661             30 https://assets.… MIN         https://… G        16    
 #>  2 8479979             29 https://assets.… DAL         https://… G        14    
 #>  3 8481611             52 https://assets.… CAR         https://… G        14    
-#>  4 8478406             39 https://assets.… COL         https://… G        13    
-#>  5 8476999             35 https://assets.… OTT         https://… G        13    
+#>  4 8476999             35 https://assets.… OTT         https://… G        14    
+#>  5 8478406             39 https://assets.… COL         https://… G        13    
 #>  6 8479979             29 https://assets.… DAL         https://… G         5    
 #>  7 8480193             80 https://assets.… DET         https://… G         2    
 #>  8 8477465             35 https://assets.… EDM         https://… G         2    
 #>  9 8481668             37 https://assets.… PIT         https://… G         2    
 #> 10 8481611             52 https://assets.… CAR         https://… G         2    
-#> 11 8476999             35 https://assets.… OTT         https://… G         0.933
+#> 11 8476999             35 https://assets.… OTT         https://… G         0.932
 #> 12 8480193             80 https://assets.… DET         https://… G         0.930
 #> 13 8482661             30 https://assets.… MIN         https://… G         0.919
 #> 14 8480981             30 https://assets.… STL         https://… G         0.919
 #> 15 8478009             30 https://assets.… NYI         https://… G         0.919
-#> 16 8476999             35 https://assets.… OTT         https://… G         1.66 
+#> 16 8476999             35 https://assets.… OTT         https://… G         1.68 
 #> 17 8481611             52 https://assets.… CAR         https://… G         1.81 
 #> 18 8480193             80 https://assets.… DET         https://… G         1.88 
 #> 19 8482661             30 https://assets.… MIN         https://… G         2.11 

@@ -4465,6 +4465,16 @@ schedules and skater box scores (nhl_pbp_game_story and pwhl_game_story)
 
   **How the winner won it: an NHL or PWHL game story in goals**
 
+## Player Impact
+
+Player-impact analytics computed from the released play-by-play, ported
+from sportsdataverse-py
+
+- [`nhl_goalie_gsax()`](https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_gsax.md)
+  :
+
+  **NHL goalie goals saved above expected (GSAx)**
+
 ## Included data
 
 Data included within the package

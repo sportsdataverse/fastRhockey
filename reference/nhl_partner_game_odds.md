@@ -72,11 +72,11 @@ try(nhl_partner_game_odds())
 #> 6 https://assets.nhle.com/logos/nhl/svg/UTA_light.svg
 #>                                                                                                                                               homeTeam.odds
 #> 1 MONEY_LINE_2_WAY, PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, 105, -2500, 500, 130, 265, 120, , +1.5, O5.5, Draw, , 
-#> 2                               PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, -148, 250, 110, 300, 170, +1.5, , O6.5, Draw, 
-#> 3                               OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, 105, 140, -115, 285, 210, O6.5, , , Draw, -1.5
-#> 4                               MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, OVER_UNDER, 125, -135, 285, 185, 110, , , Draw, -1.5, O6.5
+#> 2                               PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, -148, 245, 110, 310, 170, +1.5, , O6.5, Draw, 
+#> 3                               OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, 105, 140, -118, 290, 210, O6.5, , , Draw, -1.5
+#> 4                               MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, OVER_UNDER, 125, -135, 280, 185, 110, , , Draw, -1.5, O6.5
 #> 5                             MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, -285, -118, 320, 110, -155, , -1.5, Draw, O6.5, 
-#> 6                              MONEY_LINE_3_WAY, PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, 285, -258, -112, 145, 100, Draw, +1.5, O6.5, , 
+#> 6                              MONEY_LINE_3_WAY, PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, 285, -258, -112, 150, 100, Draw, +1.5, O6.5, , 
 #>   homeTeam.name.default awayTeam.id awayTeam.abbrev
 #> 1             Predators           9             OTT
 #> 2               Rangers          12             CAR
@@ -93,11 +93,11 @@ try(nhl_partner_game_odds())
 #> 6 https://assets.nhle.com/logos/nhl/svg/MTL_light.svg
 #>                                                                                                                                                 awayTeam.odds
 #> 1 MONEY_LINE_2_WAY, PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, -135, 1100, -810, 130, 175, -154, , -1.5, U5.5, Draw, , 
-#> 2                               PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, 124, -120, -130, 300, -205, -1.5, , U6.5, Draw, 
-#> 3                               OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, -125, 145, -105, 285, -258, U6.5, , , Draw, +1.5
-#> 4                                MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, OVER_UNDER, 165, 114, 285, -225, -130, , , Draw, +1.5, U6.5
+#> 2                               PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, 124, -120, -130, 310, -205, -1.5, , U6.5, Draw, 
+#> 3                               OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, -125, 145, -102, 290, -258, U6.5, , , Draw, +1.5
+#> 4                                MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, OVER_UNDER, 165, 114, 280, -225, -130, , , Draw, +1.5, U6.5
 #> 5                                MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, 230, -102, 320, -130, 330, , +1.5, Draw, U6.5, 
-#> 6                                MONEY_LINE_3_WAY, PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, 285, 210, -108, 140, -120, Draw, -1.5, U6.5, , 
+#> 6                                MONEY_LINE_3_WAY, PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, 285, 210, -108, 135, -120, Draw, -1.5, U6.5, , 
 #>   awayTeam.name.default awayTeam.name.fr
 #> 1              Senators        Sénateurs
 #> 2            Hurricanes             <NA>
