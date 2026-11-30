@@ -66,6 +66,20 @@ Code that upgrades from 1.0.0 may need to change.
   release: each group's name and parent as of every season, every source's
   ids and names for it, and each team's conference and division by season
   (1918+, keyed by the season's end year) (#70).
+* `nhl_pbp_game_story()` and `pwhl_game_story()`: how the winner won it, for
+  one or many games, from the released play-by-play, schedules and skater box
+  scores (`load_nhl_pbp_full()` / `load_nhl_schedules()` /
+  `load_nhl_skater_boxscores()`; `load_pwhl_pbp()` / `load_pwhl_schedules()` /
+  `load_pwhl_skater_boxscores()` and optionally `load_pwhl_xg_pbp()`). Six
+  tibbles: the summary, the winner's edges in goals (goals by situation, which
+  add up to the margin exactly with a shootout's goal, and expected-goals
+  splits), the moment (the largest NHL in-game win-probability swing; the
+  deciding goal in the PWHL), the score by period (`OT`, `OT2`, ..., `SO`),
+  each side's longest unanswered run and points leader. They match
+  sportsdataverse-py's `nhl_game_story()` / `pwhl_game_story()` frame for
+  frame; a parity test replays its output on real games. The NHL one is not
+  `nhl_game_story()`, the existing wrapper for the NHL web service's recap of
+  one game.
 * ESPN college hockey follow-ups: the `espn_mch_*` / `espn_wch_*` wrappers take
   the sportsdataverse-py arguments the shared helpers used to drop (scoreboard
   `week`, `season_type`, `groups`, `limit`; standings `group`,

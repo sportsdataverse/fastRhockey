@@ -632,6 +632,12 @@ reference:
   - subtitle: "Ligue Magnus (France)"
     contents:
       - starts_with("magnus_")
+  - title: "Game Stories"
+    desc: >
+      How the winner won it, from the released NHL and PWHL play-by-play,
+      schedules and skater box scores (nhl_pbp_game_story and pwhl_game_story)
+    contents:
+      - "`nhl_pbp_game_story`"
   - title: Included data
     desc: Data included within the package
     contents:

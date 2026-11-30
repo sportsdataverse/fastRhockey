@@ -1,0 +1,177 @@
+### Parity oracle for sportsdataverse-py's hockey game story:
+###   sportsdataverse/nhl/nhl_game_story.py and sportsdataverse/pwhl/pwhl_game_story.py (adapters) +
+###   sportsdataverse/_common/game_story.py (core) -> nhl_pbp_game_story(), pwhl_game_story()
+###
+### Inputs are real released NHL and PWHL games (and the same games edited one way per case); the
+### oracles are sdv-py's output, one parquet per frame, keyed by `case` and `league`
+### (fixtures/game_story/README.md and data-raw/parity_game_story_oracle.py).
+
+gs_path <- function(...) testthat::test_path("fixtures", "game_story", ...)
+
+gs_read <- function(file) {
+  x <- as.data.frame(arrow::read_parquet(gs_path(file)))
+  for (col in names(x)) {
+    if (inherits(x[[col]], "integer64")) x[[col]] <- bit64::as.integer.integer64(x[[col]])
+  }
+  x
+}
+
+gs_frames <- c("summary", "edges", "moment", "periods", "runs", "performers")
+
+gs_inputs <- function(league) {
+  keys <- c("pbp", "schedule", "skater_box", if (league == "pwhl") "xg_shots")
+  stats::setNames(lapply(keys, function(k) gs_read(paste0(league, "_game_story_", k, ".parquet"))), keys)
+}
+
+gs_case <- function(inputs, case) {
+  lapply(inputs, function(x) {
+    x <- x[x$case == case, , drop = FALSE]
+    rownames(x) <- NULL
+    x[, names(x) != "case", drop = FALSE]
+  })
+}
+
+gs_story <- function(league, x) {
+  if (league == "nhl") {
+    return(nhl_pbp_game_story(x$pbp, x$schedule, x$skater_box))
+  }
+  xg <- if (nrow(x$xg_shots)) x$xg_shots else NULL
+  pwhl_game_story(x$pbp, x$schedule, x$skater_box, xg)
+}
+
+gs_expect_frame <- function(r, o, info) {
+  expect_identical(names(r), names(o), info = info)
+  expect_equal(nrow(r), nrow(o), info = info)
+  if (nrow(r) != nrow(o)) return(invisible())
+  for (col in names(o)) {
+    i <- paste(info, col)
+    if (is.double(r[[col]])) {
+      # float sums: the two engines add in different orders (about 1e-15 apart)
+      expect_equal(r[[col]], as.double(o[[col]]), tolerance = 1e-9, info = i)
+    } else {
+      expect_identical(as.character(r[[col]]), as.character(o[[col]]), info = i)
+    }
+  }
+}
+
+test_that("nhl_pbp_game_story and pwhl_game_story match sdv-py on every frame, row and column", {
+  skip_if_not_installed("arrow")
+  skip_if_not_installed("bit64")
+  oracle <- lapply(stats::setNames(gs_frames, gs_frames), function(f) {
+    gs_read(paste0("game_story_", f, "_oracle.parquet"))
+  })
+  want <- list(nhl = c("as_released", "null_game_id", "tie", "nan_xg"), pwhl = c("as_released", "null_game_id", "no_xg"))
+  for (league in names(want)) {
+    inputs <- gs_inputs(league)
+    expect_setequal(unique(inputs$pbp$case), want[[league]])
+    for (case in want[[league]]) {
+      x <- gs_case(inputs, case)
+      story <- NULL
+      if (case == "null_game_id") {
+        expect_warning(story <- gs_story(league, x), "dropped rows without a.*3 pbp, 1 skater_box")
+      } else {
+        expect_no_warning(story <- gs_story(league, x))
+      }
+      for (f in gs_frames) {
+        o <- oracle[[f]]
+        o <- o[o$case == case & o$league == league, setdiff(names(o), c("case", "league")), drop = FALSE]
+        gs_expect_frame(story[[f]], o, paste(league, case, f))
+      }
+    }
+  }
+})
+
+test_that("the frames have their documented columns and types, and the accounting adds up", {
+  skip_if_not_installed("arrow")
+  skip_if_not_installed("bit64")
+  for (league in c("nhl", "pwhl")) {
+    story <- gs_story(league, gs_case(gs_inputs(league), "as_released"))
+    for (f in gs_frames) {
+      expect_s3_class(story[[f]], "tbl_df")
+      expect_identical(names(story[[f]]), names(fastRhockey:::.GS_SCHEMAS[[f]]), info = f)
+      expect_identical(unname(vapply(story[[f]], typeof, "")), unname(fastRhockey:::.GS_SCHEMAS[[f]]), info = f)
+    }
+    s <- story$summary
+    acct <- story$edges[story$edges$kind == "accounting", ]
+    for (gid in s$game_id[s$decided]) {
+      # every goal once, the shootout's included: the winner-minus-loser worths are the margin
+      expect_equal(sum(acct$points_worth[acct$game_id == gid]), s$margin[s$game_id == gid], info = paste(league, gid))
+    }
+    expect_true(all(s$periods_agree))
+  }
+})
+
+test_that("a shootout is its own period and its goal settles the game", {
+  skip_if_not_installed("arrow")
+  skip_if_not_installed("bit64")
+  story <- gs_story("nhl", gs_case(gs_inputs("nhl"), "as_released"))
+  so <- story$periods[story$periods$game_id == 2024020022L, ]
+  expect_identical(so$period_label, c("P1", "P2", "P3", "OT", "SO"))
+  expect_identical(story$periods$period_label[story$periods$game_id == 2025030132L], c("P1", "P2", "P3", "OT", "OT2"))
+  m <- story$moment[story$moment$game_id == 2024020022L, ]
+  expect_identical(m$text, "Shootout")
+  e <- story$edges[story$edges$game_id == 2024020022L & story$edges$edge == "shootout", ]
+  expect_identical(c(e$winner_value, e$loser_value), c(1, 0))
+  # 2024020009's home goal at 6v5 (a pulled goalie, not a man advantage) is even strength
+  x <- gs_case(gs_inputs("nhl"), "as_released")$pbp
+  home_goals <- x[x$game_id == 2024020009L & x$event_type == "GOAL" & x$event_team_type == "home", ]
+  expect_identical(sum(home_goals$strength_state == "6v5"), 1L)
+  pp <- story$edges[story$edges$game_id == 2024020009L & story$edges$edge == "power_play_goals", ]
+  s <- story$summary[story$summary$game_id == 2024020009L, ]
+  home_pp <- if (s$winner_team_id == s$home_team_id) pp$winner_value else pp$loser_value
+  expect_identical(home_pp, as.double(sum(pmin(home_goals$home_skaters, 5L) > home_goals$away_skaters &
+    !home_goals$empty_net %in% TRUE)))
+  pw <- gs_story("pwhl", gs_case(gs_inputs("pwhl"), "as_released"))
+  expect_identical(unique(pw$moment$rule), "deciding_score")
+  expect_identical(pw$periods$period_label[pw$periods$game_id == 341L], c("P1", "P2", "P3", "OT", "OT2", "OT3"))
+})
+
+test_that("the in-game win probability matches the model's constants", {
+  prior <- fastRhockey:::.nhl_gs_prior()
+  # the home-ice prior, Phi(hfa / margin_sd)
+  expect_equal(prior, stats::pnorm(0.0298 / 0.5109), tolerance = 1e-15)
+  one <- data.frame(
+    home_score = 1L, away_score = 0L, game_seconds_remaining = 600L, home_skaters = 5L,
+    away_skaters = 4L, home_goalie_in = NA_integer_, away_goalie_in = 0L
+  )
+  z <- 1.041939542832536 + 0.0014537238871545613 * sqrt(600) + 0.06495113818996276 +
+    0.888518488716318 + 0.8997459886687961 * log(prior / (1 - prior)) + 0.012366167060471061
+  expect_equal(fastRhockey:::.nhl_gs_win_prob(one, prior), 1 / (1 + exp(-z)), tolerance = 1e-12)
+})
+
+test_that("a blank, whitespace-only, non-numeric or NaN game_id counts as missing", {
+  frames <- list(
+    pbp = data.frame(game_id = c("105", "", "  ", "x1", NA, "106"), v = 1:6),
+    schedule = data.frame(game_id = c(105, NaN, NA, 106), v = 1:4),
+    skater_box = data.frame(game_id = c(105L, 106L), v = 1:2)
+  )
+  expect_warning(out <- fastRhockey:::.gs_drop_na_ids(frames), "dropped rows without a.*4 pbp, 2 schedule")
+  expect_identical(out$pbp$game_id, c("105", "106"))
+  expect_identical(out$schedule$game_id, c(105, 106))
+  expect_identical(out$skater_box, frames$skater_box)
+  # end to end: a game whose schedule id is blank is dropped, not summarised as game NA
+  skip_if_not_installed("arrow")
+  skip_if_not_installed("bit64")
+  x <- gs_case(gs_inputs("pwhl"), "as_released")
+  x$schedule$game_id[1] <- ""
+  x$schedule$game_id[2] <- "  "
+  expect_warning(story <- gs_story("pwhl", x), "dropped rows without a.*2 schedule")
+  expect_false(anyNA(story$summary$game_id))
+})
+
+test_that("missing columns abort and empty inputs give empty frames", {
+  expect_error(nhl_pbp_game_story(data.frame(game_id = 1L), data.frame(), data.frame()), "missing")
+  expect_error(pwhl_game_story(data.frame(game_id = 1L), data.frame(), data.frame()), "missing")
+  skip_if_not_installed("arrow")
+  skip_if_not_installed("bit64")
+  for (league in c("nhl", "pwhl")) {
+    x <- lapply(gs_case(gs_inputs(league), "as_released"), function(d) d[0, , drop = FALSE])
+    story <- if (league == "nhl") {
+      nhl_pbp_game_story(x$pbp, x$schedule, x$skater_box)
+    } else {
+      pwhl_game_story(x$pbp, x$schedule, x$skater_box, x$xg_shots)
+    }
+    expect_identical(names(story), gs_frames)
+    expect_true(all(vapply(story, nrow, 0L) == 0L))
+  }
+})
