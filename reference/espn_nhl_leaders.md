@@ -106,20 +106,20 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_leaders(category = "offensive", limit = 25))
 #> ── NHL Leaders data from ESPN.com ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-26 22:24:46 UTC
+#> ℹ Data updated: 2026-11-30 02:04:53 UTC
 #> # A tibble: 25 × 51
 #>    season season_type requested_season_year  page pagination_count
 #>     <int>       <int>                 <int> <int>            <int>
-#>  1   2027           2                  2027     1              868
-#>  2   2027           2                  2027     1              868
-#>  3   2027           2                  2027     1              868
-#>  4   2027           2                  2027     1              868
-#>  5   2027           2                  2027     1              868
-#>  6   2027           2                  2027     1              868
-#>  7   2027           2                  2027     1              868
-#>  8   2027           2                  2027     1              868
-#>  9   2027           2                  2027     1              868
-#> 10   2027           2                  2027     1              868
+#>  1   2027           2                  2027     1              874
+#>  2   2027           2                  2027     1              874
+#>  3   2027           2                  2027     1              874
+#>  4   2027           2                  2027     1              874
+#>  5   2027           2                  2027     1              874
+#>  6   2027           2                  2027     1              874
+#>  7   2027           2                  2027     1              874
+#>  8   2027           2                  2027     1              874
+#>  9   2027           2                  2027     1              874
+#> 10   2027           2                  2027     1              874
 #> # ℹ 15 more rows
 #> # ℹ 46 more variables: pagination_limit <int>, pagination_pages <int>,
 #> #   league_id <chr>, league_name <chr>, league_abbreviation <chr>,

@@ -97,7 +97,7 @@ A data frame (`fastRhockey_data`) with the following columns:
     sort_by = "total"
   ))
 #> ── NHL Edge Team Skating Distance Top 10 ────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-26 22:30:56 UTC
+#> ℹ Data updated: 2026-11-30 02:09:30 UTC
 #> # A tibble: 10 × 36
 #>    team_abbrev team_slug           team_common_name_def…¹ team_place_name_with…²
 #>    <chr>       <chr>               <chr>                  <chr>                 
@@ -110,7 +110,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 #>  7 WPG         winnipeg-jets-52    Jets                   Winnipeg              
 #>  8 UTA         utah-mammoth-68     Mammoth                Utah                  
 #>  9 CGY         calgary-flames-20   Flames                 Calgary               
-#> 10 ANA         anaheim-ducks-24    Ducks                  Anaheim               
+#> 10 NJD         new-jersey-devils-1 Devils                 New Jersey            
 #> # ℹ abbreviated names: ¹​team_common_name_default,
 #> #   ²​team_place_name_with_preposition_default
 #> # ℹ 32 more variables: team_team_logo_light <chr>, team_team_logo_dark <chr>,

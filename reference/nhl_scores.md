@@ -24,7 +24,19 @@ Returns a data frame with game scores.
 ``` r
 # \donttest{
   try(nhl_scores())
-#> 
-#> NULL
+#> ── NHL Scores ───────────────────────────────────────────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-11-30 02:10:04 UTC
+#> # A tibble: 2 × 41
+#>           id   season game_type game_date  start_time_utc     eastern_utc_offset
+#>        <int>    <int>     <int> <chr>      <chr>              <chr>             
+#> 1 2026020428 20262027         2 2026-11-29 2026-11-29T19:00:… -05:00            
+#> 2 2026020429 20262027         2 2026-11-29 2026-11-29T22:00:… -05:00            
+#> # ℹ 35 more variables: venue_utc_offset <chr>, tv_broadcasts <list>,
+#> #   game_state <chr>, game_schedule_state <chr>, game_center_link <chr>,
+#> #   three_min_recap <chr>, three_min_recap_fr <chr>, condensed_game <chr>,
+#> #   condensed_game_fr <chr>, neutral_site <lgl>, venue_timezone <chr>,
+#> #   period <int>, goals <list>, venue_default <chr>, away_team_id <int>,
+#> #   away_team_abbrev <chr>, away_team_score <int>, away_team_sog <int>,
+#> #   away_team_logo <chr>, away_team_name_default <chr>, home_team_id <int>, …
 # }
 ```

@@ -76,26 +76,20 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_edge_skater_skating_distance_detail(player_id = 8478402))
 #> ── NHL Edge Skater Skating Distance Detail ──────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-26 22:30:53 UTC
-#> # A tibble: 10 × 29
-#>    game_center_link game_date player_on_home_team toi_all toi_even toi_pp toi_pk
-#>    <chr>            <chr>     <lgl>                 <int>    <int>  <int>  <int>
-#>  1 /gamecenter/vgk… 2026-11-… TRUE                   1394     1181    120     93
-#>  2 /gamecenter/edm… 2026-11-… FALSE                  1618     1189    405     24
-#>  3 /gamecenter/edm… 2026-11-… FALSE                  1504     1037    370     97
-#>  4 /gamecenter/edm… 2026-11-… FALSE                  1377     1019    285     73
-#>  5 /gamecenter/edm… 2026-11-… FALSE                  1289      977    241     71
-#>  6 /gamecenter/edm… 2026-11-… FALSE                  1349      829    194    326
-#>  7 /gamecenter/edm… 2026-11-… FALSE                  1367     1245     87     35
-#>  8 /gamecenter/phi… 2026-11-… TRUE                   1440     1240     20    180
-#>  9 /gamecenter/nyr… 2026-11-… TRUE                   1474     1047    272    155
-#> 10 /gamecenter/van… 2026-11-… TRUE                   1515     1261    208     46
-#> # ℹ 22 more variables: distance_skated_all_imperial <dbl>,
-#> #   distance_skated_all_metric <dbl>, distance_skated_even_imperial <dbl>,
-#> #   distance_skated_even_metric <dbl>, distance_skated_pp_imperial <dbl>,
-#> #   distance_skated_pp_metric <dbl>, distance_skated_pk_imperial <dbl>,
-#> #   distance_skated_pk_metric <dbl>, home_team_abbrev <chr>,
-#> #   home_team_slug <chr>, home_team_common_name_default <chr>,
-#> #   home_team_place_name_with_preposition_default <chr>, …
+#> ℹ Data updated: 2026-11-30 02:09:26 UTC
+#> # A tibble: 4 × 45
+#>   strength_code distance_total_imperial distance_total_metric
+#>   <chr>                           <dbl>                 <dbl>
+#> 1 all                            121.                   194. 
+#> 2 es                              92.6                  149. 
+#> 3 pp                              20.1                   32.4
+#> 4 pk                               7.74                  12.5
+#> # ℹ 42 more variables: distance_total_percentile <dbl>,
+#> #   distance_total_league_avg_imperial <dbl>,
+#> #   distance_total_league_avg_metric <dbl>, distance_per60_imperial <dbl>,
+#> #   distance_per60_metric <dbl>, distance_per60_percentile <dbl>,
+#> #   distance_per60_league_avg_imperial <dbl>,
+#> #   distance_per60_league_avg_metric <dbl>, distance_max_game_imperial <dbl>,
+#> #   distance_max_game_metric <dbl>, distance_max_game_percentile <dbl>, …
 # }
 ```

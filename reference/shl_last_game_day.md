@@ -99,12 +99,17 @@ lists every function in this family.
 # \donttest{
   try(shl_last_game_day())
 #> ── SHL Last Game Day Information from www.shl.se ────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-26 22:32:28 UTC
-#> # A tibble: 2 × 39
+#> ℹ Data updated: 2026-11-30 02:11:07 UTC
+#> # A tibble: 7 × 39
 #>   game_uuid  start_date_time  state overtime shootout ssgt_uuid home_team_status
 #>   <chr>      <chr>            <chr> <lgl>    <lgl>    <chr>     <chr>           
-#> 1 mqhq8jocap 2026-11-24T18:0… post… FALSE    TRUE     qa98unlb… LOSE            
-#> 2 yaymmo31d1 2026-11-24T18:0… post… FALSE    FALSE    qa98unlb… WIN             
+#> 1 k5h4n84mim 2026-11-28T14:1… post… FALSE    FALSE    qa98unlb… WIN             
+#> 2 r5b0s51nu8 2026-11-28T14:1… post… FALSE    FALSE    qa98unlb… WIN             
+#> 3 uauki1g3ey 2026-11-28T14:1… post… FALSE    FALSE    qa98unlb… LOSE            
+#> 4 vi56wm32hl 2026-11-28T14:1… post… FALSE    FALSE    qa98unlb… LOSE            
+#> 5 a6n8gk47ok 2026-11-28T17:0… post… FALSE    FALSE    qa98unlb… WIN             
+#> 6 jx7bub34te 2026-11-28T17:0… post… FALSE    TRUE     qa98unlb… WIN             
+#> 7 zwx8yvhv4j 2026-11-28T17:0… post… FALSE    FALSE    qa98unlb… LOSE            
 #> # ℹ 32 more variables: home_team_uuid <chr>, home_team_owner_instance_id <chr>,
 #> #   home_team_code <chr>, home_team_names_code <chr>,
 #> #   home_team_names_short <chr>, home_team_names_long <chr>,

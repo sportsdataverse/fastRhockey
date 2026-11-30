@@ -68,27 +68,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 ``` r
 # \donttest{
   try(nhl_edge_team_skating_distance_detail(team_id = 10))
-#> ── NHL Edge Team Skating Distance Detail ────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-26 22:30:56 UTC
-#> # A tibble: 10 × 25
-#>    game_center_link        game_date is_home_team toi_all toi_even toi_pp toi_pk
-#>    <chr>                   <chr>     <lgl>          <int>    <int>  <int>  <int>
-#>  1 /gamecenter/tor-vs-nyi… 2026-11-… FALSE          17930    17390    300    240
-#>  2 /gamecenter/cbj-vs-tor… 2026-11-… TRUE           17806    15022   1560   1224
-#>  3 /gamecenter/lak-vs-tor… 2026-11-… TRUE           18748    16021   1955    772
-#>  4 /gamecenter/tor-vs-chi… 2026-11-… FALSE          17699    14635   1800   1264
-#>  5 /gamecenter/edm-vs-tor… 2026-11-… TRUE           17988    16908    600    480
-#>  6 /gamecenter/min-vs-tor… 2026-11-… TRUE           17879    15483   1200   1196
-#>  7 /gamecenter/col-vs-tor… 2026-11-… TRUE           17770    16210    600    960
-#>  8 /gamecenter/njd-vs-tor… 2026-11-… TRUE           17647    16415     NA   1232
-#>  9 /gamecenter/mtl-vs-tor… 2026-11-… TRUE           17986    15050   2304    632
-#> 10 /gamecenter/uta-vs-tor… 2026-11-… TRUE           17831    15595   1200   1036
-#> # ℹ 18 more variables: distance_skated_all_imperial <dbl>,
-#> #   distance_skated_all_metric <dbl>, distance_skated_even_imperial <dbl>,
-#> #   distance_skated_even_metric <dbl>, distance_skated_pp_imperial <dbl>,
-#> #   distance_skated_pp_metric <dbl>, distance_skated_pk_imperial <dbl>,
-#> #   distance_skated_pk_metric <dbl>, home_team_common_name_default <chr>,
-#> #   home_team_place_name_with_preposition_default <chr>,
-#> #   home_team_place_name_with_preposition_fr <chr>, …
+#> 2026-11-30 02:09:29.833008: No NHL Edge team skating distance detail returned for team_id=10
+#> NULL
 # }
 ```

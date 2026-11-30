@@ -187,6 +187,13 @@
 <code>fastRhockey_bad_request</code>: HTTP 400 or 422.</li>
 <li>
 <code>fastRhockey_asset_fetch</code>: any other non-2xx status (including a 429 or 5xx still failing after the retries), a connection failure, a block page, or an empty or wrong body.</li>
+</ul><p>Three more rules apply in every family:</p>
+<ul><li>
+<strong>Building on another wrapper</strong> (<code><a href="reference/nhl_conferences.html">nhl_conferences()</a></code> reads <code><a href="reference/nhl_standings.html">nhl_standings()</a></code>): wrap the call in <code>.fastRhockey_lookup(&lt;call&gt;, "&lt;what&gt;")</code> (<code>R/utils.R</code>). The inner wrapper reports a failure and returns empty; the lookup holds its messages and, on an empty result, raises them, so the outer handler reports the cause instead of “no data”. Pass <code>allow_empty = TRUE</code> where an empty result is valid and nothing was reported.</li>
+<li>
+<strong>Status before parse:</strong> <code><a href="reference/dot-retry_request.html">.retry_request()</a></code> never errors on a status, so a helper that parses the body itself calls <code>check_status()</code> or <code>.fastRhockey_stop_for_http_status()</code> (<code>R/utils.R</code>) first. Both raise a classed <code>fastRhockey_http_error</code> naming the status and the URL (without its query string).</li>
+<li>
+<strong>ESPN ids:</strong> a helper that pastes an id argument into a URL calls <code>.espn_check_id(&lt;id&gt;)</code> (<code>R/espn_nhl_helpers.R</code>) inside its <code>expr</code> before the request; a <code>NULL</code> id otherwise requests the collection endpoint. <code>tests/testthat/test-espn_id_guards.R</code> sets each required id to <code>NULL</code> and fails on any request.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="s3-class">S3 Class<a class="anchor" aria-label="anchor" href="#s3-class"></a></h3>

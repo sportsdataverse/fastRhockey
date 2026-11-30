@@ -583,6 +583,15 @@ returned. Code that upgrades from 1.0.0 may need to change.
   as data. A 404 on the game summary or shifts that `*_pbp()` adds still
   leaves those columns `NA`.
 
+- [`pwhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_pbp.md)
+  and the AHL / OHL / WHL / QMJHL `*_pbp()` functions keep the feed’s
+  `power_play` / `short_handed` flags when the home and away team ids
+  are unknown (for example when the game summary returns a 404). The
+  power-play back-fill used to flag every shot inside a penalty window
+  as short-handed in that case; a penalty whose advantage team is
+  unknown is now skipped
+  ([\#106](https://github.com/sportsdataverse/fastRhockey/issues/106)).
+
 - [`pwhl_game_info()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_game_info.md),
   [`pwhl_player_box()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_box.md),
   [`pwhl_team_roster()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_team_roster.md)
@@ -721,8 +730,8 @@ returned. Code that upgrades from 1.0.0 may need to change.
   [`?family_liiga`](https://fastRhockey.sportsdataverse.org/reference/family_liiga.md),
   [`?family_national_league`](https://fastRhockey.sportsdataverse.org/reference/family_national_league.md)).
   With the change above, the installed size in a local Windows check
-  dropped from 8.9 MB to 6.0 MB; the GitHub Actions checks (Linux, macOS
-  and Windows) report 7.5 to 7.9 MB.
+  dropped from 8.9 MB to 6.2 MB. The GitHub Actions and R-hub checks
+  report 7.5 MB (Windows), 7.6 MB (Linux) and 8.0 to 8.7 MB (macOS).
 - Help pages no longer name functions that do not exist: the
   [`espn_mch_teams_site()`](https://fastRhockey.sportsdataverse.org/reference/espn_mch_teams_site.md)
   and

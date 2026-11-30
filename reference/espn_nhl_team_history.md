@@ -41,7 +41,9 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_nhl_team_history(team_id = "4"))
-#> ! ESPN NHL team history returned no data for team_id=4. This endpoint may not be populated for NHL.
+#> ✖ 2026-11-30 02:05:31.824602: Invalid arguments or no ESPN nhl team history data for team_id=4 available!
+#> ✖ Args: league = "nhl", team_id = "4"
+#> ✖ Error: HTTP 400 Bad Request from https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/4/history: Failed to get league teams summary
 #> data frame with 0 columns and 0 rows
 # }
 ```

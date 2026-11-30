@@ -24,7 +24,7 @@ A `fastRhockey_data` tibble (`team_id`, `category`, `stat`,
 ``` r
  try(fox_nhl_team_stats("1")) 
 #> ── Fox Sports NHL team_stats ────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-26 22:25:29 UTC
+#> ℹ Data updated: 2026-11-30 02:05:39 UTC
 #> # A tibble: 17 × 6
 #>    team_id category     stat                      stat_abbreviation player value
 #>    <chr>   <chr>        <chr>                     <chr>             <chr>  <chr>
@@ -35,14 +35,14 @@ A `fastRhockey_data` tibble (`team_id`, `category`, `stat`,
 #>  5 1       PLAYER STATS Takeaways                 TA                Hampu… 9    
 #>  6 1       PLAYER STATS Goals Against Average     GAA               Micha… 2.15 
 #>  7 1       PLAYER STATS Shutouts                  SO                Micha… 1    
-#>  8 1       PLAYER STATS Time On Ice Per Game      TOI/G             Charl… 24:17
-#>  9 1       PLAYER STATS Faceoff Wins              W                 Elias… 290  
+#>  8 1       PLAYER STATS Time On Ice Per Game      TOI/G             Charl… 24:25
+#>  9 1       PLAYER STATS Faceoff Wins              W                 Elias… 298  
 #> 10 1       PLAYER STATS Penalty Minutes           PIM               Nikit… 80   
-#> 11 1       TEAM STATS   Goal Differential         DIFF              NA     19   
+#> 11 1       TEAM STATS   Goal Differential         DIFF              NA     17   
 #> 12 1       TEAM STATS   Power Play Percentage     PCT               NA     20.0 
-#> 13 1       TEAM STATS   Power Play Kill Percenta… KPCT              NA     80.0 
+#> 13 1       TEAM STATS   Power Play Kill Percenta… KPCT              NA     80.7 
 #> 14 1       TEAM STATS   Shorthanded Percentage    PCT               NA     0.0  
-#> 15 1       TEAM STATS   Penalty Minute Different… DIFF              NA     11.0 
-#> 16 1       TEAM STATS   Takeaway / Giveaway       TA/GA             NA     0.22 
-#> 17 1       TEAM STATS   Faceoff Win Percentage    FPWPCT            NA     55.7 
+#> 15 1       TEAM STATS   Penalty Minute Different… DIFF              NA     7.0  
+#> 16 1       TEAM STATS   Takeaway / Giveaway       TA/GA             NA     0.23 
+#> 17 1       TEAM STATS   Faceoff Win Percentage    FPWPCT            NA     55.0 
 ```

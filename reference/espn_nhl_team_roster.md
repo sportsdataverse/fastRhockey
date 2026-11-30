@@ -95,8 +95,8 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_team_roster(team_id = "4"))
 #> ── NHL Team Roster data from ESPN.com ───────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-26 22:25:23 UTC
-#> # A tibble: 26 × 53
+#> ℹ Data updated: 2026-11-30 02:05:32 UTC
+#> # A tibble: 27 × 53
 #>    position_group id      uid    guid  alternate_id alternate_ids_sdr first_name
 #>    <chr>          <chr>   <chr>  <chr> <chr>        <chr>             <chr>     
 #>  1 Centers        5149125 s:70~… 81dd… 5149125      5149125           Connor    
@@ -107,9 +107,9 @@ Saiem Gilani
 #>  6 Centers        5149194 s:70~… 4852… 5149194      5149194           Oliver    
 #>  7 Centers        5080157 s:70~… eaef… 5080157      5080157           Frank     
 #>  8 Centers        2592095 s:70~… 527b… 2592095      2592095           Teuvo     
-#>  9 Centers        3942809 s:70~… 21ba… 3942809      3942809           Dominic   
-#> 10 Left Wings     3042056 s:70~… 5075… 3042056      3042056           Tyler     
-#> # ℹ 16 more rows
+#>  9 Left Wings     3042056 s:70~… 5075… 3042056      3042056           Tyler     
+#> 10 Left Wings     5090524 s:70~… bce2… 5090524      5090524           Dillon    
+#> # ℹ 17 more rows
 #> # ℹ 46 more variables: last_name <chr>, full_name <chr>, display_name <chr>,
 #> #   short_name <chr>, weight <dbl>, display_weight <chr>, height <dbl>,
 #> #   display_height <chr>, age <int>, date_of_birth <chr>, slug <chr>,

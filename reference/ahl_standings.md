@@ -44,20 +44,20 @@ Other AHL Functions:
 ``` r
  try(ahl_standings()) 
 #> ── AHL Standings from HockeyTech ────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-26 22:23:19 UTC
+#> ℹ Data updated: 2026-11-30 02:03:21 UTC
 #> # A tibble: 32 × 19
 #>    team_code wins  losses ot_losses shootout_losses regulation_wins row   points
 #>    <chr>     <chr>  <dbl> <chr>     <chr>                     <dbl> <chr>  <dbl>
-#>  1 HFD       12         9 1         0                            10 11        25
-#>  2 HER       12         7 0         0                            11 12        24
-#>  3 PRO       12         8 0         0                            10 11        24
-#>  4 CLT       11         9 1         0                             9 10        23
-#>  5 WBS       9          8 3         0                             8 9         21
-#>  6 SPR       5          7 2         3                             4 5         15
-#>  7 LV        6         12 1         0                             4 6         13
-#>  8 LAV       13         5 2         0                            12 13        28
-#>  9 TOR       10         5 3         1                             7 9         24
-#> 10 ROC       11         6 0         1                             9 11        23
+#>  1 PRO       14         8 0         0                            12 13        28
+#>  2 HFD       13        10 1         0                            11 12        27
+#>  3 HER       13         8 0         0                            12 13        26
+#>  4 CLT       12        10 1         0                            10 11        25
+#>  5 WBS       10         9 3         0                             8 9         23
+#>  6 SPR       6          8 2         4                             5 6         18
+#>  7 LV        6         13 1         1                             4 6         14
+#>  8 LAV       14         5 3         0                            13 14        31
+#>  9 ROC       13         7 0         1                            10 12        27
+#> 10 TOR       11         5 3         2                             8 10        27
 #> # ℹ 22 more rows
 #> # ℹ 11 more variables: penalty_minutes <chr>, streak <chr>, goals_for <chr>,
 #> #   goals_against <chr>, games_remaining <chr>, percentage <chr>,

@@ -60,21 +60,21 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_player_game_log(player_id = 8478402))
 #> ── NHL Player Game Log ──────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-26 22:31:05 UTC
-#> # A tibble: 27 × 22
+#> ℹ Data updated: 2026-11-30 02:09:39 UTC
+#> # A tibble: 29 × 22
 #>     game_id team_abbrev home_road_flag game_date goals assists points plus_minus
 #>       <int> <chr>       <chr>          <chr>     <int>   <int>  <int>      <int>
-#>  1   2.03e9 EDM         H              2026-11-…     1       0      1         -1
-#>  2   2.03e9 EDM         R              2026-11-…     0       1      1          0
-#>  3   2.03e9 EDM         R              2026-11-…     0       2      2         -2
-#>  4   2.03e9 EDM         R              2026-11-…     0       0      0         -1
-#>  5   2.03e9 EDM         R              2026-11-…     1       1      2          0
-#>  6   2.03e9 EDM         R              2026-11-…     1       2      3          3
-#>  7   2.03e9 EDM         R              2026-11-…     0       1      1          1
-#>  8   2.03e9 EDM         H              2026-11-…     0       1      1          1
-#>  9   2.03e9 EDM         H              2026-11-…     1       0      1          2
-#> 10   2.03e9 EDM         H              2026-11-…     0       3      3          1
-#> # ℹ 17 more rows
+#>  1   2.03e9 EDM         R              2026-11-…     1       1      2          3
+#>  2   2.03e9 EDM         H              2026-11-…     1       0      1         -2
+#>  3   2.03e9 EDM         H              2026-11-…     1       0      1         -1
+#>  4   2.03e9 EDM         R              2026-11-…     0       1      1          0
+#>  5   2.03e9 EDM         R              2026-11-…     0       2      2         -2
+#>  6   2.03e9 EDM         R              2026-11-…     0       0      0         -1
+#>  7   2.03e9 EDM         R              2026-11-…     1       1      2          0
+#>  8   2.03e9 EDM         R              2026-11-…     1       2      3          3
+#>  9   2.03e9 EDM         R              2026-11-…     0       1      1          1
+#> 10   2.03e9 EDM         H              2026-11-…     0       1      1          1
+#> # ℹ 19 more rows
 #> # ℹ 14 more variables: power_play_goals <int>, power_play_points <int>,
 #> #   game_winning_goals <int>, ot_goals <int>, shots <int>, shifts <int>,
 #> #   shorthanded_goals <int>, shorthanded_points <int>, pim <int>, toi <chr>,
