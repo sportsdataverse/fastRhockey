@@ -99,4 +99,6 @@ test_that("nhl_goalie_gsax credits, drops and times attempts as sdv-py does", {
   expect_equal(away$shots, 1L)
   expect_equal(away$xga, 0.1)
   expect_equal(away$gsax_per_60, 0.1 * 3600 / 3600)
+  # NaN gsax sorts first, as in polars' descending sort.
+  expect_equal(out$player_id[1], 10L)
 })

@@ -27,7 +27,8 @@
 #'   not shift-chart TOI, so a goalie pulled for the extra attacker keeps
 #'   accruing it. `gsax_per_60` is `NA` when that span is 0.
 #'
-#'   Rows come back in decreasing `gsax`, ties by `player_id`. A goalie whose
+#'   Rows come back in decreasing `gsax` (a `NaN`, from a `NaN` xG, first),
+#'   ties by `player_id`. A goalie whose
 #'   name is spelled two ways in `pbp` gets one row per spelling, as in
 #'   sportsdataverse-py.
 #'
@@ -85,7 +86,8 @@ nhl_goalie_gsax <- function(pbp, shifts = NULL) {
     out$gsax * 3600 / out$toi_seconds,
     NA_real_
   )
-  out <- out[order(-out$gsax, out$player_id), names(empty)]
+  # polars' descending sort puts null and NaN first; ties go by player_id.
+  out <- out[order(!is.na(out$gsax), -out$gsax, out$player_id), names(empty)]
   tibble::as_tibble(out)
 }
 

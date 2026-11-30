@@ -49,7 +49,8 @@ that list them as the home or away goalie), summed over games. It is
 not shift-chart TOI, so a goalie pulled for the extra attacker keeps
 accruing it. \code{gsax_per_60} is \code{NA} when that span is 0.
 
-Rows come back in decreasing \code{gsax}, ties by \code{player_id}. A goalie whose
+Rows come back in decreasing \code{gsax} (a \code{NaN}, from a \code{NaN} xG, first),
+ties by \code{player_id}. A goalie whose
 name is spelled two ways in \code{pbp} gets one row per spelling, as in
 sportsdataverse-py.
 }
