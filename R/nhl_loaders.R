@@ -143,7 +143,7 @@ NULL
 #' @section Shootouts:
 #' A game decided by a shootout logs every attempt as a row with
 #' `period_type` `"SHOOTOUT"` (period 5 in the regular season),
-#' `strength_state` `"1v0"` or `"0v1"` and no `xg`, and an attempt that
+#' `strength_state` `"1v0"` (the shooter's side) and no `xg`, and an attempt that
 #' scores has `event_type` `"GOAL"`, as the NHL API reports it. Those goals do
 #' not change `home_score` / `away_score` (the score stays level), and the
 #' goal the official final credits the shootout winner is on no row. To count
@@ -276,7 +276,7 @@ NULL
 #' @section Shootouts:
 #' A game decided by a shootout logs every attempt as a row with
 #' `period_type` `"SHOOTOUT"` (period 5 in the regular season),
-#' `strength_state` `"1v0"` or `"0v1"` and no `xg`, and an attempt that
+#' `strength_state` `"1v0"` (the shooter's side) and no `xg`, and an attempt that
 #' scores has `event_type` `"GOAL"`, as the NHL API reports it. Those goals do
 #' not change `home_score` / `away_score` (the score stays level), and the
 #' goal the official final credits the shootout winner is on no row. To count
