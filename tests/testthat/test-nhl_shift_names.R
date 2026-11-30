@@ -10,7 +10,15 @@ shiftcharts_fixture <- function() {
   readBin(con, "raw", 5e6)
 }
 
-moj <- "Ã|Â|â€"
+# What the endpoint does: a string's UTF-8 bytes read back as cp1252 (latin-1 where cp1252 has no
+# character), then encoded as UTF-8 again.
+double_encode <- function(x) {
+  vapply(enc2utf8(x), function(v) {
+    b <- as.integer(charToRaw(v))
+    cp <- ifelse(b %in% .cp1252_bytes, .cp1252_points[match(b, .cp1252_bytes)], b)
+    intToUtf8(cp)
+  }, character(1), USE.NAMES = FALSE)
+}
 
 test_that("the recorded shiftcharts response really is double-encoded", {
   txt <- rawToChar(shiftcharts_fixture())
@@ -24,6 +32,15 @@ test_that(".fix_mojibake() repairs double-encoded text and leaves everything els
     .fix_mojibake(c("MontrÃ©al Canadiens", "SlafkovskÃ½", "BÃ¤ck", "Itâ€™s")),
     c("Montréal Canadiens", "Slafkovský", "Bäck", "It’s")
   )
+  # every accent family, not only the ones whose lead byte reads as A-tilde / A-circumflex:
+  # Czech / Slovak / Polish (Å, Ä), Cyrillic (Ð, Ñ), Finnish, and three-byte characters
+  names <- c("Šimon Nemec", "Nečas", "Pastrňák", "Jiří Kulich", "Łukasz", "Демидов",
+             "Leevi Meriläinen", "Tim Stützle", "O’Reilly", "Montréal Canadiens")
+  expect_identical(.fix_mojibake(double_encode(names)), names)
+  # encoded three times: repaired by repeating
+  expect_identical(.fix_mojibake(double_encode(double_encode(names))), names)
+  # correctly encoded names are fixed points
+  expect_identical(.fix_mojibake(names), names)
   # correctly encoded names, plain ASCII, NA and strings that do not round-trip are unchanged
   keep <- c("Montréal Canadiens", "Slafkovský", "Bäck", "São Paulo", "Toronto", NA,
             "Ã alone", "Ãx", "MontrÃ©al ✓")
@@ -48,7 +65,22 @@ test_that("nhl_game_shifts() returns repaired names for a real Montreal game", {
   expect_s3_class(sh, "data.frame")
   expect_gt(nrow(sh), 0)
   txt <- unlist(lapply(sh[vapply(sh, is.character, logical(1))], unique), use.names = FALSE)
-  expect_false(any(grepl(moj, txt)), info = "double-encoded text left in nhl_game_shifts()")
+  # nothing left that would still repair, and no repair character
+  expect_identical(.fix_mojibake(txt), txt)
+  expect_false(any(grepl("\ufffd", txt, fixed = TRUE)))
   expect_true("Montréal Canadiens" %in% txt)
   expect_true(any(grepl("Slafkovský", txt, fixed = TRUE)))
+})
+
+test_that("nhl_stats_misc(endpoint = 'shiftcharts') returns repaired names too", {
+  body <- shiftcharts_fixture()
+  local_mocked_bindings(
+    .retry_request = function(url, ...) {
+      httr2::response(status_code = 200L, url = url,
+                      headers = list(`Content-Type` = "application/json"), body = body)
+    }
+  )
+  sc <- nhl_stats_misc(endpoint = "shiftcharts", game_id = 2025020004)
+  expect_true("Montréal Canadiens" %in% sc$team_name)
+  expect_identical(.fix_mojibake(sc$team_name), sc$team_name)
 })

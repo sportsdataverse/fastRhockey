@@ -368,10 +368,6 @@ nhl_game_shifts <- function(game_id, detailed = FALSE){
 }
 
 
-# A-tilde, A-circumflex, or a-circumflex + euro sign: what a UTF-8 lead byte becomes when read as
-# latin-1 / cp1252
-.mojibake_signature <- paste(intToUtf8(0xC3), intToUtf8(0xC2), intToUtf8(c(0xE2, 0x20AC)), sep = "|")
-
 # The cp1252 characters at bytes 0x80-0x9F (latin-1 puts C1 controls there):
 # a double-encoded string may carry either.
 .cp1252_points <- c(
@@ -388,27 +384,37 @@ nhl_game_shifts <- function(game_id, detailed = FALSE){
 #' Undo UTF-8 text that was decoded as latin-1 / cp1252 and encoded again
 #'
 #' For example the bytes of `Montreal` with an e-acute, read as latin-1, come
-#' back as `Montr` + A-tilde + copyright sign + `al`. A string is repaired only
-#' when it carries the double-encoding signature (A-tilde, A-circumflex, or
-#' a-circumflex + euro sign), every character maps back to one byte, and those bytes are
-#' valid UTF-8; anything else, a correctly accented name included, is returned
-#' unchanged. The NHL shiftcharts endpoint serves some names this way.
+#' back as `Montr` + A-tilde + copyright sign + `al`. Every non-ASCII string is
+#' tried: it is repaired only when each of its characters maps back to one byte
+#' (latin-1, or cp1252 for 0x80-0x9F) and those bytes are valid UTF-8 holding a
+#' non-ASCII character. A correctly accented name fails that round trip (its
+#' accented letters alone are not valid UTF-8 bytes) and is returned unchanged,
+#' and so is a string mixing correct and broken text. Text encoded more than
+#' twice is repaired by repeating, at most three times. The NHL shiftcharts
+#' endpoint serves some names double-encoded.
 #'
 #' @param x A character vector (anything else is returned as is).
-#' @return `x` with the double-encoded strings repaired.
+#' @return `x` with the double-encoded strings repaired, marked UTF-8.
 #' @keywords internal
 #' @noRd
 .fix_mojibake <- function(x) {
   if (!is.character(x)) return(x)
-  hit <- which(!is.na(x) & grepl(.mojibake_signature, x))
-  for (i in hit) {
-    cp <- utf8ToInt(x[[i]])
-    if (anyNA(cp)) next
+  x <- enc2utf8(x)
+  undo <- function(v) {
+    cp <- utf8ToInt(v)
+    if (anyNA(cp) || all(cp < 128L)) return(NULL)
     b <- ifelse(cp < 256L, cp, .cp1252_bytes[match(cp, .cp1252_points)])
-    if (anyNA(b) || any(b == 0L)) next
-    s <- rawToChar(as.raw(b))
-    Encoding(s) <- "UTF-8"
-    if (validUTF8(s)) x[[i]] <- s
+    if (anyNA(b) || any(b == 0L)) return(NULL)
+    out <- rawToChar(as.raw(b))
+    Encoding(out) <- "UTF-8"
+    if (validUTF8(out) && any(utf8ToInt(out) >= 128L)) out else NULL
+  }
+  for (i in which(!is.na(x) & grepl("[^\\x01-\\x7f]", x, perl = TRUE))) {
+    for (pass in 1:3) {
+      fixed <- undo(x[[i]])
+      if (is.null(fixed)) break
+      x[[i]] <- fixed
+    }
   }
   x
 }
