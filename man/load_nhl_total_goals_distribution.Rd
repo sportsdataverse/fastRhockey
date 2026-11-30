@@ -22,7 +22,8 @@ load_nhl_total_goals_distribution(
 \item{tablename}{The name of the data table within the database}
 }
 \value{
-A \code{fastRhockey_data} tibble, one row per game and total:\tabular{lll}{
+A \code{fastRhockey_data} tibble, one row per game and total (games
+whose predictions are \code{NA} have none):\tabular{lll}{
    col_name \tab types \tab description \cr
    season \tab integer \tab Season end year. \cr
    game_id \tab integer \tab NHL game id. \cr

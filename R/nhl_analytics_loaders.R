@@ -124,7 +124,7 @@ load_nhl_special_teams_value <- function(seasons = most_recent_nhl_season(), ...
 #'    |off_rank   |integer   |Rank by `adj_xgf`, 1 = most. |
 #'    |def_rank   |integer   |Rank by `adj_xga`, 1 = fewest. |
 #'    |net_rank   |integer   |Rank by `adj_xg_net`, 1 = best. |
-#'    |net_z      |double    |`adj_xg_net` standardized across the teams on that date. |
+#'    |net_z      |double    |`adj_xg_net` standardized across the teams on that date (0 while every team's ratings are equal, early in a season). |
 #'
 #' @family NHL Analytics Loaders
 #' @export
@@ -183,7 +183,7 @@ load_nhl_game_predictions <- function(seasons = most_recent_nhl_season(), ...,
 #'   release tag.
 #' @inheritParams load_nhl_goalie_gsax
 #' @return A `fastRhockey_data` tibble, one row per game and final score (the
-#'   ten most likely per game):
+#'   ten most likely per game; games whose predictions are `NA` have none):
 #'
 #'    |col_name               |types   |description |
 #'    |:----------------------|:-------|:-----------|
@@ -211,7 +211,8 @@ load_nhl_score_distribution <- function(seasons = most_recent_nhl_season(), ...,
 #'   [load_nhl_game_predictions()] rows, from the
 #'   `nhl_total_goals_distribution` release tag.
 #' @inheritParams load_nhl_goalie_gsax
-#' @return A `fastRhockey_data` tibble, one row per game and total:
+#' @return A `fastRhockey_data` tibble, one row per game and total (games
+#'   whose predictions are `NA` have none):
 #'
 #'    |col_name    |types   |description |
 #'    |:-----------|:-------|:-----------|

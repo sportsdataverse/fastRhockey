@@ -80,6 +80,17 @@ test_that("analytics loaders read {tag}/{tag}_{season}.rds with the documented c
   }
 })
 
+test_that("game predictions keep sdv-py's NA rows: NaN home_win_prob, NA elsewhere", {
+  for (tag in c("nhl_game_predictions", "pwhl_game_predictions")) {
+    x <- readRDS(analytics_fixture(paste0(tag, "_", analytics_loaders[[tag]][[2]], ".rds")))
+    na_rows <- is.na(x$exp_margin)
+    expect_true(any(na_rows), label = paste(tag, "has NA rows"))
+    expect_true(all(is.nan(x$home_win_prob[na_rows])), label = tag)
+    expect_true(all(is.na(x$exp_total[na_rows]) & !is.nan(x$exp_total[na_rows])), label = tag)
+    expect_false(anyNA(x$home_win_prob[!na_rows]), label = tag)
+  }
+})
+
 test_that("analytics loaders reject seasons before the first one", {
   expect_error(load_nhl_goalie_gsax(2009), "2010")
   expect_error(load_pwhl_team_ratings(2023), "2024")

@@ -6,8 +6,8 @@ loaders were written, so the fixtures come from the producers' one-season dry ru
 first three and last two rows of each season file (the first rows of a pregame table are the season's
 earliest games, often with NA predictions) and writes them as ``.rds`` with sportsdataverse-py's own ``write_rds()``, the
 writer the producers use for the published ``.rds`` assets, so the R test reads the same column types the release
-will carry. It also writes ``manifests.csv``: the tag, season, sportsdataverse-py and producer commits, and the
-parquet's sha256 from each manifest.
+will carry. It also writes ``manifests.csv``: the tag, season, the full season file's row count, the
+sportsdataverse-py and producer commits, the parquet's sha256 and the build time, from each manifest.
 
 Run from the fastRhockey checkout. In bash::
 

@@ -85,10 +85,10 @@ Code that upgrades from 1.0.0 may need to change.
   sportsdataverse-py function: `load_nhl_goalie_gsax()`,
   `load_nhl_special_teams_value()`, `load_nhl_team_ratings()` (as-of each game
   date), `load_nhl_game_predictions()`, `load_nhl_score_distribution()`,
-  `load_nhl_total_goals_distribution()`, `load_pwhl_special_teams_value()`, `load_pwhl_team_ratings()` and
-  `load_pwhl_game_predictions()`. Their `@return` tables and offline tests come
-  from the producers' dry-run builds; until a tag is published its loader
-  returns an empty frame with a warning.
+  `load_nhl_total_goals_distribution()`, `load_pwhl_special_teams_value()`,
+  `load_pwhl_team_ratings()` and `load_pwhl_game_predictions()`. Their
+  `@return` tables and offline tests come from the producers' dry-run builds;
+  until a tag is published its loader returns an empty frame with a warning.
 * `nhl_pbp_game_story()` reads its in-game win-probability model and home-ice
   prior from the sportsdataverse-data `nhl_xg_models` release instead of
   coefficients copied into the package, so a refit in sportsdataverse-py

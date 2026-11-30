@@ -92,7 +92,7 @@ load_pwhl_special_teams_value <- function(seasons = most_recent_pwhl_season(), .
 #'    |off_rank   |integer   |Rank by `adj_xgf`, 1 = most. |
 #'    |def_rank   |integer   |Rank by `adj_xga`, 1 = fewest. |
 #'    |net_rank   |integer   |Rank by `adj_xg_net`, 1 = best. |
-#'    |net_z      |double    |`adj_xg_net` standardized across the teams on that date. |
+#'    |net_z      |double    |`adj_xg_net` standardized across the teams on that date (0 while every team's ratings are equal, early in a season). |
 #'
 #' @family PWHL Analytics Loaders
 #' @export

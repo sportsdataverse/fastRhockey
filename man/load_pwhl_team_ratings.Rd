@@ -36,7 +36,7 @@ A \code{fastRhockey_data} tibble, one row per team and game date:\tabular{lll}{
    off_rank \tab integer \tab Rank by \code{adj_xgf}, 1 = most. \cr
    def_rank \tab integer \tab Rank by \code{adj_xga}, 1 = fewest. \cr
    net_rank \tab integer \tab Rank by \code{adj_xg_net}, 1 = best. \cr
-   net_z \tab double \tab \code{adj_xg_net} standardized across the teams on that date. \cr
+   net_z \tab double \tab \code{adj_xg_net} standardized across the teams on that date (0 while every team's ratings are equal, early in a season). \cr
 }
 }
 \description{

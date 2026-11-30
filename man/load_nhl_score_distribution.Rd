@@ -23,7 +23,7 @@ load_nhl_score_distribution(
 }
 \value{
 A \code{fastRhockey_data} tibble, one row per game and final score (the
-ten most likely per game):\tabular{lll}{
+ten most likely per game; games whose predictions are \code{NA} have none):\tabular{lll}{
    col_name \tab types \tab description \cr
    season \tab integer \tab Season end year. \cr
    game_id \tab integer \tab NHL game id. \cr
