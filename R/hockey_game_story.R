@@ -33,9 +33,19 @@
 #' The NHL moment is the play with the largest home win-probability change.
 #' Each play's home win probability is a logistic of the score difference,
 #' the square root of the seconds left, the skater difference, whether either
-#' goalie is pulled and a home-ice prior (`pnorm(0.0298 / 0.5109)`, about
-#' 0.523), with the same coefficients as sportsdataverse-py's in-game model.
-#' The first play's change is taken from the prior. Shootout attempts are not
+#' goalie is pulled and a home-ice prior `pnorm(hfa / margin_sd)`: the
+#' coefficients and prior of sportsdataverse-py's in-game model. They are
+#' read from the sportsdataverse-data `nhl_xg_models` release
+#' (`nhl_in_game_wp.json` and `nhl_prediction_constants.json`, checked
+#' against the sha256s in their manifest `nhl_model_constants_meta.json`) on
+#' the first game story of a session and cached with the xG models, so a
+#' refit in sportsdataverse-py reaches installed copies without a fastRhockey
+#' release. When the release cannot be read (offline, mid-update, or a model
+#' this version cannot score with) the last complete cached copy is used, and
+#' with none the constants bundled in the package (the 2026-11-13 fit, a prior
+#' of `pnorm(0.0298 / 0.5109)`, about 0.523), with a message; that choice
+#' holds for the rest of the session. The first play's change is taken from
+#' the prior. Shootout attempts are not
 #' scored: one closing `Shootout` row carries the swing from the end of
 #' overtime to the result. The PWHL has no in-game model, so its moment is
 #' the deciding score: the winner's first goal after the last play it was
@@ -251,9 +261,11 @@ pwhl_game_story <- function(pbp, schedule, skater_box, xg_shots = NULL) {
   "penalty_shot_goals", "shootout"
 )
 
-# The NHL in-game win-probability logistic and its home-ice prior, as sportsdataverse-py ships them:
-# coefficients from sportsdataverse/nhl/models/nhl_in_game_wp.json (trained on 2022 plays), hfa and
-# margin_sd from sportsdataverse/nhl/nhl_prediction_constants.py (LEAGUE_CONSTANTS["nhl"]).
+# The NHL in-game win-probability logistic and its home-ice prior, as sportsdataverse-py shipped them
+# on 2026-11-13: coefficients from sportsdataverse/nhl/models/nhl_in_game_wp.json (trained on 2022
+# plays), hfa and margin_sd from sportsdataverse/nhl/nhl_prediction_constants.py
+# (LEAGUE_CONSTANTS["nhl"]). Game stories score with the copy on the `nhl_xg_models` release
+# (.nhl_gs_wp(), nhl_model_constants.R); these are its offline fallback.
 .NHL_GS_WP <- list(
   coef = c(
     score_diff = 1.041939542832536,
@@ -265,7 +277,8 @@ pwhl_game_story <- function(pbp, schedule, skater_box, xg_shots = NULL) {
   ),
   intercept = 0.012366167060471061,
   hfa = 0.0298,
-  margin_sd = 0.5109
+  margin_sd = 0.5109,
+  version = "bundled"
 )
 # High-danger shots: within these feet of the goal line's centre (x = 89) and degrees of the net's axis,
 # as sportsdataverse-py's nhl_xg.add_shot_geometry() rates them
@@ -422,25 +435,25 @@ pwhl_game_story <- function(pbp, schedule, skater_box, xg_shots = NULL) {
 #' The home-ice prior: `Phi(hfa / margin_sd)`
 #' @keywords internal
 #' @noRd
-.nhl_gs_prior <- function() stats::pnorm(.NHL_GS_WP$hfa / .NHL_GS_WP$margin_sd)
+.nhl_gs_prior <- function(model) stats::pnorm(model$hfa / model$margin_sd)
 
 #' Each play's home win probability from the in-game logistic (NaN where a
 #' feature is missing, as the model's matrix product gives)
 #' @keywords internal
 #' @noRd
-.nhl_gs_win_prob <- function(p, prior) {
+.nhl_gs_win_prob <- function(p, prior, model) {
   pulled <- function(x) {
     x <- as.double(x)
     as.double(!is.na(x) & x == 0)
   }
-  b <- .NHL_GS_WP$coef
+  b <- model$coef
   z <- b[["score_diff"]] * (as.double(p$home_score) - as.double(p$away_score)) +
     b[["sqrt_sec_remaining"]] * suppressWarnings(sqrt(as.double(p$game_seconds_remaining))) +
     b[["strength_diff"]] * (as.double(p$home_skaters) - as.double(p$away_skaters)) +
     b[["home_goalie_pulled"]] * pulled(p$home_goalie_in) +
     b[["away_goalie_pulled"]] * pulled(p$away_goalie_in) +
     b[["pregame_logit"]] * log(prior / (1 - prior))
-  wp <- 1 / (1 + exp(-(z + .NHL_GS_WP$intercept)))
+  wp <- 1 / (1 + exp(-(z + model$intercept)))
   wp[is.na(wp)] <- NaN
   unname(wp)
 }
@@ -496,8 +509,9 @@ pwhl_game_story <- function(pbp, schedule, skater_box, xg_shots = NULL) {
   so <- as.character(p$period_type) %in% "SHOOTOUT"
   period <- .gs_int(p$period)
   # the win probability after each play; shootout attempts (clock 0, the score level) are left unscored
-  prior <- .nhl_gs_prior()
-  wp <- .nhl_gs_win_prob(p, prior)
+  model <- .nhl_gs_wp()
+  prior <- .nhl_gs_prior(model)
+  wp <- .nhl_gs_win_prob(p, prior, model)
   wp[so] <- NA_real_
   before <- .gs_lag(wp, gid)
   before[is.na(before) & !is.nan(before)] <- prior
