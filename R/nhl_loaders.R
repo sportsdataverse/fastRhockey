@@ -140,11 +140,22 @@ NULL
 #' the season data into a database (used by `update_nhl_db()`).
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the play by play data table within the database
+#' @section Shootouts:
+#' A game decided by a shootout logs every attempt as a row with
+#' `period_type` `"SHOOTOUT"` (period 5 in the regular season),
+#' `strength_state` `"1v0"` or `"0v1"` and no `xg`, and an attempt that
+#' scores has `event_type` `"GOAL"`, as the NHL API reports it. Those goals do
+#' not change `home_score` / `away_score` (the score stays level), and the
+#' goal the official final credits the shootout winner is on no row. To count
+#' goals, keep `period_type != "SHOOTOUT"` (a penalty shot is also `"1v0"`, so
+#' `strength_state` alone does not tell them apart); take the final score from
+#' the schedule ([load_nhl_schedule()]) and the attempts from
+#' [load_nhl_shootout()].
 #' @return A data frame (`fastRhockey_data`) with the following columns:
 #'
 #'    |col_name                  |types     |description                                        |
 #'    |:-------------------------|:---------|:--------------------------------------------------|
-#'    |event_type                |character |Standardized event type code.                      |
+#'    |event_type                |character |Standardized event type code. A scored shootout attempt is `GOAL` (see Shootouts). |
 #'    |event                     |character |Event description label.                           |
 #'    |secondary_type            |character |Secondary event type (e.g. shot type).             |
 #'    |event_team_abbr           |character |Abbreviation of the team credited with the event.  |
@@ -158,8 +169,8 @@ NULL
 #'    |period_time_remaining     |character |Time remaining in the period (MM:SS).              |
 #'    |game_seconds              |integer   |Elapsed seconds in the game.                       |
 #'    |game_seconds_remaining    |integer   |Seconds remaining in regulation.                   |
-#'    |home_score                |integer   |Home team score after the event.                   |
-#'    |away_score                |integer   |Away team score after the event.                   |
+#'    |home_score                |integer   |Home team score after the event (shootout goals not counted). |
+#'    |away_score                |integer   |Away team score after the event (shootout goals not counted). |
 #'    |event_player_1_name       |character |Name of the primary event player.                  |
 #'    |event_player_1_type       |character |Role of the primary event player.                  |
 #'    |event_player_1_id         |integer   |Player id of the primary event player.             |
@@ -262,12 +273,23 @@ NULL
 #' @param ... Additional arguments passed to an underlying function.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
+#' @section Shootouts:
+#' A game decided by a shootout logs every attempt as a row with
+#' `period_type` `"SHOOTOUT"` (period 5 in the regular season),
+#' `strength_state` `"1v0"` or `"0v1"` and no `xg`, and an attempt that
+#' scores has `event_type` `"GOAL"`, as the NHL API reports it. Those goals do
+#' not change `home_score` / `away_score` (the score stays level), and the
+#' goal the official final credits the shootout winner is on no row. To count
+#' goals, keep `period_type != "SHOOTOUT"` (a penalty shot is also `"1v0"`, so
+#' `strength_state` alone does not tell them apart); take the final score from
+#' the schedule ([load_nhl_schedule()]) and the attempts from
+#' [load_nhl_shootout()].
 #' @return A data frame (`fastRhockey_data`) with the same columns as
 #'   [load_nhl_pbp()] but excluding line-change (`CHANGE`) events:
 #'
 #'    |col_name                  |types     |description                                        |
 #'    |:-------------------------|:---------|:--------------------------------------------------|
-#'    |event_type                |character |Standardized event type code.                      |
+#'    |event_type                |character |Standardized event type code. A scored shootout attempt is `GOAL` (see Shootouts). |
 #'    |event                     |character |Event description label.                           |
 #'    |secondary_type            |character |Secondary event type (e.g. shot type).             |
 #'    |event_team_abbr           |character |Abbreviation of the team credited with the event.  |
@@ -278,8 +300,8 @@ NULL
 #'    |period_time               |character |Elapsed time in the period (MM:SS).                |
 #'    |period_seconds            |integer   |Elapsed seconds in the period.                     |
 #'    |game_seconds              |integer   |Elapsed seconds in the game.                       |
-#'    |home_score                |integer   |Home team score after the event.                   |
-#'    |away_score                |integer   |Away team score after the event.                   |
+#'    |home_score                |integer   |Home team score after the event (shootout goals not counted). |
+#'    |away_score                |integer   |Away team score after the event (shootout goals not counted). |
 #'    |event_player_1_name       |character |Name of the primary event player.                  |
 #'    |event_player_1_id         |integer   |Player id of the primary event player.             |
 #'    |event_player_2_name       |character |Name of the secondary event player.                |

@@ -436,6 +436,12 @@ Code that upgrades from 1.0.0 may need to change.
 
 ### Documentation
 
+* `nhl_game_pbp()`, `load_nhl_pbp()` and `load_nhl_pbp_lite()` document how
+  a shootout appears in the play-by-play: each attempt is a `SHOOTOUT` row
+  (`1v0` / `0v1`, no `xg`), an attempt that scores is logged as `GOAL`, the
+  score columns do not count those goals, and the goal the official final
+  credits the winner is on no row. Count goals with
+  `period_type != "SHOOTOUT"` and take the final from the schedule.
 * The DESCRIPTION title and description now cover every family the package
   wraps (NHL, PWHL, the CHL and AHL leagues, ESPN and Fox, the European
   leagues and college hockey), and the help pages are plain ASCII (#90).
