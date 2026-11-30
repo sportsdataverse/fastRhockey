@@ -644,6 +644,8 @@ reference:
       from sportsdataverse-py
     contents:
       - "`nhl_goalie_gsax`"
+      - "`nhl_skater_rapm`"
+      - "`nhl_build_stints`"
   - title: Included data
     desc: Data included within the package
     contents:

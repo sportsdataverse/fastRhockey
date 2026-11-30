@@ -100,6 +100,13 @@ Code that upgrades from 1.0.0 may need to change.
   `nhl_goalie_gsax()` (the first of its Python-only player-impact analytics).
   Shots are rescored with `helper_nhl_calculate_xg()`. A parity test replays
   sportsdataverse-py's output on six real 2025-26 games.
+* `nhl_skater_rapm()` and `nhl_build_stints()`: per-skater xG RAPM (offense,
+  defense and total per 60) from `load_nhl_pbp_full()` and `load_nhl_shifts()`
+  frames, ports of sportsdataverse-py's `nhl_skater_rapm()` and
+  `build_stints()`. The ridge is solved exactly, and lambda is chosen by
+  cross-validation over whole games with no random numbers, matching
+  sportsdataverse-py. A parity test replays its output on six real 2025-26
+  games. Needs the Matrix package (Suggests).
 * ESPN college hockey follow-ups: the `espn_mch_*` / `espn_wch_*` wrappers take
   the sportsdataverse-py arguments the shared helpers used to drop (scoreboard
   `week`, `season_type`, `groups`, `limit`; standings `group`,

@@ -8,7 +8,8 @@ sweep_fns <- function() {
   fns <- getNamespaceExports("fastRhockey")
   # the game stories and the player-impact analytics read frames already loaded
   # and make no request
-  fns <- setdiff(fns, c("nhl_pbp_game_story", "pwhl_game_story", "nhl_goalie_gsax"))
+  fns <- setdiff(fns, c("nhl_pbp_game_story", "pwhl_game_story", "nhl_goalie_gsax",
+                         "nhl_build_stints", "nhl_skater_rapm"))
   sort(fns[grepl("^(espn_nhl|nhl|pwhl|fox|ahl|ohl|whl|qmjhl)_", fns)])
 }
 
