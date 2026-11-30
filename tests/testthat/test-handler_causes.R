@@ -10,6 +10,7 @@
   .euro_resp_json = "parses a response it is given; no request",
   helper_nhl_calculate_xg = "scores a pbp frame it is given; the model download is covered by test-xg",
   refresh_xg_models = "replaces the user's xG model cache",
+  .nhl_gs_wp = "falls back to bundled constants with a message naming the cause; test-nhl_model_constants",
   .vhl_page_record = "parses page HTML it is given; a parse failure is raised (euro contract)",
   phf_game_all = "defunct: stops with lifecycle::deprecate_stop() before any request",
   phf_leaders = "defunct", phf_league_info = "defunct", phf_pbp = "defunct",

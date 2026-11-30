@@ -20,6 +20,31 @@ gs_read <- function(file) {
 
 gs_frames <- c("summary", "edges", "moment", "periods", "runs", "performers")
 
+# The NHL stories score with the in-game model on the `nhl_xg_models` release; here that release is
+# the fixture the publisher builds (sdv-py's model file and constants, and their manifest), served
+# offline into an empty cache, so the parity check runs through the release path.
+local_released_wp <- function(env = parent.frame()) {
+  rel <- list.files(testthat::test_path("fixtures", "nhl", "model_constants"), full.names = TRUE)
+  names(rel) <- basename(rel)
+  cache <- withr::local_tempdir(.local_envir = env)
+  local_mocked_bindings(
+    download.file = function(url, destfile, ...) {
+      if (!basename(url) %in% names(rel)) stop("HTTP status was '404 Not Found'")
+      file.copy(rel[[basename(url)]], destfile, overwrite = TRUE)
+      0L
+    },
+    .package = "utils", .env = env
+  )
+  local_mocked_bindings(.xg_cache_dir = function() cache, .env = env)
+  mc <- fastRhockey:::.mc_env
+  old <- as.list(mc, all.names = TRUE)
+  fastRhockey:::.mc_reset()
+  withr::defer({
+    fastRhockey:::.mc_reset()
+    for (n in names(old)) assign(n, old[[n]], envir = mc)
+  }, envir = env)
+}
+
 gs_inputs <- function(league) {
   keys <- c("pbp", "schedule", "skater_box", if (league == "pwhl") "xg_shots")
   stats::setNames(lapply(keys, function(k) gs_read(paste0(league, "_game_story_", k, ".parquet"))), keys)
@@ -59,6 +84,7 @@ gs_expect_frame <- function(r, o, info) {
 test_that("nhl_pbp_game_story and pwhl_game_story match sdv-py on every frame, row and column", {
   skip_if_not_installed("arrow")
   skip_if_not_installed("bit64")
+  local_released_wp()
   oracle <- lapply(stats::setNames(gs_frames, gs_frames), function(f) {
     gs_read(paste0("game_story_", f, "_oracle.parquet"))
   })
@@ -81,11 +107,14 @@ test_that("nhl_pbp_game_story and pwhl_game_story match sdv-py on every frame, r
       }
     }
   }
+  # the NHL frames were scored with the released model, not the bundled fallback
+  expect_identical(fastRhockey:::.mc_env$wp$version, "2026-11-13")
 })
 
 test_that("the frames have their documented columns and types, and the accounting adds up", {
   skip_if_not_installed("arrow")
   skip_if_not_installed("bit64")
+  local_released_wp()
   for (league in c("nhl", "pwhl")) {
     story <- gs_story(league, gs_case(gs_inputs(league), "as_released"))
     for (f in gs_frames) {
@@ -106,6 +135,7 @@ test_that("the frames have their documented columns and types, and the accountin
 test_that("a shootout is its own period and its goal settles the game", {
   skip_if_not_installed("arrow")
   skip_if_not_installed("bit64")
+  local_released_wp()
   story <- gs_story("nhl", gs_case(gs_inputs("nhl"), "as_released"))
   so <- story$periods[story$periods$game_id == 2024020022L, ]
   expect_identical(so$period_label, c("P1", "P2", "P3", "OT", "SO"))
@@ -129,7 +159,8 @@ test_that("a shootout is its own period and its goal settles the game", {
 })
 
 test_that("the in-game win probability matches the model's constants", {
-  prior <- fastRhockey:::.nhl_gs_prior()
+  model <- fastRhockey:::.NHL_GS_WP
+  prior <- fastRhockey:::.nhl_gs_prior(model)
   # the home-ice prior, Phi(hfa / margin_sd)
   expect_equal(prior, stats::pnorm(0.0298 / 0.5109), tolerance = 1e-15)
   one <- data.frame(
@@ -138,7 +169,7 @@ test_that("the in-game win probability matches the model's constants", {
   )
   z <- 1.041939542832536 + 0.0014537238871545613 * sqrt(600) + 0.06495113818996276 +
     0.888518488716318 + 0.8997459886687961 * log(prior / (1 - prior)) + 0.012366167060471061
-  expect_equal(fastRhockey:::.nhl_gs_win_prob(one, prior), 1 / (1 + exp(-z)), tolerance = 1e-12)
+  expect_equal(fastRhockey:::.nhl_gs_win_prob(one, prior, model), 1 / (1 + exp(-z)), tolerance = 1e-12)
 })
 
 test_that("a blank, whitespace-only, non-numeric or NaN game_id counts as missing", {
@@ -166,6 +197,7 @@ test_that("missing columns abort and empty inputs give empty frames", {
   expect_error(pwhl_game_story(data.frame(game_id = 1L), data.frame(), data.frame()), "missing")
   skip_if_not_installed("arrow")
   skip_if_not_installed("bit64")
+  local_released_wp()
   for (league in c("nhl", "pwhl")) {
     x <- lapply(gs_case(gs_inputs(league), "as_released"), function(d) d[0, , drop = FALSE])
     story <- if (league == "nhl") {

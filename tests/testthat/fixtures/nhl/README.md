@@ -22,3 +22,12 @@ response for BUF at CHI, as committed to `fastRhockey-nhl-raw` (`boxscore_raw` i
 two teams' ids/names/score, two forwards and one defenseman a side (including the
 unspaced "J.Kulich") and all four goalies. `test-nhl_game_boxscore.R` mocks the
 network call with it.
+
+`model_constants/`: the sportsdataverse-py model constants set as `fastRhockey-nhl-data`'s
+`nhl_data_build.xg_publish --only constants` builds it for the `nhl_xg_models` release (2026-11-30,
+from sportsdataverse-py `5e2fc0cb5`): `nhl_in_game_wp.json` (sdv-py's
+`sportsdataverse/nhl/models/nhl_in_game_wp.json` byte for byte, trained 2026-11-13),
+`nhl_prediction_constants.json`, `nhl_player_impact_constants.json` and
+`nhl_microstat_constants.json` (each module's `LEAGUE_CONSTANTS`, by league) and the manifest
+`nhl_model_constants_meta.json` with each file's sha256. `test-nhl_model_constants.R` and
+`test-game_story.R` serve them as a mocked release.

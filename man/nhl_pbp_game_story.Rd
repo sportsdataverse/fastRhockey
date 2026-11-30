@@ -170,7 +170,15 @@ Each play's home win probability is a logistic of the score difference,
 the square root of the seconds left, the skater difference, whether either
 goalie is pulled and a home-ice prior (\code{pnorm(0.0298 / 0.5109)}, about
 0.523), with the same coefficients as sportsdataverse-py's in-game model.
-The first play's change is taken from the prior. Shootout attempts are not
+The model and the prior are read from the sportsdataverse-data
+\code{nhl_xg_models} release (\code{nhl_in_game_wp.json} and
+\code{nhl_prediction_constants.json}, checked against the sha256s in their
+manifest \code{nhl_model_constants_meta.json}) on the first game story of a
+session and cached with the xG models, so a refit in sportsdataverse-py
+reaches installed copies without a fastRhockey release; offline with no
+cached copy it falls back to the constants bundled in the package, with a
+message. The first play's change
+is taken from the prior. Shootout attempts are not
 scored: one closing \code{Shootout} row carries the swing from the end of
 overtime to the result. The PWHL has no in-game model, so its moment is
 the deciding score: the winner's first goal after the last play it was
