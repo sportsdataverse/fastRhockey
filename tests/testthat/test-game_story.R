@@ -6,6 +6,8 @@
 ### oracles are sdv-py's output, one parquet per frame, keyed by `case` and `league`
 ### (fixtures/game_story/README.md and data-raw/parity_game_story_oracle.py).
 
+skip_on_cran()
+
 gs_path <- function(...) testthat::test_path("fixtures", "game_story", ...)
 
 gs_read <- function(file) {
