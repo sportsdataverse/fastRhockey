@@ -80,6 +80,21 @@ Code that upgrades from 1.0.0 may need to change.
   frame; a parity test replays its output on real games. The NHL one is not
   `nhl_game_story()`, the existing wrapper for the NHL web service's recap of
   one game.
+* `nhl_pbp_game_story()` reads its in-game win-probability model and home-ice
+  prior from the sportsdataverse-data `nhl_xg_models` release instead of
+  coefficients copied into the package, so a refit in sportsdataverse-py
+  reaches installed copies without a fastRhockey release. fastRhockey-nhl-data's
+  publisher writes sportsdataverse-py's model constants there under their own
+  manifest (`nhl_model_constants_meta.json`, a sha256 per file):
+  `nhl_in_game_wp.json` (sdv-py's model file byte for byte) and the
+  `LEAGUE_CONSTANTS` of its prediction, player-impact and microstat modules
+  (`nhl_prediction_constants.json`, `nhl_player_impact_constants.json`,
+  `nhl_microstat_constants.json`). They load on first use (no network call at
+  `library()`), are cached with the xG models (`tempdir()` under
+  `R CMD check`) as one verified set, and when the release cannot be read
+  (offline, mid-update) the last complete cached set is used; with none, the
+  game story uses the constants bundled in the package, with a message, for
+  the rest of the session.
 * ESPN college hockey follow-ups: the `espn_mch_*` / `espn_wch_*` wrappers take
   the sportsdataverse-py arguments the shared helpers used to drop (scoreboard
   `week`, `season_type`, `groups`, `limit`; standings `group`,

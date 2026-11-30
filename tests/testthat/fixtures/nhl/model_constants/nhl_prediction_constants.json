@@ -1,0 +1,71 @@
+{
+  "constants": {
+    "nhl": {
+      "avg_shots_against": 29.98,
+      "avg_total_goals": 6.19,
+      "avg_xgf": 2.0,
+      "hfa": 0.0298,
+      "in_game_wp_artifact": "nhl_in_game_wp.json",
+      "league_shots_k": 64.0,
+      "margin_sd": 0.5109,
+      "min_season": 2010,
+      "pos_priors": {
+        "points": {
+          "D": 0.2858,
+          "F": 0.4125
+        },
+        "shots": {
+          "D": 1.191,
+          "F": 1.5746
+        }
+      },
+      "prop_kappa": {
+        "points": 4.8837,
+        "shots": 2.7498
+      },
+      "prop_team_volume_slope": 0.04,
+      "reg_draw_inflation": 0.508,
+      "save_pct_kappa": 4141.0,
+      "save_pct_prior": 0.9038,
+      "shots_hfa": 1.419,
+      "shots_nb_size": 30.05,
+      "shrink_k": 15.0,
+      "starter_shot_share": 0.9599,
+      "total_scale": 2.5392
+    },
+    "pwhl": {
+      "avg_shots_against": 29.98,
+      "avg_total_goals": 5.2,
+      "avg_xgf": 2.3,
+      "hfa": 0.15,
+      "in_game_wp_artifact": "pwhl_in_game_wp.json",
+      "league_shots_k": 64.0,
+      "margin_sd": 1.19,
+      "min_season": 2024,
+      "pos_priors": {
+        "points": {
+          "D": 0.28,
+          "F": 0.5
+        },
+        "shots": {
+          "D": 1.2,
+          "F": 2.0
+        }
+      },
+      "prop_kappa": {
+        "points": 10.0,
+        "shots": 8.0
+      },
+      "prop_team_volume_slope": 0.04,
+      "reg_draw_inflation": 0.508,
+      "save_pct_kappa": 4141.0,
+      "save_pct_prior": 0.9038,
+      "shots_hfa": 1.419,
+      "shots_nb_size": 30.05,
+      "shrink_k": 25.0,
+      "starter_shot_share": 0.9599,
+      "total_scale": 1.0
+    }
+  },
+  "module": "sportsdataverse.nhl.nhl_prediction_constants"
+}

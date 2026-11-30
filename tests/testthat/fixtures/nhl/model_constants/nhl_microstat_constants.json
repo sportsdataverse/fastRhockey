@@ -1,0 +1,47 @@
+{
+  "constants": {
+    "nhl": {
+      "controlled_window_s": 4.0,
+      "edge_component_weights": {
+        "distance_km": 1.0,
+        "oz_dz_time_balance": 1.0,
+        "oz_time_pct": 1.0,
+        "speed_bursts_20": 1.0,
+        "top_speed": 1.0
+      },
+      "entry_window_s": 8.0,
+      "faceoff_zone_weights": {
+        "D": 0.06,
+        "N": 1.03,
+        "O": 1.0
+      },
+      "major_penalty_value": 0.359,
+      "pp_goal_value": 0.144,
+      "zone_entry_value_controlled": 0.1101,
+      "zone_entry_value_dump": 0.0543,
+      "zone_exit_value": 0.007
+    },
+    "pwhl": {
+      "controlled_window_s": 4.0,
+      "edge_component_weights": {
+        "distance_km": 1.0,
+        "oz_dz_time_balance": 1.0,
+        "oz_time_pct": 1.0,
+        "speed_bursts_20": 1.0,
+        "top_speed": 1.0
+      },
+      "entry_window_s": 8.0,
+      "faceoff_zone_weights": {
+        "D": 0.06,
+        "N": 1.03,
+        "O": 1.0
+      },
+      "major_penalty_value": 0.359,
+      "pp_goal_value": 0.144,
+      "zone_entry_value_controlled": 0.1101,
+      "zone_entry_value_dump": 0.0543,
+      "zone_exit_value": 0.007
+    }
+  },
+  "module": "sportsdataverse.nhl.nhl_microstat_constants"
+}
