@@ -16,6 +16,9 @@
 #'   models cannot be downloaded and none are cached, it stops with the
 #'   helper's error.
 #'
+#'   It stops when `pbp` is not a data frame or lacks a column listed under
+#'   `pbp`; sportsdataverse-py fails on those too, with polars' own error.
+#'
 #'   sportsdataverse-py's `league` and `model_dir` arguments are not ported:
 #'   this is the NHL function, and the model cache is managed by
 #'   [refresh_xg_models()].
@@ -54,15 +57,13 @@
 #' @seealso [load_nhl_pbp_full()] for the input and [helper_nhl_calculate_xg()]
 #'   for the xG model.
 #' @export
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # Downloads a season of play-by-play and the xG models.
 #' try({
 #'   pbp <- load_nhl_pbp_full(2026)
 #'   pbp <- pbp[pbp$game_id %in% unique(pbp$game_id)[1:20], ]
 #'   head(nhl_goalie_gsax(pbp))
 #' })
-#' }
 nhl_goalie_gsax <- function(pbp, shifts = NULL) {
   empty <- .gsax_empty()
   if (is.null(pbp)) {

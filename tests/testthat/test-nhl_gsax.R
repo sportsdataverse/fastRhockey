@@ -130,4 +130,15 @@ test_that("nhl_goalie_gsax is empty when no attempt has xG (no xgboost)", {
   out <- nhl_goalie_gsax(edge_pbp())
   expect_equal(nrow(out), 0)
   expect_named(out, gsax_cols)
+  expect_type(out$player_id, "integer")
+  expect_type(out$shots, "integer")
+  expect_type(out$xga, "double")
+})
+
+test_that("nhl_goalie_gsax leaves gsax_per_60 NA for a zero-second span", {
+  local_mocked_bindings(helper_nhl_calculate_xg = function(pbp) pbp)
+  one <- edge_pbp()[1, ]
+  out <- nhl_goalie_gsax(one)
+  expect_equal(out$shots, 1L)
+  expect_true(is.na(out$gsax_per_60))
 })

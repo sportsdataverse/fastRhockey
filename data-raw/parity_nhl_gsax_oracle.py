@@ -104,7 +104,7 @@ def sha256(path: pathlib.Path) -> str:
 
 def main() -> None:
     dirty = subprocess.run(
-        ["git", "-C", SDV_PY, "status", "--porcelain", "--untracked-files=no"],
+        ["git", "-C", SDV_PY, "status", "--porcelain"],
         capture_output=True,
         text=True,
         check=True,

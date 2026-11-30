@@ -44,6 +44,9 @@ so the result is empty (the helper warns once per session). When the
 models cannot be downloaded and none are cached, it stops with the
 helper's error.
 
+It stops when \code{pbp} is not a data frame or lacks a column listed under
+\code{pbp}; sportsdataverse-py fails on those too, with polars' own error.
+
 sportsdataverse-py's \code{league} and \code{model_dir} arguments are not ported:
 this is the NHL function, and the model cache is managed by
 \code{\link[=refresh_xg_models]{refresh_xg_models()}}.
@@ -62,14 +65,14 @@ name is spelled two ways in \code{pbp} gets one row per spelling, as in
 sportsdataverse-py.
 }
 \examples{
-\donttest{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 # Downloads a season of play-by-play and the xG models.
 try({
   pbp <- load_nhl_pbp_full(2026)
   pbp <- pbp[pbp$game_id \%in\% unique(pbp$game_id)[1:20], ]
   head(nhl_goalie_gsax(pbp))
 })
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=load_nhl_pbp_full]{load_nhl_pbp_full()}} for the input and \code{\link[=helper_nhl_calculate_xg]{helper_nhl_calculate_xg()}}
