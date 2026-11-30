@@ -16,9 +16,10 @@
 # installed copies by publishing. `.nhl_model_constants(name)` reads any of them, the same way the
 # xG models load: no network call at library(fastRhockey); the first read of a session fetches the
 # manifest and replaces any cached file whose sha256 differs, committing the set atomically (the
-# manifest last) into the xG cache dir (tempdir() under R CMD check); offline, the last manifest seen
-# and the cached files it names are used. It errors when neither works: a caller with bundled
-# constants (the game story) falls back to them.
+# manifest last) into the xG cache dir (tempdir() under R CMD check). When the release cannot be
+# synced (offline, a file missing or failing its sha256) the last complete cached set is used, and
+# it errors when there is none: a caller with bundled constants (the game story) falls back to them.
+# The four files sync as one set, so a bad publish of any of them keeps the previous set for all.
 
 .mc_env <- new.env(parent = emptyenv())
 
@@ -47,7 +48,7 @@
 #' @noRd
 .mc_read_manifest <- function(path) {
   m <- jsonlite::fromJSON(path, simplifyVector = TRUE)
-  pins <- if (is.list(m) && is.list(m$files)) unlist(m$files)
+  pins <- if (is.list(m) && is.list(m[["files"]])) unlist(m[["files"]])
   ok <- is.character(pins) && all(.mc_files %in% names(pins)) &&
     all(grepl("^[0-9a-f]{64}$", pins[.mc_files]))
   if (!isTRUE(ok)) {
@@ -58,15 +59,38 @@
       "i" = "It must carry a sha256 for each of {.file {expected}}."
     ))
   }
-  m$files <- pins[.mc_files]
+  m[["files"]] <- pins[.mc_files]
   m
 }
 
-#' Bring the cache up to the release manifest, or to the last one seen
+#' Evaluate `expr` without its warnings
 #'
-#' @return The manifest the cached files match. Errors (with the reason) when
-#'   the manifest cannot be fetched and none is cached, or a file cannot be
-#'   fetched or does not match.
+#' A failed `download.file()` or `readBin()` warns and then errors; the error
+#' carries the cause and is what the callers act on, so the warning would only
+#' surface beside the fallback message as a stray top-level warning.
+#' @keywords internal
+#' @noRd
+.mc_quietly <- function(expr) withCallingHandlers(expr, warning = function(w) invokeRestart("muffleWarning"))
+
+#' The last manifest seen, when every file it names is cached and verifies;
+#' otherwise `cause` is raised
+#' @keywords internal
+#' @noRd
+.mc_cached_manifest <- function(cache_dir, cause) {
+  m <- tryCatch(.mc_read_manifest(file.path(cache_dir, .mc_manifest_name)), error = function(e) NULL)
+  ok <- !is.null(m) && all(vapply(.mc_files, function(f) {
+    .xg_hash_is(file.path(cache_dir, f), m[["files"]][[f]])
+  }, logical(1)))
+  if (!ok) stop(cause)
+  m
+}
+
+#' Bring the cache up to the release manifest, or keep the last complete set
+#'
+#' @return The manifest the cached files match: the release's when every file
+#'   it names was fetched and verified, else the last one seen whose files are
+#'   all cached and verify (offline, a file missing from the release, a
+#'   download that fails its sha256). Errors with the cause when neither.
 #' @keywords internal
 #' @noRd
 .mc_sync <- function(cache_dir) {
@@ -74,33 +98,38 @@
   tmp <- tempfile("nhl_model_constants_meta-", tmpdir = cache_dir)
   staged <- list()
   on.exit(unlink(c(tmp, unlist(staged))), add = TRUE)
-  # A failed download.file() warns and then errors; the error is what we act on.
   fetched <- tryCatch({
-    suppressWarnings(utils::download.file(paste0(.xg_base_url, .mc_manifest_name), tmp,
-                                          mode = "wb", quiet = TRUE))
+    utils::download.file(paste0(.xg_base_url, .mc_manifest_name), tmp, mode = "wb", quiet = TRUE)
     .mc_read_manifest(tmp)
   }, error = function(e) e)
-  if (inherits(fetched, "error")) {
-    dest <- file.path(cache_dir, .mc_manifest_name)
-    if (!file.exists(dest) || dir.exists(dest)) stop(fetched)
-    return(.mc_read_manifest(dest)) # offline: the last manifest seen
-  }
-  for (f in .mc_files) {
-    s <- .xg_stage_file(f, fetched$files[[f]], cache_dir)
-    if (!is.null(s)) staged[[f]] <- s
-  }
-  staged[[.mc_manifest_name]] <- tmp # committed last
-  pins <- c(as.list(fetched$files), stats::setNames(list(cli::hash_file_sha256(tmp)), .mc_manifest_name))
-  .xg_commit_set(staged, pins[names(staged)], cache_dir)
-  fetched
+  if (inherits(fetched, "error")) return(.mc_cached_manifest(cache_dir, fetched))
+  updated <- tryCatch({
+    for (f in .mc_files) {
+      s <- .xg_stage_file(f, fetched[["files"]][[f]], cache_dir)
+      if (!is.null(s)) staged[[f]] <- s
+    }
+    pin <- cli::hash_file_sha256(tmp)
+    # an unchanged manifest is not rewritten, so a concurrent reader never finds it missing
+    if (length(staged) || !.xg_hash_is(file.path(cache_dir, .mc_manifest_name), pin)) {
+      staged[[.mc_manifest_name]] <- tmp # committed last
+    }
+    pins <- c(as.list(fetched[["files"]]), stats::setNames(list(pin), .mc_manifest_name))
+    if (length(staged)) .xg_commit_set(staged, pins[names(staged)], cache_dir)
+    fetched
+  }, error = function(e) e)
+  if (inherits(updated, "error")) return(.mc_cached_manifest(cache_dir, updated))
+  updated
 }
 
 #' One of sportsdataverse-py's published NHL / PWHL model constants files
 #'
 #' The first call of a session syncs the cache with the release (see the top
 #' of this file); later calls read the cache, each file checked against the
-#' manifest's sha256 as it is read. A session whose sync failed raises that
-#' failure again without retrying; `.mc_reset()` retries.
+#' manifest's sha256 as it is read. The set is synced as one: a file the
+#' release lacks or that fails its sha256 keeps the whole previous set. Unlike
+#' the xG models, a session whose sync failed (offline with no complete cached
+#' set) raises that failure again without retrying, so a loop over games does
+#' not wait on the network each time; `.mc_reset()` retries.
 #'
 #' @param name One of `.mc_files`.
 #' @return The parsed JSON: lists for objects, vectors for arrays. For the
@@ -117,7 +146,7 @@
   if (!is.null(.mc_env$error)) stop(.mc_env$error)
   if (is.null(.mc_env$manifest)) {
     cache_dir <- .xg_cache_dir()
-    synced <- tryCatch(.mc_sync(cache_dir), error = function(e) e)
+    synced <- tryCatch(.mc_quietly(.mc_sync(cache_dir)), error = function(e) e)
     if (inherits(synced, "error")) {
       .mc_env$error <- synced
       stop(synced)
@@ -126,7 +155,7 @@
     .mc_env$cache_dir <- cache_dir
     .mc_env$parsed <- list()
   }
-  bytes <- .xg_verified_bytes(name, .mc_env$manifest$files[[name]], .mc_env$cache_dir)
+  bytes <- .mc_quietly(.xg_verified_bytes(name, .mc_env$manifest[["files"]][[name]], .mc_env$cache_dir))
   value <- jsonlite::fromJSON(rawToChar(bytes), simplifyVector = TRUE, simplifyDataFrame = FALSE,
                               simplifyMatrix = FALSE)
   .mc_env$parsed[[name]] <- value
@@ -157,9 +186,10 @@
 #' @keywords internal
 #' @noRd
 .wp_parse <- function(w, nhl) {
-  ok <- is.list(w) && identical(w$features, .wp_features) && is.numeric(w$coef) &&
-    length(w$coef) == length(.wp_features) && all(is.finite(w$coef)) && .wp_is_number(w$intercept) &&
-    is.list(nhl) && .wp_is_number(nhl$hfa) && .wp_is_number(nhl$margin_sd) && nhl$margin_sd > 0
+  ok <- is.list(w) && is.list(nhl) && identical(w[["features"]], .wp_features) &&
+    is.numeric(w[["coef"]]) && length(w[["coef"]]) == length(.wp_features) && all(is.finite(w[["coef"]])) &&
+    .wp_is_number(w[["intercept"]]) && .wp_is_number(nhl[["hfa"]]) && .wp_is_number(nhl[["margin_sd"]]) &&
+    nhl[["margin_sd"]] > 0
   if (!isTRUE(ok)) {
     features <- .wp_features
     cli::cli_abort(c(
@@ -167,12 +197,13 @@
       "i" = "It needs {.field coef} for {.field {features}}, in that order, an {.field intercept}, and an NHL {.field hfa} and positive {.field margin_sd}."
     ))
   }
+  trained <- w[["trained_date"]]
   list(
-    coef = stats::setNames(as.double(w$coef), .wp_features),
-    intercept = as.double(w$intercept),
-    hfa = as.double(nhl$hfa),
-    margin_sd = as.double(nhl$margin_sd),
-    version = if (is.character(w$trained_date) && length(w$trained_date) == 1L) w$trained_date else NA_character_
+    coef = stats::setNames(as.double(w[["coef"]]), .wp_features),
+    intercept = as.double(w[["intercept"]]),
+    hfa = as.double(nhl[["hfa"]]),
+    margin_sd = as.double(nhl[["margin_sd"]]),
+    version = if (is.character(trained) && length(trained) == 1L) trained else NA_character_
   )
 }
 
@@ -187,7 +218,7 @@
   if (!is.null(.mc_env$wp)) return(.mc_env$wp)
   wp <- tryCatch(
     .wp_parse(.nhl_model_constants("nhl_in_game_wp.json"),
-              .nhl_model_constants("nhl_prediction_constants.json")$constants$nhl),
+              .nhl_model_constants("nhl_prediction_constants.json")[["constants"]][["nhl"]]),
     error = function(e) {
       why <- conditionMessage(e)
       cli::cli_inform(c(

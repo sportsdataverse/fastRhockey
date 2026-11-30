@@ -5,13 +5,20 @@
 
 mc_fixture_dir <- test_path("fixtures", "nhl", "model_constants")
 
-# A fake release serving `files` (asset name -> local path); NULL = no network.
+# A fake release serving `files` (asset name -> local path); NULL = no network. A failure warns
+# and then errors, as download.file() does.
 mc_mock_release <- function(env) {
   function(url, destfile, ...) {
     env$calls <- c(env$calls, url)
-    if (is.null(env$files)) stop("cannot open URL '", url, "'")
+    if (is.null(env$files)) {
+      warning("URL '", url, "': status was 'Could not resolve host'")
+      stop("cannot open URL '", url, "'")
+    }
     src <- env$files[[basename(url)]]
-    if (is.null(src)) stop("HTTP status was '404 Not Found'")
+    if (is.null(src)) {
+      warning("URL '", url, "': status was 'HTTP 404'")
+      stop("HTTP status was '404 Not Found'")
+    }
     file.copy(src, destfile, overwrite = TRUE)
     0L
   }
@@ -149,16 +156,16 @@ test_that("offline with no cache, reads error with the cause and the game story 
   env <- new.env(); env$files <- NULL
   local_mocked_bindings(download.file = mc_mock_release(env), .package = "utils")
   local_mc_session(cache)
-  expect_error(.nhl_model_constants("nhl_microstat_constants.json"), "cannot open URL")
+  expect_no_warning(expect_error(.nhl_model_constants("nhl_microstat_constants.json"), "cannot open URL"))
   expect_error(.nhl_model_constants("nhl_microstat_constants.json"), "cannot open URL") # not retried
   expect_length(env$calls, 1L)
   .mc_reset()
-  expect_message(wp <- .nhl_gs_wp(), "bundled in fastRhockey")
+  expect_no_warning(expect_message(wp <- .nhl_gs_wp(), "bundled in fastRhockey"))
   expect_identical(wp, .NHL_GS_WP)
   expect_no_message(.nhl_gs_wp()) # told once per session
 })
 
-test_that("a download that fails its sha256 leaves the cached set and falls back", {
+test_that("a download that fails its sha256 keeps, and scores with, the last cached set", {
   a <- withr::local_tempdir(); b <- withr::local_tempdir(); cache <- withr::local_tempdir()
   for (p in mc_fake_release(a, tag = "A")) file.copy(p, cache)
   before <- vapply(file.path(cache, c(.mc_files, .mc_manifest_name)), cli::hash_file_sha256, "")
@@ -167,9 +174,50 @@ test_that("a download that fails its sha256 leaves the cached set and falls back
   env <- new.env(); env$files <- rel
   local_mocked_bindings(download.file = mc_mock_release(env), .package = "utils")
   local_mc_session(cache)
-  expect_message(wp <- .nhl_gs_wp(), "does not match")
-  expect_identical(wp, .NHL_GS_WP)
+  expect_no_message(wp <- .nhl_gs_wp())
+  expect_identical(wp$version, "A")
   expect_identical(vapply(file.path(cache, c(.mc_files, .mc_manifest_name)), cli::hash_file_sha256, ""), before)
+})
+
+test_that("a file missing from the release keeps the cached set, warning nothing", {
+  a <- withr::local_tempdir(); b <- withr::local_tempdir(); cache <- withr::local_tempdir()
+  for (p in mc_fake_release(a, tag = "A")) file.copy(p, cache)
+  rel <- mc_fake_release(b, k = 5, tag = "B")
+  rel[["nhl_microstat_constants.json"]] <- NULL # mid-publish: the manifest names it, the release lacks it
+  writeLines("{}", file.path(b, "nhl_microstat_constants.json"))
+  m <- jsonlite::fromJSON(rel[[.mc_manifest_name]], simplifyVector = FALSE)
+  m$files$nhl_microstat_constants.json <- strrep("c", 64)
+  jsonlite::write_json(m, rel[[.mc_manifest_name]], auto_unbox = TRUE)
+  env <- new.env(); env$files <- rel
+  local_mocked_bindings(download.file = mc_mock_release(env), .package = "utils")
+  local_mc_session(cache)
+  expect_no_warning(expect_no_message(wp <- .nhl_gs_wp()))
+  expect_identical(wp$version, "A")
+})
+
+test_that("with no cached set, a download that fails its sha256 falls back to the bundled constants", {
+  b <- withr::local_tempdir(); cache <- withr::local_tempdir()
+  rel <- mc_fake_release(b, k = 5, tag = "B")
+  writeLines("truncated", rel[["nhl_in_game_wp.json"]])
+  env <- new.env(); env$files <- rel
+  local_mocked_bindings(download.file = mc_mock_release(env), .package = "utils")
+  local_mc_session(cache)
+  expect_no_warning(expect_message(wp <- .nhl_gs_wp(), "does not match"))
+  expect_identical(wp, .NHL_GS_WP)
+})
+
+test_that("an unchanged manifest is not rewritten", {
+  src <- withr::local_tempdir(); cache <- withr::local_tempdir()
+  rel <- mc_fake_release(src, tag = "same")
+  for (p in rel) file.copy(p, cache)
+  env <- new.env(); env$files <- rel
+  local_mocked_bindings(download.file = mc_mock_release(env), .package = "utils")
+  commits <- 0L
+  local_mocked_bindings(.xg_commit_set = function(...) commits <<- commits + 1L)
+  local_mc_session(cache)
+  expect_identical(.nhl_gs_wp()$version, "same")
+  expect_identical(commits, 0L)
+  expect_setequal(list.files(cache), c(.mc_files, .mc_manifest_name))
 })
 
 test_that("a released model on features this version cannot build falls back", {

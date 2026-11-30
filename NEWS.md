@@ -89,10 +89,12 @@ Code that upgrades from 1.0.0 may need to change.
   `nhl_in_game_wp.json` (sdv-py's model file byte for byte) and the
   `LEAGUE_CONSTANTS` of its prediction, player-impact and microstat modules
   (`nhl_prediction_constants.json`, `nhl_player_impact_constants.json`,
-  `nhl_microstat_constants.json`). They load like the xG models: on first use
-  (no network call at `library()`), cached with them (`tempdir()` under
-  `R CMD check`), and offline from the last cached copy; with neither, the game
-  story uses the constants bundled in the package, with a message.
+  `nhl_microstat_constants.json`). They load on first use (no network call at
+  `library()`), are cached with the xG models (`tempdir()` under
+  `R CMD check`) as one verified set, and when the release cannot be read
+  (offline, mid-update) the last complete cached set is used; with none, the
+  game story uses the constants bundled in the package, with a message, for
+  the rest of the session.
 * ESPN college hockey follow-ups: the `espn_mch_*` / `espn_wch_*` wrappers take
   the sportsdataverse-py arguments the shared helpers used to drop (scoreboard
   `week`, `season_type`, `groups`, `limit`; standings `group`,

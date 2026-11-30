@@ -23,8 +23,8 @@ gs_frames <- c("summary", "edges", "moment", "periods", "runs", "performers")
 # The NHL stories score with the in-game model on the `nhl_xg_models` release; here that release is
 # the fixture the publisher builds (sdv-py's model file and constants, and their manifest), served
 # offline into an empty cache, so the parity check runs through the release path.
-local_released_wp <- function(env = parent.frame()) {
-  rel <- list.files(testthat::test_path("fixtures", "nhl", "model_constants"), full.names = TRUE)
+local_released_wp <- function(env = parent.frame(), dir = testthat::test_path("fixtures", "nhl", "model_constants")) {
+  rel <- list.files(dir, full.names = TRUE)
   names(rel) <- basename(rel)
   cache <- withr::local_tempdir(.local_envir = env)
   local_mocked_bindings(
@@ -208,4 +208,32 @@ test_that("missing columns abort and empty inputs give empty frames", {
     expect_identical(names(story), gs_frames)
     expect_true(all(vapply(story, nrow, 0L) == 0L))
   }
+})
+
+test_that("the NHL story scores with the model the release carries", {
+  skip_if_not_installed("arrow")
+  skip_if_not_installed("bit64")
+  # a release whose model is the intercept alone and whose prior is even: every play's home win
+  # probability is plogis(intercept), so no play moves it
+  dir <- withr::local_tempdir()
+  fx <- testthat::test_path("fixtures", "nhl", "model_constants")
+  for (f in list.files(fx)) file.copy(file.path(fx, f), dir)
+  w <- jsonlite::fromJSON(file.path(dir, "nhl_in_game_wp.json"))
+  w$coef <- w$coef * 0
+  writeBin(charToRaw(as.character(jsonlite::toJSON(w, auto_unbox = TRUE, digits = NA))), file.path(dir, "nhl_in_game_wp.json"))
+  p <- jsonlite::fromJSON(file.path(dir, "nhl_prediction_constants.json"), simplifyVector = FALSE)
+  p$constants$nhl$hfa <- 0
+  writeBin(charToRaw(as.character(jsonlite::toJSON(p, auto_unbox = TRUE, digits = NA))), file.path(dir, "nhl_prediction_constants.json"))
+  files <- setdiff(list.files(dir), "nhl_model_constants_meta.json")
+  m <- list(version = "flat", files = as.list(stats::setNames(vapply(file.path(dir, files), cli::hash_file_sha256, ""), files)))
+  jsonlite::write_json(m, file.path(dir, "nhl_model_constants_meta.json"), auto_unbox = TRUE)
+  local_released_wp(dir = dir)
+  flat <- gs_story("nhl", gs_case(gs_inputs("nhl"), "as_released"))
+  # only the first play moves off the even prior (by plogis(intercept) - 0.5), except the shootout,
+  # which settles from plogis(intercept) to the result
+  wp0 <- stats::plogis(w$intercept)
+  so <- flat$moment$text == "Shootout"
+  expect_identical(sum(so), 1L)
+  expect_equal(flat$moment$wpa[!so], rep(wp0 - 0.5, sum(!so)), tolerance = 1e-12)
+  expect_true(min(abs(flat$moment$wpa[so] - c(1 - wp0, -wp0))) < 1e-12)
 })
