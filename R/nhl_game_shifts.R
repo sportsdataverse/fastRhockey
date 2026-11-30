@@ -77,6 +77,10 @@ nhl_game_shifts <- function(game_id, detailed = FALSE){
         shifts_raw <- site$data %>%
           dplyr::tibble() %>%
           janitor::clean_names() %>%
+          # shiftcharts serves some names double-encoded (UTF-8 read as latin-1 and encoded again)
+          dplyr::mutate(dplyr::across(
+            dplyr::any_of(c("first_name", "last_name", "team_name")), .fix_mojibake
+          )) %>%
           tidyr::unite("player_name", c("first_name", "last_name"), sep = " ") %>%
           dplyr::select("game_id", "player_id", "player_name", "team_abbrev", "team_id",
                         "team_name", "period", "start_time", "end_time", "duration") %>%
@@ -361,4 +365,50 @@ nhl_game_shifts <- function(game_id, detailed = FALSE){
       "end_time_ms", "end_seconds", "end_game_seconds", "duration_seconds"
     )
   raw
+}
+
+
+# A-tilde, A-circumflex, or a-circumflex + euro sign: what a UTF-8 lead byte becomes when read as
+# latin-1 / cp1252
+.mojibake_signature <- paste(intToUtf8(0xC3), intToUtf8(0xC2), intToUtf8(c(0xE2, 0x20AC)), sep = "|")
+
+# The cp1252 characters at bytes 0x80-0x9F (latin-1 puts C1 controls there):
+# a double-encoded string may carry either.
+.cp1252_points <- c(
+  0x20AC, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021, 0x02C6, 0x2030, 0x0160, 0x2039,
+  0x0152, 0x017D, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x02DC, 0x2122,
+  0x0161, 0x203A, 0x0153, 0x017E, 0x0178
+)
+.cp1252_bytes <- c(
+  0x80, 0x82, 0x83, 0x84, 0x85, 0x86, 0x87, 0x88, 0x89, 0x8A, 0x8B,
+  0x8C, 0x8E, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x98, 0x99,
+  0x9A, 0x9B, 0x9C, 0x9E, 0x9F
+)
+
+#' Undo UTF-8 text that was decoded as latin-1 / cp1252 and encoded again
+#'
+#' For example the bytes of `Montreal` with an e-acute, read as latin-1, come
+#' back as `Montr` + A-tilde + copyright sign + `al`. A string is repaired only
+#' when it carries the double-encoding signature (A-tilde, A-circumflex, or
+#' a-circumflex + euro sign), every character maps back to one byte, and those bytes are
+#' valid UTF-8; anything else, a correctly accented name included, is returned
+#' unchanged. The NHL shiftcharts endpoint serves some names this way.
+#'
+#' @param x A character vector (anything else is returned as is).
+#' @return `x` with the double-encoded strings repaired.
+#' @keywords internal
+#' @noRd
+.fix_mojibake <- function(x) {
+  if (!is.character(x)) return(x)
+  hit <- which(!is.na(x) & grepl(.mojibake_signature, x))
+  for (i in hit) {
+    cp <- utf8ToInt(x[[i]])
+    if (anyNA(cp)) next
+    b <- ifelse(cp < 256L, cp, .cp1252_bytes[match(cp, .cp1252_points)])
+    if (anyNA(b) || any(b == 0L)) next
+    s <- rawToChar(as.raw(b))
+    Encoding(s) <- "UTF-8"
+    if (validUTF8(s)) x[[i]] <- s
+  }
+  x
 }

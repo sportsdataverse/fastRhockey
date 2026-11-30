@@ -31,3 +31,8 @@ from sportsdataverse-py `5e2fc0cb5`): `nhl_in_game_wp.json` (sdv-py's
 `nhl_microstat_constants.json` (each module's `LEAGUE_CONSTANTS`, by league) and the manifest
 `nhl_model_constants_meta.json` with each file's sha256. `test-nhl_model_constants.R` and
 `test-game_story.R` serve them as a mocked release.
+
+`shiftcharts_2025020004.json.gz`: the `api.nhle.com/stats/rest/en/shiftcharts?cayenneExp=gameId=2025020004`
+response (TOR at MTL's season opener, 2025-10-08) captured 2026-11-30, gzipped. The endpoint serves
+Montreal's team name and some player names double-encoded (UTF-8 read as latin-1 and encoded
+again). `test-nhl_shift_names.R` mocks the request with it.
