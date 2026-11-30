@@ -17,6 +17,15 @@ old <- Sys.glob(file.path("tests", "testthat", "test-*_offline.R"))
 generated <- old[vapply(old, function(f) identical(readLines(f, n = 1L, warn = FALSE), marker), TRUE)]
 unlink(generated)
 
+# A parsed nhl_game_pbp() / nhl_game_feed() scores xG; without xgboost it warns, so
+# assert that warning (expect_xgboost_warning_if_absent() is in helper-skip.R).
+xg_wrap <- function(call) {
+  if (grepl("^nhl_game_(pbp|feed)[(]", call) && !grepl("raw = TRUE", call, fixed = TRUE)) {
+    return(paste0("expect_xgboost_warning_if_absent(", call, ")"))
+  }
+  call
+}
+
 for (src in unique(source_of)) {
   these <- calls[source_of == src]
   blocks <- vapply(these, function(call) {
@@ -24,7 +33,7 @@ for (src in unique(source_of)) {
       'test_that("', gsub('"', "'", call), ' parses a recorded response", {\n',
       "  skip_on_cran()\n",
       "  local_http_fixtures()\n",
-      "  x <- suppressMessages(", call, ")\n",
+      "  x <- suppressMessages(", xg_wrap(call), ")\n",
       "  expect_recorded_data(x)\n",
       "})\n"
     )

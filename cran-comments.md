@@ -10,11 +10,11 @@ NEWS.md.
 
 The R code and help pages were last changed at 95e7a6bf7
 (`95e7a6bf76e9823c48e545742d98adb6e300924f`, 2026-11-26). The tests were
-last changed by the 2026-11-29 test fix (three test files), which came after
-every check below: without xgboost, three offline tests now expect the
-"xgboost is not installed" warning instead of leaving it unhandled, and with
-xgboost installed they no longer download the xG models from GitHub (before
-this fix, the two of them that run on CRAN did). The other commits after
+last changed by the 2026-11-29 test fix (four test files), which came after
+every check below: without xgboost, five offline tests now expect the
+"xgboost is not installed" warning instead of leaving it unhandled, and the
+two of them that run on CRAN no longer download the xG models from GitHub
+when xgboost is installed. The other commits after
 95e7a6bf7 change only NEWS.md and build-ignored files such as this one. Each
 result below names the commit it ran on. The local
 `R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the final

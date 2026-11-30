@@ -943,14 +943,14 @@ test_that("nhl_teams_info(team_abbr = 'TBL') parses a recorded response", {
 test_that("nhl_game_pbp(game_id = 2024020001) parses a recorded response", {
   skip_on_cran()
   local_http_fixtures()
-  x <- suppressMessages(nhl_game_pbp(game_id = 2024020001))
+  x <- suppressMessages(expect_xgboost_warning_if_absent(nhl_game_pbp(game_id = 2024020001)))
   expect_recorded_data(x)
 })
 
 test_that("nhl_game_feed(game_id = 2024020001) parses a recorded response", {
   skip_on_cran()
   local_http_fixtures()
-  x <- suppressMessages(nhl_game_feed(game_id = 2024020001))
+  x <- suppressMessages(expect_xgboost_warning_if_absent(nhl_game_feed(game_id = 2024020001)))
   expect_recorded_data(x)
 })
 
