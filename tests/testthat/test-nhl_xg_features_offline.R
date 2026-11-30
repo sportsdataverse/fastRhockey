@@ -4,7 +4,8 @@
 test_that("helper_nhl_prepare_xg_data() builds model features from a recorded game", {
   skip_on_cran()
   local_http_fixtures()
-  pbp <- suppressMessages(expect_no_xgboost_warning_if_absent(nhl_game_pbp(game_id = 2024020001)))
+  local_mocked_bindings(.load_xg_models = function() stop("no network in offline tests"))
+  pbp <- suppressMessages(expect_xgboost_warning_if_absent(nhl_game_pbp(game_id = 2024020001)))
   expect_gt(nrow(pbp), 0)
 
   env <- fastRhockey:::.xg_env

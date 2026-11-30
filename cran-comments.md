@@ -12,9 +12,10 @@ The R code, tests and help pages were last changed at 95e7a6bf7
 (`95e7a6bf76e9823c48e545742d98adb6e300924f`, 2026-11-26); the commits after
 it change only NEWS.md and build-ignored files such as this one, except the
 2026-11-29 test fix (three test files; no R code or help pages), which came
-after every check below. Without xgboost, two offline tests now expect the
-"xgboost is not installed" warning instead of leaving it unhandled. Each
-result below names the commit it ran on. The local
+after every check below. Without xgboost, three offline tests now expect the
+"xgboost is not installed" warning instead of leaving it unhandled. With
+xgboost installed, they no longer download the xG models from GitHub (before
+this fix, the two of them that run on CRAN did). Each result below names the commit it ran on. The local
 `R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the final
 commit before upload.
 

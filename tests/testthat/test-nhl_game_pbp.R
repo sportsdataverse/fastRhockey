@@ -18,10 +18,12 @@ test_that("NHL - nhl_game_pbp fills game_id on shift CHANGE rows (offline)", {
         .retry_request = function(...) NULL,
         check_status = function(...) invisible(NULL),
         .resp_text = function(...) pbp_json,
-        nhl_game_shifts = function(...) shifts
+        nhl_game_shifts = function(...) shifts,
+        # with xgboost installed, keep the xG model download out of an offline test
+        .load_xg_models = function() stop("no network in offline tests")
     )
 
-    pbp <- suppressMessages(expect_no_xgboost_warning_if_absent(nhl_game_pbp(game_id = 2025021229)))
+    pbp <- suppressMessages(expect_xgboost_warning_if_absent(nhl_game_pbp(game_id = 2025021229)))
     expect_s3_class(pbp, "data.frame")
     expect_s3_class(pbp, "fastRhockey_data")
 
@@ -39,9 +41,11 @@ test_that("NHL - nhl_game_pbp rotates the rink by homeTeamDefendingSide (offline
         .retry_request = function(...) NULL,
         check_status = function(...) invisible(NULL),
         .resp_text = function(...) pbp_json,
-        nhl_game_shifts = function(...) shifts
+        nhl_game_shifts = function(...) shifts,
+        # with xgboost installed, keep the xG model download out of an offline test
+        .load_xg_models = function() stop("no network in offline tests")
     )
-    pbp <- suppressMessages(expect_no_xgboost_warning_if_absent(nhl_game_pbp(game_id = 2025021229)))
+    pbp <- suppressMessages(expect_xgboost_warning_if_absent(nhl_game_pbp(game_id = 2025021229)))
     expect_s3_class(pbp, "data.frame")
     expect_s3_class(pbp, "fastRhockey_data")
     expect_true(all(c("x", "y", "x_fixed", "y_fixed", "event_team_abbr", "home_abbr",
