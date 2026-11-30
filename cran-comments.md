@@ -2,39 +2,43 @@
 
 This is a minor release (1.1.0), an update to 1.0.0 (CRAN, 2026-08-25). It
 adds 453 wrappers for 13 European leagues and ESPN men's and women's college
-hockey, four NHL conference/division reference loaders, and several fixes;
-four changes to returned output are listed under "Breaking changes" in
+hockey, four NHL conference/division reference loaders, `nhl_pbp_game_story()`
+and `pwhl_game_story()` (how the winner won a game, from the released
+play-by-play and box scores; `arrow` and `bit64` join Suggests), and several
+fixes; four changes to returned output are listed under "Breaking changes" in
 NEWS.md.
 
 ## Test environments
 
-The R code and help pages were last changed at 95e7a6bf7
-(`95e7a6bf76e9823c48e545742d98adb6e300924f`, 2026-11-26). The tests were
-last changed by the 2026-11-29 test fix (four test files), which came after
-every check below: without xgboost, five offline tests now expect the
-"xgboost is not installed" warning instead of leaving it unhandled, and the
-two of them that run on CRAN no longer download the xG models from GitHub
-when xgboost is installed. The other commits after
-95e7a6bf7 change only NEWS.md and build-ignored files such as this one. Each
-result below names the commit it ran on. The local
-`R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the final
-commit before upload.
+The package files (R code, help pages, tests) are as at c89ed0184
+(2026-11-30), which differs from the submitted commit only in this file.
+Since 95e7a6bf7 (2026-11-26): the 2026-11-29 test fix (#112, four test
+files: without xgboost, five offline tests now expect the "xgboost is not
+installed" warning instead of leaving it unhandled, and the two of them that
+run on CRAN no longer download the xG models from GitHub when xgboost is
+installed); #113, which adds `nhl_pbp_game_story()` and `pwhl_game_story()`
+with their tests; and c89ed0184, which makes the game-story tests skip on
+CRAN. Each result below names the commit it ran on. The local
+`R CMD check --as-cran` (R 4.6.0) will be re-run on the final commit before
+upload.
 
-* GitHub Actions R-CMD-check at 95e7a6bf7, `--as-cran --no-manual` with the
-  examples run under `--run-donttest`:
-  * Weekly run, 2026-11-27
+* GitHub Actions R-CMD-check, `--as-cran --no-manual` with the examples run
+  under `--run-donttest`:
+  * Weekly run at 95e7a6bf7, 2026-11-27
     (https://github.com/sportsdataverse/fastRhockey/actions/runs/46070723859):
     `Status: OK` on ubuntu-latest (R 4.6.2 release), ubuntu-latest
     (R-devel), macos-latest (R 4.6.2 release) and windows-latest (R 4.6.2
     release).
-  * Push run, 2026-11-26
+  * Push run at 95e7a6bf7, 2026-11-26
     (https://github.com/sportsdataverse/fastRhockey/actions/runs/45903765505):
     `Status: OK` on ubuntu-latest and macos-latest (R 4.6.2 release).
-* R-hub v2, R-devel, `--as-cran --no-manual`, at 2ec872410, 2026-11-26
-  (https://github.com/sportsdataverse/fastRhockey/actions/runs/45794532346):
-  `Status: OK` on linux, windows, macos and macos-arm64. It is one commit
-  behind 95e7a6bf7; that commit (#109) changes only comments in two R
-  files, four help pages and NEWS.md.
+  * Push run at c89ed0184, 2026-11-30
+    (https://github.com/sportsdataverse/fastRhockey/actions/runs/46403388702):
+    `Status: OK` on ubuntu-latest and macos-latest (R release).
+* R-hub v2, R-devel, `--as-cran --no-manual`, at c89ed0184, 2026-11-30
+  (https://github.com/sportsdataverse/fastRhockey/actions/runs/46404238614):
+  `Status: OK` on linux, windows and macos. Tests on each: 0 failures, 0
+  warnings, 1312 skips, 712 passes.
 * Local Windows 10 x64, R 4.6.0 (ucrt), at ef32934d3: `R CMD check --as-cran
   --timings --run-donttest` on the tarball built from a clean `git archive`
   export (2026-11-25, an empty user .Renviron, NOT_CRAN unset): 1 NOTE
@@ -45,13 +49,13 @@ commit before upload.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes (GitHub Actions at 95e7a6bf7; R-hub at
-2ec872410)
+0 errors | 0 warnings | 0 notes (GitHub Actions at 95e7a6bf7 and
+c89ed0184; R-hub at c89ed0184)
 
 0 errors | 0 warnings | 1 note (local R 4.6.0, ef32934d3)
 
 R-hub runs the tests as CRAN does, with the network tests skipped: 712
-pass, 1311 skip, 0 fail (eight more passes than the local check, from
+pass, 1312 skip, 0 fail (eight more passes than the local check, from
 the test #108 added). In the local check, the incoming feasibility check,
 the tests (704 pass, 1311 skip, 0 fail), the PDF and HTML manuals and
 everything else are OK. The NOTE:
