@@ -127,7 +127,8 @@ Code that upgrades from 1.0.0 may need to change.
   `Slafkovský` as `SlafkovskÃ½`, and a join on the team name
   dropped every Montreal shift. A non-ASCII string is repaired only when it
   maps back to valid UTF-8 byte for byte (repeated for text encoded more than
-  twice); correctly accented names are untouched (#118).
+  twice) and the result is Latin, Greek or Cyrillic letters and common
+  punctuation; correctly accented names are untouched (#118).
 * `nhl_game_boxscore()`: `player_name` is now always `"X. Surname"`. The API
   sends a few players unspaced (`"J.Kulich"`, `"D.Jiricek"`), which no longer
   pass through as-is; a name already containing a space (`"J.T. Compher"`) is

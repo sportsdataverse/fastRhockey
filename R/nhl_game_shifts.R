@@ -381,6 +381,13 @@ nhl_game_shifts <- function(game_id, detailed = FALSE){
   0x9A, 0x9B, 0x9C, 0x9E, 0x9F
 )
 
+# Unicode blocks a repaired string may produce: Latin-1 Supplement + Latin Extended-A/B, Greek,
+# Cyrillic, Latin Extended Additional, General Punctuation, Currency Symbols, Letterlike Symbols
+.mojibake_ok <- matrix(c(
+  0x00A0, 0x024F, 0x0370, 0x03FF, 0x0400, 0x04FF, 0x1E00, 0x1EFF,
+  0x2000, 0x206F, 0x20A0, 0x20CF, 0x2100, 0x214F
+), ncol = 2, byrow = TRUE)
+
 #' Undo UTF-8 text that was decoded as latin-1 / cp1252 and encoded again
 #'
 #' For example the bytes of `Montreal` with an e-acute, read as latin-1, come
@@ -389,7 +396,9 @@ nhl_game_shifts <- function(game_id, detailed = FALSE){
 #' (latin-1, or cp1252 for 0x80-0x9F) and those bytes are valid UTF-8 holding a
 #' non-ASCII character. A correctly accented name fails that round trip (its
 #' accented letters alone are not valid UTF-8 bytes) and is returned unchanged,
-#' and so is a string mixing correct and broken text. Text encoded more than
+#' and so is a string mixing correct and broken text, or one whose round trip
+#' yields characters outside the Latin, Greek and Cyrillic letters and common
+#' punctuation (`.mojibake_ok`). Text encoded more than
 #' twice is repaired by repeating, at most three times. The NHL shiftcharts
 #' endpoint serves some names double-encoded.
 #'
@@ -400,6 +409,7 @@ nhl_game_shifts <- function(game_id, detailed = FALSE){
 .fix_mojibake <- function(x) {
   if (!is.character(x)) return(x)
   x <- enc2utf8(x)
+  # one round trip: the characters back to bytes, read as UTF-8; NULL when that is not clean
   undo <- function(v) {
     cp <- utf8ToInt(v)
     if (anyNA(cp) || all(cp < 128L)) return(NULL)
@@ -407,13 +417,25 @@ nhl_game_shifts <- function(game_id, detailed = FALSE){
     if (anyNA(b) || any(b == 0L)) return(NULL)
     out <- rawToChar(as.raw(b))
     Encoding(out) <- "UTF-8"
-    if (validUTF8(out) && any(utf8ToInt(out) >= 128L)) out else NULL
+    if (validUTF8(out)) out else NULL
+  }
+  # a real repair yields letters and punctuation of the scripts names are written in; a correct
+  # string that happens to round-trip ("CAFE'S" with an E-acute and a curly quote) yields IPA,
+  # Hebrew, N'Ko and the like
+  plausible <- function(v) {
+    o <- utf8ToInt(v)
+    hi <- o[o >= 128L]
+    length(hi) > 0L &&
+      all(vapply(hi, function(cp) any(cp >= .mojibake_ok[, 1] & cp <= .mojibake_ok[, 2]), logical(1)))
   }
   for (i in which(!is.na(x) & grepl("[^\\x01-\\x7f]", x, perl = TRUE))) {
+    # unwind up to three encodings (an intermediate step may hold C1 controls); keep the deepest
+    # plausible result, or the string as it was
+    v <- x[[i]]
     for (pass in 1:3) {
-      fixed <- undo(x[[i]])
-      if (is.null(fixed)) break
-      x[[i]] <- fixed
+      v <- undo(v)
+      if (is.null(v)) break
+      if (plausible(v)) x[[i]] <- v
     }
   }
   x

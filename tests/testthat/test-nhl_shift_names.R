@@ -45,6 +45,9 @@ test_that(".fix_mojibake() repairs double-encoded text and leaves everything els
   keep <- c("Montréal Canadiens", "Slafkovský", "Bäck", "São Paulo", "Toronto", NA,
             "Ã alone", "Ãx", "MontrÃ©al ✓")
   expect_identical(.fix_mojibake(keep), keep)
+  # correct strings that do round-trip, but only to IPA / Hebrew / N'Ko: left alone
+  odd <- c("CAF\u00c9\u2019S", "\u00d6\u2019Brien", "Stra\u00df\u2013Weg")
+  expect_identical(.fix_mojibake(odd), odd)
   expect_identical(.fix_mojibake(1:3), 1:3)
   # repairing twice changes nothing more
   once <- .fix_mojibake("MontrÃ©al Canadiens")
