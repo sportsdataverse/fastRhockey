@@ -40,14 +40,21 @@ The shots are rescored with \code{\link[=helper_nhl_calculate_xg]{helper_nhl_cal
 \code{xg} column already on \code{pbp} is replaced, as sportsdataverse-py does.
 That needs the \pkg{xgboost} package and the \code{nhl_xg_models} release
 (downloaded once and cached). Without \pkg{xgboost} every \code{xg} is \code{NA},
-so the result is empty (with the helper's warning).
+so the result is empty (the helper warns once per session). When the
+models cannot be downloaded and none are cached, it stops with the
+helper's error.
+
+sportsdataverse-py's \code{league} and \code{model_dir} arguments are not ported:
+this is the NHL function, and the model cache is managed by
+\code{\link[=refresh_xg_models]{refresh_xg_models()}}.
 }
 \details{
 Time on ice is the span between a goalie's first and last event
 in each game (\code{max(game_seconds) - min(game_seconds)} over the rows
 that list them as the home or away goalie), summed over games. It is
-not shift-chart TOI, so a goalie pulled for the extra attacker keeps
-accruing it. \code{gsax_per_60} is \code{NA} when that span is 0.
+not shift-chart TOI: time pulled for the extra attacker between a
+goalie's first and last events counts, and time after their last event
+does not. \code{gsax_per_60} is \code{NA} when that span is 0.
 
 Rows come back in decreasing \code{gsax} (a \code{NaN}, from a \code{NaN} xG, first),
 ties by \code{player_id}. A goalie whose

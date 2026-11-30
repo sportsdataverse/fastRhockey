@@ -12,7 +12,13 @@
 #'   `xg` column already on `pbp` is replaced, as sportsdataverse-py does.
 #'   That needs the \pkg{xgboost} package and the `nhl_xg_models` release
 #'   (downloaded once and cached). Without \pkg{xgboost} every `xg` is `NA`,
-#'   so the result is empty (with the helper's warning).
+#'   so the result is empty (the helper warns once per session). When the
+#'   models cannot be downloaded and none are cached, it stops with the
+#'   helper's error.
+#'
+#'   sportsdataverse-py's `league` and `model_dir` arguments are not ported:
+#'   this is the NHL function, and the model cache is managed by
+#'   [refresh_xg_models()].
 #'
 #' @param pbp A play-by-play frame shaped like [load_nhl_pbp_full()] output:
 #'   it needs `game_id`, `event_id`, `event_type`, `event_team_abbr`,
@@ -24,8 +30,9 @@
 #' @details Time on ice is the span between a goalie's first and last event
 #'   in each game (`max(game_seconds) - min(game_seconds)` over the rows
 #'   that list them as the home or away goalie), summed over games. It is
-#'   not shift-chart TOI, so a goalie pulled for the extra attacker keeps
-#'   accruing it. `gsax_per_60` is `NA` when that span is 0.
+#'   not shift-chart TOI: time pulled for the extra attacker between a
+#'   goalie's first and last events counts, and time after their last event
+#'   does not. `gsax_per_60` is `NA` when that span is 0.
 #'
 #'   Rows come back in decreasing `gsax` (a `NaN`, from a `NaN` xG, first),
 #'   ties by `player_id`. A goalie whose

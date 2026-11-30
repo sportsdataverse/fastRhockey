@@ -28,6 +28,7 @@ imports from ``SDV_PY_ROOT`` because the script puts it first on ``sys.path``.
 """
 
 import datetime
+import hashlib
 import os
 import pathlib
 import subprocess
@@ -56,7 +57,9 @@ def pick_games(pbp: pl.DataFrame) -> list[int]:
     shootout = reg.filter(pl.col("period_type") == "SHOOTOUT")["game_id"].min()
     # A penalty shot in this release is a 1v0 shot outside the shootout. Its secondary_type is the shot type, so
     # nhl_xg's "Penalty Shot" override never fires and the special-teams booster scores it, in both languages.
-    pen_shot = reg.filter((pl.col("strength_state") == "1v0") & (pl.col("period_type") != "SHOOTOUT"))["game_id"].min()
+    pen_shot = reg.filter(
+        (pl.col("strength_state") == "1v0") & (pl.col("period_type") != "SHOOTOUT")
+    )["game_id"].min()
     two_goalies = (
         reg.filter(pl.col("home_goalie_id").is_not_null())
         .group_by("game_id")
@@ -94,8 +97,24 @@ def pick_games(pbp: pl.DataFrame) -> list[int]:
     return sorted({int(g) for g in picked + more})
 
 
+def sha256(path: pathlib.Path) -> str:
+    """Hex sha256 of a file, to tie the capture to the release asset it read."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def main() -> None:
-    pbp = pl.read_parquet(DATA / "play_by_play_2026.parquet")
+    dirty = subprocess.run(
+        ["git", "-C", SDV_PY, "status", "--porcelain", "--untracked-files=no"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    if dirty:
+        sys.exit(
+            f"SDV_PY_ROOT has uncommitted changes; capture from a clean checkout: {dirty}"
+        )
+    season_file = DATA / "play_by_play_2026.parquet"
+    pbp = pl.read_parquet(season_file)
     games = pick_games(pbp)
     sub = pbp.filter(pl.col("game_id").is_in(games)).sort("game_id", "event_idx")
     scored = nhl_xg(sub)
@@ -111,7 +130,13 @@ def main() -> None:
         text=True,
         check=True,
     ).stdout.strip()
+    from sportsdataverse.nhl.nhl_player_impact_constants import booster_cache_dir
+
     print(f"games: {games}")
+    print(f"season file sha256: {sha256(season_file)}")
+    print(
+        f"xg_model_meta.json sha256: {sha256(booster_cache_dir() / 'xg_model_meta.json')}"
+    )
     print(f"rows: pbp {sub.height}, oracle {oracle.height}")
     print(
         f"captured {datetime.date.today()} from sportsdataverse-py {sha} (polars {pl.__version__})"
