@@ -11,8 +11,9 @@
 #' instead of the parsed data frame. Default FALSE.
 #' @section Shootouts:
 #' A game decided by a shootout logs every attempt as a row with
-#' `period_type` `"SHOOTOUT"` (period 5 in the regular season),
-#' `strength_state` `"1v0"` (the shooter's side; with `include_shifts = TRUE`) and no
+#' `period_type` `"SHOOTOUT"` (period 5 of a regular-season or preseason game),
+#' `strength_state` `"1v0"` (the shooter's side; with `include_shifts = TRUE` and shift
+#' data returned) and no
 #' `xg`, and an attempt that
 #' scores has `event_type` `"GOAL"`, as the NHL API reports it. Those goals do
 #' not change `home_score` / `away_score` (the score stays level), and the

@@ -123,8 +123,9 @@ Uses the new NHL API at api-web.nhle.com.
 \section{Shootouts}{
 
 A game decided by a shootout logs every attempt as a row with
-\code{period_type} \code{"SHOOTOUT"} (period 5 in the regular season),
-\code{strength_state} \code{"1v0"} (the shooter's side; with \code{include_shifts = TRUE}) and no
+\code{period_type} \code{"SHOOTOUT"} (period 5 of a regular-season or preseason game),
+\code{strength_state} \code{"1v0"} (the shooter's side; with \code{include_shifts = TRUE} and shift
+data returned) and no
 \code{xg}, and an attempt that
 scores has \code{event_type} \code{"GOAL"}, as the NHL API reports it. Those goals do
 not change \code{home_score} / \code{away_score} (the score stays level), and the

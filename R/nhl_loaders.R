@@ -142,8 +142,9 @@ NULL
 #' @param tablename The name of the play by play data table within the database
 #' @section Shootouts:
 #' A game decided by a shootout logs every attempt as a row with
-#' `period_type` `"SHOOTOUT"` (period 5 in the regular season),
-#' `strength_state` `"1v0"` (the shooter's side) and no `xg`, and an attempt that
+#' `period_type` `"SHOOTOUT"` (period 5 of a regular-season or preseason game),
+#' `strength_state` `"1v0"` (the shooter's side, in a game with shift data) and no
+#' `xg`, and an attempt that
 #' scores has `event_type` `"GOAL"`, as the NHL API reports it. Those goals do
 #' not change `home_score` / `away_score` (the score stays level), and the
 #' goal the official final credits the shootout winner is on no row. To count
@@ -275,8 +276,9 @@ NULL
 #' @param tablename The name of the data table within the database
 #' @section Shootouts:
 #' A game decided by a shootout logs every attempt as a row with
-#' `period_type` `"SHOOTOUT"` (period 5 in the regular season),
-#' `strength_state` `"1v0"` (the shooter's side) and no `xg`, and an attempt that
+#' `period_type` `"SHOOTOUT"` (period 5 of a regular-season or preseason game),
+#' `strength_state` `"1v0"` (the shooter's side, in a game with shift data) and no
+#' `xg`, and an attempt that
 #' scores has `event_type` `"GOAL"`, as the NHL API reports it. Those goals do
 #' not change `home_score` / `away_score` (the score stays level), and the
 #' goal the official final credits the shootout winner is on no row. To count

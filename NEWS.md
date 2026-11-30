@@ -437,7 +437,7 @@ Code that upgrades from 1.0.0 may need to change.
 ### Documentation
 
 * `nhl_game_pbp()`, `load_nhl_pbp()` and `load_nhl_pbp_lite()` document how
-  a shootout appears in the play-by-play: each attempt is a `SHOOTOUT` row
+  a shootout appears in the play-by-play: each attempt is a row with `period_type` `SHOOTOUT`
   (`1v0`, no `xg`), an attempt that scores is logged as `GOAL`, the
   score columns do not count those goals, and the goal the official final
   credits the winner is on no row. Count goals with
