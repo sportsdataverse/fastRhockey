@@ -20,7 +20,7 @@ producer commits, the parquet sha256 and the build time, all copied from the tag
 `nhl_special_teams_value` was not in the dry run, so the test checks only its URL. Its columns are those of
 `pwhl_special_teams_value` (both come from sportsdataverse-py `nhl_special_teams_value()`). The
 `pwhl_special_teams_value` constants are being refit, so the test checks that tag's columns and types, never its
-values; none of the tests check values.
+values; the only value any test checks is `season` (the end year).
 
 `nhl_player_props` is left out until its `season` column holds the end year (the dry run has `20232024`).
 
