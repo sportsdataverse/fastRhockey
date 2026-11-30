@@ -51,11 +51,15 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_games(limit = 10))
 #> ── NHL Games data from ESPN core-v2 ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 10:54:46 UTC
-#> # A tibble: 2 × 4
+#> ℹ Data updated: 2026-11-30 21:09:08 UTC
+#> # A tibble: 6 × 4
 #>   ref                                                  event_id count page_count
 #>   <chr>                                                <chr>    <int>      <int>
-#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018928…     2          1
-#> 2 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018928…     2          1
+#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018928…     6          1
+#> 2 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018928…     6          1
+#> 3 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018928…     6          1
+#> 4 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018928…     6          1
+#> 5 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018928…     6          1
+#> 6 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018928…     6          1
 # }
 ```

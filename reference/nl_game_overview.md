@@ -130,7 +130,7 @@ lists every function in this family.
 # \donttest{
   try(nl_game_overview(game_id = 20261105000325))
 #> ── National League Game Overview Information from nationalleague.ch ────────────
-#> ℹ Data updated: 2026-11-30 11:00:06 UTC
+#> ℹ Data updated: 2026-11-30 21:15:47 UTC
 #> # A tibble: 1 × 47
 #>   game_id home_team_short_name home_team_name away_team_short_name
 #>     <dbl> <chr>                <chr>          <chr>               

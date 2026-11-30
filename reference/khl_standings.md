@@ -100,8 +100,23 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(khl_standings(season = 2026))
-#> Error in .khl_prime(session, timeout) : 
-#>   khl.ru served an anti-bot challenge page; try again later or through
-#> `getOption('fastRhockey.proxy')`.
+#> ── KHL Standings from khl.ru ────────────────────────────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-11-30 21:11:41 UTC
+#> # A tibble: 69 × 17
+#>    table   rank club_id name       gp     w   otw   sow   sol   otl otl_en     l
+#>    <chr>  <int>   <int> <chr>   <int> <int> <int> <int> <int> <int>  <int> <int>
+#>  1 league     1      37 Металл…    68    37     8     4     3     4      0    12
+#>  2 league     2      34 Аванга…    68    36     6     5     1     4      0    16
+#>  3 league     3       1 Локомо…    68    34     6     6     2     4      0    16
+#>  4 league     4      53 Ак Барс    68    38     2     3     6     2      0    17
+#>  5 league     5     207 Динамо…    68    33     2     4     5     5      0    19
+#>  6 league     6      56 Северс…    68    29     9     2     4     2      0    22
+#>  7 league     7       2 ЦСКА       68    33     3     2     7     1      0    22
+#>  8 league     8     190 Автомо…    68    32     4     4     0     4      0    24
+#>  9 league    NA      NA NA         NA    NA    NA    NA    NA    NA     NA    NA
+#> 10 league     9      24 СКА        68    28     7     2     4     3      0    24
+#> # ℹ 59 more rows
+#> # ℹ 5 more variables: pts <int>, goals_for <int>, goals_against <int>,
+#> #   is_out_playoff <lgl>, link <chr>
 # }
 ```

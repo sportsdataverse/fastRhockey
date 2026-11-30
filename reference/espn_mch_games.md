@@ -63,25 +63,19 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_games(limit = 10))
 #> ── MENS-COLLEGE-HOCKEY Games data from ESPN core-v2 ─────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 10:54:05 UTC
-#> # A tibble: 5 × 4
+#> ℹ Data updated: 2026-11-30 21:08:16 UTC
+#> # A tibble: 1 × 4
 #>   ref                                                  event_id count page_count
 #>   <chr>                                                <chr>    <int>      <int>
-#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019051…     5          1
-#> 2 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019043…     5          1
-#> 3 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019049…     5          1
-#> 4 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019050…     5          1
-#> 5 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019044…     5          1
+#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019045…     1          1
 # }
 # \donttest{
   try(espn_wch_games(limit = 10))
 #> ── WOMENS-COLLEGE-HOCKEY Games data from ESPN core-v2 ───── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 10:54:05 UTC
-#> # A tibble: 3 × 4
+#> ℹ Data updated: 2026-11-30 21:08:16 UTC
+#> # A tibble: 1 × 4
 #>   ref                                                  event_id count page_count
 #>   <chr>                                                <chr>    <int>      <int>
-#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019039…     3          1
-#> 2 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019043…     3          1
-#> 3 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019136…     3          1
+#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019042…     1          1
 # }
 ```

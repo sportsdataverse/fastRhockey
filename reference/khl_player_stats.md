@@ -168,8 +168,37 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(khl_player_stats(position = "forwards", season = 2026))
-#> Error in .khl_prime(session, timeout) : 
-#>   khl.ru served an anti-bot challenge page; try again later or through
-#> `getOption('fastRhockey.proxy')`.
+#> ── KHL Player Stats from khl.ru ─────────────────────────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-11-30 21:11:30 UTC
+#> # A tibble: 20 × 45
+#>    group    rank player_id player_name image    jn    gp     g     a   pts    pm
+#>    <chr>   <int>     <int> <chr>       <chr> <int> <int> <int> <int> <int> <int>
+#>  1 forwar…     1     43033 Энэс Сэм    //im…     7    67    32    57    89    25
+#>  2 forwar…     2     18770 Окулов Кон… //im…    17    68    24    50    74    29
+#>  3 forwar…     3     45401 Лимож Алекс //im…    12    68    24    49    73    31
+#>  4 forwar…     4     19014 Ткачёв Вла… //im…    19    66    13    58    71    19
+#>  5 forwar…     5     34820 Пинчук Вит… //im…    81    65    31    35    66    21
+#>  6 forwar…     6     45426 Потуральск… //im…    22    67    27    39    66    29
+#>  7 forwar…     7     43403 Ливо Джошуа //im…    90    62    26    39    65    15
+#>  8 forwar…     8     39443 Канцеров Р… //im…     8    63    36    28    64    22
+#>  9 forwar…     9     45421 Спронг Дан… //im…    11    52    30    34    64    15
+#> 10 forwar…    10     16874 Григоренко… //im…    94    62    24    35    59     4
+#> 11 forwar…    11     17695 Семёнов Ки… //im…    94    68    18    38    56    22
+#> 12 forwar…    12     16006 Гусев Ники… //im…    97    66    17    38    55     7
+#> 13 forwar…    13     23540 Уил Джордан //im…    91    67    14    41    55     3
+#> 14 forwar…    14     40272 Виноградов… //im…    92    67    23    31    54     6
+#> 15 forwar…    15     40292 Тодд Нэйтан //im…    29    61    22    31    53     1
+#> 16 forwar…    16       496 Радулов Ал… //im…    47    64    21    31    52    31
+#> 17 forwar…    17     17210 Барабанов … //im…    17    64    21    30    51    12
+#> 18 forwar…    18     21246 Хайруллин … //im…    61    67    19    30    49     9
+#> 19 forwar…    19     30629 Абросимов … //im…    17    62    24    24    48    15
+#> 20 forwar…    20     20700 Белозёров … //im…    71    62    27    21    48     4
+#> # ℹ 34 more variables: plus <int>, minus <int>, pim <int>, eqg <int>,
+#> #   ppg <int>, shg <int>, otg <int>, gwg <int>, sds <int>, sog <int>,
+#> #   sog_pct <dbl>, sog_avg <dbl>, fo <int>, fow <int>, fo_pct <dbl>,
+#> #   toi_avg <chr>, sft_avg <dbl>, tie_avg <chr>, sfte_avg <dbl>,
+#> #   tipp_avg <chr>, sftpp_avg <dbl>, tish_avg <chr>, sftsh_avg <dbl>,
+#> #   hits <int>, bls <int>, w <int>, l <int>, sop <int>, ga <int>, sv <int>,
+#> #   sv_pct <dbl>, gaa <dbl>, so <int>, toi <chr>
 # }
 ```

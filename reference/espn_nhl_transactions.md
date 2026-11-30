@@ -45,20 +45,20 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_transactions())
 #> ── NHL Transactions data from ESPN.com ──────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 10:55:23 UTC
+#> ℹ Data updated: 2026-11-30 21:10:00 UTC
 #> # A tibble: 25 × 8
 #>    date            description team_id team_location team_name team_abbreviation
 #>    <chr>           <chr>       <chr>   <chr>         <chr>     <chr>            
-#>  1 2026-11-29T08:… Sent C Nat… 19      St. Louis     Blues     STL              
-#>  2 2026-11-29T08:… Assigned G… 17      Colorado      Avalanche COL              
-#>  3 2026-11-29T08:… Assigned F… 13      New York      Rangers   NYR              
-#>  4 2026-11-29T08:… Assigned D… 11      New Jersey    Devils    NJ               
-#>  5 2026-11-29T08:… Assigned D… 9       Dallas        Stars     DAL              
-#>  6 2026-11-29T08:… Activated … 1       Boston        Bruins    BOS              
-#>  7 2026-11-28T08:… Placed G P… 124292  Seattle       Kraken    SEA              
-#>  8 2026-11-28T08:… Assigned D… 27      Nashville     Predators NSH              
-#>  9 2026-11-28T08:… Placed F A… 25      Anaheim       Ducks     ANA              
-#> 10 2026-11-28T08:… Recalled C… 22      Vancouver     Canucks   VAN              
+#>  1 2026-11-30T08:… Recalled F… 30      Minnesota     Wild      MIN              
+#>  2 2026-11-30T08:… Recalled D… 23      Washington    Capitals  WSH              
+#>  3 2026-11-30T08:… Recalled D… 22      Vancouver     Canucks   VAN              
+#>  4 2026-11-30T08:… Reinstated… 16      Pittsburgh    Penguins  PIT              
+#>  5 2026-11-30T08:… Reinstated… 13      New York      Rangers   NYR              
+#>  6 2026-11-30T08:… Placed Fs … 1       Boston        Bruins    BOS              
+#>  7 2026-11-29T08:… Sent C Nat… 19      St. Louis     Blues     STL              
+#>  8 2026-11-29T08:… Assigned G… 17      Colorado      Avalanche COL              
+#>  9 2026-11-29T08:… Assigned F… 13      New York      Rangers   NYR              
+#> 10 2026-11-29T08:… Assigned D… 11      New Jersey    Devils    NJ               
 #> # ℹ 15 more rows
 #> # ℹ 2 more variables: team_display_name <chr>, team_color <chr>
 # }

@@ -47,7 +47,7 @@ Other OHL Functions:
 ``` r
  try(ohl_schedule()) 
 #> ── OHL Schedule from HockeyTech ─────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 11:00:26 UTC
+#> ℹ Data updated: 2026-11-30 21:16:11 UTC
 #> # A tibble: 684 × 12
 #>    game_id game_date     game_status home_team home_team_id home_score away_team
 #>    <chr>   <chr>         <chr>       <chr>     <chr>        <chr>      <chr>    

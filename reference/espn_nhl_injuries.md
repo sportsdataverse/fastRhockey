@@ -53,21 +53,21 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_injuries())
 #> ── NHL Injuries data from ESPN.com ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 10:54:46 UTC
-#> # A tibble: 252 × 16
+#> ℹ Data updated: 2026-11-30 21:09:08 UTC
+#> # A tibble: 248 × 16
 #>    team_id team_display_name player_id player_display_name player_short_name
 #>    <chr>   <chr>             <chr>     <chr>               <chr>            
-#>  1 25      Anaheim Ducks     NA        A.J. Greer          A.J. Greer       
-#>  2 25      Anaheim Ducks     NA        A.J. Greer          A.J. Greer       
-#>  3 25      Anaheim Ducks     NA        Leo Carlsson        L. Carlsson      
-#>  4 25      Anaheim Ducks     NA        Leo Carlsson        L. Carlsson      
-#>  5 1       Boston Bruins     NA        Elias Lindholm      E. Lindholm      
-#>  6 1       Boston Bruins     NA        Elias Lindholm      E. Lindholm      
-#>  7 1       Boston Bruins     NA        David Pastrnak      D. Pastrnak      
-#>  8 1       Boston Bruins     NA        David Pastrnak      D. Pastrnak      
-#>  9 2       Buffalo Sabres    NA        Zach Benson         Z. Benson        
-#> 10 2       Buffalo Sabres    NA        Zach Benson         Z. Benson        
-#> # ℹ 242 more rows
+#>  1 25      Anaheim Ducks     NA        Laurent Brossoit    L. Brossoit      
+#>  2 25      Anaheim Ducks     NA        Laurent Brossoit    L. Brossoit      
+#>  3 25      Anaheim Ducks     NA        A.J. Greer          A.J. Greer       
+#>  4 25      Anaheim Ducks     NA        A.J. Greer          A.J. Greer       
+#>  5 25      Anaheim Ducks     NA        Leo Carlsson        L. Carlsson      
+#>  6 25      Anaheim Ducks     NA        Leo Carlsson        L. Carlsson      
+#>  7 1       Boston Bruins     NA        Elias Lindholm      E. Lindholm      
+#>  8 1       Boston Bruins     NA        Elias Lindholm      E. Lindholm      
+#>  9 1       Boston Bruins     NA        David Pastrnak      D. Pastrnak      
+#> 10 1       Boston Bruins     NA        David Pastrnak      D. Pastrnak      
+#> # ℹ 238 more rows
 #> # ℹ 11 more variables: player_position <chr>, injury_id <chr>,
 #> #   injury_status <chr>, injury_date <chr>, injury_short_comment <chr>,
 #> #   injury_long_comment <chr>, injury_type <chr>, injury_abbreviation <chr>,

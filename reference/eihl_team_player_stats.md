@@ -131,7 +131,7 @@ Other EIHL eSports functions:
 # \donttest{
   try(eihl_team_player_stats(season = 2027, team_id = 96, league_id = 3))
 #> ── EIHL team_player_stats from the eSports hokejovyzapis bucket ────────────────
-#> ℹ Data updated: 2026-11-30 10:53:37 UTC
+#> ℹ Data updated: 2026-11-30 21:07:42 UTC
 #> # A tibble: 27 × 70
 #>    player_id name       firstname surname birthdate active position stick weight
 #>        <int> <chr>      <chr>     <chr>   <chr>     <lgl>  <chr>    <chr>  <int>
@@ -139,12 +139,12 @@ Other EIHL eSports functions:
 #>  2      5087 Mick Mess… Mick      Messner 1999-04-… TRUE   FW       left      88
 #>  3      5075 Brady Risk Brady     Risk    1999-03-… TRUE   FW       right      0
 #>  4      5154 Cole Kodsi Cole      Kodsi   2000-06-… TRUE   FW       left      91
-#>  5      5155 Juho Raut… Juho      Rautan… 1997-05-… TRUE   DE       left      83
-#>  6      4892 Steven Se… Steven    Seigo   1990-08-… TRUE   DE       right     85
+#>  5      4892 Steven Se… Steven    Seigo   1990-08-… TRUE   DE       right     85
+#>  6      5155 Juho Raut… Juho      Rautan… 1997-05-… TRUE   DE       left      83
 #>  7      5013 Tristin L… Tristin   Langan  1998-12-… TRUE   FW       left      88
-#>  8      4899 Deven Sid… Deven     Sidero… 1997-04-… TRUE   FW       right     79
-#>  9      5187 Keaton Pe… Keaton    Pehrson 1998-12-… TRUE   DE       right     97
-#> 10      5157 Josh Tarz… Josh      Tarzwe… 2000-02-… TRUE   FW       left      93
+#>  8      5187 Keaton Pe… Keaton    Pehrson 1998-12-… TRUE   DE       right     97
+#>  9      5157 Josh Tarz… Josh      Tarzwe… 2000-02-… TRUE   FW       left      93
+#> 10      4899 Deven Sid… Deven     Sidero… 1997-04-… TRUE   FW       right     79
 #> # ℹ 17 more rows
 #> # ℹ 61 more variables: height <int>, jersey <int>, birth_country <chr>,
 #> #   nationality <chr>, nationality_short <chr>, team_shortcut <chr>,

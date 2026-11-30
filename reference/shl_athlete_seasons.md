@@ -64,7 +64,7 @@ lists every function in this family.
 # \donttest{
   try(shl_athlete_seasons(athlete_uuid = "qQ9-349c7WDv6", master_site_instance_id = "shl1_shl"))
 #> ── SHL Athlete Seasons Information from www.shl.se ──────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 11:00:49 UTC
+#> ℹ Data updated: 2026-11-30 21:16:38 UTC
 #> # A tibble: 15 × 3
 #>    value name      label    
 #>    <chr> <chr>     <chr>    

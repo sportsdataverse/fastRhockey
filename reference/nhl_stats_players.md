@@ -39,7 +39,7 @@ A `fastRhockey_data` tibble of players, or `NULL` on failure.
 ``` r
 # \donttest{
   try(nhl_stats_players())
-#> 2026-11-30 10:59:59.661647: No players data (try passing a `cayenne_exp` filter)
+#> 2026-11-30 21:15:39.178663: No players data (try passing a `cayenne_exp` filter)
 #> NULL
 # }
 ```

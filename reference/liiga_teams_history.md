@@ -66,7 +66,7 @@ lists every function in this family.
 # \donttest{
   try(liiga_teams_history())
 #> ── Liiga team history Information from liiga.fi ─────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 10:57:32 UTC
+#> ℹ Data updated: 2026-11-30 21:12:31 UTC
 #> # A tibble: 593 × 25
 #>       id season league_id serie_id    team_id away_games away_losses away_ties
 #>    <int>  <int>     <int>    <int>      <int>      <int>       <int>     <int>
@@ -75,8 +75,8 @@ lists every function in this family.
 #>  3   844   2027         1     1188  219244634         13           3         0
 #>  4   850   2027         1     1188  933686567         10           5         0
 #>  5   843   2027         1     1188  292293444         12           5         2
-#>  6   854   2027         1     1188  679171680         15           7         2
-#>  7   853   2027         1     1188  651304385         13           7         3
+#>  6   853   2027         1     1188  651304385         13           7         3
+#>  7   854   2027         1     1188  679171680         15           7         2
 #>  8   839   2027         1     1188  168761288         15           6         5
 #>  9   847   2027         1     1188  495643563         13           4         6
 #> 10   855   2027         1     1188 1368624751         14           5         6

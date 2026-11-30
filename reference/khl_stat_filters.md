@@ -95,8 +95,21 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(khl_stat_filters(season = 2026))
-#> Error in .khl_prime(session, timeout) : 
-#>   khl.ru served an anti-bot challenge page; try again later or through
-#> `getOption('fastRhockey.proxy')`.
+#> ── KHL Stat Filters from khl.ru ─────────────────────────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-11-30 21:11:42 UTC
+#> # A tibble: 51 × 6
+#>    filter filter_name value name         def active
+#>    <chr>  <chr>       <chr> <chr>      <int>  <int>
+#>  1 season Сезон       all   Все сезоны    NA     NA
+#>  2 season Сезон       s19   2026-2027   1436     NA
+#>  3 season Сезон       s18   2025-2026   1370      1
+#>  4 season Сезон       s17   2024-2025   1289     NA
+#>  5 season Сезон       s16   2023-2024   1218     NA
+#>  6 season Сезон       s15   2022-2023   1155     NA
+#>  7 season Сезон       s13   2021-2022   1098     NA
+#>  8 season Сезон       s12   2020-2021   1046     NA
+#>  9 season Сезон       s11   2019-2020    854     NA
+#> 10 season Сезон       s10   2018-2019    674     NA
+#> # ℹ 41 more rows
 # }
 ```

@@ -24,13 +24,13 @@ standings columns, `entity_id`).
 ``` r
  try(fox_nhl_standings("1")) 
 #> ── Fox Sports NHL standings ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 10:55:26 UTC
+#> ℹ Data updated: 2026-11-30 21:10:05 UTC
 #> # A tibble: 128 × 24
 #>    team_id section    eastern_conference v2      w_l_otl pts   gp    row   sow  
 #>    <chr>   <chr>      <chr>              <chr>   <chr>   <chr> <chr> <chr> <chr>
 #>  1 1       CONFERENCE 1                  Hurric… 20-3-3  43    26    20    0    
 #>  2 1       CONFERENCE 2                  Devils  19-8-0  38    27    17    2    
-#>  3 1       CONFERENCE 3                  Senato… 17-8-3  37    28    15    2    
+#>  3 1       CONFERENCE 3                  Senato… 18-8-3  39    29    16    2    
 #>  4 1       CONFERENCE 4                  Lightn… 16-8-2  34    26    16    0    
 #>  5 1       CONFERENCE 5                  Bruins  16-9-1  33    26    15    1    
 #>  6 1       CONFERENCE 6                  Panthe… 15-9-3  33    27    15    0    

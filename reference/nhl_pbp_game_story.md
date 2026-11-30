@@ -36,14 +36,23 @@ PWHL: `xg` and `goaltending` from `xg_shots`, when given.
 The NHL moment is the play with the largest home win-probability change.
 Each play's home win probability is a logistic of the score difference,
 the square root of the seconds left, the skater difference, whether
-either goalie is pulled and a home-ice prior (`pnorm(0.0298 / 0.5109)`,
-about 0.523), with the same coefficients as sportsdataverse-py's in-game
-model. The first play's change is taken from the prior. Shootout
-attempts are not scored: one closing `Shootout` row carries the swing
-from the end of overtime to the result. The PWHL has no in-game model,
-so its moment is the deciding score: the winner's first goal after the
-last play it was level or behind after (the shootout, when the game went
-to one).
+either goalie is pulled and a home-ice prior `pnorm(hfa / margin_sd)`:
+the coefficients and prior of sportsdataverse-py's in-game model. They
+are read from the sportsdataverse-data `nhl_xg_models` release
+(`nhl_in_game_wp.json` and `nhl_prediction_constants.json`, checked
+against the sha256s in their manifest `nhl_model_constants_meta.json`)
+on the first game story of a session and cached with the xG models, so a
+refit in sportsdataverse-py reaches installed copies without a
+fastRhockey release. When the release cannot be read (offline,
+mid-update, or a model this version cannot score with) the last complete
+cached copy is used, and with none the constants bundled in the package
+(the 2026-11-13 fit, a prior of `pnorm(0.0298 / 0.5109)`, about 0.523),
+with a message; that choice holds for the rest of the session. The first
+play's change is taken from the prior. Shootout attempts are not scored:
+one closing `Shootout` row carries the swing from the end of overtime to
+the result. The PWHL has no in-game model, so its moment is the deciding
+score: the winner's first goal after the last play it was level or
+behind after (the shootout, when the game went to one).
 
 Periods are `P1`-`P3`, then `OT` (`OT2`, ... in the playoffs or a PWHL
 game with more overtimes) and `SO`. The top performer is the side's
