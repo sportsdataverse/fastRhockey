@@ -303,19 +303,30 @@
 #' @noRd
 .gs_desc_key <- function(x) ifelse(is.nan(x), Inf, ifelse(is.na(x), -Inf, x))
 
+#' Whether each id is missing: `NA` or NaN, or for a character id a string that
+#' is not all digits (blank, whitespace-only or non-numeric), which the PWHL
+#' adapter's `.pwhl_gs_int()` would turn into `NA`
+#' @keywords internal
+#' @noRd
+.gs_missing_id <- function(id) {
+  if (is.character(id)) return(is.na(id) | !grepl("^[+-]?[0-9]+$", id))
+  is.na(id)
+}
+
 #' The frames without their rows that have no `game_id` (such a row belongs to
-#' no game), with one warning counting them per frame
+#' no game: see `.gs_missing_id()`), with one warning counting them per frame
 #' @keywords internal
 #' @noRd
 .gs_drop_na_ids <- function(frames) {
-  n <- vapply(frames, function(f) if ("game_id" %in% names(f)) sum(is.na(f$game_id)) else 0L, integer(1))
+  miss <- lapply(frames, function(f) if ("game_id" %in% names(f)) .gs_missing_id(f$game_id) else logical(nrow(f)))
+  n <- vapply(miss, sum, integer(1))
   if (any(n > 0L)) {
     dropped <- paste(n[n > 0L], names(n)[n > 0L], collapse = ", ")
     cli::cli_warn("game_story: dropped rows without a {.field game_id} ({dropped})")
   }
   lapply(names(frames), function(k) {
     f <- frames[[k]]
-    if (n[[k]] > 0L) f[!is.na(f$game_id), , drop = FALSE] else f
+    if (n[[k]] > 0L) f[!miss[[k]], , drop = FALSE] else f
   }) |> stats::setNames(names(frames))
 }
 

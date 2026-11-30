@@ -139,6 +139,26 @@ test_that("the in-game win probability matches the model's constants", {
   expect_equal(fastRhockey:::.nhl_gs_win_prob(one, prior), 1 / (1 + exp(-z)), tolerance = 1e-12)
 })
 
+test_that("a blank, whitespace-only, non-numeric or NaN game_id counts as missing", {
+  frames <- list(
+    pbp = data.frame(game_id = c("105", "", "  ", "x1", NA, "106"), v = 1:6),
+    schedule = data.frame(game_id = c(105, NaN, NA, 106), v = 1:4),
+    skater_box = data.frame(game_id = c(105L, 106L), v = 1:2)
+  )
+  expect_warning(out <- fastRhockey:::.gs_drop_na_ids(frames), "dropped rows without a.*4 pbp, 2 schedule")
+  expect_identical(out$pbp$game_id, c("105", "106"))
+  expect_identical(out$schedule$game_id, c(105, 106))
+  expect_identical(out$skater_box, frames$skater_box)
+  # end to end: a game whose schedule id is blank is dropped, not summarised as game NA
+  skip_if_not_installed("arrow")
+  skip_if_not_installed("bit64")
+  x <- gs_case(gs_inputs("pwhl"), "as_released")
+  x$schedule$game_id[1] <- ""
+  x$schedule$game_id[2] <- "  "
+  expect_warning(story <- gs_story("pwhl", x), "dropped rows without a.*2 schedule")
+  expect_false(anyNA(story$summary$game_id))
+})
+
 test_that("missing columns abort and empty inputs give empty frames", {
   expect_error(nhl_pbp_game_story(data.frame(game_id = 1L), data.frame(), data.frame()), "missing")
   expect_error(pwhl_game_story(data.frame(game_id = 1L), data.frame(), data.frame()), "missing")
