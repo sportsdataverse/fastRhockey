@@ -91,22 +91,8 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(khl_playoff_bracket(season = 2026))
-#> ── KHL Playoff Bracket from khl.ru ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 09:09:07 UTC
-#> # A tibble: 30 × 9
-#>    round wins_to_advance  pair conference  seed club_id name         series_wins
-#>    <int>           <int> <int> <chr>      <int>   <int> <chr>              <int>
-#>  1     1               4     1 west           1       1 Локомотив              4
-#>  2     1               4     1 west           8       7 Спартак                1
-#>  3     1               4     2 east           4     190 Автомобилист           2
-#>  4     1               4     2 east           5      38 Салават Юла…           4
-#>  5     1               4     3 east           2      34 Авангард               4
-#>  6     1               4     3 east           7      71 Нефтехимик             1
-#>  7     1               4     4 west           4       2 ЦСКА                   4
-#>  8     1               4     4 west           5      24 СКА                    1
-#>  9     1               4     5 east           1      37 Металлург Мг           4
-#> 10     1               4     5 east           8      29 Сибирь                 1
-#> # ℹ 20 more rows
-#> # ℹ 1 more variable: game_ids <chr>
+#> Error in .khl_prime(session, timeout) : 
+#>   khl.ru served an anti-bot challenge page; try again later or through
+#> `getOption('fastRhockey.proxy')`.
 # }
 ```

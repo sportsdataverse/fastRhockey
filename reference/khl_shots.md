@@ -110,23 +110,8 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(khl_shots(game_id = 898236, season = 2026))
-#> ── KHL Shot Map from khl.ru ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 09:09:12 UTC
-#> # A tibble: 69 × 15
-#>    game_id tournament_id period time  time_seconds team_side    jn player_id
-#>      <int>         <int>  <int> <chr>        <int> <chr>     <int>     <int>
-#>  1  898236          1369      1 02:23          143 A            94     17624
-#>  2  898236          1369      1 02:49          169 A            94     17624
-#>  3  898236          1369      1 04:16          256 B            65     35032
-#>  4  898236          1369      1 05:11          311 B            72     19216
-#>  5  898236          1369      1 05:17          317 A            87     29928
-#>  6  898236          1369      1 05:25          325 B            29     27904
-#>  7  898236          1369      1 06:09          369 B             5     32390
-#>  8  898236          1369      1 07:32          452 B            61     40421
-#>  9  898236          1369      1 08:44          524 B            65     35032
-#> 10  898236          1369      1 11:01          661 A            16     40673
-#> # ℹ 59 more rows
-#> # ℹ 7 more variables: shot_type <int>, x <int>, y <int>, indent_left <dbl>,
-#> #   indent_top <dbl>, indent_right <dbl>, indent_bottom <dbl>
+#> Error in .khl_prime(session, timeout) : 
+#>   khl.ru served an anti-bot challenge page; try again later or through
+#> `getOption('fastRhockey.proxy')`.
 # }
 ```

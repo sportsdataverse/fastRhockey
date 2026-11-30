@@ -40,6 +40,6 @@ Other QMJHL Functions:
 ``` r
  try(qmjhl_player_stats(player_id = 1)) 
 #> ── QMJHL Player Stats from HockeyTech ───────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 09:12:59 UTC
+#> ℹ Data updated: 2026-11-30 11:00:41 UTC
 #> # A tibble: 0 × 0
 ```

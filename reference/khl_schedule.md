@@ -105,24 +105,8 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(khl_schedule(season = 2026))
-#> ── KHL Schedule from khl.ru ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 09:09:11 UTC
-#> # A tibble: 748 × 16
-#>    game_id tournament_id date       time  home_club_id home_name    away_club_id
-#>      <int>         <int> <chr>      <chr>        <int> <chr>               <int>
-#>  1  897491          1369 2025-09-05 19:30            1 Локомотив              25
-#>  2  897492          1369 2025-09-06 14:30           37 Металлург Мг           53
-#>  3  897494          1369 2025-09-06 16:00            2 ЦСКА                  719
-#>  4  897493          1369 2025-09-06 17:00           26 Торпедо                38
-#>  5  897495          1369 2025-09-06 17:00          568 Драконы                24
-#>  6  897499          1369 2025-09-07 13:30           29 Сибирь                 54
-#>  7  897496          1369 2025-09-07 14:30          198 Барыс                  25
-#>  8  897497          1369 2025-09-07 17:00            7 Спартак               451
-#>  9  897498          1369 2025-09-07 17:00           71 Нефтехимик             56
-#> 10  897501          1369 2025-09-08 16:30           34 Авангард               53
-#> # ℹ 738 more rows
-#> # ℹ 9 more variables: away_name <chr>, home_score <int>, away_score <int>,
-#> #   decision <chr>, period_scores <chr>, winner_club_id <int>, approved <int>,
-#> #   arena_id <int>, arena_name <chr>
+#> Error in .khl_prime(session, timeout) : 
+#>   khl.ru served an anti-bot challenge page; try again later or through
+#> `getOption('fastRhockey.proxy')`.
 # }
 ```
