@@ -353,7 +353,6 @@ reference:
       - "`load_nhl_game_predictions`"
       - "`load_nhl_score_distribution`"
       - "`load_nhl_total_goals_distribution`"
-      - "`load_nhl_player_props`"
   - subtitle: NHL Conference and Division Reference
     desc: Functions exported by fastRhockey which load season-by-season NHL conference and division memberships from the nhl_groups release
     contents:

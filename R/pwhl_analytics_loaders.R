@@ -109,7 +109,9 @@ load_pwhl_team_ratings <- function(seasons = most_recent_pwhl_season(), ...,
 #'   per game, sportsdataverse-py's `pwhl_predict_games()` on each game
 #'   date's [load_pwhl_team_ratings()] snapshot, from the
 #'   `pwhl_game_predictions` release tag. A season's first game date has no
-#'   ratings, so its games have no row.
+#'   ratings, so its games have no row. A later game whose home or away team
+#'   has not played yet has a row with `NA` predictions (`home_win_prob` is
+#'   `NaN` there, as sportsdataverse-py returns it).
 #' @inheritParams load_pwhl_special_teams_value
 #' @return A `fastRhockey_data` tibble, one row per game:
 #'

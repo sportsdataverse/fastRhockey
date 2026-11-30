@@ -47,7 +47,9 @@ Loads pregame margin, win-probability and total predictions
 per game, sportsdataverse-py's \code{pwhl_predict_games()} on each game
 date's \code{\link[=load_pwhl_team_ratings]{load_pwhl_team_ratings()}} snapshot, from the
 \code{pwhl_game_predictions} release tag. A season's first game date has no
-ratings, so its games have no row.
+ratings, so its games have no row. A later game whose home or away team
+has not played yet has a row with \code{NA} predictions (\code{home_win_prob} is
+\code{NaN} there, as sportsdataverse-py returns it).
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}

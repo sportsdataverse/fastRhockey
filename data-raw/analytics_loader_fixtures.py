@@ -3,7 +3,8 @@
 The analytics release tags (``nhl_goalie_gsax``, ``nhl_team_ratings``, ...) were built but not yet published when the
 loaders were written, so the fixtures come from the producers' one-season dry runs: each tag's
 ``{tag}_{season}.parquet`` and ``{tag}_manifest.json`` under ``$SDV_ANALYTICS_DRYRUN/{tag}/``. The script keeps the
-first five rows of each season file and writes them as ``.rds`` with sportsdataverse-py's own ``write_rds()``, the
+first three and last two rows of each season file (the first rows of a pregame table are the season's
+earliest games, often with NA predictions) and writes them as ``.rds`` with sportsdataverse-py's own ``write_rds()``, the
 writer the producers use for the published ``.rds`` assets, so the R test reads the same column types the release
 will carry. It also writes ``manifests.csv``: the tag, season, sportsdataverse-py and producer commits, and the
 parquet's sha256 from each manifest.
@@ -40,7 +41,6 @@ TAGS = (
     "nhl_game_predictions",
     "nhl_score_distribution",
     "nhl_total_goals_distribution",
-    "nhl_player_props",
     "pwhl_special_teams_value",
     "pwhl_team_ratings",
     "pwhl_game_predictions",
@@ -55,7 +55,8 @@ def main() -> None:
         )
         for season, info in sorted(manifest["seasons"].items()):
             src = DRY / tag / f"{tag}_{season}.parquet"
-            df = pl.read_parquet(src).head(5)
+            full = pl.read_parquet(src)
+            df = pl.concat([full.head(3), full.tail(2)])
             write_rds(df, OUT / f"{tag}_{season}.rds")
             rows.append(
                 {

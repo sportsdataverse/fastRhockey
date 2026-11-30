@@ -23,12 +23,11 @@
 #' | [load_nhl_game_predictions()]         | `nhl_game_predictions`         | game (pregame) | `nhl_predict_games()` |
 #' | [load_nhl_score_distribution()]       | `nhl_score_distribution`       | game and final score | `nhl_score_distribution()` |
 #' | [load_nhl_total_goals_distribution()] | `nhl_total_goals_distribution` | game and total goals | `nhl_total_goals_distribution()` |
-#' | [load_nhl_player_props()]             | `nhl_player_props`             | player, game and stat (pregame) | `nhl_player_props()` |
 #'
 #' The pregame tables are as of each game date: the ratings for date `d` use
-#' only games before `d`, and that date's predictions and props use only those
-#' ratings. A season's first game date has no ratings, so its games have no
-#' prediction rows.
+#' only games before `d`, and that date's predictions use only those ratings.
+#' A season's first game date has no ratings, so its games have no prediction
+#' rows.
 #'
 #' @keywords NHL Loaders
 #' @family NHL Analytics Loaders
@@ -142,7 +141,9 @@ load_nhl_team_ratings <- function(seasons = most_recent_nhl_season(), ...,
 #'   per game, sportsdataverse-py's `nhl_predict_games()` on each game date's
 #'   [load_nhl_team_ratings()] snapshot, from the `nhl_game_predictions`
 #'   release tag. A season's first game date has no ratings, so its games
-#'   have no row.
+#'   have no row. A later game whose home or away team has not played yet
+#'   has a row with `NA` predictions (`home_win_prob` is `NaN` there, as
+#'   sportsdataverse-py returns it).
 #' @inheritParams load_nhl_goalie_gsax
 #' @return A `fastRhockey_data` tibble, one row per game:
 #'
@@ -227,36 +228,4 @@ load_nhl_score_distribution <- function(seasons = most_recent_nhl_season(), ...,
 load_nhl_total_goals_distribution <- function(seasons = most_recent_nhl_season(), ...,
                                               dbConnection = NULL, tablename = NULL) {
   .nhl_analytics_loader("nhl_total_goals_distribution", seasons, missing(seasons), dbConnection, tablename)
-}
-
-#' **Load NHL pregame player-prop projections from the SportsDataverse data repo**
-#'
-#' @description Loads empirical-Bayes shots and points projections per
-#'   player and game, sportsdataverse-py's `nhl_player_props()` on each game
-#'   date's [load_nhl_team_ratings()] snapshot and the players' earlier games,
-#'   from the `nhl_player_props` release tag.
-#' @inheritParams load_nhl_goalie_gsax
-#' @return A `fastRhockey_data` tibble, one row per player, game and stat:
-#'
-#'    |col_name  |types     |description |
-#'    |:---------|:---------|:-----------|
-#'    |season    |integer   |Season end year. |
-#'    |game_id   |integer   |NHL game id. |
-#'    |player_id |integer   |The player's NHL player id. |
-#'    |team      |character |The player's team. |
-#'    |opp_team  |character |The opponent. |
-#'    |stat      |character |`shots` (shots on goal) or `points`. |
-#'    |proj_mean |double    |Projected mean of the stat in the game. |
-#'    |proj_sd   |double    |Projected standard deviation. |
-#'    |p_over    |double    |Poisson `P(stat > line)`; `NA` without a line (always, in the release). |
-#'    |line      |double    |The market line; `NA` in the release, which supplies none. |
-#'    |game_date |Date      |Game date. |
-#'
-#' @family NHL Analytics Loaders
-#' @export
-#' @examplesIf interactive()
-#' try(load_nhl_player_props(2024))
-load_nhl_player_props <- function(seasons = most_recent_nhl_season(), ...,
-                                  dbConnection = NULL, tablename = NULL) {
-  .nhl_analytics_loader("nhl_player_props", seasons, missing(seasons), dbConnection, tablename)
 }

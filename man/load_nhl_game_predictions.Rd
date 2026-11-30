@@ -47,7 +47,9 @@ Loads pregame margin, win-probability and total predictions
 per game, sportsdataverse-py's \code{nhl_predict_games()} on each game date's
 \code{\link[=load_nhl_team_ratings]{load_nhl_team_ratings()}} snapshot, from the \code{nhl_game_predictions}
 release tag. A season's first game date has no ratings, so its games
-have no row.
+have no row. A later game whose home or away team has not played yet
+has a row with \code{NA} predictions (\code{home_win_prob} is \code{NaN} there, as
+sportsdataverse-py returns it).
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
@@ -57,7 +59,6 @@ try(load_nhl_game_predictions(2024))
 \seealso{
 Other NHL Analytics Loaders:
 \code{\link[=load_nhl_goalie_gsax]{load_nhl_goalie_gsax()}},
-\code{\link[=load_nhl_player_props]{load_nhl_player_props()}},
 \code{\link[=load_nhl_score_distribution]{load_nhl_score_distribution()}},
 \code{\link[=load_nhl_special_teams_value]{load_nhl_special_teams_value()}},
 \code{\link[=load_nhl_team_ratings]{load_nhl_team_ratings()}},

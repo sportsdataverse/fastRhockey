@@ -34,11 +34,7 @@ analytics_types <- list(
                              prob = "double", prob_beyond_regulation = "double"),
   nhl_total_goals_distribution = c(season = "integer", game_id = "integer",
                                    total_goals = "integer", prob = "double",
-                                   prob_over = "double"),
-  nhl_player_props = c(season = "integer", game_id = "integer", player_id = "integer",
-                       team = "character", opp_team = "character", stat = "character",
-                       proj_mean = "double", proj_sd = "double", p_over = "double",
-                       line = "double", game_date = "Date")
+                                   prob_over = "double")
 )
 analytics_types$pwhl_special_teams_value <- analytics_types$nhl_special_teams_value
 analytics_types$pwhl_team_ratings <- analytics_types$nhl_team_ratings
@@ -55,7 +51,6 @@ analytics_loaders <- list(
   nhl_game_predictions = list(load_nhl_game_predictions, 2024),
   nhl_score_distribution = list(load_nhl_score_distribution, 2024),
   nhl_total_goals_distribution = list(load_nhl_total_goals_distribution, 2024),
-  nhl_player_props = list(load_nhl_player_props, 2024),
   pwhl_special_teams_value = list(load_pwhl_special_teams_value, 2025),
   pwhl_team_ratings = list(load_pwhl_team_ratings, 2025),
   pwhl_game_predictions = list(load_pwhl_game_predictions, 2025)
@@ -77,9 +72,11 @@ test_that("analytics loaders read {tag}/{tag}_{season}.rds with the documented c
       tag, "/", tag, "_", season, ".rds"
     ), label = tag)
     expect_s3_class(out, "fastRhockey_data")
-    if (!file.exists(fixture)) next # nhl_special_teams_value: not in the dry run yet
+    if (tag == "nhl_special_teams_value") next # not in the dry run yet: URL only
     expect_gt(nrow(out), 0)
     expect_identical(col_types(out), analytics_types[[tag]], label = tag)
+    # Every tag's season is the end year, as the loaders' seasons are.
+    expect_true(all(out$season == season), label = paste(tag, "season"))
   }
 })
 
