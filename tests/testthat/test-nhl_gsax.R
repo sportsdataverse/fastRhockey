@@ -85,6 +85,8 @@ test_that("nhl_goalie_gsax returns the documented empty frame", {
   expect_named(out, gsax_cols)
   expect_type(out$player_id, "integer")
   expect_error(nhl_goalie_gsax(data.frame(game_id = 1L)), "missing column")
+  expect_error(nhl_goalie_gsax(1), "must be a data frame")
+  expect_equal(nrow(nhl_goalie_gsax(NULL)), 0)
 })
 
 edge_pbp <- function() {

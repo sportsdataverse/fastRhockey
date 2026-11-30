@@ -65,7 +65,13 @@
 #' }
 nhl_goalie_gsax <- function(pbp, shifts = NULL) {
   empty <- .gsax_empty()
-  if (is.null(pbp) || nrow(pbp) == 0) {
+  if (is.null(pbp)) {
+    return(empty)
+  }
+  if (!is.data.frame(pbp)) {
+    cli::cli_abort("{.arg pbp} must be a data frame, not {.obj_type_friendly {pbp}}.")
+  }
+  if (nrow(pbp) == 0) {
     return(empty)
   }
   needed <- c(
