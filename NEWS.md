@@ -95,6 +95,11 @@ Code that upgrades from 1.0.0 may need to change.
   (offline, mid-update) the last complete cached set is used; with none, the
   game story uses the constants bundled in the package, with a message, for
   the rest of the session.
+* `nhl_goalie_gsax()`: goals saved above expected per goalie over a
+  `load_nhl_pbp_full()` frame, a port of sportsdataverse-py's
+  `nhl_goalie_gsax()` (the first of its Python-only player-impact analytics).
+  Shots are rescored with `helper_nhl_calculate_xg()`. A parity test replays
+  sportsdataverse-py's output on six real 2025-26 games.
 * ESPN college hockey follow-ups: the `espn_mch_*` / `espn_wch_*` wrappers take
   the sportsdataverse-py arguments the shared helpers used to drop (scoreboard
   `week`, `season_type`, `groups`, `limit`; standings `group`,
