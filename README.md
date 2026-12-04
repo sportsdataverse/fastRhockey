@@ -199,7 +199,7 @@ pak::pak("sportsdataverse/fastRhockey")
 library(fastRhockey)
 
 # NHL
-nhl_schedule(season = "20242025")
+nhl_schedule(season = 2025, team_abbr = "TOR")
 nhl_standings(date = "2025-04-17")
 nhl_game_feed(game_id = 2024020001)
 
