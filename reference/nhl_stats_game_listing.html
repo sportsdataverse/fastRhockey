@@ -148,25 +148,8 @@ the <code>cayenneExp</code> query parameter (e.g., <code>"season=20242025"</code
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">nhl_stats_game_listing</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> ── NHL Stats Game Listing ───────────────────────────────── <span style="font-style: italic;">fastRhockey 1.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-11-30 23:36:30 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 100 × 13</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            id eastern_start_time  game_date  game_number game_schedule_state_id</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> <span style="text-decoration: underline;">1</span>917<span style="text-decoration: underline;">020</span>001 1917-12-19T20:00:00 1917-12-19           1                      1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> <span style="text-decoration: underline;">1</span>917<span style="text-decoration: underline;">020</span>002 1917-12-19T20:00:00 1917-12-19           2                      1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> <span style="text-decoration: underline;">1</span>917<span style="text-decoration: underline;">020</span>003 1917-12-22T20:00:00 1917-12-22           3                      1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> <span style="text-decoration: underline;">1</span>917<span style="text-decoration: underline;">020</span>004 1917-12-22T20:00:00 1917-12-22           4                      1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> <span style="text-decoration: underline;">1</span>917<span style="text-decoration: underline;">020</span>005 1917-12-26T20:00:00 1917-12-26           5                      1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> <span style="text-decoration: underline;">1</span>917<span style="text-decoration: underline;">020</span>006 1917-12-26T20:00:00 1917-12-26           6                      1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> <span style="text-decoration: underline;">1</span>917<span style="text-decoration: underline;">020</span>007 1917-12-29T20:00:00 1917-12-29           7                      1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> <span style="text-decoration: underline;">1</span>917<span style="text-decoration: underline;">020</span>008 1917-12-29T20:00:00 1917-12-29           8                      1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> <span style="text-decoration: underline;">1</span>917<span style="text-decoration: underline;">020</span>009 1918-01-02T20:00:00 1918-01-02           9                      1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> <span style="text-decoration: underline;">1</span>917<span style="text-decoration: underline;">020</span>010 1918-01-05T20:00:00 1918-01-05          10                      1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 90 more rows</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 8 more variables: game_state_id &lt;int&gt;, game_type &lt;int&gt;, home_score &lt;int&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   home_team_id &lt;int&gt;, period &lt;int&gt;, season &lt;int&gt;, visiting_score &lt;int&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   visiting_team_id &lt;int&gt;</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-04 02:56:30.502665: Error fetching game listing: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/game: Invalid filter</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

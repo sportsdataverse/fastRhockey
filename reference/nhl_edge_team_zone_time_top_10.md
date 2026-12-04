@@ -60,20 +60,20 @@ A data frame (`fastRhockey_data`) with the following columns:
     sort_by = "offensive"
   ))
 #> ── NHL Edge Team Zone Time Top 10 ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:35:21 UTC
+#> ℹ Data updated: 2026-12-04 02:55:21 UTC
 #> # A tibble: 10 × 11
 #>    offensive_zone_time neutral_zone_time defensive_zone_time team_abbrev
 #>                  <dbl>             <dbl>               <dbl> <chr>      
-#>  1               0.457             0.179               0.363 CAR        
-#>  2               0.433             0.177               0.390 FLA        
+#>  1               0.456             0.179               0.365 CAR        
+#>  2               0.430             0.178               0.392 FLA        
 #>  3               0.429             0.175               0.396 OTT        
-#>  4               0.423             0.179               0.398 COL        
-#>  5               0.420             0.182               0.398 VGK        
-#>  6               0.419             0.179               0.403 UTA        
-#>  7               0.419             0.179               0.403 PIT        
-#>  8               0.418             0.175               0.407 EDM        
+#>  4               0.422             0.180               0.398 COL        
+#>  5               0.419             0.182               0.398 VGK        
+#>  6               0.419             0.174               0.407 EDM        
+#>  7               0.418             0.178               0.403 PIT        
+#>  8               0.418             0.178               0.404 UTA        
 #>  9               0.417             0.179               0.404 CBJ        
-#> 10               0.417             0.174               0.410 NYR        
+#> 10               0.416             0.174               0.410 NYR        
 #> # ℹ 7 more variables: team_slug <chr>, team_common_name_default <chr>,
 #> #   team_common_name_fr <chr>, team_place_name_with_preposition_default <chr>,
 #> #   team_place_name_with_preposition_fr <chr>, team_team_logo_light <chr>,

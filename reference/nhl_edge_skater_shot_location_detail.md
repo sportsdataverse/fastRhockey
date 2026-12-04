@@ -50,27 +50,27 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_edge_skater_shot_location_detail(player_id = 8478402))
 #> ── NHL Edge Skater Shot Location Detail ─────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:35:15 UTC
+#> ℹ Data updated: 2026-12-04 02:55:14 UTC
 #> # A tibble: 17 × 7
 #>    area                  sog goals shooting_pctg sog_percentile goals_percentile
 #>    <chr>               <int> <int>         <dbl>          <dbl>            <dbl>
 #>  1 Behind the Net          3     0        0               0.998            0.985
-#>  2 Beyond Red Line         0     0       NA               0.621            0.948
-#>  3 Center Point            2     0        0               0.872            0.954
-#>  4 Crease                  5     3        0.6             0.971            0.994
-#>  5 High Slot               7     1        0.143           0.897            0.877
-#>  6 L Circle               12     2        0.167           0.979            0.979
+#>  2 Beyond Red Line         0     0       NA               0.606            0.949
+#>  3 Center Point            2     0        0               0.859            0.952
+#>  4 Crease                  6     3        0.5             0.985            0.992
+#>  5 High Slot               7     1        0.143           0.886            0.874
+#>  6 L Circle               12     2        0.167           0.973            0.979
 #>  7 L Corner                0     0       NA               0.935            0.994
-#>  8 L Net Side              1     1        1               0.749            0.985
-#>  9 L Point                 1     0        0               0.764            0.956
-#> 10 Low Slot               19     5        0.263           0.872            0.944
-#> 11 Offensive Neutral …     3     2        0.667           0.966            1    
-#> 12 Outside L               4     0        0               0.908            0.914
-#> 13 Outside R               4     0        0               0.91             0.927
-#> 14 R Circle               12     1        0.0833          0.971            0.923
-#> 15 R Corner                0     0       NA               0.948            0.998
-#> 16 R Net Side              3     1        0.333           0.937            0.992
-#> 17 R Point                 0     0       NA               0.504            0.971
+#>  8 L Net Side              1     1        1               0.747            0.983
+#>  9 L Point                 1     0        0               0.754            0.954
+#> 10 Low Slot               20     6        0.3             0.878            0.96 
+#> 11 Offensive Neutral …     3     2        0.667           0.964            1    
+#> 12 Outside L               4     0        0               0.901            0.910
+#> 13 Outside R               4     0        0               0.909            0.926
+#> 14 R Circle               12     1        0.0833          0.970            0.924
+#> 15 R Corner                0     0       NA               0.947            0.998
+#> 16 R Net Side              3     1        0.333           0.933            0.992
+#> 17 R Point                 0     0       NA               0.484            0.970
 #> # ℹ 1 more variable: shooting_pctg_percentile <dbl>
 # }
 ```

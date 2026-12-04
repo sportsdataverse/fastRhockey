@@ -100,11 +100,11 @@ lists every function in this family.
 # \donttest{
   try(nl_current_games(season = 2027))
 #> ── National League Current Games Information from nationalleague.ch ────────────
-#> ℹ Data updated: 2026-11-30 23:36:38 UTC
+#> ℹ Data updated: 2026-12-04 02:56:38 UTC
 #> # A tibble: 1 × 29
 #>   game_id home_team_short_name home_team_name away_team_short_name
 #>     <dbl> <chr>                <chr>          <chr>               
-#> 1 2.03e13 EVZ                  EV Zug         HCAP                
+#> 1 2.03e13 EVZ                  EV Zug         HCA                 
 #> # ℹ 25 more variables: away_team_name <chr>, home_team_id <dbl>,
 #> #   away_team_id <dbl>, vimeo_video_id <dbl>, date <chr>, status <chr>,
 #> #   base_status <chr>, home_team_result <int>, away_team_result <int>,

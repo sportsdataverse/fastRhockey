@@ -63,19 +63,20 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_games(limit = 10))
 #> ── MENS-COLLEGE-HOCKEY Games data from ESPN core-v2 ─────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:29:31 UTC
+#> ℹ Data updated: 2026-12-04 02:49:25 UTC
 #> # A tibble: 1 × 4
 #>   ref                                                  event_id count page_count
 #>   <chr>                                                <chr>    <int>      <int>
-#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019045…     1          1
+#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019231…     1          1
 # }
 # \donttest{
   try(espn_wch_games(limit = 10))
 #> ── WOMENS-COLLEGE-HOCKEY Games data from ESPN core-v2 ───── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:29:31 UTC
-#> # A tibble: 1 × 4
+#> ℹ Data updated: 2026-12-04 02:49:25 UTC
+#> # A tibble: 2 × 4
 #>   ref                                                  event_id count page_count
 #>   <chr>                                                <chr>    <int>      <int>
-#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019042…     1          1
+#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019143…     2          1
+#> 2 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019136…     2          1
 # }
 ```

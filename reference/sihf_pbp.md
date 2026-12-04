@@ -95,7 +95,7 @@ lists every function in this family.
   try(sihf_pbp(game_id = 20261105000325))
 #> Error in .euro_check_status(resp) : 
 #>   data.sihf.ch/statistic/api/cms/gameoverview answered HTTP 403:
-#> {"Message":"Public access to this API has been discontinued. Write to
-#> support@sihf.ch for access."}
+#> {"Message":"Public access to this API is not allowed. Write to support@sihf.ch
+#> for access."}
 # }
 ```

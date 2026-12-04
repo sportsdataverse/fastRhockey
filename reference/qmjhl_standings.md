@@ -44,7 +44,7 @@ Other QMJHL Functions:
 ``` r
  try(qmjhl_standings()) 
 #> ── QMJHL Standings from HockeyTech ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:37:18 UTC
+#> ℹ Data updated: 2026-12-04 02:57:23 UTC
 #> # A tibble: 18 × 20
 #>    team_code wins  losses ot_losses ot_wins shootout_wins shootout_losses row  
 #>    <chr>     <chr>  <dbl> <chr>     <chr>   <chr>         <chr>           <chr>
@@ -60,10 +60,10 @@ Other QMJHL Functions:
 #> 10 BaC       5         17 1         1       1             1               4    
 #> 11 VdO       18         3 1         2       2             1               16   
 #> 12 Vic       16         8 0         1       1             1               15   
-#> 13 She       14         6 3         1       0             1               14   
+#> 13 She       14         7 3         1       0             1               14   
 #> 14 Gat       14         9 3         3       1             1               13   
 #> 15 Rou       13         8 4         2       1             0               12   
-#> 16 Dru       10        13 0         1       1             2               9    
+#> 16 Dru       11        13 0         1       1             2               10   
 #> 17 BLB       10        15 1         3       0             1               10   
 #> 18 Sha       8         13 3         2       0             0               8    
 #> # ℹ 12 more variables: points <dbl>, penalty_minutes <chr>, streak <chr>,

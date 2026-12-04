@@ -106,8 +106,8 @@ Other HA Functions:
 # \donttest{
   try(ha_players(team = "AIK"))
 #> ── HA Players Information from hockeyallsvenskan.se ─────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:32:02 UTC
-#> # A tibble: 31 × 26
+#> ℹ Data updated: 2026-12-04 02:52:01 UTC
+#> # A tibble: 32 × 26
 #>    family_name first_name  player_cms_id player_document_id      headshots_large
 #>    <chr>       <chr>               <int> <chr>                   <chr>          
 #>  1 Bengtsson   Christopher          2690 xk3ojogy15d4kcx4htv30z… https://ha-med…
@@ -120,7 +120,7 @@ Other HA Functions:
 #>  8 Grönlund    Anders               2700 hqg7rjrije0l5ku3dcrh1q… https://ha-med…
 #>  9 Hellgren    Ludwig               2750 x4wyyhq9avlg3a2ege8tro… NA             
 #> 10 Isén        Edvin                2701 u866bnxgqrns6wk5zkiplf… https://ha-med…
-#> # ℹ 21 more rows
+#> # ℹ 22 more rows
 #> # ℹ 21 more variables: headshots_small <chr>, headshots_thumb <chr>,
 #> #   headshots_medium <chr>, position_code <chr>, jersey_number <int>,
 #> #   birth_date <chr>, country <chr>, height <int>, weight <int>, shoots <chr>,

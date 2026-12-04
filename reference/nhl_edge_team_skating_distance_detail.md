@@ -69,20 +69,20 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_edge_team_skating_distance_detail(team_id = 10))
 #> ── NHL Edge Team Skating Distance Detail ────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:35:19 UTC
+#> ℹ Data updated: 2026-12-04 02:55:19 UTC
 #> # A tibble: 10 × 25
 #>    game_center_link        game_date is_home_team toi_all toi_even toi_pp toi_pk
 #>    <chr>                   <chr>     <lgl>          <int>    <int>  <int>  <int>
-#>  1 /gamecenter/tor-vs-pit… 2026-11-… FALSE          18525    17435    610    480
-#>  2 /gamecenter/tor-vs-bos… 2026-11-… FALSE          17433    14412   1530   1491
-#>  3 /gamecenter/tor-vs-nyi… 2026-11-… FALSE          17930    17390    300    240
-#>  4 /gamecenter/cbj-vs-tor… 2026-11-… TRUE           17806    15022   1560   1224
-#>  5 /gamecenter/lak-vs-tor… 2026-11-… TRUE           18748    16021   1955    772
-#>  6 /gamecenter/tor-vs-chi… 2026-11-… FALSE          17699    14635   1800   1264
-#>  7 /gamecenter/edm-vs-tor… 2026-11-… TRUE           17988    16908    600    480
-#>  8 /gamecenter/min-vs-tor… 2026-11-… TRUE           17879    15483   1200   1196
-#>  9 /gamecenter/col-vs-tor… 2026-11-… TRUE           17770    16210    600    960
-#> 10 /gamecenter/njd-vs-tor… 2026-11-… TRUE           17647    16415     NA   1232
+#>  1 /gamecenter/phi-vs-tor… 2026-11-… TRUE           17695    14770   1705   1220
+#>  2 /gamecenter/tor-vs-pit… 2026-11-… FALSE          18525    17435    610    480
+#>  3 /gamecenter/tor-vs-bos… 2026-11-… FALSE          17433    14412   1530   1491
+#>  4 /gamecenter/tor-vs-nyi… 2026-11-… FALSE          17930    17390    300    240
+#>  5 /gamecenter/cbj-vs-tor… 2026-11-… TRUE           17806    15022   1560   1224
+#>  6 /gamecenter/lak-vs-tor… 2026-11-… TRUE           18748    16021   1955    772
+#>  7 /gamecenter/tor-vs-chi… 2026-11-… FALSE          17699    14635   1800   1264
+#>  8 /gamecenter/edm-vs-tor… 2026-11-… TRUE           17988    16908    600    480
+#>  9 /gamecenter/min-vs-tor… 2026-11-… TRUE           17879    15483   1200   1196
+#> 10 /gamecenter/col-vs-tor… 2026-11-… TRUE           17770    16210    600    960
 #> # ℹ 18 more variables: distance_skated_all_imperial <dbl>,
 #> #   distance_skated_all_metric <dbl>, distance_skated_even_imperial <dbl>,
 #> #   distance_skated_even_metric <dbl>, distance_skated_pp_imperial <dbl>,

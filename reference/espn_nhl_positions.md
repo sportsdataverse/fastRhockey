@@ -46,7 +46,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_positions())
 #> ── NHL Positions data from ESPN core-v2 ─────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:30:32 UTC
+#> ℹ Data updated: 2026-12-04 02:50:27 UTC
 #> # A tibble: 28 × 4
 #>    ref                                              position_id count page_count
 #>    <chr>                                            <chr>       <int>      <int>

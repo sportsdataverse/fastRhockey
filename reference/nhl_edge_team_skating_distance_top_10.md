@@ -97,18 +97,18 @@ A data frame (`fastRhockey_data`) with the following columns:
     sort_by = "total"
   ))
 #> ── NHL Edge Team Skating Distance Top 10 ────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:35:20 UTC
+#> ℹ Data updated: 2026-12-04 02:55:20 UTC
 #> # A tibble: 10 × 36
 #>    team_abbrev team_slug           team_common_name_def…¹ team_place_name_with…²
 #>    <chr>       <chr>               <chr>                  <chr>                 
 #>  1 SJS         san-jose-sharks-28  Sharks                 San Jose              
 #>  2 EDM         edmonton-oilers-22  Oilers                 Edmonton              
-#>  3 PHI         philadelphia-flyer… Flyers                 Philadelphia          
-#>  4 MIN         minnesota-wild-30   Wild                   Minnesota             
-#>  5 VGK         vegas-golden-knigh… Golden Knights         Vegas                 
-#>  6 VAN         vancouver-canucks-… Canucks                Vancouver             
-#>  7 WPG         winnipeg-jets-52    Jets                   Winnipeg              
-#>  8 UTA         utah-mammoth-68     Mammoth                Utah                  
+#>  3 UTA         utah-mammoth-68     Mammoth                Utah                  
+#>  4 WPG         winnipeg-jets-52    Jets                   Winnipeg              
+#>  5 PHI         philadelphia-flyer… Flyers                 Philadelphia          
+#>  6 VGK         vegas-golden-knigh… Golden Knights         Vegas                 
+#>  7 MIN         minnesota-wild-30   Wild                   Minnesota             
+#>  8 VAN         vancouver-canucks-… Canucks                Vancouver             
 #>  9 CGY         calgary-flames-20   Flames                 Calgary               
 #> 10 NJD         new-jersey-devils-1 Devils                 New Jersey            
 #> # ℹ abbreviated names: ¹​team_common_name_default,

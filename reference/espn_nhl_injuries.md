@@ -53,21 +53,21 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_injuries())
 #> ── NHL Injuries data from ESPN.com ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:30:17 UTC
-#> # A tibble: 248 × 16
+#> ℹ Data updated: 2026-12-04 02:50:12 UTC
+#> # A tibble: 240 × 16
 #>    team_id team_display_name player_id player_display_name player_short_name
 #>    <chr>   <chr>             <chr>     <chr>               <chr>            
-#>  1 25      Anaheim Ducks     NA        Laurent Brossoit    L. Brossoit      
-#>  2 25      Anaheim Ducks     NA        Laurent Brossoit    L. Brossoit      
-#>  3 25      Anaheim Ducks     NA        A.J. Greer          A.J. Greer       
-#>  4 25      Anaheim Ducks     NA        A.J. Greer          A.J. Greer       
-#>  5 25      Anaheim Ducks     NA        Leo Carlsson        L. Carlsson      
-#>  6 25      Anaheim Ducks     NA        Leo Carlsson        L. Carlsson      
-#>  7 1       Boston Bruins     NA        Elias Lindholm      E. Lindholm      
-#>  8 1       Boston Bruins     NA        Elias Lindholm      E. Lindholm      
-#>  9 1       Boston Bruins     NA        David Pastrnak      D. Pastrnak      
-#> 10 1       Boston Bruins     NA        David Pastrnak      D. Pastrnak      
-#> # ℹ 238 more rows
+#>  1 25      Anaheim Ducks     NA        Roger McQueen       R. McQueen       
+#>  2 25      Anaheim Ducks     NA        Roger McQueen       R. McQueen       
+#>  3 25      Anaheim Ducks     NA        Leo Carlsson        L. Carlsson      
+#>  4 25      Anaheim Ducks     NA        Leo Carlsson        L. Carlsson      
+#>  5 25      Anaheim Ducks     NA        A.J. Greer          A.J. Greer       
+#>  6 25      Anaheim Ducks     NA        A.J. Greer          A.J. Greer       
+#>  7 1       Boston Bruins     NA        Casey Mittelstadt   C. Mittelstadt   
+#>  8 1       Boston Bruins     NA        Casey Mittelstadt   C. Mittelstadt   
+#>  9 1       Boston Bruins     NA        Elias Lindholm      E. Lindholm      
+#> 10 1       Boston Bruins     NA        Elias Lindholm      E. Lindholm      
+#> # ℹ 230 more rows
 #> # ℹ 11 more variables: player_position <chr>, injury_id <chr>,
 #> #   injury_status <chr>, injury_date <chr>, injury_short_comment <chr>,
 #> #   injury_long_comment <chr>, injury_type <chr>, injury_abbreviation <chr>,

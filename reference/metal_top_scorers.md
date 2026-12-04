@@ -89,20 +89,20 @@ Other Metal Ligaen eSports functions:
 # \donttest{
   try(metal_top_scorers(season = 2027, league_id = 1))
 #> ── Metal Ligaen top_scorers from the eSports hokejovyzapis bucket ──────────────
-#> ℹ Data updated: 2026-11-30 23:34:58 UTC
+#> ℹ Data updated: 2026-12-04 02:54:56 UTC
 #> # A tibble: 253 × 11
-#>    player_id name       surname  birthdate team_id team_name team_shortcut goals
-#>        <int> <chr>      <chr>    <chr>       <int> <chr>     <chr>         <int>
-#>  1       398 "Kevin"    O'Neil   1998-02-…       6 Herning … HER              11
-#>  2        46 "Morten"   Poulsen  1988-09-…       6 Herning … HER              13
-#>  3       210 "Oliver"   Kjær     2000-07-…       5 Esbjerg … ESB               8
-#>  4       496 "Olle"     Liss     1992-10-…       1 Rungsted… RUN              14
-#>  5       428 "Troy"     Lajeune… 1997-05-…       5 Esbjerg … ESB              12
-#>  6       429 "Zane "    Franklin 1999-05-…       5 Esbjerg … ESB               7
-#>  7       217 "Phillip"  Schultz  2000-07-…       6 Herning … HER               8
-#>  8       396 "Leo"      Ring     2001-10-…       3 Frederik… FRE               7
-#>  9         7 "Terrance" Amorosa  1994-11-…       6 Herning … HER               6
-#> 10        97 "Radim"    Piroutek 1999-12-…       9 Odense B… ODE               9
+#>    player_id name      surname   birthdate team_id team_name team_shortcut goals
+#>        <int> <chr>     <chr>     <chr>       <int> <chr>     <chr>         <int>
+#>  1       398 "Kevin"   O'Neil    1998-02-…       6 Herning … HER              11
+#>  2        46 "Morten"  Poulsen   1988-09-…       6 Herning … HER              13
+#>  3       428 "Troy"    Lajeunes… 1997-05-…       5 Esbjerg … ESB              14
+#>  4       210 "Oliver"  Kjær      2000-07-…       5 Esbjerg … ESB               9
+#>  5        97 "Radim"   Piroutek  1999-12-…       9 Odense B… ODE              12
+#>  6       429 "Zane "   Franklin  1999-05-…       5 Esbjerg … ESB               7
+#>  7       496 "Olle"    Liss      1992-10-…       1 Rungsted… RUN              14
+#>  8       396 "Leo"     Ring      2001-10-…       3 Frederik… FRE               8
+#>  9       373 "Gustav"  Olhaver   1997-07-…       1 Rungsted… RUN               6
+#> 10       217 "Phillip" Schultz   2000-07-…       6 Herning … HER               8
 #> # ℹ 243 more rows
 #> # ℹ 3 more variables: assists <int>, points <int>, shots <int>
 # }

@@ -58,26 +58,26 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_venues())
 #> ── MENS-COLLEGE-HOCKEY Venues data from ESPN core-v2 ────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:30:00 UTC
-#> # A tibble: 132 × 4
+#> ℹ Data updated: 2026-12-04 02:49:55 UTC
+#> # A tibble: 133 × 4
 #>    ref                                                 venue_id count page_count
 #>    <chr>                                               <chr>    <int>      <int>
-#>  1 http://sports.core.api.espn.com/v2/sports/hockey/l… 14         132          1
-#>  2 http://sports.core.api.espn.com/v2/sports/hockey/l… 20         132          1
-#>  3 http://sports.core.api.espn.com/v2/sports/hockey/l… 64         132          1
-#>  4 http://sports.core.api.espn.com/v2/sports/hockey/l… 117        132          1
-#>  5 http://sports.core.api.espn.com/v2/sports/hockey/l… 135        132          1
-#>  6 http://sports.core.api.espn.com/v2/sports/hockey/l… 137        132          1
-#>  7 http://sports.core.api.espn.com/v2/sports/hockey/l… 138        132          1
-#>  8 http://sports.core.api.espn.com/v2/sports/hockey/l… 146        132          1
-#>  9 http://sports.core.api.espn.com/v2/sports/hockey/l… 148        132          1
-#> 10 http://sports.core.api.espn.com/v2/sports/hockey/l… 316        132          1
-#> # ℹ 122 more rows
+#>  1 http://sports.core.api.espn.com/v2/sports/hockey/l… 14         133          1
+#>  2 http://sports.core.api.espn.com/v2/sports/hockey/l… 20         133          1
+#>  3 http://sports.core.api.espn.com/v2/sports/hockey/l… 64         133          1
+#>  4 http://sports.core.api.espn.com/v2/sports/hockey/l… 117        133          1
+#>  5 http://sports.core.api.espn.com/v2/sports/hockey/l… 135        133          1
+#>  6 http://sports.core.api.espn.com/v2/sports/hockey/l… 137        133          1
+#>  7 http://sports.core.api.espn.com/v2/sports/hockey/l… 138        133          1
+#>  8 http://sports.core.api.espn.com/v2/sports/hockey/l… 146        133          1
+#>  9 http://sports.core.api.espn.com/v2/sports/hockey/l… 148        133          1
+#> 10 http://sports.core.api.espn.com/v2/sports/hockey/l… 316        133          1
+#> # ℹ 123 more rows
 # }
 # \donttest{
   try(espn_wch_venues())
 #> ── WOMENS-COLLEGE-HOCKEY Venues data from ESPN core-v2 ──── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:30:00 UTC
+#> ℹ Data updated: 2026-12-04 02:49:55 UTC
 #> # A tibble: 57 × 4
 #>    ref                                                 venue_id count page_count
 #>    <chr>                                               <chr>    <int>      <int>

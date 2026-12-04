@@ -99,7 +99,7 @@ lists every function in this family.
   try(sihf_team_shots(season = 2026, league_id = 1))
 #> Error in .euro_check_status(resp) : 
 #>   data.sihf.ch/statistic/api/cms/table answered HTTP 403:
-#> {"Message":"Public access to this API has been discontinued. Write to
-#> support@sihf.ch for access."}
+#> {"Message":"Public access to this API is not allowed. Write to support@sihf.ch
+#> for access."}
 # }
 ```

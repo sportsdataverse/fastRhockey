@@ -44,7 +44,7 @@ Other WHL Functions:
 ``` r
  try(whl_standings()) 
 #> ── WHL Standings from HockeyTech ────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:38:57 UTC
+#> ℹ Data updated: 2026-12-04 02:59:03 UTC
 #> # A tibble: 23 × 21
 #>    team_code wins  losses ties  ot_losses ot_wins shootout_wins shootout_losses
 #>    <chr>     <chr>  <dbl> <chr> <chr>     <chr>   <chr>         <chr>          
@@ -54,7 +54,7 @@ Other WHL Functions:
 #>  4 REG       13         9 0     0         1       1             2              
 #>  5 SC        13        13 0     0         1       2             0              
 #>  6 MJ        10        14 0     1         3       4             0              
-#>  7 MH        16         6 0     1         2       1             2              
+#>  7 MH        17         6 0     1         2       1             2              
 #>  8 RD        16         6 0     1         2       0             2              
 #>  9 CGY       14        10 0     1         3       1             1              
 #> 10 EDM       12         8 0     3         0       2             1              

@@ -104,7 +104,7 @@ Other HA Functions:
 # \donttest{
   try(ha_leaders(metric = "TP"))
 #> ── HA Leaders Information from hockeyallsvenskan.se ─────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:32:00 UTC
+#> ℹ Data updated: 2026-12-04 02:51:59 UTC
 #> # A tibble: 25 × 18
 #>     rank player_name     team_code team_statnet_id jersey_number position metric
 #>    <int> <chr>           <chr>     <chr>                   <int> <chr>    <chr> 
@@ -115,9 +115,9 @@ Other HA Functions:
 #>  5     5 Patrik Zackris… LIF       LIF                         9 F        TP    
 #>  6     6 Oliver Tärnstr… MORA      MIK                        19 F        TP    
 #>  7     7 Viktor Klingse… KHC       KHC                         9 F        TP    
-#>  8     8 Carter Souch    SSK       SSK                        18 F        TP    
-#>  9     9 Åke Stakkestad  LIF       LIF                        15 F        TP    
-#> 10    10 Tim Theocharid… AIK       AIK                        98 D        TP    
+#>  8     8 Åke Stakkestad  LIF       LIF                        15 F        TP    
+#>  9     9 Carter Souch    SSK       SSK                        18 F        TP    
+#> 10    10 Scott Pooley    AIK       AIK                        12 F        TP    
 #> # ℹ 15 more rows
 #> # ℹ 11 more variables: metric_value <chr>, player_statnet_id <int>,
 #> #   first_name <chr>, family_name <chr>, slug <chr>, headshot <chr>,

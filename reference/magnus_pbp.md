@@ -91,7 +91,7 @@ Other Ligue Magnus Functions:
 # \donttest{
   try(magnus_pbp(game_id = 77779))
 #> ── Ligue Magnus Play-by-play Information from liguemagnus.com ──────────────────
-#> ℹ Data updated: 2026-11-30 23:34:43 UTC
+#> ℹ Data updated: 2026-12-04 02:54:42 UTC
 #> # A tibble: 159 × 29
 #>    game_id event_id event_type event_type_raw period period_seconds game_seconds
 #>      <int> <chr>    <chr>      <chr>           <int>          <int>        <int>
