@@ -109,7 +109,7 @@ Other Metal Ligaen eSports functions:
 # \donttest{
   try(metal_standings(season = 2027, league_id = 1))
 #> ── Metal Ligaen standings from the eSports hokejovyzapis bucket ────────────────
-#> ℹ Data updated: 2026-12-05 04:51:03 UTC
+#> ℹ Data updated: 2026-12-05 19:10:54 UTC
 #> # A tibble: 9 × 31
 #>   group_id group_name complete team_id part_team_id name  team_original shortcut
 #>      <int> <chr>      <lgl>      <int>        <int> <chr> <chr>         <chr>   

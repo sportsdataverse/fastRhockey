@@ -59,14 +59,14 @@ Saiem Gilani
 # \donttest{
   # NOTE: Returns an empty tibble for NHL (404 from ESPN)
   try(espn_mch_season_draft(season = 2025))
-#> ! 2026-12-05 04:45:30.215367: ESPN mens-college-hockey season draft for 2025 is not available (HTTP 404 is normal for NHL).
+#> ! 2026-12-05 19:05:19.983151: ESPN mens-college-hockey season draft for 2025 is not available (HTTP 404 is normal for NHL).
 #> ! Warning: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/seasons/2025/draft
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   # NOTE: Returns an empty tibble for NHL (404 from ESPN)
   try(espn_wch_season_draft(season = 2025))
-#> ! 2026-12-05 04:45:30.256613: ESPN womens-college-hockey season draft for 2025 is not available (HTTP 404 is normal for NHL).
+#> ! 2026-12-05 19:05:20.028339: ESPN womens-college-hockey season draft for 2025 is not available (HTTP 404 is normal for NHL).
 #> ! Warning: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/seasons/2025/draft
 #> data frame with 0 columns and 0 rows
 # }

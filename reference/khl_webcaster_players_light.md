@@ -76,8 +76,8 @@ lists every function in this family.
 # \donttest{
   try(khl_webcaster_players_light())
 #> ── KHL Webcaster Players (Light) from khl.api.webcaster.pro ────────────────────
-#> ℹ Data updated: 2026-12-05 04:48:51 UTC
-#> # A tibble: 803 × 10
+#> ℹ Data updated: 2026-12-05 19:08:45 UTC
+#> # A tibble: 804 × 10
 #>       id shirt_number khl_id image           name  team_id team_khl_id team_name
 #>    <int>        <int>  <int> <chr>           <chr>   <int>       <int> <chr>    
 #>  1 50788            7  42870 https://www.kh… Abdr…     113         451 HC Sochi 
@@ -90,7 +90,7 @@ lists every function in this family.
 #>  8 28477           53  35353 https://www.kh… Aimu…      44          24 SKA      
 #>  9 38403           19  33710 https://www.kh… Akma…      12          54 Amur     
 #> 10  7699           90  15620 https://www.kh… Akol…      NA          NA NA       
-#> # ℹ 793 more rows
+#> # ℹ 794 more rows
 #> # ℹ 2 more variables: team_location <chr>, team <chr>
 # }
 ```

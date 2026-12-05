@@ -92,18 +92,7 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_nhl_player_injuries(athlete_id = "5291946"))
-#> ── NHL Player Injuries data from ESPN core-v2 ───────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 04:46:15 UTC
-#> # A tibble: 1 × 27
-#>   injury_id athlete_id season status date     short_comment long_comment type_id
-#>   <chr>     <chr>       <int> <chr>  <chr>    <chr>         <chr>        <chr>  
-#> 1 602302    5291946      2027 Out    2026-12… out           out          4      
-#> # ℹ 19 more variables: type_name <chr>, type_description <chr>,
-#> #   type_abbreviation <chr>, details_type <chr>, details_location <chr>,
-#> #   details_detail <chr>, details_side <chr>, details_return_date <chr>,
-#> #   details_fantasy_status_description <chr>,
-#> #   details_fantasy_status_abbreviation <chr>, source_id <chr>,
-#> #   source_description <chr>, source_state <chr>, team_id <chr>,
-#> #   injury_ref <chr>, athlete_ref <chr>, team_ref <chr>, count <int>, …
+#> ! No injury records for athlete 5291946 in the 2027 season.
+#> data frame with 0 columns and 0 rows
 # }
 ```

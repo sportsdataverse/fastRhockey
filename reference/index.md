@@ -798,6 +798,11 @@ conference and division memberships from the nhl_groups release
 
   **Load NHL group aliases from the SportsDataverse data repo**
 
+- [`load_nhl_team_aliases()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_team_aliases.md)
+  :
+
+  **Load NHL team aliases from the SportsDataverse data repo**
+
 - [`load_nhl_team_group_seasons()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_team_group_seasons.md)
   :
 

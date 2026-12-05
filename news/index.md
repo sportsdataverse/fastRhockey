@@ -92,6 +92,11 @@ returned. Code that upgrades from 1.0.0 may need to change.
   each team’s conference and division by season (1918+, keyed by the
   season’s end year)
   ([\#70](https://github.com/sportsdataverse/fastRhockey/issues/70)).
+- [`load_nhl_team_aliases()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_team_aliases.md)
+  reads the `nhl_team_aliases` table from the same release: every CBS,
+  Fox and Yahoo team id and name, and every NHL team id, mapped to the
+  ESPN team id with the seasons it is valid for
+  ([\#122](https://github.com/sportsdataverse/fastRhockey/issues/122)).
 - [`nhl_pbp_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_pbp_game_story.md)
   and
   [`pwhl_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_pbp_game_story.md):

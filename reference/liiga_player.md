@@ -65,7 +65,7 @@ lists every function in this family.
 # \donttest{
   try(liiga_player(player_id = 21870028))
 #> ── Liiga player Information from liiga.fi ───────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 04:49:09 UTC
+#> ℹ Data updated: 2026-12-05 19:09:05 UTC
 #> # A tibble: 1 × 18
 #>   active_seasons                   team_seasons team_list birth_locality_count…¹
 #>   <chr>                            <chr>        <chr>     <chr>                 

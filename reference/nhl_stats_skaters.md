@@ -67,7 +67,7 @@ Returns a data frame with skater statistics.
 # \donttest{
   try(nhl_stats_skaters())
 #> ── NHL Stats Skaters ────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 04:52:46 UTC
+#> ℹ Data updated: 2026-12-05 19:12:48 UTC
 #> # A tibble: 50 × 26
 #>    assists ev_goals ev_points faceoff_win_pct game_winning_goals games_played
 #>      <int>    <int>     <int>           <dbl>              <int>        <int>
@@ -77,8 +77,8 @@ Returns a data frame with skater statistics.
 #>  4      35       10        31          NA                      4           31
 #>  5      24       10        23           0.473                  1           30
 #>  6      25       12        28           0.36                   5           29
-#>  7      16       14        28          NA                      2           30
-#>  8      25        9        19           0.480                  3           30
+#>  7      25        9        19           0.480                  3           30
+#>  8      16       14        28          NA                      2           30
 #>  9      30        5        20           0                      1           29
 #> 10      22        9        23           0.549                  2           30
 #> # ℹ 40 more rows

@@ -122,8 +122,8 @@ Other VHL Functions:
 # \donttest{
   try(vhl_player_box(season = 2026, game_id = 899223))
 #> ── VHL Player Box Information from vhlru.ru ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 04:54:58 UTC
-#> # A tibble: 34 × 33
+#> ℹ Data updated: 2026-12-05 19:15:07 UTC
+#> # A tibble: 33 × 33
 #>    game_id season stage  game_number team_side team_page_id team  position_group
 #>      <int>  <int> <chr>        <int> <chr>            <int> <chr> <chr>         
 #>  1  899223   2026 regul…         984 home               390 Toros defense       
@@ -136,7 +136,7 @@ Other VHL Functions:
 #>  8  899223   2026 regul…         984 home               390 Toros forward       
 #>  9  899223   2026 regul…         984 home               390 Toros forward       
 #> 10  899223   2026 regul…         984 home               390 Toros forward       
-#> # ℹ 24 more rows
+#> # ℹ 23 more rows
 #> # ℹ 25 more variables: jersey <int>, player_id <int>, player <chr>,
 #> #   captaincy <chr>, games_played <int>, goals <int>, assists <int>,
 #> #   points <int>, plus_minus <int>, penalty_minutes <int>,

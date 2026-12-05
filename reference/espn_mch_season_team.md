@@ -92,7 +92,7 @@ Saiem Gilani
     espn_mch_season_team(season = 2026, team_id = tms$team_id[1])
   })
 #> ── MENS-COLLEGE-HOCKEY Season Team data from ESPN core-v2 ──────────────────────
-#> ℹ Data updated: 2026-12-05 04:45:35 UTC
+#> ℹ Data updated: 2026-12-05 19:05:24 UTC
 #> # A tibble: 1 × 29
 #>   season team_id id    guid     uid   slug  location name  nickname abbreviation
 #>    <int> <chr>   <chr> <chr>    <chr> <chr> <chr>    <chr> <chr>    <chr>       
@@ -110,7 +110,7 @@ Saiem Gilani
     espn_wch_season_team(season = 2026, team_id = tms$team_id[1])
   })
 #> ── WOMENS-COLLEGE-HOCKEY Season Team data from ESPN core-v2 ────────────────────
-#> ℹ Data updated: 2026-12-05 04:45:35 UTC
+#> ℹ Data updated: 2026-12-05 19:05:24 UTC
 #> # A tibble: 1 × 29
 #>   season team_id id    guid     uid   slug  location name  nickname abbreviation
 #>    <int> <chr>   <chr> <chr>    <chr> <chr> <chr>    <chr> <chr>    <chr>       

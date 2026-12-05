@@ -51,7 +51,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_teams())
 #> ── NHL Teams ────────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 04:52:48 UTC
+#> ℹ Data updated: 2026-12-05 19:12:50 UTC
 #> # A tibble: 32 × 20
 #>    team_abbr team_name            team_common_name team_logo     conference_abbr
 #>    <chr>     <chr>                <chr>            <chr>         <chr>          

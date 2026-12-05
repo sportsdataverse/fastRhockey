@@ -45,7 +45,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_calendar_regular_season())
 #> ── NHL Calendar Regular-Season data from ESPN core-v2 ───── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 04:45:51 UTC
+#> ℹ Data updated: 2026-12-05 19:05:40 UTC
 #> # A tibble: 193 × 4
 #>    date              date_type start_date        end_date         
 #>    <chr>             <chr>     <chr>             <chr>            

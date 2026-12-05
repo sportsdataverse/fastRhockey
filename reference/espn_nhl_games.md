@@ -51,13 +51,19 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_games(limit = 10))
 #> ── NHL Games data from ESPN core-v2 ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 04:46:07 UTC
-#> # A tibble: 4 × 4
-#>   ref                                                  event_id count page_count
-#>   <chr>                                                <chr>    <int>      <int>
-#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018928…     4          1
-#> 2 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018928…     4          1
-#> 3 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018928…     4          1
-#> 4 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018928…     4          1
+#> ℹ Data updated: 2026-12-05 19:05:55 UTC
+#> # A tibble: 10 × 4
+#>    ref                                                 event_id count page_count
+#>    <chr>                                               <chr>    <int>      <int>
+#>  1 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018928…    12          2
+#>  2 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018928…    12          2
+#>  3 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018928…    12          2
+#>  4 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018928…    12          2
+#>  5 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018928…    12          2
+#>  6 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018928…    12          2
+#>  7 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018928…    12          2
+#>  8 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018928…    12          2
+#>  9 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018928…    12          2
+#> 10 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018928…    12          2
 # }
 ```

@@ -112,7 +112,7 @@ lists every function in this family.
 # \donttest{
   try(liiga_games(season = 2026, tournament = "playoffs"))
 #> ── Liiga games Information from liiga.fi ────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 04:49:07 UTC
+#> ℹ Data updated: 2026-12-05 19:09:02 UTC
 #> # A tibble: 60 × 59
 #>    game_id season start      end   periods finished_type started ended game_time
 #>      <int>  <int> <chr>      <chr> <chr>   <chr>         <lgl>   <lgl>     <int>
