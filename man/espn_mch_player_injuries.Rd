@@ -5,21 +5,33 @@
 \alias{espn_wch_player_injuries}
 \title{\strong{Get ESPN MCH / WCH Player Injuries (core-v2)}}
 \usage{
-espn_mch_player_injuries(athlete_id, ...)
+espn_mch_player_injuries(athlete_id, season = NULL, ...)
 
-espn_wch_player_injuries(athlete_id, ...)
+espn_wch_player_injuries(athlete_id, season = NULL, ...)
 }
 \arguments{
 \item{athlete_id}{ESPN athlete identifier (character or numeric).}
 
+\item{season}{Season end year, four digits (e.g. \code{2027} for 2026-27).
+Only ESPN's current season lists reports; a past season answers with
+none. \code{NULL} (the default) uses ESPN's current season from core-v2
+\code{leagues/{league}/season} (ESPN starts the college season in
+September), read once a day per R session, falling back to
+\code{most_recent_nhl_season()} (with a message) if that request fails. In a
+loop over athletes, pass \code{season} explicitly.}
+
 \item{...}{Reserved for forward compatibility.}
 }
 \value{
-An empty \code{data.frame()}. As of 2026-06-08, ESPN core-v2
-\code{athletes/{{id}}/injuries} returns HTTP 404 for all queried NHL players
-(ESPN does not serve this endpoint).
-Use \code{espn_mch_injuries()} (site-v2) for league-level injury data.
-There is no column schema: the call always yields a zero-row, zero-column \code{data.frame()}.
+A \code{fastRhockey_data} tibble with one row per injury report ESPN
+currently lists for the athlete under that season (normally only the
+latest; ESPN keeps no per-season history there), read from core-v2
+\code{seasons/{season}/athletes/{athlete_id}/injuries} with the columns of
+\code{espn_nhl_player_injuries()}, or an empty \code{data.frame()} when it lists
+none (always, for a past season). An athlete id ESPN does not know also answers HTTP 200 with
+\code{count} 0, so an empty result does not show that the athlete exists.
+The unseasoned \code{athletes/{athlete_id}/injuries} answers 404. Use
+\code{espn_mch_injuries()} (site-v2) for league-level injury data.
 }
 \description{
 \strong{Get ESPN MCH / WCH Player Injuries (core-v2)}

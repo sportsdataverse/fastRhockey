@@ -133,6 +133,23 @@ Code that upgrades from 1.0.0 may need to change.
 
 ### Bug fixes
 
+* `espn_nhl_player_injuries()`, `espn_mch_player_injuries()` and
+  `espn_wch_player_injuries()` gain a `season` argument (season end year) and
+  return the injury report(s) ESPN currently lists for the athlete under that
+  season, normally just the latest one: ESPN keeps no per-season injury
+  history there; for a history, snapshot `espn_nhl_injuries()` over time.
+  Only ESPN's current season lists reports (a past season answers with none),
+  and `season` must be a four-digit end year (`2027`, not `20262027`).
+  ESPN core-v2 keeps the reports under the season
+  (`seasons/{season}/athletes/{athlete_id}/injuries`); the unseasoned
+  `athletes/{athlete_id}/injuries` the functions requested answers 404, so they
+  always returned an empty data frame. `season = NULL` (the default) reads
+  ESPN's current season from core-v2 `leagues/{league}/season`, because ESPN
+  starts a season in September, before `most_recent_nhl_season()` rolls over.
+  The year is read once a day per R session; if that request fails the functions
+  say so and use `most_recent_nhl_season()`. In a loop over athletes, pass
+  `season` explicitly. An athlete with no report, or an id ESPN does not know,
+  gets an empty data frame.
 * `nhl_game_shifts()` (and so the shift rows of `nhl_game_pbp()` /
   `nhl_game_feed()`) and `nhl_stats_misc(endpoint = "shiftcharts")` repair
   names the NHL shiftcharts endpoint serves

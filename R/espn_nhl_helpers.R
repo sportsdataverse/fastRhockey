@@ -73,6 +73,54 @@
   .resp_json(resp, simplifyVector = simplifyVector)
 }
 
+# ESPN's current season year per league slug, filled by
+# .espn_hockey_current_season(): list(year = , date = <day it was read>).
+# An entry is used only on the day it was read, so a session that crosses
+# ESPN's season rollover reads the new year the next day.
+.espn_season_cache <- new.env(parent = emptyenv())
+
+#' ESPN's current season year for a hockey league, from core-v2
+#' `leagues/{league}/season` (its `year`, the season end year).
+#'
+#' ESPN rolls over before `most_recent_nhl_season()` does: its 2027 season
+#' starts 2026-09-15 for the NHL and 2026-09-01 for both college leagues,
+#' while `most_recent_nhl_season()` turns in October. A year read from ESPN
+#' is cached per league (`.espn_season_cache`) for the rest of that calendar
+#' day, so only the first call of the day makes the request. When the request fails or has no `year`,
+#' says so and falls back to `most_recent_nhl_season()` (not cached, so the
+#' next call tries again). Of `...`, only the arguments `.retry_request()`
+#' takes (`headers`, `timeout`, `proxy`, `max_tries`) are passed on.
+#' @noRd
+.espn_hockey_current_season <- function(league = "nhl", ...) {
+  cached <- .espn_season_cache[[league]]
+  if (!is.null(cached) && identical(cached$date, Sys.Date())) return(cached$year)
+
+  dots <- list(...)
+  dots <- dots[intersect(names(dots), c("headers", "timeout", "proxy", "max_tries"))]
+  cause <- NULL
+  year <- tryCatch(
+    do.call(.espn_hockey_request,
+            c(list("core_v2", path = "season", league = league,
+                   simplifyVector = FALSE), dots))[["year"]],
+    error = function(e) {
+      cause <<- conditionMessage(e)
+      NULL
+    }
+  )
+  year <- suppressWarnings(as.integer(year %||% NA_integer_))
+  if (length(year) != 1L || is.na(year)) {
+    fallback <- as.integer(most_recent_nhl_season())
+    cli::cli_alert_info(paste0(
+      "Could not read ESPN's current {league} season",
+      if (is.null(cause)) " (no {.field year} in the reply)" else ": {cause}",
+      "; using most_recent_nhl_season() = {fallback}."
+    ))
+    return(fallback)
+  }
+  assign(league, list(year = year, date = Sys.Date()), envir = .espn_season_cache)
+  year
+}
+
 #' Follow a core-v2 $ref URL and return the parsed JSON it points to.
 #' @noRd
 .espn_follow_ref <- function(ref, simplifyVector = TRUE, ...) {

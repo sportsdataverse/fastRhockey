@@ -3674,15 +3674,26 @@ NULL
 #' @rdname espn_mch_player_injuries
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
+#' @param season Season end year, four digits (e.g. `2027` for 2026-27).
+#'   Only ESPN's current season lists reports; a past season answers with
+#'   none. `NULL` (the default) uses ESPN's current season from core-v2
+#'   `leagues/{league}/season` (ESPN starts the college season in
+#'   September), read once a day per R session, falling back to
+#'   `most_recent_nhl_season()` (with a message) if that request fails. In a
+#'   loop over athletes, pass `season` explicitly.
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_player_injuries()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_player_injuries()` is the same wrapper for women's college hockey
 #'   (league slug `womens-college-hockey`): same arguments, same columns.
-#' @return An empty `data.frame()`. As of 2026-06-08, ESPN core-v2
-#'   `athletes/{{id}}/injuries` returns HTTP 404 for all queried NHL players
-#'   (ESPN does not serve this endpoint).
-#'   Use `espn_mch_injuries()` (site-v2) for league-level injury data.
-#'   There is no column schema: the call always yields a zero-row, zero-column `data.frame()`.
+#' @return A `fastRhockey_data` tibble with one row per injury report ESPN
+#'   currently lists for the athlete under that season (normally only the
+#'   latest; ESPN keeps no per-season history there), read from core-v2
+#'   `seasons/{season}/athletes/{athlete_id}/injuries` with the columns of
+#'   `espn_nhl_player_injuries()`, or an empty `data.frame()` when it lists
+#'   none (always, for a past season). An athlete id ESPN does not know also answers HTTP 200 with
+#'   `count` 0, so an empty result does not show that the athlete exists.
+#'   The unseasoned `athletes/{athlete_id}/injuries` answers 404. Use
+#'   `espn_mch_injuries()` (site-v2) for league-level injury data.
 #'
 #' @importFrom janitor clean_names
 #' @export
@@ -3695,8 +3706,9 @@ NULL
 #' \donttest{
 #'   try(espn_wch_player_injuries(athlete_id = "5263060"))
 #' }
-espn_mch_player_injuries <- function(athlete_id, ...) {
-  .espn_hockey_player_injuries(league = "mens-college-hockey", athlete_id = athlete_id, ...)
+espn_mch_player_injuries <- function(athlete_id, season = NULL, ...) {
+  .espn_hockey_player_injuries(league = "mens-college-hockey", athlete_id = athlete_id,
+                               season = season, ...)
 }
 
 #' @name espn_mch_player_notes
@@ -6847,8 +6859,9 @@ espn_wch_player_records <- function(athlete_id, ...) {
 #' @rdname espn_mch_player_injuries
 #' @importFrom janitor clean_names
 #' @export
-espn_wch_player_injuries <- function(athlete_id, ...) {
-  .espn_hockey_player_injuries(league = "womens-college-hockey", athlete_id = athlete_id, ...)
+espn_wch_player_injuries <- function(athlete_id, season = NULL, ...) {
+  .espn_hockey_player_injuries(league = "womens-college-hockey", athlete_id = athlete_id,
+                               season = season, ...)
 }
 
 #' @rdname espn_mch_player_notes
