@@ -359,6 +359,7 @@ reference:
       - "`load_nhl_groups`"
       - "`load_nhl_group_seasons`"
       - "`load_nhl_group_aliases`"
+      - "`load_nhl_team_aliases`"
       - "`load_nhl_team_group_seasons`"
   - subtitle: "Naming-parity Aliases (sportsdataverse-py)"
     desc: Aliases of the canonical NHL loaders, named to match sportsdataverse-py.

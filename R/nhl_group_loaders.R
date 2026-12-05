@@ -5,7 +5,7 @@
 # character, "150" not 150; an empty field is a null) so no parquet
 # dependency is needed.
 
-# Column classes of the four {league}_groups tables, per CONTRACT.md.
+# Column classes of the five {league}_groups tables, per CONTRACT.md.
 .groups_col_classes <- list(
   groups = c(
     league = "character", group_id = "character", level = "character",
@@ -28,6 +28,12 @@
     subdivision_id = "character", conference_id = "character",
     division_id = "character", source = "character",
     sources_agree = "logical", notes = "character"
+  ),
+  team_aliases = c(
+    league = "character", team_id = "character", team_id_source = "character",
+    source = "character", source_id = "character", id_kind = "character",
+    name_kind = "character", value = "character", valid_from = "integer",
+    valid_to = "integer", match_method = "character", evidence = "character"
   )
 )
 
@@ -180,6 +186,51 @@ load_nhl_group_aliases <- function(..., dbConnection = NULL, tablename = NULL) {
   on.exit(options(old), add = TRUE)
   .groups_release_loader("nhl", "group_aliases",
     "NHL group aliases from the SportsDataverse data repo",
+    dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+#' @title
+#' **Load NHL team aliases from the SportsDataverse data repo**
+#' @rdname load_nhl_team_aliases
+#' @description Every team id and name CBS, Fox and Yahoo use, and every NHL
+#'   team id (the `nhl` rows carry ids only), for an NHL team, keyed on the
+#'   ESPN team id, with the seasons the source shows it on that team. Use it to map a provider's team id or name onto
+#'   the ESPN `team_id` used by [load_nhl_team_group_seasons()]. One
+#'   season-less file in the `nhl_groups` release tag on the sportsdataverse-data
+#'   releases, published by sdv-reference-data.
+#'
+#'   A source id means something only within its source (Fox 1 is not
+#'   ESPN 1), so filter on `source` before joining on `source_id`. The CBS,
+#'   Fox and Yahoo rows come from one team-directory capture and cover the
+#'   2027 (2026-27) season only; the `nhl` rows span every season.
+#' @inheritParams load_nhl_groups
+#' @return A data frame (`fastRhockey_data`) with the following columns:
+#'
+#'    |col_name       |types     |description                                                                                                  |
+#'    |:--------------|:---------|:------------------------------------------------------------------------------------------------------------|
+#'    |league         |character |League key (`nhl`).                                                                                          |
+#'    |team_id        |character |ESPN team id the alias points to, as a string. It matches `team_id` in [load_nhl_team_group_seasons()] only on rows whose `team_id_source` is `espn` (that table falls back to NHL ids), so filter that side first.  |
+#'    |team_id_source |character |Id system of `team_id` (`espn`).                                                                             |
+#'    |source         |character |Provider that uses this id or name: `cbs`, `fox`, `nhl` or `yahoo`.                                          |
+#'    |source_id      |character |The source's own id for the team (e.g. NHL `17` for Detroit). Every NHL row has one.                         |
+#'    |id_kind        |character |`team`: `source_id` is the source's id for this team.                                                        |
+#'    |name_kind      |character |Kind of label in `value`: `name` or `abbreviation`; `NA` when the row carries only an id.                    |
+#'    |value          |character |The source's own spelling of the name or abbreviation; `NA` when `name_kind` is `NA`.                        |
+#'    |valid_from     |integer   |First season (end year) the source shows it on that team, inclusive. A gap splits the window into two rows (NHL `17` is Detroit for 1933-2004 and 2006-2027; no 2005 lockout season). |
+#'    |valid_to       |integer   |Last season (end year) the source shows it on that team, inclusive.                                          |
+#'    |match_method   |character |How the row was tied to the ESPN team, e.g. `curated` (a cited hand-made map: the `nhl` rows) or `exact_name` (normalized name: the directory rows, which may also be `alias` or `dict`). |
+#'    |evidence       |character |The sdv-reference-data file the row came from, with the captured URL for a directory row.                    |
+#'
+#' @export
+#' @examples
+#' \donttest{
+#'   try(load_nhl_team_aliases())
+#' }
+load_nhl_team_aliases <- function(..., dbConnection = NULL, tablename = NULL) {
+  old <- options(list(stringsAsFactors = FALSE, scipen = 999))
+  on.exit(options(old), add = TRUE)
+  .groups_release_loader("nhl", "team_aliases",
+    "NHL team aliases from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename, ...)
 }
 
