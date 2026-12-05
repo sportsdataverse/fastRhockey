@@ -3678,7 +3678,7 @@ NULL
 #'   Only ESPN's current season lists reports; a past season answers with
 #'   none. `NULL` (the default) uses ESPN's current season from core-v2
 #'   `leagues/{league}/season` (ESPN starts the college season in
-#'   September), read once per R session, falling back to
+#'   September), read once a day per R session, falling back to
 #'   `most_recent_nhl_season()` (with a message) if that request fails. In a
 #'   loop over athletes, pass `season` explicitly.
 #' @param ... Reserved for forward compatibility.

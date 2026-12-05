@@ -16,7 +16,7 @@ espn_wch_player_injuries(athlete_id, season = NULL, ...)
 Only ESPN's current season lists reports; a past season answers with
 none. \code{NULL} (the default) uses ESPN's current season from core-v2
 \code{leagues/{league}/season} (ESPN starts the college season in
-September), read once per R session, falling back to
+September), read once a day per R session, falling back to
 \code{most_recent_nhl_season()} (with a message) if that request fails. In a
 loop over athletes, pass \code{season} explicitly.}
 

@@ -397,6 +397,23 @@ test_that("the resolved season is cached per league for the session", {
   expect_match(seen$urls[3], "/seasons/2031/athletes/3114/injuries$")
 })
 
+test_that("a cached season from an earlier day is read again", {
+  local_empty_season_cache()
+  # cached yesterday, before a rollover: must not be reused today
+  assign("nhl", list(year = 2030L, date = Sys.Date() - 1),
+         envir = fastRhockey:::.espn_season_cache)
+  seen <- mock_core(EMPTY_PAGE, routes = list(
+    "/leagues/nhl/season" = list(body = '{"year":2031}')
+  ))
+
+  suppressMessages(espn_nhl_player_injuries(athlete_id = ATHLETE_ID))
+
+  expect_identical(seen$urls[1], paste0(CORE_NHL, "season"))
+  expect_match(seen$urls[2], "/seasons/2031/athletes/")
+  expect_identical(fastRhockey:::.espn_season_cache$nhl,
+                   list(year = 2031L, date = Sys.Date()))
+})
+
 test_that("a failed season lookup is not cached", {
   local_empty_season_cache()
   seen <- mock_core(EMPTY_PAGE, routes = list(

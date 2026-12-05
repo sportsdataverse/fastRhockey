@@ -960,7 +960,7 @@ NULL
 #'   answers with none, even for athletes injured in it. `NULL` (the default)
 #'   uses ESPN's current season, read from core-v2 `leagues/nhl/season`
 #'   (ESPN starts a season in September, before `most_recent_nhl_season()`
-#'   rolls over in October) once per R session; if that request fails it
+#'   rolls over in October) once a day per R session; if that request fails it
 #'   says so and uses `most_recent_nhl_season()`. In a loop over athletes,
 #'   pass `season` explicitly.
 #' @param ... Reserved for forward compatibility.

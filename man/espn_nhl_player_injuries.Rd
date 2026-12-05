@@ -14,7 +14,7 @@ espn_nhl_player_injuries(athlete_id, season = NULL, ...)
 answers with none, even for athletes injured in it. \code{NULL} (the default)
 uses ESPN's current season, read from core-v2 \code{leagues/nhl/season}
 (ESPN starts a season in September, before \code{most_recent_nhl_season()}
-rolls over in October) once per R session; if that request fails it
+rolls over in October) once a day per R session; if that request fails it
 says so and uses \code{most_recent_nhl_season()}. In a loop over athletes,
 pass \code{season} explicitly.}
 

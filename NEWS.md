@@ -146,7 +146,7 @@ Code that upgrades from 1.0.0 may need to change.
   always returned an empty data frame. `season = NULL` (the default) reads
   ESPN's current season from core-v2 `leagues/{league}/season`, because ESPN
   starts a season in September, before `most_recent_nhl_season()` rolls over.
-  The year is read once per R session; if that request fails the functions
+  The year is read once a day per R session; if that request fails the functions
   say so and use `most_recent_nhl_season()`. In a loop over athletes, pass
   `season` explicitly. An athlete with no report, or an id ESPN does not know,
   gets an empty data frame.
