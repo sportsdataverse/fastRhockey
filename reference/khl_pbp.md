@@ -122,7 +122,7 @@ lists every function in this family.
 # \donttest{
   try(khl_pbp(game_id = 898236, season = 2026))
 #> ── KHL Play-by-Play from khl.ru ─────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:52:27 UTC
+#> ℹ Data updated: 2026-12-05 04:48:26 UTC
 #> # A tibble: 268 × 26
 #>    game_id tournament_id period event_index event_type time  time_seconds
 #>      <int>         <int>  <int>       <int> <chr>      <chr>        <int>

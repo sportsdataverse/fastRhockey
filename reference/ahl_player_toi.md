@@ -40,7 +40,7 @@ Other AHL Functions:
 ``` r
  try(ahl_player_toi(game_id = 1000093924)) 
 #> ── AHL Player TOI from HockeyTech ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:48:27 UTC
+#> ℹ Data updated: 2026-12-05 04:44:17 UTC
 #> # A tibble: 0 × 6
 #> # ℹ 6 variables: player_id <int>, first_name <chr>, last_name <chr>,
 #> #   toi_seconds <int>, num_shifts <int>, avg_shift_s <dbl>

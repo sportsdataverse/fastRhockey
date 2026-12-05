@@ -64,20 +64,20 @@ Returns a data frame with goalie statistics.
 # \donttest{
   try(nhl_stats_goalies())
 #> ── NHL Stats Goalies ────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:56:31 UTC
+#> ℹ Data updated: 2026-12-05 04:52:44 UTC
 #> # A tibble: 50 × 23
 #>    assists games_played games_started goalie_full_name    goals goals_against
 #>      <int>        <int>         <int> <chr>               <int>         <int>
-#>  1       0           25            25 Jesper Wallstedt        0            55
-#>  2       0           21            21 Jake Oettinger          0            45
-#>  3       0           16            16 Pyotr Kochetkov         0            29
-#>  4       0           16            16 Linus Ullmark           0            26
+#>  1       0           26            26 Jesper Wallstedt        1            58
+#>  2       0           22            21 Jake Oettinger          0            45
+#>  3       0           17            17 Linus Ullmark           0            30
+#>  4       0           17            17 Pyotr Kochetkov         0            32
 #>  5       0           20            19 Mackenzie Blackwood     0            48
-#>  6       0           20            20 Andrei Vasilevskiy      0            48
-#>  7       1           16            16 Devon Levi              0            45
-#>  8       0           13            13 Connor Hellebuyck       0            30
-#>  9       0           19            19 Ilya Sorokin            0            47
-#> 10       1           20            20 Jeremy Swayman          0            54
+#>  6       1           17            17 Devon Levi              0            47
+#>  7       0           20            20 Andrei Vasilevskiy      0            48
+#>  8       0           14            14 Connor Hellebuyck       0            31
+#>  9       0           20            20 Ilya Sorokin            0            49
+#> 10       1           21            21 Joel Hofer              0            48
 #> # ℹ 40 more rows
 #> # ℹ 17 more variables: goals_against_average <dbl>, last_name <chr>,
 #> #   losses <int>, ot_losses <int>, penalty_minutes <int>, player_id <int>,

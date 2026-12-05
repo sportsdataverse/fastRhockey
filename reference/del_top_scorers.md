@@ -95,21 +95,21 @@ Other DEL eSports functions:
 # \donttest{
   try(del_top_scorers(season = 2027, league_id = 1))
 #> ── DEL top_scorers from the eSports hokejovyzapis bucket ── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:48:42 UTC
-#> # A tibble: 378 × 13
+#> ℹ Data updated: 2026-12-05 04:44:32 UTC
+#> # A tibble: 380 × 13
 #>    player_id name   surname team_id team_name team_shortcut goals assists points
 #>        <int> <chr>  <chr>     <int> <chr>     <chr>         <int>   <int>  <int>
-#>  1      3410 Liam   Kirk          3 Eisbären… EBB              12      17     29
-#>  2      1553 Alexa… Blank        13 Augsburg… AEV              10      18     28
-#>  3      2209 Ty     Ronning       3 Eisbären… EBB              14      13     27
-#>  4      2411 Nicol… Mattin…       2 Adler Ma… MAN              11      14     25
-#>  5      3950 Mathew Santos        5 Krefeld … KEV              12      12     24
-#>  6      2935 Max    Newton        5 Krefeld … KEV               7      16     23
-#>  7       648 Louis… Aubry        11 Kölner H… KEC              10      12     22
-#>  8        80 Yasin  Ehliz        12 EHC Red … RBM               6      16     22
-#>  9      3572 Patri… Russell      11 Kölner H… KEC               6      15     21
-#> 10      3426 Taro   Hirose       12 EHC Red … RBM               5      16     21
-#> # ℹ 368 more rows
+#>  1      3410 Liam   Kirk          3 Eisbären… EBB              13      17     30
+#>  2      2209 Ty     Ronning       3 Eisbären… EBB              14      14     28
+#>  3      1553 Alexa… Blank        13 Augsburg… AEV              10      18     28
+#>  4      2411 Nicol… Mattin…       2 Adler Ma… MAN              11      15     26
+#>  5      3950 Mathew Santos        5 Krefeld … KEV              12      13     25
+#>  6      2935 Max    Newton        5 Krefeld … KEV               7      17     24
+#>  7        80 Yasin  Ehliz        12 EHC Red … RBM               7      16     23
+#>  8       648 Louis… Aubry        11 Kölner H… KEC              10      12     22
+#>  9      3572 Patri… Russell      11 Kölner H… KEC               7      15     22
+#> 10       507 Marcel Noebels      11 Kölner H… KEC               8      13     21
+#> # ℹ 370 more rows
 #> # ℹ 4 more variables: shots <int>, games <int>, penalty_minutes <int>,
 #> #   time_on_ice <int>
 # }

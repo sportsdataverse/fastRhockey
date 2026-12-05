@@ -61,7 +61,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_standings(season = 2025))
 #> ── NHL Standings data from ESPN.com ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:50:39 UTC
+#> ℹ Data updated: 2026-12-05 04:46:36 UTC
 #> # A tibble: 32 × 36
 #>    group_name         group_abbreviation team_id team_name    team_abbreviation
 #>    <chr>              <chr>              <chr>   <chr>        <chr>            

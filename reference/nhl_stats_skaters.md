@@ -67,20 +67,20 @@ Returns a data frame with skater statistics.
 # \donttest{
   try(nhl_stats_skaters())
 #> ── NHL Stats Skaters ────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:56:33 UTC
+#> ℹ Data updated: 2026-12-05 04:52:46 UTC
 #> # A tibble: 50 × 26
 #>    assists ev_goals ev_points faceoff_win_pct game_winning_goals games_played
 #>      <int>    <int>     <int>           <dbl>              <int>        <int>
-#>  1      47       13        35           0.483                  0           30
-#>  2      25       14        32           0.561                  4           30
-#>  3      30       12        35           0.2                    5           30
-#>  4      33       10        29          NA                      4           30
-#>  5      16       14        28          NA                      2           30
-#>  6      25        8        18           0.485                  3           29
-#>  7      21        7        21           0.551                  3           27
-#>  8      24       11        26           0.350                  5           28
-#>  9      23        9        22           0.471                  1           28
-#> 10      29        5        19           0                      1           28
+#>  1      49       14        38           0.485                  1           31
+#>  2      26       15        34           0.557                  4           31
+#>  3      31       12        36           0.2                    5           31
+#>  4      35       10        31          NA                      4           31
+#>  5      24       10        23           0.473                  1           30
+#>  6      25       12        28           0.36                   5           29
+#>  7      16       14        28          NA                      2           30
+#>  8      25        9        19           0.480                  3           30
+#>  9      30        5        20           0                      1           29
+#> 10      22        9        23           0.549                  2           30
 #> # ℹ 40 more rows
 #> # ℹ 20 more variables: goals <int>, last_name <chr>, ot_goals <int>,
 #> #   penalty_minutes <int>, player_id <int>, plus_minus <int>, points <int>,

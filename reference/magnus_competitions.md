@@ -68,7 +68,7 @@ Other Ligue Magnus Functions:
 # \donttest{
   try(magnus_competitions())
 #> ── Ligue Magnus Competitions Information from liguemagnus.com ──────────────────
-#> ℹ Data updated: 2026-12-04 02:54:39 UTC
+#> ℹ Data updated: 2026-12-05 04:50:47 UTC
 #> # A tibble: 7 × 8
 #>   competition_id season competition    competition_type_id competition_type_code
 #>            <int>  <int> <chr>                        <int> <chr>                

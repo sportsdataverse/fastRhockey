@@ -71,7 +71,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_skater_stats_leaders())
 #> ── NHL Skater Stats Leaders ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:56:27 UTC
+#> ℹ Data updated: 2026-12-05 04:52:40 UTC
 #> # A tibble: 45 × 18
 #>         id sweater_number headshot          team_abbrev team_logo position value
 #>      <int>          <int> <chr>             <chr>       <chr>     <chr>    <dbl>
@@ -80,10 +80,10 @@ A data frame (`fastRhockey_data`) with the following columns:
 #>  3 8482157             50 https://assets.n… NYR         https://… L            2
 #>  4 8478402             97 https://assets.n… EDM         https://… C            2
 #>  5 8482476             51 https://assets.n… NYI         https://… L            2
-#>  6 8478864             97 https://assets.n… MIN         https://… L           28
-#>  7 8481557             12 https://assets.n… MIN         https://… L           27
-#>  8 8478402             97 https://assets.n… EDM         https://… C           26
-#>  9 8480803              2 https://assets.n… EDM         https://… D           26
+#>  6 8478402             97 https://assets.n… EDM         https://… C           30
+#>  7 8478864             97 https://assets.n… MIN         https://… L           30
+#>  8 8480803              2 https://assets.n… EDM         https://… D           28
+#>  9 8481557             12 https://assets.n… MIN         https://… L           28
 #> 10 8478493             14 https://assets.n… MIN         https://… C           25
 #> # ℹ 35 more rows
 #> # ℹ 11 more variables: first_name_default <chr>, last_name_default <chr>,

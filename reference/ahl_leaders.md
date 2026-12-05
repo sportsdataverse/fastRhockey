@@ -44,7 +44,7 @@ Other AHL Functions:
 ``` r
  try(ahl_leaders()) 
 #> ── AHL Leaders from HockeyTech ──────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:48:26 UTC
+#> ℹ Data updated: 2026-12-05 04:44:16 UTC
 #> # A tibble: 10 × 15
 #>     rank player_id jersey_number name      team_id team_name team_code team_logo
 #>    <int> <chr>     <chr>         <chr>     <chr>   <chr>     <chr>     <chr>    
@@ -57,7 +57,7 @@ Other AHL Functions:
 #>  7     2 7149      18            Noah Gre… 321     Manitoba… MB        https://…
 #>  8     3 5961      22            Jonny Br… 319     Hershey … HER       https://…
 #>  9     4 8617      6             Rory Ker… 444     Calgary … CGY       https://…
-#> 10     5 10231     12            Kasper H… 413     Bellevil… BEL       https://…
+#> 10     5 9189      36            Sasha Pa… 415     Laval Ro… LAV       https://…
 #> # ℹ 7 more variables: team_logo_small <chr>, stat_formatted <chr>,
 #> #   type_formatted <chr>, photo <chr>, photo_small <chr>, position <chr>,
 #> #   division <chr>

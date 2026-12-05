@@ -48,7 +48,7 @@ Saiem Gilani
 # \donttest{
   try(pwhl_player_toi(game_id = 42))
 #> ── PWHL Player TOI from HockeyTech ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:57:14 UTC
+#> ℹ Data updated: 2026-12-05 04:53:28 UTC
 #> # A tibble: 39 × 6
 #>    player_id first_name last_name toi_seconds num_shifts avg_shift_s
 #>        <int> <chr>      <chr>           <int>      <int>       <dbl>

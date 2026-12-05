@@ -44,16 +44,16 @@ A named list of data frames: `teams`.
 # \donttest{
   try(nhl_schedule_calendar())
 #> $endDate
-#> [1] "2026-12-09"
-#> 
-#> $nextStartDate
 #> [1] "2026-12-10"
 #> 
+#> $nextStartDate
+#> [1] "2026-12-11"
+#> 
 #> $previousStartDate
-#> [1] "2026-11-26"
+#> [1] "2026-11-27"
 #> 
 #> $startDate
-#> [1] "2026-12-03"
+#> [1] "2026-12-04"
 #> 
 #> $teams
 #>    id seasonId abbrev

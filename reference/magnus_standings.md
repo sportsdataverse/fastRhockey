@@ -73,22 +73,22 @@ Other Ligue Magnus Functions:
 # \donttest{
   try(magnus_standings(phase_id = 714))
 #> ── Ligue Magnus Standings Information from liguemagnus.com ─────────────────────
-#> ℹ Data updated: 2026-12-04 02:54:48 UTC
+#> ℹ Data updated: 2026-12-05 04:50:56 UTC
 #> # A tibble: 12 × 17
 #>     rank team_id team   team_abbreviation team_participant_id games_played  wins
 #>    <int>   <int> <chr>  <chr>                           <int>        <int> <int>
-#>  1     1     327 GRENO… GRE                              9125           20    16
-#>  2     2     253 ROUEN  ROU                              9127           21    13
-#>  3     3     553 ANGERS ANG                              9130           21    10
-#>  4     4    3095 MARSE… MAR                              9129           21     8
-#>  5     5    1671 BORDE… BOR                              9121           20     9
-#>  6     6     472 NICE   NIC                              9126           20     9
-#>  7     7     611 CHAMO… CHA                              9123           21     9
-#>  8     8     345 CERGY… CER                              9122           20     6
-#>  9     9     103 AMIENS AMI                              9120           20     6
-#> 10    10     366 GAP    GAP                              9124           20     5
-#> 11    11    3409 BRIAN… BRI                              9131           19     5
-#> 12    12      75 ANGLET HOR                              9128           19     1
+#>  1     1     327 GRENO… GRE                              9125           21    16
+#>  2     2     253 ROUEN  ROU                              9127           22    13
+#>  3     3     553 ANGERS ANG                              9130           22    11
+#>  4     4    3095 MARSE… MAR                              9129           22     9
+#>  5     5    1671 BORDE… BOR                              9121           21     9
+#>  6     6     611 CHAMO… CHA                              9123           22    10
+#>  7     7     472 NICE   NIC                              9126           21     9
+#>  8     8     345 CERGY… CER                              9122           21     6
+#>  9     9     103 AMIENS AMI                              9120           21     6
+#> 10    10     366 GAP    GAP                              9124           21     5
+#> 11    11    3409 BRIAN… BRI                              9131           20     5
+#> 12    12      75 ANGLET HOR                              9128           20     2
 #> # ℹ 10 more variables: ot_wins <int>, ot_losses <int>, losses <int>,
 #> #   ties <int>, points <int>, goals_for <int>, goals_against <int>,
 #> #   penalty_minutes <int>, last_results <chr>, standings_id <int>

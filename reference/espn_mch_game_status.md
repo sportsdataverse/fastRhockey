@@ -74,7 +74,7 @@ Saiem Gilani
     espn_mch_game_status(event_id = sb$game_id[1])
   })
 #> ── MENS-COLLEGE-HOCKEY Game Status data from ESPN core-v2 ──────────────────────
-#> ℹ Data updated: 2026-12-04 02:49:19 UTC
+#> ℹ Data updated: 2026-12-05 04:45:09 UTC
 #> # A tibble: 1 × 13
 #>   event_id  cid       clock display_clock period type_id type_name    type_state
 #>   <chr>     <chr>     <dbl> <chr>          <int> <chr>   <chr>        <chr>     
@@ -88,7 +88,7 @@ Saiem Gilani
     espn_wch_game_status(event_id = sb$game_id[1])
   })
 #> ── WOMENS-COLLEGE-HOCKEY Game Status data from ESPN core-v2 ────────────────────
-#> ℹ Data updated: 2026-12-04 02:49:19 UTC
+#> ℹ Data updated: 2026-12-05 04:45:09 UTC
 #> # A tibble: 1 × 13
 #>   event_id  cid       clock display_clock period type_id type_name    type_state
 #>   <chr>     <chr>     <dbl> <chr>          <int> <chr>   <chr>        <chr>     

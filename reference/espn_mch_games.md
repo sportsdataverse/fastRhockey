@@ -63,20 +63,37 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_games(limit = 10))
 #> ── MENS-COLLEGE-HOCKEY Games data from ESPN core-v2 ─────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:49:25 UTC
-#> # A tibble: 1 × 4
-#>   ref                                                  event_id count page_count
-#>   <chr>                                                <chr>    <int>      <int>
-#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019231…     1          1
+#> ℹ Data updated: 2026-12-05 04:45:16 UTC
+#> # A tibble: 10 × 4
+#>    ref                                                 event_id count page_count
+#>    <chr>                                               <chr>    <int>      <int>
+#>  1 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019231…    25          3
+#>  2 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019043…    25          3
+#>  3 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019044…    25          3
+#>  4 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019044…    25          3
+#>  5 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019047…    25          3
+#>  6 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019047…    25          3
+#>  7 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019047…    25          3
+#>  8 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019048…    25          3
+#>  9 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019049…    25          3
+#> 10 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019049…    25          3
 # }
 # \donttest{
   try(espn_wch_games(limit = 10))
 #> ── WOMENS-COLLEGE-HOCKEY Games data from ESPN core-v2 ───── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:49:25 UTC
-#> # A tibble: 2 × 4
-#>   ref                                                  event_id count page_count
-#>   <chr>                                                <chr>    <int>      <int>
-#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019143…     2          1
-#> 2 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019136…     2          1
+#> ℹ Data updated: 2026-12-05 04:45:16 UTC
+#> # A tibble: 10 × 4
+#>    ref                                                 event_id count page_count
+#>    <chr>                                               <chr>    <int>      <int>
+#>  1 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019039…    21          3
+#>  2 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019136…    21          3
+#>  3 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019038…    21          3
+#>  4 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019123…    21          3
+#>  5 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019037…    21          3
+#>  6 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019040…    21          3
+#>  7 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019040…    21          3
+#>  8 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019041…    21          3
+#>  9 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019041…    21          3
+#> 10 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019041…    21          3
 # }
 ```

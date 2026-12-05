@@ -66,20 +66,20 @@ Returns a data frame with team statistics.
 # \donttest{
   try(nhl_stats_teams())
 #> ── NHL Stats Teams ──────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:56:34 UTC
+#> ℹ Data updated: 2026-12-05 04:52:47 UTC
 #> # A tibble: 32 × 25
 #>    faceoff_win_pct games_played goals_against goals_against_per_game goals_for
 #>              <dbl>        <int>         <int>                  <dbl>     <int>
-#>  1           0.504           27            57                   2.11       111
-#>  2           0.472           30            71                   2.37       108
-#>  3           0.491           30            87                   2.9        110
-#>  4           0.484           28            83                   2.96       104
-#>  5           0.539           29            83                   2.86        93
-#>  6           0.516           29            84                   2.90        98
-#>  7           0.474           27            76                   2.81       111
-#>  8           0.492           27            78                   2.89        91
-#>  9           0.555           27            68                   2.52        78
-#> 10           0.547           30           103                   3.43       101
+#>  1           0.474           31            74                   2.39       113
+#>  2           0.504           28            60                   2.14       113
+#>  3           0.491           31            89                   2.87       114
+#>  4           0.487           29            84                   2.90       109
+#>  5           0.510           30            85                   2.83       104
+#>  6           0.473           28            76                   2.71       115
+#>  7           0.536           30            88                   2.93        94
+#>  8           0.487           29            82                   2.83        93
+#>  9           0.492           27            78                   2.89        91
+#> 10           0.557           28            72                   2.57        81
 #> # ℹ 22 more rows
 #> # ℹ 20 more variables: goals_for_per_game <dbl>, losses <int>, ot_losses <int>,
 #> #   penalty_kill_net_pct <dbl>, penalty_kill_pct <dbl>, point_pct <dbl>,

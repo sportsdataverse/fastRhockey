@@ -45,20 +45,20 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_transactions())
 #> ── NHL Transactions data from ESPN.com ──────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:51:05 UTC
+#> ℹ Data updated: 2026-12-05 04:47:03 UTC
 #> # A tibble: 25 × 8
 #>    date            description team_id team_location team_name team_abbreviation
 #>    <chr>           <chr>       <chr>   <chr>         <chr>     <chr>            
-#>  1 2026-12-03T08:… Recalled D… 129764  Utah          Mammoth   UTA              
-#>  2 2026-12-03T08:… Recalled F… 37      Vegas         Golden K… VGK              
-#>  3 2026-12-03T08:… Placed F D… 30      Minnesota     Wild      MIN              
-#>  4 2026-12-03T08:… Assigned G… 25      Anaheim       Ducks     ANA              
-#>  5 2026-12-03T08:… Assigned F… 20      Tampa Bay     Lightning TB               
-#>  6 2026-12-03T08:… Signed D A… 17      Colorado      Avalanche COL              
-#>  7 2026-12-03T08:… Recalled F… 15      Philadelphia  Flyers    PHI              
-#>  8 2026-12-03T08:… Recalled F… 13      New York      Rangers   NYR              
-#>  9 2026-12-03T08:… Recalled F… 1       Boston        Bruins    BOS              
-#> 10 2026-12-02T08:… Recalled D… 23      Washington    Capitals  WSH              
+#>  1 2026-12-04T08:… Activated … 124292  Seattle       Kraken    SEA              
+#>  2 2026-12-04T08:… Assigned D… 30      Minnesota     Wild      MIN              
+#>  3 2026-12-04T08:… Acquired D… 28      Winnipeg      Jets      WPG              
+#>  4 2026-12-04T08:… Acquired F… 27      Nashville     Predators NSH              
+#>  5 2026-12-04T08:… Activated … 25      Anaheim       Ducks     ANA              
+#>  6 2026-12-04T08:… Assigned D… 18      San Jose      Sharks    SJ               
+#>  7 2026-12-04T08:… Recalled F… 16      Pittsburgh    Penguins  PIT              
+#>  8 2026-12-04T08:… Recalled F… 11      New Jersey    Devils    NJ               
+#>  9 2026-12-04T08:… Assigned D… 5       Detroit       Red Wings DET              
+#> 10 2026-12-04T08:… Recalled F… 3       Calgary       Flames    CGY              
 #> # ℹ 15 more rows
 #> # ℹ 2 more variables: team_display_name <chr>, team_color <chr>
 # }

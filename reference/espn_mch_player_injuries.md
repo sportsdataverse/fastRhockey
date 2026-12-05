@@ -5,9 +5,9 @@
 ## Usage
 
 ``` r
-espn_mch_player_injuries(athlete_id, ...)
+espn_mch_player_injuries(athlete_id, season = NULL, ...)
 
-espn_wch_player_injuries(athlete_id, ...)
+espn_wch_player_injuries(athlete_id, season = NULL, ...)
 ```
 
 ## Arguments
@@ -16,19 +16,35 @@ espn_wch_player_injuries(athlete_id, ...)
 
   ESPN athlete identifier (character or numeric).
 
+- season:
+
+  Season end year, four digits (e.g. `2027` for 2026-27). Only ESPN's
+  current season lists reports; a past season answers with none. `NULL`
+  (the default) uses ESPN's current season from core-v2
+  `leagues/{league}/season` (ESPN starts the college season in
+  September), read once a day per R session, falling back to
+  [`most_recent_nhl_season()`](https://fastRhockey.sportsdataverse.org/reference/most_recent_nhl_season.md)
+  (with a message) if that request fails. In a loop over athletes, pass
+  `season` explicitly.
+
 - ...:
 
   Reserved for forward compatibility.
 
 ## Value
 
-An empty [`data.frame()`](https://rdrr.io/r/base/data.frame.html). As of
-2026-06-08, ESPN core-v2 `athletes/{{id}}/injuries` returns HTTP 404 for
-all queried NHL players (ESPN does not serve this endpoint). Use
+A `fastRhockey_data` tibble with one row per injury report ESPN
+currently lists for the athlete under that season (normally only the
+latest; ESPN keeps no per-season history there), read from core-v2
+`seasons/{season}/athletes/{athlete_id}/injuries` with the columns of
+[`espn_nhl_player_injuries()`](https://fastRhockey.sportsdataverse.org/reference/espn_nhl_player_injuries.md),
+or an empty [`data.frame()`](https://rdrr.io/r/base/data.frame.html)
+when it lists none (always, for a past season). An athlete id ESPN does
+not know also answers HTTP 200 with `count` 0, so an empty result does
+not show that the athlete exists. The unseasoned
+`athletes/{athlete_id}/injuries` answers 404. Use
 [`espn_mch_injuries()`](https://fastRhockey.sportsdataverse.org/reference/espn_mch_injuries.md)
-(site-v2) for league-level injury data. There is no column schema: the
-call always yields a zero-row, zero-column
-[`data.frame()`](https://rdrr.io/r/base/data.frame.html).
+(site-v2) for league-level injury data.
 
 ## Details
 
@@ -55,14 +71,12 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_mch_player_injuries(athlete_id = "5136656"))
-#> ! espn_mch_player_injuries(): ESPN core-v2 athletes/{id}/injuries is not available for the requested athlete (ESPN answers 404 for most NHL athletes).
-#> ! Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/athletes/5136656/injuries
+#> ! No injury records for athlete 5136656 in the 2027 season.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(espn_wch_player_injuries(athlete_id = "5263060"))
-#> ! espn_wch_player_injuries(): ESPN core-v2 athletes/{id}/injuries is not available for the requested athlete (ESPN answers 404 for most NHL athletes).
-#> ! Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/athletes/5263060/injuries
+#> ! No injury records for athlete 5263060 in the 2027 season.
 #> data frame with 0 columns and 0 rows
 # }
 ```

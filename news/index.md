@@ -206,6 +206,31 @@ returned. Code that upgrades from 1.0.0 may need to change.
 
 #### Bug fixes
 
+- [`espn_nhl_player_injuries()`](https://fastRhockey.sportsdataverse.org/reference/espn_nhl_player_injuries.md),
+  [`espn_mch_player_injuries()`](https://fastRhockey.sportsdataverse.org/reference/espn_mch_player_injuries.md)
+  and
+  [`espn_wch_player_injuries()`](https://fastRhockey.sportsdataverse.org/reference/espn_mch_player_injuries.md)
+  gain a `season` argument (season end year) and return the injury
+  report(s) ESPN currently lists for the athlete under that season,
+  normally just the latest one: ESPN keeps no per-season injury history
+  there; for a history, snapshot
+  [`espn_nhl_injuries()`](https://fastRhockey.sportsdataverse.org/reference/espn_nhl_injuries.md)
+  over time. Only ESPN’s current season lists reports (a past season
+  answers with none), and `season` must be a four-digit end year
+  (`2027`, not `20262027`). ESPN core-v2 keeps the reports under the
+  season (`seasons/{season}/athletes/{athlete_id}/injuries`); the
+  unseasoned `athletes/{athlete_id}/injuries` the functions requested
+  answers 404, so they always returned an empty data frame.
+  `season = NULL` (the default) reads ESPN’s current season from core-v2
+  `leagues/{league}/season`, because ESPN starts a season in September,
+  before
+  [`most_recent_nhl_season()`](https://fastRhockey.sportsdataverse.org/reference/most_recent_nhl_season.md)
+  rolls over. The year is read once a day per R session; if that request
+  fails the functions say so and use
+  [`most_recent_nhl_season()`](https://fastRhockey.sportsdataverse.org/reference/most_recent_nhl_season.md).
+  In a loop over athletes, pass `season` explicitly. An athlete with no
+  report, or an id ESPN does not know, gets an empty data frame.
+
 - [`nhl_game_shifts()`](https://fastRhockey.sportsdataverse.org/reference/nhl_game_shifts.md)
   (and so the shift rows of
   [`nhl_game_pbp()`](https://fastRhockey.sportsdataverse.org/reference/nhl_game_pbp.md)

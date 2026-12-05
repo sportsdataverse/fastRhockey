@@ -62,7 +62,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_teams_core(limit = 100))
 #> ── WOMENS-COLLEGE-HOCKEY Teams Core data from ESPN core-v2 ─────────────────────
-#> ℹ Data updated: 2026-12-04 02:49:53 UTC
+#> ℹ Data updated: 2026-12-05 04:45:47 UTC
 #> # A tibble: 47 × 4
 #>    ref                                                  team_id count page_count
 #>    <chr>                                                <chr>   <int>      <int>

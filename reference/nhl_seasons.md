@@ -23,7 +23,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_seasons())
 #> ── NHL Seasons ──────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:56:27 UTC
+#> ℹ Data updated: 2026-12-05 04:52:40 UTC
 #> # A tibble: 109 × 1
 #>    season_id
 #>        <int>

@@ -69,7 +69,7 @@ Other Ligue Magnus Functions:
 # \donttest{
   try(magnus_rounds(phase_id = 714))
 #> ── Ligue Magnus Rounds Information from liguemagnus.com ─── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:54:45 UTC
+#> ℹ Data updated: 2026-12-05 04:50:53 UTC
 #> # A tibble: 44 × 9
 #>    round_id round round_label phase_id phase    competition_id season start_date
 #>       <int> <int> <chr>          <int> <chr>             <int>  <int> <date>    

@@ -95,21 +95,21 @@ Other ICE Hockey League eSports functions:
 # \donttest{
   try(icehl_top_scorers(season = 2027, league_id = 1))
 #> ── ICE Hockey League top_scorers from the eSports hokejovyzapis bucket ─────────
-#> ℹ Data updated: 2026-12-04 02:52:20 UTC
-#> # A tibble: 445 × 13
+#> ℹ Data updated: 2026-12-05 04:48:16 UTC
+#> # A tibble: 447 × 13
 #>    player_id name  surname photo birthdate team_id team_name team_shortcut goals
 #>        <int> <chr> <chr>   <chr> <chr>       <int> <chr>     <chr>         <int>
 #>  1      4700 Cart… Savoie  http… 2002-01-…       4 FTC-Tele… FTC              17
 #>  2      4701 David Silye   http… 1999-03-…       4 FTC-Tele… FTC              16
 #>  3      4795 Josh… Lawren… http… 2002-01-…      10 Olimpija… OLL              19
 #>  4      3499 Cole  Schnei… http… 1990-08-…       7 HCB Südt… HCB               6
-#>  5      2999 Brad  McClure http… 1993-08-…       7 HCB Südt… HCB              22
-#>  6      4024 Nick  Swaney  http… 1997-09-…       9 Moser Me… G99              16
-#>  7      2861 Nico… Meyer   http… 1993-07-…      10 Olimpija… OLL              14
-#>  8      2979 Grah… Knott   http… 1997-01-…      13 Steinbac… BWL              11
-#>  9      4716 Brady Shaw    http… 1992-10-…      13 Steinbac… BWL              13
+#>  5      4024 Nick  Swaney  http… 1997-09-…       9 Moser Me… G99              16
+#>  6      2999 Brad  McClure http… 1993-08-…       7 HCB Südt… HCB              22
+#>  7      4716 Brady Shaw    http… 1992-10-…      13 Steinbac… BWL              14
+#>  8      2861 Nico… Meyer   http… 1993-07-…      10 Olimpija… OLL              14
+#>  9      2979 Grah… Knott   http… 1997-01-…      13 Steinbac… BWL              11
 #> 10      3531 Marly Quince  http… 1994-01-…      10 Olimpija… OLL              10
-#> # ℹ 435 more rows
+#> # ℹ 437 more rows
 #> # ℹ 4 more variables: assists <int>, points <int>, shots <int>,
 #> #   penalty_minutes <int>
 # }

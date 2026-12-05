@@ -36,20 +36,20 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_player_spotlight())
 #> ── NHL Player Spotlight ─────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:56:00 UTC
+#> ℹ Data updated: 2026-12-05 04:52:11 UTC
 #> # A tibble: 10 × 10
 #>    player_id player_slug  position sweater_number team_id headshot team_tri_code
 #>        <int> <chr>        <chr>             <int>   <int> <chr>    <chr>        
 #>  1   8477934 leon-draisa… C                    29      22 https:/… EDM          
-#>  2   8483445 cutter-gaut… L                    61      24 https:/… ANA          
-#>  3   8476945 connor-hell… G                    37       1 https:/… NJD          
+#>  2   8482762 simon-edvin… D                    77      17 https:/… DET          
+#>  3   8483445 cutter-gaut… L                    61      24 https:/… ANA          
 #>  4   8483457 lane-hutson… D                    48       8 https:/… MTL          
-#>  5   8478864 kirill-kapr… L                    97      30 https:/… MIN          
+#>  5   8482109 alexis-lafr… L                    13       3 https:/… NYR          
 #>  6   8480069 cale-makar-… D                     8      21 https:/… COL          
-#>  7   8478402 connor-mcda… C                    97      22 https:/… EDM          
-#>  8   8485366 matthew-sch… D                    48       2 https:/… NYI          
-#>  9   8482116 tim-stützle… C                    18       9 https:/… OTT          
-#> 10   8480801 brady-tkach… L                     8      13 https:/… FLA          
+#>  7   8479318 auston-matt… C                    34      10 https:/… TOR          
+#>  8   8478402 connor-mcda… C                    97      22 https:/… EDM          
+#>  9   8485366 matthew-sch… D                    48       2 https:/… NYI          
+#> 10   8482661 jesper-wall… G                    30      30 https:/… MIN          
 #> # ℹ 3 more variables: team_logo <chr>, sort_id <int>, name_default <chr>
 # }
 ```

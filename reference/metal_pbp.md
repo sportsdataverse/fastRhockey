@@ -126,7 +126,7 @@ Other Metal Ligaen eSports functions:
 # \donttest{
   try(metal_pbp(match_id = 575))
 #> ── Metal Ligaen pbp from the eSports hokejovyzapis bucket ──────────────────────
-#> ℹ Data updated: 2026-12-04 02:54:52 UTC
+#> ℹ Data updated: 2026-12-05 04:51:00 UTC
 #> # A tibble: 23 × 53
 #>    event_index period period_number  time event_type       event_id team_side
 #>          <int> <chr>          <int> <int> <chr>               <int> <chr>    

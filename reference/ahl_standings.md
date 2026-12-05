@@ -44,20 +44,20 @@ Other AHL Functions:
 ``` r
  try(ahl_standings()) 
 #> ── AHL Standings from HockeyTech ────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:48:29 UTC
+#> ℹ Data updated: 2026-12-05 04:44:19 UTC
 #> # A tibble: 32 × 19
 #>    team_code wins  losses ot_losses shootout_losses regulation_wins row   points
 #>    <chr>     <chr>  <dbl> <chr>     <chr>                     <dbl> <chr>  <dbl>
 #>  1 HER       14         8 0         0                            13 14        28
-#>  2 PRO       14         8 0         0                            12 13        28
-#>  3 HFD       13        10 1         0                            11 12        27
-#>  4 CLT       12        10 1         0                            10 11        25
-#>  5 WBS       10        10 3         0                             8 9         23
-#>  6 SPR       6          8 2         4                             5 6         18
+#>  2 PRO       14         9 0         0                            12 13        28
+#>  3 CLT       13        10 1         0                            11 12        27
+#>  4 HFD       13        10 1         0                            11 12        27
+#>  5 WBS       11        10 3         0                             8 9         25
+#>  6 SPR       7          8 2         4                             6 7         20
 #>  7 LV        6         14 1         1                             4 6         14
-#>  8 LAV       14         6 3         0                            13 14        31
-#>  9 ROC       14         7 0         1                            11 13        29
-#> 10 TOR       12         5 3         2                             9 11        29
+#>  8 LAV       14         6 3         1                            13 14        32
+#>  9 TOR       13         5 3         2                            10 12        31
+#> 10 ROC       14         7 0         1                            11 13        29
 #> # ℹ 22 more rows
 #> # ℹ 11 more variables: penalty_minutes <chr>, streak <chr>, goals_for <chr>,
 #> #   goals_against <chr>, games_remaining <chr>, percentage <chr>,

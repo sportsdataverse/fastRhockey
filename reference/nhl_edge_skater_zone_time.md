@@ -53,14 +53,14 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_edge_skater_zone_time(player_id = 8478402))
 #> ── NHL Edge Skater Zone Time ────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-04 02:55:17 UTC
+#> ℹ Data updated: 2026-12-05 04:51:26 UTC
 #> # A tibble: 4 × 10
 #>   strength_code offensive_zone_pctg offensive_zone_percentile
 #>   <chr>                       <dbl>                     <dbl>
-#> 1 all                         0.477                     0.968
-#> 2 es                          0.462                     0.985
-#> 3 pp                          0.626                     0.886
-#> 4 pk                          0.299                     0.577
+#> 1 all                         0.475                     0.968
+#> 2 es                          0.460                     0.985
+#> 3 pp                          0.627                     0.896
+#> 4 pk                          0.300                     0.602
 #> # ℹ 7 more variables: offensive_zone_league_avg <dbl>, neutral_zone_pctg <dbl>,
 #> #   neutral_zone_percentile <dbl>, neutral_zone_league_avg <dbl>,
 #> #   defensive_zone_pctg <dbl>, defensive_zone_percentile <dbl>,
