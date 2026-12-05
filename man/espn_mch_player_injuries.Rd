@@ -5,21 +5,25 @@
 \alias{espn_wch_player_injuries}
 \title{\strong{Get ESPN MCH / WCH Player Injuries (core-v2)}}
 \usage{
-espn_mch_player_injuries(athlete_id, ...)
+espn_mch_player_injuries(athlete_id, season = most_recent_nhl_season(), ...)
 
-espn_wch_player_injuries(athlete_id, ...)
+espn_wch_player_injuries(athlete_id, season = most_recent_nhl_season(), ...)
 }
 \arguments{
 \item{athlete_id}{ESPN athlete identifier (character or numeric).}
 
+\item{season}{Season end year (e.g. \code{2027} for 2026-27). Defaults to
+\code{most_recent_nhl_season()}.}
+
 \item{...}{Reserved for forward compatibility.}
 }
 \value{
-An empty \code{data.frame()}. As of 2026-06-08, ESPN core-v2
-\code{athletes/{{id}}/injuries} returns HTTP 404 for all queried NHL players
-(ESPN does not serve this endpoint).
-Use \code{espn_mch_injuries()} (site-v2) for league-level injury data.
-There is no column schema: the call always yields a zero-row, zero-column \code{data.frame()}.
+A \code{fastRhockey_data} tibble with one row per injury record, read
+from core-v2 \code{seasons/{season}/athletes/{athlete_id}/injuries} (the
+columns of \code{espn_nhl_player_injuries()}), or an empty \code{data.frame()}
+when ESPN has none for the athlete in that season. The unseasoned
+\code{athletes/{athlete_id}/injuries} answers 404. Use \code{espn_mch_injuries()}
+(site-v2) for league-level injury data.
 }
 \description{
 \strong{Get ESPN MCH / WCH Player Injuries (core-v2)}
@@ -32,10 +36,10 @@ League slug \code{mens-college-hockey}; \code{season} is the END year (\code{202
 }
 \examples{
 \donttest{
-  try(espn_mch_player_injuries(athlete_id = "5136656"))
+  try(espn_mch_player_injuries(athlete_id = "5136656", season = 2026))
 }
 \donttest{
-  try(espn_wch_player_injuries(athlete_id = "5263060"))
+  try(espn_wch_player_injuries(athlete_id = "5263060", season = 2026))
 }
 }
 \seealso{

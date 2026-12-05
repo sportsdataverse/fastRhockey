@@ -133,6 +133,14 @@ Code that upgrades from 1.0.0 may need to change.
 
 ### Bug fixes
 
+* `espn_nhl_player_injuries()`, `espn_mch_player_injuries()` and
+  `espn_wch_player_injuries()` gain a `season` argument (season end year,
+  default `most_recent_nhl_season()`) and return one row per injury record.
+  ESPN core-v2 keeps an athlete's injuries under the season
+  (`seasons/{season}/athletes/{athlete_id}/injuries`); the unseasoned
+  `athletes/{athlete_id}/injuries` the functions requested answers 404, so they
+  always returned an empty data frame. An athlete with no records that season
+  still gets an empty data frame.
 * `nhl_game_shifts()` (and so the shift rows of `nhl_game_pbp()` /
   `nhl_game_feed()`) and `nhl_stats_misc(endpoint = "shiftcharts")` repair
   names the NHL shiftcharts endpoint serves

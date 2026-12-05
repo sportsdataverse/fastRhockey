@@ -2,7 +2,7 @@
 # ESPN NHL: core-v2 athlete-detail wrappers (Tier 4)
 # Endpoints: player_core, player_statistics, player_statisticslog,
 #            player_eventlog, player_contracts, player_awards,
-#            player_records, player_seasons (404 for NHL), player_injuries (404),
+#            player_records, player_seasons (404 for NHL), player_injuries,
 #            player_vs_player (404), player_notes (404), athletes_index
 #
 # All use the core_v2 host:
@@ -20,7 +20,9 @@
 #                           empty (count=0) for players without
 #   player_records       -> count=0 for NHL (returns empty)
 #   player_seasons       -> HTTP 404 for NHL (returns empty)
-#   player_injuries      -> HTTP 404 for NHL (returns empty)
+#   player_injuries      -> seasoned route seasons/{s}/athletes/{id}/injuries
+#                           (2026-12-03: 1 record for 5291946 in 2027; the
+#                           unseasoned athletes/{id}/injuries answers 404)
 #   player_vs_player     -> HTTP 404 for NHL (returns empty)
 #   player_notes         -> HTTP 404 for NHL (returns empty)
 #   athletes_index       -> OK  (paginated; active=TRUE returns 1197 athletes)
@@ -812,8 +814,15 @@ espn_nhl_player_seasons <- function(athlete_id, ...) {
 # ===========================================================================
 
 #' Internal: ESPN hockey player injuries (league-generic, core-v2)
+#'
+#' ESPN keeps an athlete's injury records under the season:
+#' `seasons/{season}/athletes/{id}/injuries`. The unseasoned
+#' `athletes/{id}/injuries` answers 404 (checked 2026-12-03, NHL and both
+#' college leagues). The seasoned route is a paginated core-v2 list whose
+#' items are full injury objects; an athlete with none answers `count = 0`.
 #' @noRd
-.espn_hockey_player_injuries <- function(league = "nhl", athlete_id, ...) {
+.espn_hockey_player_injuries <- function(league = "nhl", athlete_id,
+                                         season = most_recent_nhl_season(), ...) {
   .args <- .capture_args()
 
   result <- data.frame()
@@ -821,28 +830,79 @@ espn_nhl_player_seasons <- function(athlete_id, ...) {
   tryCatch(
     expr = .fastRhockey_with_warnings(.espn_fn(league, "player_injuries"), {
       .espn_check_id(athlete_id)
-      path <- paste0("athletes/", athlete_id, "/injuries")
-      raw  <- .espn_hockey_request("core_v2", path = path, league = league,
-                                   simplifyVector = TRUE, ...)
+      if (length(season) != 1L || is.na(season) || !nzchar(as.character(season))) {
+        cli::cli_abort("{.arg season} must be a single season end year.", call = NULL)
+      }
+      path <- paste0("seasons/", season, "/athletes/", athlete_id, "/injuries")
+      raw  <- .espn_hockey_request("core_v2", path = path,
+                                   query  = list(limit = 1000L),
+                                   league = league,
+                                   simplifyVector = FALSE, ...)
 
-      cli::cli_alert_warning(
-        paste0(
-          "espn_nhl_player_injuries(): ESPN core-v2 athletes/{{id}}/injuries ",
-          "returns HTTP 404 for all queried NHL players ",
-          "(ESPN does not serve this endpoint). ",
-          "Use the league-level injuries endpoint for NHL injury data."
+      items <- raw[["items"]] %||% list()
+      if (length(items) == 0L) {
+        cli::cli_alert_warning(
+          "No injury records for athlete {athlete_id} in the {season} season."
         )
-      )
-      return(result)
+        return(result)
+      }
+
+      .chr <- function(x) {
+        if (is.null(x) || length(x) == 0L) NA_character_ else as.character(x[[1]])
+      }
+      .ref <- function(x) if (is.list(x)) .chr(x[["$ref"]]) else NA_character_
+
+      rows <- lapply(items, function(it) {
+        ty  <- it[["type"]]    %||% list()
+        src <- it[["source"]]  %||% list()
+        det <- it[["details"]] %||% list()
+        fs  <- det[["fantasyStatus"]] %||% list()
+        team_ref <- .ref(it[["team"]])
+        data.frame(
+          injury_id                           = .chr(it[["id"]]),
+          athlete_id                          = as.character(athlete_id),
+          season                              = as.integer(season),
+          status                              = .chr(it[["status"]]),
+          date                                = .chr(it[["date"]]),
+          short_comment                       = .chr(it[["shortComment"]]),
+          long_comment                        = .chr(it[["longComment"]]),
+          type_id                             = .chr(ty[["id"]]),
+          type_name                           = .chr(ty[["name"]]),
+          type_description                    = .chr(ty[["description"]]),
+          type_abbreviation                   = .chr(ty[["abbreviation"]]),
+          details_type                        = .chr(det[["type"]]),
+          details_location                    = .chr(det[["location"]]),
+          details_detail                      = .chr(det[["detail"]]),
+          details_side                        = .chr(det[["side"]]),
+          details_return_date                 = .chr(det[["returnDate"]]),
+          details_fantasy_status_description  = .chr(fs[["description"]]),
+          details_fantasy_status_abbreviation = .chr(fs[["abbreviation"]]),
+          source_id                           = .chr(src[["id"]]),
+          source_description                  = .chr(src[["description"]]),
+          source_state                        = .chr(src[["state"]]),
+          team_id                             = if (is.na(team_ref)) NA_character_ else .espn_ref_id(team_ref),
+          injury_ref                          = .chr(it[["$ref"]]),
+          athlete_ref                         = .ref(it[["athlete"]]),
+          team_ref                            = team_ref,
+          stringsAsFactors = FALSE
+        )
+      })
+
+      tbl <- do.call(rbind, rows)
+      tbl$count      <- as.integer(raw[["count"]]     %||% NA_integer_)
+      tbl$page_count <- as.integer(raw[["pageCount"]] %||% NA_integer_)
+
+      result <- tbl %>%
+        janitor::clean_names() %>%
+        make_fastRhockey_data(
+          paste0(toupper(league), " Player Injuries data from ESPN core-v2"),
+          Sys.time()
+        )
     }),
     error = function(e) {
-      cli::cli_alert_warning(
-        paste0(
-          .espn_fn(league, "player_injuries"), "(): ESPN core-v2 athletes/{{id}}/injuries ",
-          "is not available for the requested athlete (ESPN answers 404 for most NHL athletes)."
-        )
-      )
-      cli::cli_alert_warning("Error: {conditionMessage(e)}")
+      .report_api_error(e,
+        hint = "Invalid arguments or no ESPN {league} player injuries for athlete {athlete_id} in season {season} available!",
+        args = .args)
     },
     finally = {}
   )
@@ -854,12 +914,47 @@ NULL
 #' @title **Get ESPN NHL Player Injuries (core-v2)**
 #' @rdname espn_nhl_player_injuries
 #' @author Saiem Gilani
+#' @description Injury records ESPN keeps for one athlete in one season,
+#'   from core-v2 `seasons/{season}/athletes/{athlete_id}/injuries`.
+#'   Use `espn_nhl_injuries()` (site-v2) for the current league-wide list.
 #' @param athlete_id ESPN athlete identifier (character or numeric).
+#' @param season Season end year (e.g. `2027` for 2026-27). Defaults to
+#'   `most_recent_nhl_season()`. ESPN lists records per season: query each
+#'   season you need.
 #' @param ... Reserved for forward compatibility.
-#' @return An empty `data.frame()`. As of 2026-06-08, ESPN core-v2
-#'   `athletes/{{id}}/injuries` returns HTTP 404 for all queried NHL players
-#'   (ESPN does not serve this endpoint).
-#'   Use `espn_nhl_injuries()` (site-v2) for league-level injury data.
+#' @return A `fastRhockey_data` tibble with one row per injury record, or an
+#'   empty `data.frame()` if ESPN has none for the athlete in that season.
+#'   A field ESPN leaves out of a record is `NA`.
+#'
+#'    |col_name                            |types     |description                                                   |
+#'    |:-----------------------------------|:---------|:-------------------------------------------------------------|
+#'    |injury_id                           |character |ESPN id of the injury record.                                 |
+#'    |athlete_id                          |character |ESPN athlete id (echoed from arg).                            |
+#'    |season                              |integer   |Season end year (echoed from arg).                            |
+#'    |status                              |character |Injury status (e.g. "Day-To-Day").                            |
+#'    |date                                |character |Date and time of the record, ISO 8601 UTC.                    |
+#'    |short_comment                       |character |Short note on the injury.                                     |
+#'    |long_comment                        |character |Longer note on the injury.                                    |
+#'    |type_id                             |character |Injury status type id.                                        |
+#'    |type_name                           |character |Status type name (e.g. "INJURY_STATUS_DAYTODAY").             |
+#'    |type_description                    |character |Status type description (e.g. "day-to-day").                  |
+#'    |type_abbreviation                   |character |Status type abbreviation (e.g. "DD").                         |
+#'    |details_type                        |character |Body part or kind of injury (e.g. "Illness").                 |
+#'    |details_location                    |character |Body region of the injury.                                    |
+#'    |details_detail                      |character |Further detail on the injury.                                 |
+#'    |details_side                        |character |Side of the body injured.                                     |
+#'    |details_return_date                 |character |Expected return date (YYYY-MM-DD).                            |
+#'    |details_fantasy_status_description  |character |Fantasy-game status (e.g. "Day-To-Day").                      |
+#'    |details_fantasy_status_abbreviation |character |Fantasy-game status abbreviation.                             |
+#'    |source_id                           |character |ESPN id of the record's source.                               |
+#'    |source_description                  |character |Source description (e.g. "basic/manual").                     |
+#'    |source_state                        |character |Source state (e.g. "basic").                                  |
+#'    |team_id                             |character |ESPN team id parsed from `team_ref`.                          |
+#'    |injury_ref                          |character |`$ref` URL of the injury record.                              |
+#'    |athlete_ref                         |character |`$ref` URL of the athlete in that season.                     |
+#'    |team_ref                            |character |`$ref` URL of the athlete's team in that season.              |
+#'    |count                               |integer   |Total records in the collection.                              |
+#'    |page_count                          |integer   |Total pages in the collection.                                |
 #'
 #' @importFrom janitor clean_names
 #' @export
@@ -867,10 +962,11 @@ NULL
 #' @seealso [family_espn_nhl] lists every function in this family.
 #' @examples
 #' \donttest{
-#'   try(espn_nhl_player_injuries(athlete_id = "4024820"))
+#'   try(espn_nhl_player_injuries(athlete_id = "5291946", season = 2027))
 #' }
-espn_nhl_player_injuries <- function(athlete_id, ...) {
-  .espn_hockey_player_injuries(league = "nhl", athlete_id = athlete_id, ...)
+espn_nhl_player_injuries <- function(athlete_id, season = most_recent_nhl_season(), ...) {
+  .espn_hockey_player_injuries(league = "nhl", athlete_id = athlete_id,
+                               season = season, ...)
 }
 
 

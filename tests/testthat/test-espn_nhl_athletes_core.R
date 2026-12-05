@@ -13,7 +13,8 @@
 #   player_awards        -> OK for Crosby (16 rows); empty for Laine
 #   player_records       -> count=0 / graceful empty
 #   player_seasons       -> HTTP 404 / graceful empty
-#   player_injuries      -> HTTP 404 / graceful empty
+#   player_injuries      -> seasons/{s}/athletes/{id}/injuries (2026-12-04:
+#                           1 record for 5291946 in 2027; unseasoned route 404)
 #   player_vs_player     -> HTTP 404 / graceful empty
 #   player_notes         -> HTTP 404 / graceful empty
 #   athletes_index       -> OK  (paginated, 1197 active athletes)
@@ -225,18 +226,110 @@ test_that("ESPN - espn_nhl_player_seasons returns graceful empty for NHL", {
 
 
 # ---------------------------------------------------------------------------
-# 9. Player Injuries (HTTP 404 for NHL)
+# 9. Player Injuries (seasons/{season}/athletes/{id}/injuries)
 # ---------------------------------------------------------------------------
-test_that("ESPN - espn_nhl_player_injuries returns graceful empty for NHL", {
+INJURY_COLS <- c(
+  "injury_id", "athlete_id", "season", "status", "date", "short_comment",
+  "long_comment", "type_id", "type_name", "type_description",
+  "type_abbreviation", "details_type", "details_location", "details_detail",
+  "details_side", "details_return_date", "details_fantasy_status_description",
+  "details_fantasy_status_abbreviation", "source_id", "source_description",
+  "source_state", "team_id", "injury_ref", "athlete_ref", "team_ref",
+  "count", "page_count"
+)
+
+# Answer every request with `body` and record the URL + query.
+mock_core <- function(body, env = parent.frame()) {
+  seen <- new.env()
+  seen$urls <- character()
+  seen$params <- list()
+  testthat::local_mocked_bindings(
+    .retry_request = function(url, params = list(), ...) {
+      seen$urls <- c(seen$urls, url)
+      seen$params[[length(seen$params) + 1L]] <- params
+      httr2::response(
+        status_code = 200L,
+        headers = list(`Content-Type` = "application/json"),
+        body = charToRaw(body)
+      )
+    },
+    .package = "fastRhockey",
+    .env = env
+  )
+  seen
+}
+
+test_that("espn_nhl_player_injuries reads the seasoned route (recorded body)", {
+  # Live body for athlete 5291946, season 2027 (fixtures/nhl/README.md).
+  body <- paste(readLines(test_path("fixtures", "nhl",
+                                    "espn_player_injuries_5291946_2027.json"),
+                          warn = FALSE), collapse = "\n")
+  seen <- mock_core(body)
+
+  x <- espn_nhl_player_injuries(athlete_id = "5291946", season = 2027)
+
+  expect_identical(
+    seen$urls[1],
+    paste0("https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/",
+           "seasons/2027/athletes/5291946/injuries")
+  )
+  expect_identical(seen$params[[1]], list(limit = 1000L))
+  expect_s3_class(x, "fastRhockey_data")
+  expect_identical(names(x), INJURY_COLS)
+  expect_equal(nrow(x), 1L)
+  expect_identical(x$injury_id, "601978")
+  expect_identical(x$athlete_id, "5291946")
+  expect_identical(x$season, 2027L)
+  expect_identical(x$status, "Day-To-Day")
+  expect_identical(x$type_abbreviation, "DD")
+  expect_identical(x$details_type, "Illness")
+  expect_identical(x$details_return_date, "2026-12-04")
+  expect_identical(x$team_id, "25")
+  # NHL leaves out details.location / details.side: NA, not a dropped column
+  expect_true(is.na(x$details_location))
+  expect_true(is.na(x$details_side))
+  expect_identical(x$count, 1L)
+  expect_identical(x$page_count, 1L)
+})
+
+test_that("espn_nhl_player_injuries returns an empty frame for count = 0", {
+  seen <- mock_core('{"count":0,"pageIndex":0,"pageSize":25,"pageCount":0,"items":[]}')
+
+  x <- suppressMessages(espn_nhl_player_injuries(athlete_id = ATHLETE_ID2, season = 2027))
+
+  expect_match(seen$urls[1], "/leagues/nhl/seasons/2027/athletes/3114/injuries$")
+  expect_s3_class(x, "data.frame")
+  expect_equal(nrow(x), 0L)
+})
+
+test_that("espn_nhl_player_injuries defaults season to most_recent_nhl_season()", {
+  seen <- mock_core('{"count":0,"items":[]}')
+
+  suppressMessages(espn_nhl_player_injuries(athlete_id = ATHLETE_ID))
+
+  expect_match(
+    seen$urls[1],
+    paste0("/leagues/nhl/seasons/", most_recent_nhl_season(),
+           "/athletes/", ATHLETE_ID, "/injuries$")
+  )
+})
+
+test_that("ESPN - espn_nhl_player_injuries returns injury rows live", {
   skip_on_cran()
   skip_espn_test()
 
-  x <- suppressWarnings(
-    espn_nhl_player_injuries(athlete_id = ATHLETE_ID)
-  )
+  # 5291946 had a day-to-day record in season 2027 when this was written
+  # (2026-12-04); the test skips if ESPN no longer serves it.
+  x <- espn_nhl_player_injuries(athlete_id = "5291946", season = 2027)
 
-  expect_s3_class(x, "data.frame")
-  expect_equal(nrow(x), 0L)
+  if (!is.data.frame(x) || nrow(x) == 0) {
+    skip("No injury rows returned from espn_nhl_player_injuries at test time")
+  }
+
+  expect_s3_class(x, "fastRhockey_data")
+  expect_identical(names(x), INJURY_COLS)
+  expect_true(all(x$athlete_id == "5291946"))
+  expect_true(all(x$season == 2027L))
 
   Sys.sleep(1)
 })
