@@ -5,7 +5,7 @@
 # character, "150" not 150; an empty field is a null) so no parquet
 # dependency is needed.
 
-# Column classes of the four {league}_groups tables, per CONTRACT.md.
+# Column classes of the five {league}_groups tables, per CONTRACT.md.
 .groups_col_classes <- list(
   groups = c(
     league = "character", group_id = "character", level = "character",
@@ -212,14 +212,14 @@ load_nhl_group_aliases <- function(..., dbConnection = NULL, tablename = NULL) {
 #'    |team_id        |character |ESPN team id the alias points to, as a string; the same id as `team_id` in [load_nhl_team_group_seasons()].  |
 #'    |team_id_source |character |Id system of `team_id` (`espn`).                                                                             |
 #'    |source         |character |Provider that uses this id or name: `cbs`, `fox`, `nhl` or `yahoo`.                                          |
-#'    |source_id      |character |The source's own id for the team (e.g. NHL `17` for Detroit); `NA` for a name-only row.                      |
+#'    |source_id      |character |The source's own id for the team (e.g. NHL `17` for Detroit). Every NHL row has one.                         |
 #'    |id_kind        |character |`team`: `source_id` is the source's id for this team.                                                        |
 #'    |name_kind      |character |Kind of label in `value`: `name` or `abbreviation`; `NA` when the row carries only an id.                    |
 #'    |value          |character |The source's own spelling of the name or abbreviation; `NA` when `name_kind` is `NA`.                        |
-#'    |valid_from     |integer   |First season (end year) the source shows it on that team, inclusive.                                         |
+#'    |valid_from     |integer   |First season (end year) the source shows it on that team, inclusive. A gap splits the window into two rows (NHL `17` is Detroit for 1933-2004 and 2006-2027; no 2005 lockout season). |
 #'    |valid_to       |integer   |Last season (end year) the source shows it on that team, inclusive.                                          |
-#'    |match_method   |character |How the row was tied to the ESPN team: `curated` (a cited hand-made map) or `exact_name` (normalized name).   |
-#'    |evidence       |character |The release asset or sdv-reference-data file (with the captured URL) the row came from.                      |
+#'    |match_method   |character |How the row was tied to the ESPN team, e.g. `curated` (a cited hand-made map: the `nhl` rows) or `exact_name` (normalized name: the directory rows, which may also be `alias` or `dict`). |
+#'    |evidence       |character |The sdv-reference-data file the row came from, with the captured URL for a directory row.                    |
 #'
 #' @export
 #' @examples

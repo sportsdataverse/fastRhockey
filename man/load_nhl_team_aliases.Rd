@@ -21,14 +21,14 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    team_id \tab character \tab ESPN team id the alias points to, as a string; the same id as \code{team_id} in \code{\link[=load_nhl_team_group_seasons]{load_nhl_team_group_seasons()}}. \cr
    team_id_source \tab character \tab Id system of \code{team_id} (\code{espn}). \cr
    source \tab character \tab Provider that uses this id or name: \code{cbs}, \code{fox}, \code{nhl} or \code{yahoo}. \cr
-   source_id \tab character \tab The source's own id for the team (e.g. NHL \code{17} for Detroit); \code{NA} for a name-only row. \cr
+   source_id \tab character \tab The source's own id for the team (e.g. NHL \code{17} for Detroit). Every NHL row has one. \cr
    id_kind \tab character \tab \code{team}: \code{source_id} is the source's id for this team. \cr
    name_kind \tab character \tab Kind of label in \code{value}: \code{name} or \code{abbreviation}; \code{NA} when the row carries only an id. \cr
    value \tab character \tab The source's own spelling of the name or abbreviation; \code{NA} when \code{name_kind} is \code{NA}. \cr
-   valid_from \tab integer \tab First season (end year) the source shows it on that team, inclusive. \cr
+   valid_from \tab integer \tab First season (end year) the source shows it on that team, inclusive. A gap splits the window into two rows (NHL \code{17} is Detroit for 1933-2004 and 2006-2027; no 2005 lockout season). \cr
    valid_to \tab integer \tab Last season (end year) the source shows it on that team, inclusive. \cr
-   match_method \tab character \tab How the row was tied to the ESPN team: \code{curated} (a cited hand-made map) or \code{exact_name} (normalized name). \cr
-   evidence \tab character \tab The release asset or sdv-reference-data file (with the captured URL) the row came from. \cr
+   match_method \tab character \tab How the row was tied to the ESPN team, e.g. \code{curated} (a cited hand-made map: the \code{nhl} rows) or \code{exact_name} (normalized name: the directory rows, which may also be \code{alias} or \code{dict}). \cr
+   evidence \tab character \tab The sdv-reference-data file the row came from, with the captured URL for a directory row. \cr
 }
 }
 \description{
