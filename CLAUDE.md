@@ -112,9 +112,10 @@ Responses go through `janitor::clean_names()`.
 
 ## Loaders & xG
 
-- `load_nhl_*` (32: 24 canonical + 8 parity aliases). The 19 season loaders
+- `load_nhl_*` (38: 30 canonical + 8 parity aliases). The 19 season loaders
   and the 8 aliases share `.nhl_release_loader()` in `nhl_loaders.R` (RDS
-  assets); the 5 conference/division and alias loaders (`load_nhl_groups()`,
+  assets); the 6 analytics loaders (`_goalie_gsax()`, `_team_ratings()`, ...)
+  use `.nhl_analytics_loader()` in `nhl_analytics_loaders.R`; the 5 conference/division and alias loaders (`load_nhl_groups()`,
   `_group_seasons()`, `_group_aliases()`, `_team_group_seasons()`,
   `_team_aliases()`) use
   `.groups_release_loader()` in `nhl_group_loaders.R` (CSV assets from the
