@@ -823,6 +823,9 @@ espn_nhl_player_seasons <- function(athlete_id, ...) {
 #' is followed). It lists the report(s) ESPN currently carries for the
 #' athlete, normally just the latest one, not every report of the season.
 #' An athlete with none, or an id ESPN does not know, answers `count = 0`.
+#' Only ESPN's current season lists reports: a past season answers
+#' `count = 0` for athletes who were injured in it (checked 2026-12-04), and
+#' so do `seasons/20262027` and `seasons/27`, hence the 4-digit check.
 #' `season = NULL` resolves to ESPN's own current season (see
 #' `.espn_hockey_current_season()`).
 #' @noRd
@@ -839,8 +842,12 @@ espn_nhl_player_seasons <- function(athlete_id, ...) {
         season <- .espn_hockey_current_season(league, ...)
         .args$season <- season
       }
-      if (length(season) != 1L || is.na(season) || !nzchar(as.character(season))) {
-        cli::cli_abort("{.arg season} must be a single season end year.", call = NULL)
+      if (length(season) != 1L || is.na(season) ||
+          !grepl("^[0-9]{4}$", as.character(season))) {
+        cli::cli_abort(
+          "{.arg season} is ESPN's season end year, e.g. 2027 for 2026-27, not {.val {season}}.",
+          call = NULL
+        )
       }
       path <- paste0("seasons/", season, "/athletes/", athlete_id, "/injuries")
       raw  <- .espn_hockey_request("core_v2", path = path,
@@ -864,7 +871,14 @@ espn_nhl_player_seasons <- function(athlete_id, ...) {
       .full <- function(it) {
         ref <- it[["$ref"]]
         if (!is.null(ref) && length(setdiff(names(it), "$ref")) == 0L) {
-          .espn_follow_ref(ref, simplifyVector = FALSE, ...) %||% it
+          # One failed follow keeps the bare row instead of losing every row.
+          tryCatch(
+            .espn_follow_ref(ref, simplifyVector = FALSE, ...) %||% it,
+            error = function(e) {
+              cli::cli_alert_warning("Could not read injury {.url {ref}}: {conditionMessage(e)}")
+              it
+            }
+          )
         } else {
           it
         }
@@ -941,15 +955,19 @@ NULL
 #'   one is filed. For a history, snapshot `espn_nhl_injuries()` (site-v2,
 #'   the current league-wide list) over time.
 #' @param athlete_id ESPN athlete identifier (character or numeric).
-#' @param season Season end year (e.g. `2027` for 2026-27). `NULL` (the
-#'   default) uses ESPN's current season, read from core-v2
-#'   `leagues/nhl/season` (ESPN starts a season in September, before
-#'   `most_recent_nhl_season()` rolls over in October); if that request
-#'   fails it falls back to `most_recent_nhl_season()`.
+#' @param season Season end year, four digits (e.g. `2027` for 2026-27, not
+#'   `20262027`). Only ESPN's current season lists reports: a past season
+#'   answers with none, even for athletes injured in it. `NULL` (the default)
+#'   uses ESPN's current season, read from core-v2 `leagues/nhl/season`
+#'   (ESPN starts a season in September, before `most_recent_nhl_season()`
+#'   rolls over in October) once per R session; if that request fails it
+#'   says so and uses `most_recent_nhl_season()`. In a loop over athletes,
+#'   pass `season` explicitly.
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per injury report ESPN
 #'   lists (normally one), or an empty `data.frame()` if it lists none for
-#'   the athlete under that season. ESPN also answers an athlete id it does
+#'   the athlete under that season. A past season always comes back empty.
+#'   ESPN also answers an athlete id it does
 #'   not know with an empty list (HTTP 200, `count` 0), so an empty result
 #'   does not show that the athlete exists. A field ESPN leaves out of a
 #'   report is `NA`.

@@ -3674,10 +3674,13 @@ NULL
 #' @rdname espn_mch_player_injuries
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
-#' @param season Season end year (e.g. `2027` for 2026-27). `NULL` (the
-#'   default) uses ESPN's current season from core-v2 `leagues/{league}/season`
-#'   (ESPN starts the college season in September), falling back to
-#'   `most_recent_nhl_season()` if that request fails.
+#' @param season Season end year, four digits (e.g. `2027` for 2026-27).
+#'   Only ESPN's current season lists reports; a past season answers with
+#'   none. `NULL` (the default) uses ESPN's current season from core-v2
+#'   `leagues/{league}/season` (ESPN starts the college season in
+#'   September), read once per R session, falling back to
+#'   `most_recent_nhl_season()` (with a message) if that request fails. In a
+#'   loop over athletes, pass `season` explicitly.
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_player_injuries()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_player_injuries()` is the same wrapper for women's college hockey
@@ -3687,7 +3690,7 @@ NULL
 #'   latest; ESPN keeps no per-season history there), read from core-v2
 #'   `seasons/{season}/athletes/{athlete_id}/injuries` with the columns of
 #'   `espn_nhl_player_injuries()`, or an empty `data.frame()` when it lists
-#'   none. An athlete id ESPN does not know also answers HTTP 200 with
+#'   none (always, for a past season). An athlete id ESPN does not know also answers HTTP 200 with
 #'   `count` 0, so an empty result does not show that the athlete exists.
 #'   The unseasoned `athletes/{athlete_id}/injuries` answers 404. Use
 #'   `espn_mch_injuries()` (site-v2) for league-level injury data.
@@ -3698,10 +3701,10 @@ NULL
 #' @seealso [family_espn_mch] lists every function in this family.
 #' @examples
 #' \donttest{
-#'   try(espn_mch_player_injuries(athlete_id = "5136656", season = 2026))
+#'   try(espn_mch_player_injuries(athlete_id = "5136656"))
 #' }
 #' \donttest{
-#'   try(espn_wch_player_injuries(athlete_id = "5263060", season = 2026))
+#'   try(espn_wch_player_injuries(athlete_id = "5263060"))
 #' }
 espn_mch_player_injuries <- function(athlete_id, season = NULL, ...) {
   .espn_hockey_player_injuries(league = "mens-college-hockey", athlete_id = athlete_id,

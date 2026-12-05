@@ -9,18 +9,22 @@ espn_nhl_player_injuries(athlete_id, season = NULL, ...)
 \arguments{
 \item{athlete_id}{ESPN athlete identifier (character or numeric).}
 
-\item{season}{Season end year (e.g. \code{2027} for 2026-27). \code{NULL} (the
-default) uses ESPN's current season, read from core-v2
-\code{leagues/nhl/season} (ESPN starts a season in September, before
-\code{most_recent_nhl_season()} rolls over in October); if that request
-fails it falls back to \code{most_recent_nhl_season()}.}
+\item{season}{Season end year, four digits (e.g. \code{2027} for 2026-27, not
+\code{20262027}). Only ESPN's current season lists reports: a past season
+answers with none, even for athletes injured in it. \code{NULL} (the default)
+uses ESPN's current season, read from core-v2 \code{leagues/nhl/season}
+(ESPN starts a season in September, before \code{most_recent_nhl_season()}
+rolls over in October) once per R session; if that request fails it
+says so and uses \code{most_recent_nhl_season()}. In a loop over athletes,
+pass \code{season} explicitly.}
 
 \item{...}{Reserved for forward compatibility.}
 }
 \value{
 A \code{fastRhockey_data} tibble with one row per injury report ESPN
 lists (normally one), or an empty \code{data.frame()} if it lists none for
-the athlete under that season. ESPN also answers an athlete id it does
+the athlete under that season. A past season always comes back empty.
+ESPN also answers an athlete id it does
 not know with an empty list (HTTP 200, \code{count} 0), so an empty result
 does not show that the athlete exists. A field ESPN leaves out of a
 report is \code{NA}.\tabular{lll}{

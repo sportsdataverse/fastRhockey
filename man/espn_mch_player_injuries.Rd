@@ -12,10 +12,13 @@ espn_wch_player_injuries(athlete_id, season = NULL, ...)
 \arguments{
 \item{athlete_id}{ESPN athlete identifier (character or numeric).}
 
-\item{season}{Season end year (e.g. \code{2027} for 2026-27). \code{NULL} (the
-default) uses ESPN's current season from core-v2 \code{leagues/{league}/season}
-(ESPN starts the college season in September), falling back to
-\code{most_recent_nhl_season()} if that request fails.}
+\item{season}{Season end year, four digits (e.g. \code{2027} for 2026-27).
+Only ESPN's current season lists reports; a past season answers with
+none. \code{NULL} (the default) uses ESPN's current season from core-v2
+\code{leagues/{league}/season} (ESPN starts the college season in
+September), read once per R session, falling back to
+\code{most_recent_nhl_season()} (with a message) if that request fails. In a
+loop over athletes, pass \code{season} explicitly.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -25,7 +28,7 @@ currently lists for the athlete under that season (normally only the
 latest; ESPN keeps no per-season history there), read from core-v2
 \code{seasons/{season}/athletes/{athlete_id}/injuries} with the columns of
 \code{espn_nhl_player_injuries()}, or an empty \code{data.frame()} when it lists
-none. An athlete id ESPN does not know also answers HTTP 200 with
+none (always, for a past season). An athlete id ESPN does not know also answers HTTP 200 with
 \code{count} 0, so an empty result does not show that the athlete exists.
 The unseasoned \code{athletes/{athlete_id}/injuries} answers 404. Use
 \code{espn_mch_injuries()} (site-v2) for league-level injury data.
@@ -41,10 +44,10 @@ League slug \code{mens-college-hockey}; \code{season} is the END year (\code{202
 }
 \examples{
 \donttest{
-  try(espn_mch_player_injuries(athlete_id = "5136656", season = 2026))
+  try(espn_mch_player_injuries(athlete_id = "5136656"))
 }
 \donttest{
-  try(espn_wch_player_injuries(athlete_id = "5263060", season = 2026))
+  try(espn_wch_player_injuries(athlete_id = "5263060"))
 }
 }
 \seealso{

@@ -264,6 +264,14 @@ mock_core <- function(body = "{}", routes = list(), env = parent.frame()) {
 }
 
 CORE_NHL <- "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/"
+
+# The resolved ESPN season is cached per league for the session: start each
+# test that resolves it from an empty cache, and leave it empty afterwards.
+local_empty_season_cache <- function(env = parent.frame()) {
+  cache <- fastRhockey:::.espn_season_cache
+  rm(list = ls(cache), envir = cache)
+  withr::defer(rm(list = ls(cache), envir = cache), envir = env)
+}
 EMPTY_PAGE <- '{"count":0,"pageIndex":0,"pageSize":25,"pageCount":0,"items":[]}'
 read_injury_fixture <- function() {
   paste(readLines(test_path("fixtures", "nhl", "espn_player_injuries_5291946_2027.json"),
@@ -289,7 +297,7 @@ test_that("espn_nhl_player_injuries reads the seasoned route (recorded body)", {
   expect_identical(x$details_type, "Illness")
   expect_identical(x$details_return_date, "2026-12-04")
   expect_identical(x$team_id, "25")
-  # NHL leaves out details.location / details.side: NA, not a dropped column
+  # This report leaves out details.location / details.side: NA, not a dropped column
   expect_true(is.na(x$details_location))
   expect_true(is.na(x$details_side))
   expect_identical(x$count, 1L)
@@ -307,6 +315,7 @@ test_that("espn_nhl_player_injuries returns an empty frame for count = 0", {
 })
 
 test_that("espn_nhl_player_injuries resolves season = NULL from ESPN's current season", {
+  local_empty_season_cache()
   # leagues/nhl/season answers ESPN's own year, which turns in September,
   # before most_recent_nhl_season() does; 2031 cannot be today's fallback.
   seen <- mock_core(EMPTY_PAGE, routes = list(
@@ -322,6 +331,7 @@ test_that("espn_nhl_player_injuries resolves season = NULL from ESPN's current s
 })
 
 test_that("espn_mch_player_injuries resolves season = NULL for its own league", {
+  local_empty_season_cache()
   seen <- mock_core(EMPTY_PAGE, routes = list(
     "/leagues/mens-college-hockey/season" = list(body = '{"year":2031}')
   ))
@@ -333,13 +343,15 @@ test_that("espn_mch_player_injuries resolves season = NULL for its own league", 
 })
 
 test_that("season = NULL falls back to most_recent_nhl_season() when the lookup fails", {
+  local_empty_season_cache()
   fallback <- paste0(CORE_NHL, "seasons/", most_recent_nhl_season(),
                      "/athletes/", ATHLETE_ID, "/injuries")
   # HTTP error from leagues/nhl/season
   seen <- mock_core(EMPTY_PAGE, routes = list(
     "/leagues/nhl/season" = list(body = '{"error":{"code":500}}', status = 500L)
   ))
-  suppressMessages(espn_nhl_player_injuries(athlete_id = ATHLETE_ID))
+  expect_message(espn_nhl_player_injuries(athlete_id = ATHLETE_ID),
+                 "Could not read ESPN's current nhl season")
   expect_identical(seen$urls[2], fallback)
 
   # 200 without a year
@@ -372,6 +384,70 @@ test_that("espn_nhl_player_injuries follows an item that is only a $ref", {
   expect_identical(x$team_id, "25")
 })
 
+test_that("the resolved season is cached per league for the session", {
+  local_empty_season_cache()
+  seen <- mock_core(EMPTY_PAGE, routes = list(
+    "/leagues/nhl/season" = list(body = '{"year":2031}')
+  ))
+
+  suppressMessages(espn_nhl_player_injuries(athlete_id = ATHLETE_ID))
+  suppressMessages(espn_nhl_player_injuries(athlete_id = ATHLETE_ID2))
+
+  expect_identical(sum(endsWith(seen$urls, "/leagues/nhl/season")), 1L)
+  expect_match(seen$urls[3], "/seasons/2031/athletes/3114/injuries$")
+})
+
+test_that("a failed season lookup is not cached", {
+  local_empty_season_cache()
+  seen <- mock_core(EMPTY_PAGE, routes = list(
+    "/leagues/nhl/season" = list(body = "{}", status = 503L)
+  ))
+
+  suppressMessages(espn_nhl_player_injuries(athlete_id = ATHLETE_ID))
+  suppressMessages(espn_nhl_player_injuries(athlete_id = ATHLETE_ID))
+
+  expect_identical(sum(endsWith(seen$urls, "/leagues/nhl/season")), 2L)
+})
+
+test_that("espn_nhl_player_injuries rejects a season that is not a 4-digit year", {
+  for (bad in list(20262027, "20262027", 27, "2027-28")) {
+    seen <- mock_core(EMPTY_PAGE)
+    msgs <- character()
+    x <- withCallingHandlers(
+      espn_nhl_player_injuries(athlete_id = ATHLETE_ID, season = bad),
+      message = function(m) {
+        msgs <<- c(msgs, conditionMessage(m))
+        invokeRestart("muffleMessage")
+      }
+    )
+    expect_length(seen$urls, 0L)
+    expect_equal(nrow(x), 0L)
+    expect_true(any(grepl("ESPN's season end year", msgs)), info = as.character(bad))
+  }
+})
+
+test_that("a $ref item whose follow fails keeps its row and the other rows", {
+  full <- jsonlite::fromJSON(read_injury_fixture(), simplifyVector = FALSE)$items[[1]]
+  bad_ref <- paste0("http://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/",
+                    "seasons/2027/athletes/5291946/injuries/1")
+  list_body <- jsonlite::toJSON(
+    list(count = 2L, pageIndex = 1L, pageSize = 1000L, pageCount = 1L,
+         items = list(list(`$ref` = bad_ref), full)),
+    auto_unbox = TRUE
+  )
+  seen <- mock_core(list_body, routes = list(
+    "/injuries/1" = list(body = '{"error":{"code":404}}', status = 404L)
+  ))
+
+  x <- suppressMessages(espn_nhl_player_injuries(athlete_id = "5291946", season = 2027))
+
+  expect_identical(seen$urls[2], bad_ref)
+  expect_equal(nrow(x), 2L)
+  expect_identical(x$injury_ref, c(bad_ref, full[["$ref"]]))
+  expect_true(is.na(x$status[1]))
+  expect_identical(x$status[2], "Day-To-Day")
+})
+
 test_that("ESPN - espn_nhl_player_injuries returns a report for a listed injured player", {
   skip_on_cran()
   skip_espn_test()
@@ -382,7 +458,11 @@ test_that("ESPN - espn_nhl_player_injuries returns a report for a listed injured
   raw <- .espn_hockey_request("site_v2", "injuries", league = "nhl",
                               simplifyVector = FALSE)
   hrefs <- unlist(lapply(raw$injuries, function(team) {
-    lapply(team$injuries, function(inj) inj$athlete$links[[1]]$href)
+    # an entry without links is dropped, not an error
+    lapply(team$injuries, function(inj) {
+      links <- inj$athlete$links
+      if (length(links)) links[[1]]$href else NULL
+    })
   }))
   ids <- sub("^.*/id/([0-9]+).*$", "\\1", grep("/id/[0-9]+", hrefs, value = TRUE))
   if (length(ids) == 0) {
