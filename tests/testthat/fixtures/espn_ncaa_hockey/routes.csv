@@ -65,7 +65,7 @@ player_contracts,athlete_id=A1,https://sports.core.api.espn.com/v2/sports/hockey
 player_awards,athlete_id=A1,https://sports.core.api.espn.com/v2/sports/hockey/leagues/{slug}-college-hockey/athletes/A1/awards,
 player_seasons,athlete_id=A1,https://sports.core.api.espn.com/v2/sports/hockey/leagues/{slug}-college-hockey/athletes/A1/seasons,
 player_records,athlete_id=A1,https://sports.core.api.espn.com/v2/sports/hockey/leagues/{slug}-college-hockey/athletes/A1/records,
-player_injuries,athlete_id=A1;season=2026,https://sports.core.api.espn.com/v2/sports/hockey/leagues/{slug}-college-hockey/seasons/2026/athletes/A1/injuries,limit
+player_injuries,athlete_id=A1;season=2026,https://sports.core.api.espn.com/v2/sports/hockey/leagues/{slug}-college-hockey/seasons/2026/athletes/A1/injuries,limit;page
 player_notes,athlete_id=A1,https://sports.core.api.espn.com/v2/sports/hockey/leagues/{slug}-college-hockey/athletes/A1/notes,
 player_vs_player,athlete_id=A1;opp_id=A2,https://sports.core.api.espn.com/v2/sports/hockey/leagues/{slug}-college-hockey/athletes/A1/vsathlete/A2,
 games,,https://sports.core.api.espn.com/v2/sports/hockey/leagues/{slug}-college-hockey/events,dates;limit
