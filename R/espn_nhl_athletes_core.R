@@ -21,7 +21,7 @@
 #   player_records       -> count=0 for NHL (returns empty)
 #   player_seasons       -> HTTP 404 for NHL (returns empty)
 #   player_injuries      -> seasoned route seasons/{s}/athletes/{id}/injuries
-#                           (2026-12-03: 1 record for 5291946 in 2027; the
+#                           (2026-12-04: 1 record for 5291946 in 2027; the
 #                           unseasoned athletes/{id}/injuries answers 404)
 #   player_vs_player     -> HTTP 404 for NHL (returns empty)
 #   player_notes         -> HTTP 404 for NHL (returns empty)
@@ -817,7 +817,7 @@ espn_nhl_player_seasons <- function(athlete_id, ...) {
 #'
 #' ESPN keeps an athlete's injury records under the season:
 #' `seasons/{season}/athletes/{id}/injuries`. The unseasoned
-#' `athletes/{id}/injuries` answers 404 (checked 2026-12-03, NHL and both
+#' `athletes/{id}/injuries` answers 404 (checked 2026-12-04, NHL and both
 #' college leagues). The seasoned route is a paginated core-v2 list whose
 #' items are full injury objects; an athlete with none answers `count = 0`.
 #' @noRd
