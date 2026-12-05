@@ -209,7 +209,7 @@ load_nhl_group_aliases <- function(..., dbConnection = NULL, tablename = NULL) {
 #'    |col_name       |types     |description                                                                                                  |
 #'    |:--------------|:---------|:------------------------------------------------------------------------------------------------------------|
 #'    |league         |character |League key (`nhl`).                                                                                          |
-#'    |team_id        |character |ESPN team id the alias points to, as a string; the same id as `team_id` in [load_nhl_team_group_seasons()].  |
+#'    |team_id        |character |ESPN team id the alias points to, as a string. It matches `team_id` in [load_nhl_team_group_seasons()] only on rows whose `team_id_source` is `espn` (that table falls back to NHL ids), so filter that side first.  |
 #'    |team_id_source |character |Id system of `team_id` (`espn`).                                                                             |
 #'    |source         |character |Provider that uses this id or name: `cbs`, `fox`, `nhl` or `yahoo`.                                          |
 #'    |source_id      |character |The source's own id for the team (e.g. NHL `17` for Detroit). Every NHL row has one.                         |

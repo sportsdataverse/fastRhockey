@@ -18,7 +18,7 @@ writes the data into a database.}
 A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    col_name \tab types \tab description \cr
    league \tab character \tab League key (\code{nhl}). \cr
-   team_id \tab character \tab ESPN team id the alias points to, as a string; the same id as \code{team_id} in \code{\link[=load_nhl_team_group_seasons]{load_nhl_team_group_seasons()}}. \cr
+   team_id \tab character \tab ESPN team id the alias points to, as a string. It matches \code{team_id} in \code{\link[=load_nhl_team_group_seasons]{load_nhl_team_group_seasons()}} only on rows whose \code{team_id_source} is \code{espn} (that table falls back to NHL ids), so filter that side first. \cr
    team_id_source \tab character \tab Id system of \code{team_id} (\code{espn}). \cr
    source \tab character \tab Provider that uses this id or name: \code{cbs}, \code{fox}, \code{nhl} or \code{yahoo}. \cr
    source_id \tab character \tab The source's own id for the team (e.g. NHL \code{17} for Detroit). Every NHL row has one. \cr

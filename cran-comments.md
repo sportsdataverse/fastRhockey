@@ -2,11 +2,12 @@
 
 This is a minor release (1.1.0), an update to 1.0.0 (CRAN, 2026-08-25). It
 adds 453 wrappers for 13 European leagues and ESPN men's and women's college
-hockey, four NHL conference/division reference loaders, `nhl_pbp_game_story()`
-and `pwhl_game_story()` (how the winner won a game, from the released
-play-by-play and box scores; `arrow` and `bit64` join Suggests), and several
-fixes; four changes to returned output are listed under "Breaking changes" in
-NEWS.md.
+hockey, four NHL conference/division reference loaders and
+`load_nhl_team_aliases()` (every CBS, Fox, NHL and Yahoo team id mapped to
+ESPN's), `nhl_pbp_game_story()` and `pwhl_game_story()` (how the winner won
+a game, from the released play-by-play and box scores; `arrow` and `bit64`
+join Suggests), and several fixes; four changes to returned output are
+listed under "Breaking changes" in NEWS.md.
 
 ## Test environments
 
