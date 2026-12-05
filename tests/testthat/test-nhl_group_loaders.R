@@ -50,6 +50,24 @@ test_that("NHL - load_nhl_group_aliases reads the season-less file", {
     expect_true(is.na(x$valid_to))
 })
 
+test_that("NHL - load_nhl_team_aliases reads the season-less file with character ids", {
+    skip_on_cran()
+    seen <- groups_fixture(paste(
+        "league,team_id,team_id_source,source,source_id,id_kind,name_kind,value,valid_from,valid_to,match_method,evidence",
+        "nhl,1,espn,fox,1,team,abbreviation,BOS,2027,2027,exact_name,raw/team_aliases/fox/nhl.csv.gz (https://api.foxsports.com/bifrost/v1/nhl/league/teamnav)",
+        sep = "\n"
+    ))
+    x <- load_nhl_team_aliases()
+
+    expect_equal(basename(seen()), "nhl_team_aliases.csv")
+    expect_match(seen(), "/releases/download/nhl_groups/", fixed = TRUE)
+    expect_s3_class(x, "fastRhockey_data")
+    expect_type(x$team_id, "character")
+    expect_type(x$source_id, "character")
+    expect_equal(x$source_id, "1")
+    expect_type(x$valid_from, "integer")
+})
+
 test_that("NHL - seasons = TRUE reads the all-seasons file", {
     skip_on_cran()
     seen <- groups_fixture(paste(
