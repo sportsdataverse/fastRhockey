@@ -73,6 +73,27 @@
   .resp_json(resp, simplifyVector = simplifyVector)
 }
 
+#' ESPN's current season year for a hockey league, from core-v2
+#' `leagues/{league}/season` (its `year`, the season end year).
+#'
+#' ESPN rolls over before `most_recent_nhl_season()` does: its 2027 season
+#' starts 2026-09-15 for the NHL and 2026-09-01 for both college leagues,
+#' while `most_recent_nhl_season()` turns in October. Falls back to
+#' `most_recent_nhl_season()` when the request fails or has no `year`.
+#' @noRd
+.espn_hockey_current_season <- function(league = "nhl", ...) {
+  year <- tryCatch(
+    .espn_hockey_request("core_v2", path = "season", league = league,
+                         simplifyVector = FALSE, ...)[["year"]],
+    error = function(e) NULL
+  )
+  year <- suppressWarnings(as.integer(year %||% NA_integer_))
+  if (length(year) != 1L || is.na(year)) {
+    return(as.integer(most_recent_nhl_season()))
+  }
+  year
+}
+
 #' Follow a core-v2 $ref URL and return the parsed JSON it points to.
 #' @noRd
 .espn_follow_ref <- function(ref, simplifyVector = TRUE, ...) {

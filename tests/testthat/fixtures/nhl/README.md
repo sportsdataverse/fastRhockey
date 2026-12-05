@@ -40,4 +40,6 @@ again). `test-nhl_shift_names.R` mocks the request with it.
 `espn_player_injuries_5291946_2027.json`: the ESPN core-v2
 `sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027/athletes/5291946/injuries?limit=1000`
 response, captured 2026-12-04 (one day-to-day record, pretty-printed, otherwise untouched).
-`test-espn_nhl_athletes_core.R` mocks the request with it.
+`test-espn_nhl_athletes_core.R` mocks the request with it. The list carries only the
+athlete's latest report: fetched again the same evening it listed a newer one (602302, Out)
+instead of 601978.

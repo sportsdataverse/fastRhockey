@@ -4,27 +4,32 @@
 \alias{espn_nhl_player_injuries}
 \title{\strong{Get ESPN NHL Player Injuries (core-v2)}}
 \usage{
-espn_nhl_player_injuries(athlete_id, season = most_recent_nhl_season(), ...)
+espn_nhl_player_injuries(athlete_id, season = NULL, ...)
 }
 \arguments{
 \item{athlete_id}{ESPN athlete identifier (character or numeric).}
 
-\item{season}{Season end year (e.g. \code{2027} for 2026-27). Defaults to
-\code{most_recent_nhl_season()}. ESPN lists records per season: query each
-season you need.}
+\item{season}{Season end year (e.g. \code{2027} for 2026-27). \code{NULL} (the
+default) uses ESPN's current season, read from core-v2
+\code{leagues/nhl/season} (ESPN starts a season in September, before
+\code{most_recent_nhl_season()} rolls over in October); if that request
+fails it falls back to \code{most_recent_nhl_season()}.}
 
 \item{...}{Reserved for forward compatibility.}
 }
 \value{
-A \code{fastRhockey_data} tibble with one row per injury record, or an
-empty \code{data.frame()} if ESPN has none for the athlete in that season.
-A field ESPN leaves out of a record is \code{NA}.\tabular{lll}{
+A \code{fastRhockey_data} tibble with one row per injury report ESPN
+lists (normally one), or an empty \code{data.frame()} if it lists none for
+the athlete under that season. ESPN also answers an athlete id it does
+not know with an empty list (HTTP 200, \code{count} 0), so an empty result
+does not show that the athlete exists. A field ESPN leaves out of a
+report is \code{NA}.\tabular{lll}{
    col_name \tab types \tab description \cr
-   injury_id \tab character \tab ESPN id of the injury record. \cr
+   injury_id \tab character \tab ESPN id of the injury report. \cr
    athlete_id \tab character \tab ESPN athlete id (echoed from arg). \cr
-   season \tab integer \tab Season end year (echoed from arg). \cr
+   season \tab integer \tab Season end year requested (resolved when \code{season = NULL}). \cr
    status \tab character \tab Injury status (e.g. "Day-To-Day"). \cr
-   date \tab character \tab Date and time of the record, ISO 8601 UTC. \cr
+   date \tab character \tab Date and time of the report, ISO 8601 UTC. \cr
    short_comment \tab character \tab Short note on the injury. \cr
    long_comment \tab character \tab Longer note on the injury. \cr
    type_id \tab character \tab Injury status type id. \cr
@@ -38,25 +43,29 @@ A field ESPN leaves out of a record is \code{NA}.\tabular{lll}{
    details_return_date \tab character \tab Expected return date (YYYY-MM-DD). \cr
    details_fantasy_status_description \tab character \tab Fantasy-game status (e.g. "Day-To-Day"). \cr
    details_fantasy_status_abbreviation \tab character \tab Fantasy-game status abbreviation. \cr
-   source_id \tab character \tab ESPN id of the record's source. \cr
+   source_id \tab character \tab ESPN id of the report's source. \cr
    source_description \tab character \tab Source description (e.g. "basic/manual"). \cr
    source_state \tab character \tab Source state (e.g. "basic"). \cr
    team_id \tab character \tab ESPN team id parsed from \code{team_ref}. \cr
-   injury_ref \tab character \tab \verb{$ref} URL of the injury record. \cr
+   injury_ref \tab character \tab \verb{$ref} URL of the injury report. \cr
    athlete_ref \tab character \tab \verb{$ref} URL of the athlete in that season. \cr
    team_ref \tab character \tab \verb{$ref} URL of the athlete's team in that season. \cr
-   count \tab integer \tab Total records in the collection. \cr
+   count \tab integer \tab Total reports in the collection. \cr
    page_count \tab integer \tab Total pages in the collection. \cr
 }
 }
 \description{
-Injury records ESPN keeps for one athlete in one season,
-from core-v2 \code{seasons/{season}/athletes/{athlete_id}/injuries}.
-Use \code{espn_nhl_injuries()} (site-v2) for the current league-wide list.
+The injury report(s) ESPN currently lists for one athlete
+under one season, from core-v2
+\code{seasons/{season}/athletes/{athlete_id}/injuries}. ESPN keeps no
+per-season injury history there: the list normally holds only the
+athlete's latest report, and an older report drops off it once a new
+one is filed. For a history, snapshot \code{espn_nhl_injuries()} (site-v2,
+the current league-wide list) over time.
 }
 \examples{
 \donttest{
-  try(espn_nhl_player_injuries(athlete_id = "5291946", season = 2027))
+  try(espn_nhl_player_injuries(athlete_id = "5291946"))
 }
 }
 \seealso{

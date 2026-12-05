@@ -5,25 +5,30 @@
 \alias{espn_wch_player_injuries}
 \title{\strong{Get ESPN MCH / WCH Player Injuries (core-v2)}}
 \usage{
-espn_mch_player_injuries(athlete_id, season = most_recent_nhl_season(), ...)
+espn_mch_player_injuries(athlete_id, season = NULL, ...)
 
-espn_wch_player_injuries(athlete_id, season = most_recent_nhl_season(), ...)
+espn_wch_player_injuries(athlete_id, season = NULL, ...)
 }
 \arguments{
 \item{athlete_id}{ESPN athlete identifier (character or numeric).}
 
-\item{season}{Season end year (e.g. \code{2027} for 2026-27). Defaults to
-\code{most_recent_nhl_season()}.}
+\item{season}{Season end year (e.g. \code{2027} for 2026-27). \code{NULL} (the
+default) uses ESPN's current season from core-v2 \code{leagues/{league}/season}
+(ESPN starts the college season in September), falling back to
+\code{most_recent_nhl_season()} if that request fails.}
 
 \item{...}{Reserved for forward compatibility.}
 }
 \value{
-A \code{fastRhockey_data} tibble with one row per injury record, read
-from core-v2 \code{seasons/{season}/athletes/{athlete_id}/injuries} (the
-columns of \code{espn_nhl_player_injuries()}), or an empty \code{data.frame()}
-when ESPN has none for the athlete in that season. The unseasoned
-\code{athletes/{athlete_id}/injuries} answers 404. Use \code{espn_mch_injuries()}
-(site-v2) for league-level injury data.
+A \code{fastRhockey_data} tibble with one row per injury report ESPN
+currently lists for the athlete under that season (normally only the
+latest; ESPN keeps no per-season history there), read from core-v2
+\code{seasons/{season}/athletes/{athlete_id}/injuries} with the columns of
+\code{espn_nhl_player_injuries()}, or an empty \code{data.frame()} when it lists
+none. An athlete id ESPN does not know also answers HTTP 200 with
+\code{count} 0, so an empty result does not show that the athlete exists.
+The unseasoned \code{athletes/{athlete_id}/injuries} answers 404. Use
+\code{espn_mch_injuries()} (site-v2) for league-level injury data.
 }
 \description{
 \strong{Get ESPN MCH / WCH Player Injuries (core-v2)}

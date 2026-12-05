@@ -815,14 +815,19 @@ espn_nhl_player_seasons <- function(athlete_id, ...) {
 
 #' Internal: ESPN hockey player injuries (league-generic, core-v2)
 #'
-#' ESPN keeps an athlete's injury records under the season:
+#' ESPN keeps an athlete's injury reports under the season:
 #' `seasons/{season}/athletes/{id}/injuries`. The unseasoned
 #' `athletes/{id}/injuries` answers 404 (checked 2026-12-04, NHL and both
-#' college leagues). The seasoned route is a paginated core-v2 list whose
-#' items are full injury objects; an athlete with none answers `count = 0`.
+#' college leagues). The seasoned route is a paginated core-v2 list; its
+#' items are full injury objects for the NHL (an item that is only a `$ref`
+#' is followed). It lists the report(s) ESPN currently carries for the
+#' athlete, normally just the latest one, not every report of the season.
+#' An athlete with none, or an id ESPN does not know, answers `count = 0`.
+#' `season = NULL` resolves to ESPN's own current season (see
+#' `.espn_hockey_current_season()`).
 #' @noRd
 .espn_hockey_player_injuries <- function(league = "nhl", athlete_id,
-                                         season = most_recent_nhl_season(), ...) {
+                                         season = NULL, ...) {
   .args <- .capture_args()
 
   result <- data.frame()
@@ -830,6 +835,10 @@ espn_nhl_player_seasons <- function(athlete_id, ...) {
   tryCatch(
     expr = .fastRhockey_with_warnings(.espn_fn(league, "player_injuries"), {
       .espn_check_id(athlete_id)
+      if (is.null(season)) {
+        season <- .espn_hockey_current_season(league, ...)
+        .args$season <- season
+      }
       if (length(season) != 1L || is.na(season) || !nzchar(as.character(season))) {
         cli::cli_abort("{.arg season} must be a single season end year.", call = NULL)
       }
@@ -851,8 +860,18 @@ espn_nhl_player_seasons <- function(athlete_id, ...) {
         if (is.null(x) || length(x) == 0L) NA_character_ else as.character(x[[1]])
       }
       .ref <- function(x) if (is.list(x)) .chr(x[["$ref"]]) else NA_character_
+      # An item that is only {"$ref": ...} carries no fields: read the record.
+      .full <- function(it) {
+        ref <- it[["$ref"]]
+        if (!is.null(ref) && length(setdiff(names(it), "$ref")) == 0L) {
+          .espn_follow_ref(ref, simplifyVector = FALSE, ...) %||% it
+        } else {
+          it
+        }
+      }
 
       rows <- lapply(items, function(it) {
+        it  <- .full(it)
         ty  <- it[["type"]]    %||% list()
         src <- it[["source"]]  %||% list()
         det <- it[["details"]] %||% list()
@@ -914,25 +933,34 @@ NULL
 #' @title **Get ESPN NHL Player Injuries (core-v2)**
 #' @rdname espn_nhl_player_injuries
 #' @author Saiem Gilani
-#' @description Injury records ESPN keeps for one athlete in one season,
-#'   from core-v2 `seasons/{season}/athletes/{athlete_id}/injuries`.
-#'   Use `espn_nhl_injuries()` (site-v2) for the current league-wide list.
+#' @description The injury report(s) ESPN currently lists for one athlete
+#'   under one season, from core-v2
+#'   `seasons/{season}/athletes/{athlete_id}/injuries`. ESPN keeps no
+#'   per-season injury history there: the list normally holds only the
+#'   athlete's latest report, and an older report drops off it once a new
+#'   one is filed. For a history, snapshot `espn_nhl_injuries()` (site-v2,
+#'   the current league-wide list) over time.
 #' @param athlete_id ESPN athlete identifier (character or numeric).
-#' @param season Season end year (e.g. `2027` for 2026-27). Defaults to
-#'   `most_recent_nhl_season()`. ESPN lists records per season: query each
-#'   season you need.
+#' @param season Season end year (e.g. `2027` for 2026-27). `NULL` (the
+#'   default) uses ESPN's current season, read from core-v2
+#'   `leagues/nhl/season` (ESPN starts a season in September, before
+#'   `most_recent_nhl_season()` rolls over in October); if that request
+#'   fails it falls back to `most_recent_nhl_season()`.
 #' @param ... Reserved for forward compatibility.
-#' @return A `fastRhockey_data` tibble with one row per injury record, or an
-#'   empty `data.frame()` if ESPN has none for the athlete in that season.
-#'   A field ESPN leaves out of a record is `NA`.
+#' @return A `fastRhockey_data` tibble with one row per injury report ESPN
+#'   lists (normally one), or an empty `data.frame()` if it lists none for
+#'   the athlete under that season. ESPN also answers an athlete id it does
+#'   not know with an empty list (HTTP 200, `count` 0), so an empty result
+#'   does not show that the athlete exists. A field ESPN leaves out of a
+#'   report is `NA`.
 #'
 #'    |col_name                            |types     |description                                                   |
 #'    |:-----------------------------------|:---------|:-------------------------------------------------------------|
-#'    |injury_id                           |character |ESPN id of the injury record.                                 |
+#'    |injury_id                           |character |ESPN id of the injury report.                                 |
 #'    |athlete_id                          |character |ESPN athlete id (echoed from arg).                            |
-#'    |season                              |integer   |Season end year (echoed from arg).                            |
+#'    |season                              |integer   |Season end year requested (resolved when `season = NULL`).   |
 #'    |status                              |character |Injury status (e.g. "Day-To-Day").                            |
-#'    |date                                |character |Date and time of the record, ISO 8601 UTC.                    |
+#'    |date                                |character |Date and time of the report, ISO 8601 UTC.                    |
 #'    |short_comment                       |character |Short note on the injury.                                     |
 #'    |long_comment                        |character |Longer note on the injury.                                    |
 #'    |type_id                             |character |Injury status type id.                                        |
@@ -946,14 +974,14 @@ NULL
 #'    |details_return_date                 |character |Expected return date (YYYY-MM-DD).                            |
 #'    |details_fantasy_status_description  |character |Fantasy-game status (e.g. "Day-To-Day").                      |
 #'    |details_fantasy_status_abbreviation |character |Fantasy-game status abbreviation.                             |
-#'    |source_id                           |character |ESPN id of the record's source.                               |
+#'    |source_id                           |character |ESPN id of the report's source.                               |
 #'    |source_description                  |character |Source description (e.g. "basic/manual").                     |
 #'    |source_state                        |character |Source state (e.g. "basic").                                  |
 #'    |team_id                             |character |ESPN team id parsed from `team_ref`.                          |
-#'    |injury_ref                          |character |`$ref` URL of the injury record.                              |
+#'    |injury_ref                          |character |`$ref` URL of the injury report.                              |
 #'    |athlete_ref                         |character |`$ref` URL of the athlete in that season.                     |
 #'    |team_ref                            |character |`$ref` URL of the athlete's team in that season.              |
-#'    |count                               |integer   |Total records in the collection.                              |
+#'    |count                               |integer   |Total reports in the collection.                              |
 #'    |page_count                          |integer   |Total pages in the collection.                                |
 #'
 #' @importFrom janitor clean_names
@@ -962,9 +990,9 @@ NULL
 #' @seealso [family_espn_nhl] lists every function in this family.
 #' @examples
 #' \donttest{
-#'   try(espn_nhl_player_injuries(athlete_id = "5291946", season = 2027))
+#'   try(espn_nhl_player_injuries(athlete_id = "5291946"))
 #' }
-espn_nhl_player_injuries <- function(athlete_id, season = most_recent_nhl_season(), ...) {
+espn_nhl_player_injuries <- function(athlete_id, season = NULL, ...) {
   .espn_hockey_player_injuries(league = "nhl", athlete_id = athlete_id,
                                season = season, ...)
 }
