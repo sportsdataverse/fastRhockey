@@ -65,7 +65,11 @@ test_that("NHL - load_nhl_team_aliases reads the season-less file with character
     expect_type(x$team_id, "character")
     expect_type(x$source_id, "character")
     expect_equal(x$source_id, "1")
+    expect_named(x, c("league", "team_id", "team_id_source", "source", "source_id", "id_kind",
+                      "name_kind", "value", "valid_from", "valid_to", "match_method", "evidence"))
     expect_type(x$valid_from, "integer")
+    expect_type(x$valid_to, "integer")
+    for (col in c("name_kind", "value", "match_method", "evidence")) expect_type(x[[col]], "character")
 })
 
 test_that("NHL - seasons = TRUE reads the all-seasons file", {

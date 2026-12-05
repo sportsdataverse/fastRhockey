@@ -192,9 +192,9 @@ load_nhl_group_aliases <- function(..., dbConnection = NULL, tablename = NULL) {
 #' @title
 #' **Load NHL team aliases from the SportsDataverse data repo**
 #' @rdname load_nhl_team_aliases
-#' @description Every id and name another source (CBS, Fox, NHL, Yahoo) uses
-#'   for an NHL team, keyed on the ESPN team id, with the seasons the source
-#'   shows it on that team. Use it to map a provider's team id or name onto
+#' @description Every team id and name CBS, Fox and Yahoo use, and every NHL
+#'   team id (the `nhl` rows carry ids only), for an NHL team, keyed on the
+#'   ESPN team id, with the seasons the source shows it on that team. Use it to map a provider's team id or name onto
 #'   the ESPN `team_id` used by [load_nhl_team_group_seasons()]. One
 #'   season-less file in the `nhl_groups` release tag on the sportsdataverse-data
 #'   releases, published by sdv-reference-data.

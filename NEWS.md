@@ -67,8 +67,8 @@ Code that upgrades from 1.0.0 may need to change.
   ids and names for it, and each team's conference and division by season
   (1918+, keyed by the season's end year) (#70).
 * `load_nhl_team_aliases()` reads the `nhl_team_aliases` table from the same
-  release: every CBS, Fox, NHL and Yahoo team id and name, mapped to the ESPN
-  team id with the seasons it is valid for (#122).
+  release: every CBS, Fox and Yahoo team id and name, and every NHL team id,
+  mapped to the ESPN team id with the seasons it is valid for (#122).
 * `nhl_pbp_game_story()` and `pwhl_game_story()`: how the winner won it, for
   one or many games, from the released play-by-play, schedules and skater box
   scores (`load_nhl_pbp_full()` / `load_nhl_schedules()` /
