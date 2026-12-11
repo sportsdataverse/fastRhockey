@@ -323,14 +323,14 @@ NULL
 #'
 #'    |col_name        |types     |description                                     |
 #'    |:---------------|:---------|:-----------------------------------------------|
-#'    |game_id         |character |Unique game identifier.                         |
+#'    |game_id         |integer   |Unique game identifier.                         |
 #'    |season          |integer   |Season (concluding year, YYYY).                 |
 #'    |game_date       |character |Game date.                                      |
 #'    |game_status     |character |Game status text.                               |
 #'    |home_team       |character |Home team name.                                 |
-#'    |home_team_id    |character |Home team identifier.                           |
+#'    |home_team_id    |integer   |Home team identifier.                           |
 #'    |away_team       |character |Away team name.                                 |
-#'    |away_team_id    |character |Away team identifier.                           |
+#'    |away_team_id    |integer   |Away team identifier.                           |
 #'    |home_score      |character |Home team final score.                          |
 #'    |away_score      |character |Away team final score.                          |
 #'    |winner          |character |Winning team.                                   |
@@ -338,7 +338,7 @@ NULL
 #'    |venue_url       |character |Venue URL.                                      |
 #'    |game_type       |character |Game type the row belongs to.                   |
 #'    |game_json       |logical   |Whether the game JSON is available.             |
-#'    |game_json_url   |glue      |URL to the game JSON feed.                      |
+#'    |game_json_url   |character |URL to the game JSON feed.                      |
 #'    |PBP             |logical   |Whether play-by-play data is available.         |
 #'    |player_box      |logical   |Whether player box data is available.           |
 #'    |skater_box      |logical   |Whether skater box data is available.           |
@@ -1133,18 +1133,10 @@ load_pwhl_schedules <- function(seasons = most_recent_pwhl_season(), ...) {
   "releases/download/pwhl_schedules/pwhl_games_in_data_repo.rds"
 )
 
+# The release is the only source: an unreadable index comes back as an empty
+# table, which .db_games_index() turns into an error that leaves the db alone.
 load_pwhl_games <- function() {
-  release_url <- .pwhl_games_url
-  dat <- tryCatch(rds_from_url(release_url), error = function(e) NULL)
-  if (is.null(dat)) {
-    # Fall back to raw repo file if release not yet populated
-    fallback <- paste0(
-      "https://raw.githubusercontent.com/sportsdataverse/",
-      "fastRhockey-pwhl-data/main/pwhl/pwhl_games_in_data_repo.rds"
-    )
-    dat <- rds_from_url(fallback)
-  }
-  return(dat)
+  rds_from_url(.pwhl_games_url)
 }
 
 
@@ -1249,9 +1241,9 @@ update_pwhl_db <- function(dbdir = ".",
 
   # get completed games
   user_message("Checking for missing completed games...", "todo")
-  completed_games <- load_pwhl_games() %>%
-    dplyr::filter(.data$season >= 2024) %>%
-    dplyr::pull("game_id")
+  games <- .db_games_index(load_pwhl_games(), .pwhl_games_url, tblname) %>%
+    dplyr::filter(.data$season >= 2024)
+  completed_games <- games$game_id
 
   missing <- get_missing_pwhl_games(completed_games, connection, tblname)
 
@@ -1261,7 +1253,8 @@ update_pwhl_db <- function(dbdir = ".",
       tblname,
       connection,
       show_message = FALSE,
-      rebuild = as.numeric(unique(stringr::str_sub(missing, 1, 4)))
+      # PWHL game ids are HockeyTech ids, not season-prefixed: take seasons from the index
+      rebuild = as.numeric(unique(games$season[games$game_id %in% missing]))
     )
     missing <- get_missing_pwhl_games(completed_games, connection, tblname)
   }

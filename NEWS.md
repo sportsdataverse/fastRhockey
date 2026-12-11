@@ -12,6 +12,12 @@ Code that upgrades from 1.0.0 may need to change.
   now return every column as character, and `game_status` carries the
   schedule view's strings (`Final OT` where 1.0.0 returned `Final 1st OT`)
   (#74).
+* `load_pwhl_schedule()` / `load_pwhl_schedules()`: `game_id`, `home_team_id`
+  and `away_team_id` are now integer (were character) and `game_json_url` is
+  character (was glue), for every season. The release data changed, so every
+  fastRhockey version reads the new types: the PWHL schedules and rosters are
+  now built by the Python producer in fastRhockey-pwhl-data, which republished
+  2024-2026 and added 2027.
 * `pwhl_pbp()` and the AHL / OHL / WHL / QMJHL `*_pbp()` functions: the
   derived coordinates are now rotations of the feet frame.
   `x_coord_fixed` / `y_coord_fixed` have the home team shooting right,
@@ -135,6 +141,16 @@ Code that upgrades from 1.0.0 may need to change.
   an R-devel check job, a urlchecker job and a test-coverage job (#88).
 
 ### Bug fixes
+
+* `update_pwhl_db()` / `update_nhl_db()`: the games index is read only from
+  the release. The fallback to a copy on the data repo's main branch could
+  never run (the reader returns an empty table rather than an error); the PWHL
+  copy was last refreshed in July 2026.
+* `update_pwhl_db()` catches up a database that is more than 50 games behind.
+  It took the seasons to rebuild from the first four digits of each missing
+  `game_id`, which PWHL ids do not carry, so it rebuilt nothing. An unreadable
+  games index now stops it with an error naming the index, as
+  `build_pwhl_db()` does, instead of a missing-column error.
 
 * `espn_nhl_player_injuries()`, `espn_mch_player_injuries()` and
   `espn_wch_player_injuries()` gain a `season` argument (season end year) and

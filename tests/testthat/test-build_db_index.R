@@ -60,3 +60,17 @@ test_that("build_pwhl_db(rebuild = TRUE) aborts on an unreadable games index", {
   expect_error(build_pwhl_db("pbp", con, rebuild = TRUE), "pwhl_games_in_data_repo.rds.*untouched")
   expect_table_kept(con, "pbp")
 })
+
+test_that("update_pwhl_db() aborts on an unreadable games index", {
+  con <- local_pbp_db()
+  DBI::dbWriteTable(con, "pbp", data.frame(season = 2024:2026, game_id = 1:3))
+  local_mocked_bindings(
+    rds_from_url = function(url) data.table::data.table(),
+    load_pwhl_pbp = function(...) stop("must not reload")
+  )
+  expect_error(
+    suppressMessages(utils::capture.output(update_pwhl_db(db_connection = con, tblname = "pbp"))),
+    "pwhl_games_in_data_repo.rds.*untouched"
+  )
+  expect_table_kept(con, "pbp")
+})

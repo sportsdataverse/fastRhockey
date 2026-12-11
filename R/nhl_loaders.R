@@ -1338,24 +1338,14 @@ load_nhl_shootout <- function(seasons = most_recent_nhl_season(), ...,
 }
 
 
-# load games file (from sportsdataverse-data release, falls back to repo)
+# load games file (from the sportsdataverse-data release)
 .nhl_games_url <- paste0(
   "https://github.com/sportsdataverse/sportsdataverse-data/",
   "releases/download/nhl_schedules/nhl_games_in_data_repo.rds"
 )
 
 load_nhl_games <- function() {
-  release_url <- .nhl_games_url
-  dat <- tryCatch(rds_from_url(release_url), error = function(e) NULL)
-  if (is.null(dat)) {
-    # Fall back to raw repo file if release not yet populated
-    fallback <- paste0(
-      "https://raw.githubusercontent.com/sportsdataverse/",
-      "fastRhockey-nhl-data/main/nhl/nhl_games_in_data_repo.rds"
-    )
-    dat <- rds_from_url(fallback)
-  }
-  return(dat)
+  rds_from_url(.nhl_games_url)
 }
 
 #' @name update_nhl_db

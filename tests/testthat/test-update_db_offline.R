@@ -60,3 +60,16 @@ test_that("update_pwhl_db() builds, tops up and rebuilds a database", {
   skip_if_not_installed("RSQLite")
   expect_db_update(update_pwhl_db, "load_pwhl_games", "load_pwhl_pbp", c(2024, 2025))
 })
+
+test_that("update_pwhl_db() catches up a table more than 50 games behind", {
+  skip_on_cran()
+  con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  withr::defer(DBI::dbDisconnect(con))
+  # Real PWHL ids are small HockeyTech ids with no season prefix.
+  games <- data.frame(season = rep(c(2024L, 2025L), each = 40), game_id = 1:80)
+  testthat::local_mocked_bindings(load_pwhl_games = function() games, load_pwhl_pbp = fake_pbp_loader(games))
+  DBI::dbWriteTable(con, "pbp", data.frame(season = 2024L, game_id = 1L, event = "Shot"))
+
+  quietly(update_pwhl_db(db_connection = con, tblname = "pbp"))
+  expect_setequal(DBI::dbGetQuery(con, "SELECT DISTINCT game_id FROM pbp")$game_id, games$game_id)
+})
