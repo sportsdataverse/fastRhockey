@@ -258,14 +258,6 @@ try({
   story$moment[, c("text", "rule")]
 })
 #> Warning: game_story: dropped rows without a game_id (656504 pbp)
-#> ! Scoring the NHL win probability with the constants bundled in fastRhockey.
-#> ℹ Could not load the "nhl_xg_models" release's in-game model: The released
-#>   in-game win-probability model is not one this version of fastRhockey can
-#>   score with. ℹ It needs coef for score_diff, score_diff_per_sqrt_time,
-#>   strength_diff, home_goalie_pulled, away_goalie_pulled,
-#>   pregame_logit_x_sqrt_time, sqrt_time, and pregame_logit_x_overtime, in that
-#>   order, an intercept, a positive time_floor_sec, and an NHL hfa and positive
-#>   margin_sd.
 #> # A tibble: 1 × 2
 #>   text                                                                  rule    
 #>   <chr>                                                                 <chr>   

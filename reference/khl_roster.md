@@ -81,7 +81,7 @@ lists every function in this family.
 # \donttest{
   try(khl_roster(club_id = 7))
 #> ── KHL Roster from khl.ru ───────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 13:46:51 UTC
+#> ℹ Data updated: 2026-12-11 19:37:07 UTC
 #> # A tibble: 29 × 10
 #>    group   player_id photo country lastname firstname    jn   age favorite link 
 #>    <chr>       <int> <chr> <chr>   <chr>    <chr>     <int> <int> <lgl>    <chr>

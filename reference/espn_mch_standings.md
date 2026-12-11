@@ -101,7 +101,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_standings(season = 2025))
 #> ── MENS-COLLEGE-HOCKEY Standings data from ESPN.com ─────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 13:43:59 UTC
+#> ℹ Data updated: 2026-12-11 19:34:40 UTC
 #> # A tibble: 1 × 27
 #>   group_name         group_abbreviation team_id team_name team_abbreviation
 #>   <chr>              <chr>              <chr>   <chr>     <chr>            
@@ -117,7 +117,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_standings(season = 2025))
 #> ── WOMENS-COLLEGE-HOCKEY Standings data from ESPN.com ───── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 13:44:00 UTC
+#> ℹ Data updated: 2026-12-11 19:34:41 UTC
 #> # A tibble: 11 × 27
 #>    group_name          group_abbreviation team_id team_name    team_abbreviation
 #>    <chr>               <chr>              <chr>   <chr>        <chr>            

@@ -69,12 +69,16 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_mch_team_injuries(team_id = "104"))
-#> ! ESPN MENS-COLLEGE-HOCKEY team injuries returned no data for team_id=104. This endpoint may not be populated for MENS-COLLEGE-HOCKEY.
+#> ✖ 2026-12-11 19:34:44.119443: Invalid arguments or no ESPN mens-college-hockey team injuries data for team_id=104 available!
+#> ✖ Args: league = "mens-college-hockey", team_id = "104"
+#> ✖ Error: HTTP 500 Internal Server Error from https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/teams/104/injuries
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(espn_wch_team_injuries(team_id = "2137"))
-#> ! ESPN WOMENS-COLLEGE-HOCKEY team injuries returned no data for team_id=2137. This endpoint may not be populated for WOMENS-COLLEGE-HOCKEY.
+#> ✖ 2026-12-11 19:34:44.22855: Invalid arguments or no ESPN womens-college-hockey team injuries data for team_id=2137 available!
+#> ✖ Args: league = "womens-college-hockey", team_id = "2137"
+#> ✖ Error: HTTP 500 Internal Server Error from https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/teams/2137/injuries
 #> data frame with 0 columns and 0 rows
 # }
 ```

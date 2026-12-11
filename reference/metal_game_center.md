@@ -198,7 +198,7 @@ Other Metal Ligaen eSports functions:
 # \donttest{
   try(metal_game_center(match_id = 575))
 #> ── Metal Ligaen game_center from the eSports hokejovyzapis bucket ──────────────
-#> ℹ Data updated: 2026-12-11 13:49:08 UTC
+#> ℹ Data updated: 2026-12-11 19:39:01 UTC
 #> # A tibble: 1 × 125
 #>   status_id status_msg data_game_data_id data_game_data_division_id
 #>       <int> <chr>                  <int>                      <int>

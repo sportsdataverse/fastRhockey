@@ -140,7 +140,7 @@ Other HA Functions:
 # \donttest{
   try(ha_games(season = 2026))
 #> ── HA Games Information from hockeyallsvenskan.se ───────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 13:46:07 UTC
+#> ℹ Data updated: 2026-12-11 19:36:24 UTC
 #> # A tibble: 364 × 26
 #>    season date    home_team_code away_team_code home_score away_score decided_in
 #>     <int> <chr>   <chr>          <chr>               <int>      <int> <chr>     

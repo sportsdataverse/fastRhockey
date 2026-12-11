@@ -109,13 +109,13 @@ Other Metal Ligaen eSports functions:
 # \donttest{
   try(metal_standings(season = 2027, league_id = 1))
 #> ── Metal Ligaen standings from the eSports hokejovyzapis bucket ────────────────
-#> ℹ Data updated: 2026-12-11 13:49:13 UTC
+#> ℹ Data updated: 2026-12-11 19:39:06 UTC
 #> # A tibble: 9 × 31
 #>   group_id group_name complete team_id part_team_id name  team_original shortcut
 #>      <int> <chr>      <lgl>      <int>        <int> <chr> <chr>         <chr>   
 #> 1       NA ""         TRUE           6           42 Hern… Herning Blue… HER     
-#> 2       NA ""         TRUE           3           40 Fred… Frederikshav… FRE     
-#> 3       NA ""         TRUE           5           39 Esbj… Esbjerg Ener… ESB     
+#> 2       NA ""         TRUE           5           39 Esbj… Esbjerg Ener… ESB     
+#> 3       NA ""         TRUE           3           40 Fred… Frederikshav… FRE     
 #> 4       NA ""         TRUE           2           46 Sønd… Sønderjyske … SON     
 #> 5       NA ""         TRUE           1           45 Rung… Rungsted Sei… RUN     
 #> 6       NA ""         TRUE           9           43 Oden… Odense Bulld… ODE     

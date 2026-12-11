@@ -66,7 +66,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_goalie_stats_leaders())
 #> ── NHL Goalie Stats Leaders ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 13:50:08 UTC
+#> ℹ Data updated: 2026-12-11 19:39:47 UTC
 #> # A tibble: 20 × 16
 #>         id sweater_number headshot         team_abbrev team_logo position  value
 #>      <int>          <int> <chr>            <chr>       <chr>     <chr>     <dbl>
@@ -82,7 +82,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 #> 10 8475809             41 https://assets.… COL         https://… G         2    
 #> 11 8476999             35 https://assets.… OTT         https://… G         0.930
 #> 12 8480981             30 https://assets.… STL         https://… G         0.922
-#> 13 8478009             30 https://assets.… NYI         https://… G         0.916
+#> 13 8478009             30 https://assets.… NYI         https://… G         0.917
 #> 14 8476945             37 https://assets.… NJD         https://… G         0.914
 #> 15 8479979             29 https://assets.… DAL         https://… G         0.913
 #> 16 8476999             35 https://assets.… OTT         https://… G         1.69 

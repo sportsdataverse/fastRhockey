@@ -51,7 +51,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(load_nhl_groups())
 #> ── NHL groups from the SportsDataverse data repo ────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 13:47:51 UTC
+#> ℹ Data updated: 2026-12-11 19:37:59 UTC
 #> # A tibble: 21 × 6
 #>    league group_id            level      first_season last_season notes         
 #>    <chr>  <chr>               <chr>             <int>       <int> <chr>         

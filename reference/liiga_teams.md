@@ -55,7 +55,7 @@ lists every function in this family.
 # \donttest{
   try(liiga_teams())
 #> ── Liiga teams Information from liiga.fi ────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 13:47:43 UTC
+#> ℹ Data updated: 2026-12-11 19:37:53 UTC
 #> # A tibble: 16 × 14
 #>       team_id team_slug name    contact_info externals country_code country_name
 #>         <int> <chr>     <chr>   <chr>        <chr>     <chr>        <chr>       
