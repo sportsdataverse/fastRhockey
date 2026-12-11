@@ -31,9 +31,11 @@
 #' `goaltending` from `xg_shots`, when given.
 #'
 #' The NHL moment is the play with the largest home win-probability change.
-#' Each play's home win probability is a logistic of the score difference,
-#' the square root of the seconds left, the skater difference, whether either
-#' goalie is pulled and a home-ice prior `pnorm(hfa / margin_sd)`: the
+#' Each play's home win probability is a logistic of the score difference
+#' over the square root of the regulation time left, the skater difference,
+#' whether either goalie is pulled and a home-ice prior
+#' `pnorm(hfa / margin_sd)` that fades with the clock (from overtime on the
+#' regulation clock is spent, and a goal there ends the game at 1 or 0): the
 #' coefficients and prior of sportsdataverse-py's in-game model. They are
 #' read from the sportsdataverse-data `nhl_xg_models` release
 #' (`nhl_in_game_wp.json` and `nhl_prediction_constants.json`, checked
@@ -42,7 +44,7 @@
 #' refit in sportsdataverse-py reaches installed copies without a fastRhockey
 #' release. When the release cannot be read (offline, mid-update, or a model
 #' this version cannot score with) the last complete cached copy is used, and
-#' with none the constants bundled in the package (the 2026-11-13 fit, a prior
+#' with none the constants bundled in the package (the 2026-12-11 fit, a prior
 #' of `pnorm(0.0298 / 0.5109)`, about 0.523), with a message; that choice
 #' holds for the rest of the session. The first play's change is taken from
 #' the prior. Shootout attempts are not
@@ -262,20 +264,23 @@ pwhl_game_story <- function(pbp, schedule, skater_box, xg_shots = NULL) {
 )
 
 # The NHL in-game win-probability logistic and its home-ice prior, as sportsdataverse-py shipped them
-# on 2026-11-13: coefficients from sportsdataverse/nhl/models/nhl_in_game_wp.json (trained on 2022
-# plays), hfa and margin_sd from sportsdataverse/nhl/nhl_prediction_constants.py
+# on 2026-12-11: coefficients and the time floor from sportsdataverse/nhl/models/nhl_in_game_wp.json
+# (trained on 2011-2024 plays), hfa and margin_sd from sportsdataverse/nhl/nhl_prediction_constants.py
 # (LEAGUE_CONSTANTS["nhl"]). Game stories score with the copy on the `nhl_xg_models` release
 # (.nhl_gs_wp(), nhl_model_constants.R); these are its offline fallback.
 .NHL_GS_WP <- list(
   coef = c(
-    score_diff = 1.041939542832536,
-    sqrt_sec_remaining = 0.0014537238871545613,
-    strength_diff = 0.06495113818996276,
-    home_goalie_pulled = -0.9015294614080716,
-    away_goalie_pulled = 0.888518488716318,
-    pregame_logit = 0.8997459886687961
+    score_diff = -0.05599193921024956,
+    score_diff_per_sqrt_time = 0.7254465064916674,
+    strength_diff = 0.06783247157512572,
+    home_goalie_pulled = -0.08209199287641275,
+    away_goalie_pulled = -0.049427164211986986,
+    pregame_logit_x_sqrt_time = 0.6803744135983602,
+    sqrt_time = 0.12510362776829367,
+    pregame_logit_x_overtime = 0.22715376697248973
   ),
-  intercept = 0.012366167060471061,
+  intercept = -0.03240058183673045,
+  time_floor_sec = 120,
   hfa = 0.0298,
   margin_sd = 0.5109,
   version = "bundled"
@@ -446,14 +451,27 @@ pwhl_game_story <- function(pbp, schedule, skater_box, xg_shots = NULL) {
     x <- as.double(x)
     as.double(!is.na(x) & x == 0)
   }
-  b <- model$coef
-  z <- b[["score_diff"]] * (as.double(p$home_score) - as.double(p$away_score)) +
-    b[["sqrt_sec_remaining"]] * suppressWarnings(sqrt(as.double(p$game_seconds_remaining))) +
-    b[["strength_diff"]] * (as.double(p$home_skaters) - as.double(p$away_skaters)) +
-    b[["home_goalie_pulled"]] * pulled(p$home_goalie_in) +
-    b[["away_goalie_pulled"]] * pulled(p$away_goalie_in) +
-    b[["pregame_logit"]] * log(prior / (1 - prior))
-  wp <- 1 / (1 + exp(-(z + model$intercept)))
+  # regulation time left as a share of 60 minutes: 0 from overtime on (its clock restarts each period)
+  period <- as.double(p$period)
+  t <- ifelse(period <= 3, pmin(pmax(as.double(p$game_seconds_remaining), 0), 3600), 0) / 3600
+  d <- as.double(p$home_score) - as.double(p$away_score)
+  logit <- log(prior / (1 - prior))
+  x <- list(
+    score_diff = d,
+    score_diff_per_sqrt_time = d / sqrt(t + model$time_floor_sec / 3600),
+    strength_diff = as.double(p$home_skaters) - as.double(p$away_skaters),
+    home_goalie_pulled = pulled(p$home_goalie_in),
+    away_goalie_pulled = pulled(p$away_goalie_in),
+    pregame_logit_x_sqrt_time = logit * sqrt(t),
+    sqrt_time = sqrt(t),
+    pregame_logit_x_overtime = logit * as.double(period > 3)
+  )
+  z <- model$intercept
+  for (f in names(model$coef)) z <- z + model$coef[[f]] * x[[f]]
+  wp <- 1 / (1 + exp(-z))
+  # no regulation clock left and a side ahead: the game is over (overtime is sudden death)
+  decided <- !is.na(t) & t == 0 & !is.na(d) & d != 0
+  wp[decided] <- as.double(d[decided] > 0)
   wp[is.na(wp)] <- NaN
   unname(wp)
 }

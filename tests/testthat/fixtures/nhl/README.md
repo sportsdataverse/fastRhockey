@@ -25,12 +25,19 @@ network call with it.
 
 `model_constants/`: the sportsdataverse-py model constants set as `fastRhockey-nhl-data`'s
 `nhl_data_build.xg_publish --only constants` builds it for the `nhl_xg_models` release (2026-11-30,
-from sportsdataverse-py `5e2fc0cb5`): `nhl_in_game_wp.json` (sdv-py's
-`sportsdataverse/nhl/models/nhl_in_game_wp.json` byte for byte, trained 2026-11-13),
+from sportsdataverse-py `5e2fc0cb5`; `nhl_in_game_wp.json` and its manifest sha256 replaced on 2026-12-11):
+`nhl_in_game_wp.json` (sdv-py's `sportsdataverse/nhl/models/nhl_in_game_wp.json` byte for byte, the
+2026-12-11 refit),
 `nhl_prediction_constants.json`, `nhl_player_impact_constants.json` and
 `nhl_microstat_constants.json` (each module's `LEAGUE_CONSTANTS`, by league) and the manifest
 `nhl_model_constants_meta.json` with each file's sha256. `test-nhl_model_constants.R` and
 `test-game_story.R` serve them as a mocked release.
+
+`in_game_wp_parity.csv`: 1,365 plays from four 2025-26 games of the `nhl_pbp_full` producer parquet
+(2025020001 regulation, 2025020008 overtime, 2025020006 shootout, 2025020002 regulation with a pulled
+goalie): the columns `.nhl_gs_win_prob()` reads and sportsdataverse-py's `nhl_in_game_win_prob()` home win
+probability at the constant home-ice prior. `data-raw/nhl_in_game_wp_parity.py` rebuilds it;
+`test-game_story.R` checks the R scorer against it to 1e-12.
 
 `shiftcharts_2025020004.json.gz`: the `api.nhle.com/stats/rest/en/shiftcharts?cayenneExp=gameId=2025020004`
 response (TOR at MTL's season opener, 2025-10-08) captured 2026-11-30, gzipped. The endpoint serves

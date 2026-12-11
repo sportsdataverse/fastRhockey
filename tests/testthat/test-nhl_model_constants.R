@@ -97,7 +97,7 @@ test_that("the published model and home-ice prior are the bundled constants' val
   expect_identical(names(wp$coef), names(.NHL_GS_WP$coef))
   expect_equal(wp[c("coef", "intercept", "hfa", "margin_sd")], .NHL_GS_WP[c("coef", "intercept", "hfa", "margin_sd")],
                tolerance = 1e-15)
-  expect_identical(wp$version, "2026-11-13")
+  expect_identical(wp$version, "2026-12-11")
 })
 
 test_that("every constants set is read by name, synced once per session", {
@@ -235,7 +235,7 @@ test_that("the game story scores with the released model", {
   local_mocked_bindings(download.file = mc_mock_release(env), .package = "utils")
   local_mc_session(cache)
   model <- .nhl_gs_wp()
-  one <- data.frame(home_score = 3L, away_score = 0L, game_seconds_remaining = 60L, home_skaters = 5L,
+  one <- data.frame(period = 3L, home_score = 3L, away_score = 0L, game_seconds_remaining = 60L, home_skaters = 5L,
                     away_skaters = 5L, home_goalie_in = 1L, away_goalie_in = 1L)
   # every coefficient zeroed and no home edge: the probability is the intercept's alone
   expect_equal(.nhl_gs_prior(model), 0.5)

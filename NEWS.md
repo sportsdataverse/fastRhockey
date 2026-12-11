@@ -26,6 +26,17 @@ Code that upgrades from 1.0.0 may need to change.
   `xg` change with them. Shot-quality and xG numbers computed with 1.0.0 are
   not comparable with 1.1.0 ones. See the bug fix below for the details
   (#103).
+* `nhl_pbp_game_story()`: the in-game win probability is sportsdataverse-py's
+  2026-12-11 refit (trained on 2011-2024 plays). A lead is now worth more as
+  the regulation clock runs down, the pregame prior fades through the game,
+  and a play with no regulation clock left and a side ahead (an overtime
+  goal, the end of a decided regulation) scores 1 or 0. On the 2025-26
+  holdout the Brier score falls from 0.1761 to 0.1734 and the calibration
+  error in the last five minutes of the third period from 0.060 to 0.009.
+  The moment (the largest swing) and the win-probability edges change with
+  it. A cached or released model file in the old 6-feature form no longer
+  parses: the game story then uses the bundled constants, with a message,
+  until the `nhl_xg_models` release carries the new file.
 
 ### New features
 

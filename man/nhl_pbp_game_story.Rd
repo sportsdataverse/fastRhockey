@@ -166,9 +166,11 @@ goals he allowed (empty nets and the shootout left out). PWHL: \code{xg} and
 \code{goaltending} from \code{xg_shots}, when given.
 
 The NHL moment is the play with the largest home win-probability change.
-Each play's home win probability is a logistic of the score difference,
-the square root of the seconds left, the skater difference, whether either
-goalie is pulled and a home-ice prior \code{pnorm(hfa / margin_sd)}: the
+Each play's home win probability is a logistic of the score difference
+over the square root of the regulation time left, the skater difference,
+whether either goalie is pulled and a home-ice prior
+\code{pnorm(hfa / margin_sd)} that fades with the clock (from overtime on the
+regulation clock is spent, and a goal there ends the game at 1 or 0): the
 coefficients and prior of sportsdataverse-py's in-game model. They are
 read from the sportsdataverse-data \code{nhl_xg_models} release
 (\code{nhl_in_game_wp.json} and \code{nhl_prediction_constants.json}, checked
@@ -177,7 +179,7 @@ the first game story of a session and cached with the xG models, so a
 refit in sportsdataverse-py reaches installed copies without a fastRhockey
 release. When the release cannot be read (offline, mid-update, or a model
 this version cannot score with) the last complete cached copy is used, and
-with none the constants bundled in the package (the 2026-11-13 fit, a prior
+with none the constants bundled in the package (the 2026-12-11 fit, a prior
 of \code{pnorm(0.0298 / 0.5109)}, about 0.523), with a message; that choice
 holds for the rest of the session. The first play's change is taken from
 the prior. Shootout attempts are not
