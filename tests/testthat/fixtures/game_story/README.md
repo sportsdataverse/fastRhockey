@@ -16,6 +16,7 @@ Cases: `as_released`, `null_game_id` (the first three plays and the first skater
 dropped, with one warning), `tie` (NHL: 2024020001's finals both set to the away score, so no winner) and
 `no_xg` (PWHL without `xg_shots`).
 
-Captured 2026-11-30 from sportsdataverse-py 1d406cafb81 (polars 2.2.0). `game_story_moment_oracle.parquet` was
-recaptured 2026-12-11 from the in-game WP refit (sdv-py `feat/nhl-ingame-wp-refit`); no other frame changed. The
+Captured 2026-11-30 from sportsdataverse-py 1d406cafb81 (polars 2.2.0). The NHL rows of
+`game_story_moment_oracle.parquet` were recaptured 2026-12-11 from the in-game WP refit (sdv-py `93ad42a1a56`)
+by replaying the committed inputs; every other NHL frame came out identical and the PWHL rows were kept. The
 generator prints the commit and the date.

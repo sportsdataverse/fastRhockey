@@ -160,7 +160,9 @@ test_that("a shootout is its own period and its goal settles the game", {
 
 test_that("the in-game win probability matches the model's constants", {
   model <- fastRhockey:::.NHL_GS_WP
+  b <- model$coef
   prior <- fastRhockey:::.nhl_gs_prior(model)
+  wp <- function(p) fastRhockey:::.nhl_gs_win_prob(p, prior, model)
   # the home-ice prior, Phi(hfa / margin_sd)
   expect_equal(prior, stats::pnorm(0.0298 / 0.5109), tolerance = 1e-15)
   one <- data.frame(
@@ -169,18 +171,30 @@ test_that("the in-game win probability matches the model's constants", {
   )
   t <- 600 / 3600
   lg <- log(prior / (1 - prior))
-  z <- -0.05599193921024956 + 0.7254465064916674 / sqrt(t + 120 / 3600) + 0.06783247157512572 -
-    0.04942716421198721 + 0.6803744135983602 * lg * sqrt(t) + 0.12510362776829367 * sqrt(t) -
-    0.03240058183673039
-  expect_equal(fastRhockey:::.nhl_gs_win_prob(one, prior, model), 1 / (1 + exp(-z)), tolerance = 1e-12)
+  z <- b[["score_diff"]] + b[["score_diff_per_sqrt_time"]] / sqrt(t + model$time_floor_sec / 3600) +
+    b[["strength_diff"]] + b[["away_goalie_pulled"]] + b[["pregame_logit_x_sqrt_time"]] * lg * sqrt(t) +
+    b[["sqrt_time"]] * sqrt(t) + model$intercept
+  expect_equal(wp(one), 1 / (1 + exp(-z)), tolerance = 1e-12)
   # overtime: the regulation clock is spent, a tie leans on the prior's own term, a goal ends it
   ot <- transform(one, period = 4L, home_score = 0L, game_seconds_remaining = 1200L, away_skaters = 5L,
                   away_goalie_in = 1L)
-  z_ot <- 0.22715376697248973 * lg - 0.03240058183673039
-  expect_equal(fastRhockey:::.nhl_gs_win_prob(ot, prior, model), 1 / (1 + exp(-z_ot)), tolerance = 1e-12)
-  expect_identical(fastRhockey:::.nhl_gs_win_prob(transform(ot, home_score = 1L), prior, model), 1)
-  expect_identical(fastRhockey:::.nhl_gs_win_prob(transform(ot, away_score = 1L), prior, model), 0)
-  expect_true(is.nan(fastRhockey:::.nhl_gs_win_prob(transform(one, period = NA_integer_), prior, model)))
+  z_ot <- b[["pregame_logit_x_overtime"]] * lg + model$intercept
+  expect_equal(wp(ot), 1 / (1 + exp(-z_ot)), tolerance = 1e-12)
+  expect_identical(wp(transform(ot, home_score = 1L)), 1)
+  expect_identical(wp(transform(ot, away_score = 1L)), 0)
+  expect_true(is.nan(wp(transform(one, period = NA_integer_))))
+  # a tie at 0:00 of the third scores as the overtime it goes to
+  expect_equal(wp(transform(ot, period = 3L, game_seconds_remaining = 0L)), wp(ot), tolerance = 1e-15)
+  # the regulation clock is clamped to [0, 3600]
+  level <- transform(one, home_score = 0L)
+  expect_identical(wp(transform(level, period = 2L, game_seconds_remaining = -5L)),
+                   wp(transform(level, period = 2L, game_seconds_remaining = 0L)))
+  expect_identical(wp(transform(level, period = 1L, game_seconds_remaining = 4000L)),
+                   wp(transform(level, period = 1L, game_seconds_remaining = 3600L)))
+  # a shootout attempt's 1-v-0 skaters and empty net are not a power play or a pulled goalie
+  so <- transform(ot, period = 5L, game_seconds_remaining = 0L, home_skaters = 1L, away_skaters = 0L,
+                  home_goalie_in = 0L, period_type = "SHOOTOUT")
+  expect_equal(wp(so), wp(ot), tolerance = 1e-15)
 })
 
 test_that("the in-game win probability matches sportsdataverse-py on real plays", {
@@ -190,7 +204,7 @@ test_that("the in-game win probability matches sportsdataverse-py on real plays"
   model <- fastRhockey:::.NHL_GS_WP
   prior <- fastRhockey:::.nhl_gs_prior(model)
   expect_gt(nrow(fx), 1000L)
-  expect_true(any(fx$period > 3) && any(fx$home_goalie_in == 0 | fx$away_goalie_in == 0))
+  expect_true(any(fx$period > 3) && any(fx$period <= 3 & (fx$home_goalie_in == 0 | fx$away_goalie_in == 0)))
   expect_equal(fastRhockey:::.nhl_gs_win_prob(fx, prior, model), fx$wp, tolerance = 1e-12)
 })
 
