@@ -97,8 +97,10 @@ Code that upgrades from 1.0.0 may need to change.
   decided regulation) scores 1 or 0. On the 2024-25 and 2025-26 holdout
   seasons the Brier score falls from 0.1767 to 0.1740 and the calibration
   error in the last five minutes of the third period from 0.060 to 0.007.
-  Until the `nhl_xg_models` release carries this model file, the game story
-  scores with the same fit bundled in the package, with a message.
+  The scorer reads every shootout row as tied overtime, as sportsdataverse-py
+  does: the 2009-10 to 2019-20 pbp adds the winner's shootout goal to the
+  score on some shootout rows. The game story already leaves shootout rows
+  out, so its output does not change.
 * Loaders for the NHL and PWHL analytics that sportsdataverse-py computes and
   the data repos publish, one release tag per analytic, named after the
   sportsdataverse-py function: `load_nhl_goalie_gsax()`,
