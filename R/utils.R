@@ -142,6 +142,55 @@ csv_from_url <- function(...) {
   games
 }
 
+# After update_*_db() reloads the seasons of its missing games, say which are
+# still absent (listed in the index but not in the season's play-by-play file).
+.warn_still_missing <- function(missing) {
+  if (length(missing) > 0) {
+    cli::cli_warn(c(
+      "{length(missing)} game{?s} in the games index {?is/are} still missing after the reload.",
+      "i" = "{cli::qty(length(missing))}The play-by-play release may not include {?it/them} yet: {.val {utils::head(missing, 5)}}"
+    ))
+  }
+  invisible(missing)
+}
+
+# Replace `seasons` in the table, one season at a time. Each season is read
+# first, into memory; a read that returns no rows (a failed release read) leaves
+# that season's rows as they were, and the seasons that failed are named in one
+# warning. A season that was read is swapped in one transaction: delete its old
+# rows, append the new ones. `key(season, data)` returns the column and values
+# that pick a season's rows out of the table (`list(column = , values = )`),
+# because the leagues' play-by-play files mark the season differently: NHL rows
+# carry `season` ("20242025"), while PWHL rows carry only a calendar-year
+# `game_season`, so those are matched on the season's game ids.
+.replace_seasons <- function(db_conn, tblname, seasons, load, key) {
+  failed <- c()
+  for (s in seasons) {
+    data <- load(s)
+    if (NROW(data) == 0L) {
+      failed <- c(failed, s)
+      next
+    }
+    class(data) <- "data.frame"
+    k <- key(s, data)
+    col <- k$column
+    DBI::dbWithTransaction(db_conn, {
+      DBI::dbExecute(db_conn, glue::glue_sql(
+        "DELETE FROM {`tblname`} WHERE {`col`} IN ({vals*})",
+        vals = unique(k$values), .con = db_conn
+      ))
+      DBI::dbWriteTable(db_conn, tblname, data, append = TRUE)
+    })
+  }
+  if (length(failed) > 0) {
+    cli::cli_warn(c(
+      "Reloading {cli::qty(length(failed))}season{?s} {.val {failed}} returned no rows.",
+      "i" = "{cli::qty(length(failed))}The rows {?that season/those seasons} had in the data table {.val {tblname}} were kept."
+    ))
+  }
+  invisible(failed)
+}
+
 #' @title
 #' **Load .rds file from a remote connection**
 #' @param url a character url

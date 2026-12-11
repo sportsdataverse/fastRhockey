@@ -1338,24 +1338,14 @@ load_nhl_shootout <- function(seasons = most_recent_nhl_season(), ...,
 }
 
 
-# load games file (from sportsdataverse-data release, falls back to repo)
+# load games file (from the sportsdataverse-data release)
 .nhl_games_url <- paste0(
   "https://github.com/sportsdataverse/sportsdataverse-data/",
   "releases/download/nhl_schedules/nhl_games_in_data_repo.rds"
 )
 
 load_nhl_games <- function() {
-  release_url <- .nhl_games_url
-  dat <- tryCatch(rds_from_url(release_url), error = function(e) NULL)
-  if (is.null(dat)) {
-    # Fall back to raw repo file if release not yet populated
-    fallback <- paste0(
-      "https://raw.githubusercontent.com/sportsdataverse/",
-      "fastRhockey-nhl-data/main/nhl/nhl_games_in_data_repo.rds"
-    )
-    dat <- rds_from_url(fallback)
-  }
-  return(dat)
+  rds_from_url(.nhl_games_url)
 }
 
 #' @name update_nhl_db
@@ -1370,7 +1360,9 @@ load_nhl_games <- function() {
 #' `dbdir` and named `dbname`.
 #' The data table combines all play by play data for every available game back
 #' to the 2010 season and adds the most recent completed games as soon as they
-#' are available for `fastRhockey`.
+#' are available for `fastRhockey`. Play-by-play loads a season at a time, so
+#' each season with a missing game is replaced once it has been read (a failed
+#' read keeps the rows you had), and games the release still lacks raise a warning.
 #'
 #' The argument `force_rebuild` is of hybrid type. It can rebuild the play
 #' by play data table either for the whole fastRhockey era (with `force_rebuild = TRUE`)
@@ -1442,18 +1434,21 @@ update_nhl_db <- function(dbdir = ".",
 
   # get completed games
   user_message("Checking for missing completed games...", "todo")
-  completed_games <- load_nhl_games() %>%
+  games <- .db_games_index(load_nhl_games(), .nhl_games_url, tblname) %>%
     # completed games since 2010-11 (end year >= 2011)
-    dplyr::filter(.data$season >= 2011) %>%
-    dplyr::pull("game_id")
+    dplyr::filter(.data$season >= 2011)
+  completed_games <- games$game_id
 
   # function below
   missing <- get_missing_nhl_games(completed_games, connection, tblname)
 
-  # rebuild db if number of missing games is too large
-  if(length(missing) > 100) {
-    build_nhl_db(tblname, connection, show_message = FALSE, rebuild = as.numeric(unique(stringr::str_sub(missing, 1, 4))))
-    missing <- get_missing_nhl_games(completed_games, connection, tblname)
+  # Games load a season at a time: reload every season a missing game belongs
+  # to. An NHL game id starts with the season's START year (2024020001 is a
+  # 2025 game), so the seasons come from the index, not the id.
+  if (length(missing) > 0) {
+    build_nhl_db(tblname, connection, show_message = FALSE,
+                 rebuild = as.numeric(unique(games$season[games$game_id %in% missing])))
+    .warn_still_missing(get_missing_nhl_games(completed_games, connection, tblname))
   }
 
   message_completed("Database update completed", in_builder = TRUE)
@@ -1467,6 +1462,7 @@ build_nhl_db <- function(tblname = "fastRhockey_nhl_pbp", db_conn, rebuild = FAL
 
   old <- options(list(stringsAsFactors = FALSE, scipen = 999))
   on.exit(options(old))
+  purge <- FALSE
   valid_seasons <- .db_games_index(load_nhl_games(), .nhl_games_url, tblname) %>%
     dplyr::filter(.data$season >= 2011) %>%
     dplyr::group_by(.data$season) %>%
@@ -1481,7 +1477,7 @@ build_nhl_db <- function(tblname = "fastRhockey_nhl_pbp", db_conn, rebuild = FAL
   } else if (is.numeric(rebuild) & all(rebuild %in% valid_seasons$season)) {
     string <- paste0(rebuild, collapse = ", ")
     if (show_message){cli::cli_ul("{my_time()} | Purging {string} season(s) from the data table {.val {tblname}} in your connected database...")}
-    DBI::dbExecute(db_conn, glue::glue_sql("DELETE FROM {`tblname`} WHERE season IN ({vals*})", vals = rebuild, .con = db_conn))
+    purge <- TRUE  # the reload below replaces each season once it has been read
     seasons <- valid_seasons %>% dplyr::filter(.data$season %in% rebuild) %>% dplyr::pull("season")
     cli::cli_ul("{my_time()} | Starting download of the {string} season(s)...")
   } else if (all(rebuild == "NEW")) {
@@ -1493,8 +1489,12 @@ build_nhl_db <- function(tblname = "fastRhockey_nhl_pbp", db_conn, rebuild = FAL
     cli::cli_alert_danger("{my_time()} | At least one invalid value passed to argument {.val force_rebuild}. Please try again with valid input.")
   }
 
-  if (!is.null(seasons)) {
-    # this function lives in R/utils.R
+  if (isTRUE(purge)) {
+    # NHL rows carry `season` as "20242025". Line changes (CHANGE) have no
+    # game_id in the release, so a season is matched on `season`, not game ids.
+    .replace_seasons(db_conn, tblname, seasons, load_nhl_pbp,
+                     key = function(season, data) list(column = "season", values = paste0(season - 1, season)))
+  } else if (!is.null(seasons)) {
     load_nhl_pbp(seasons, dbConnection = db_conn, tablename = tblname)
   }
 }

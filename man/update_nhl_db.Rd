@@ -41,7 +41,9 @@ within a SQLite database (other drivers via \code{db_connection}) located in
 \code{dbdir} and named \code{dbname}.
 The data table combines all play by play data for every available game back
 to the 2010 season and adds the most recent completed games as soon as they
-are available for \code{fastRhockey}.
+are available for \code{fastRhockey}. Play-by-play loads a season at a time, so
+each season with a missing game is replaced once it has been read (a failed
+read keeps the rows you had), and games the release still lacks raise a warning.
 
 The argument \code{force_rebuild} is of hybrid type. It can rebuild the play
 by play data table either for the whole fastRhockey era (with \code{force_rebuild = TRUE})
