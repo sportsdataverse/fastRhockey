@@ -2,7 +2,9 @@
 
 Every non-shift play of four 2025-26 games -- 2025020001 (regulation, 3-2), 2025020008 (overtime,
 4-3), 2025020006 (shootout) and the first regulation game of the season with a pulled goalie -- and of
-the first 2024-25 playoff game that went to a second overtime, then edge rows (``edge`` names them):
+the first 2024-25 playoff game that went to a second overtime, every shootout row of eight 2010-11 to 2013-14 games
+whose pbp adds the winner's shootout goal to the score (sportsdataverse-py's
+``tests/fixtures/nhl_prediction/pbp_shootout_rows_2011_2014.parquet`` games), then edge rows (``edge`` names them):
 real plays with one column nulled or pushed out of range, which no released play reaches. Each carries
 the columns ``.nhl_gs_win_prob()`` reads and sportsdataverse-py's ``nhl_in_game_win_prob`` at the
 constant home-ice prior (``win_prob_from_margin(hfa)``, the published pbp columns' prior).
@@ -69,9 +71,18 @@ multi_ot = (
     .filter(pl.col("period") >= 5)["game_id"]
     .sort()[0]
 )
+# sportsdataverse-py's tools/models/nhl_prediction/build_shootout_fixture.py picks these: a home and an away
+# shootout win per season whose shootout rows stop being tied
+SHOOTOUT_GAMES = [2010020008, 2010020015, 2011020003, 2011020020, 2012020010, 2012020020, 2013020009, 2013020011]
+old_shootouts = pl.concat([
+    plays(season).filter(pl.col("game_id").is_in(SHOOTOUT_GAMES), pl.col("period_type") == "SHOOTOUT").select(COLS)
+    for season in (2011, 2012, 2013, 2014)
+])
+assert old_shootouts["game_id"].n_unique() == len(SHOOTOUT_GAMES)
 real = pl.concat([
-    pbp.filter(pl.col("game_id").is_in(games)),
-    prev.filter(pl.col("game_id") == multi_ot),
+    pbp.filter(pl.col("game_id").is_in(games)).select(COLS),
+    prev.filter(pl.col("game_id") == multi_ot).select(COLS),
+    old_shootouts.cast(pbp.select(COLS).schema),
 ]).sort("game_id", "event_idx").select(COLS).with_columns(pl.lit("").alias("edge"))  # fmt: skip
 
 # one real play per edge, with one column nulled or pushed out of range
@@ -84,7 +95,7 @@ ot_goal = real.filter(
 ot_tied = real.filter(pl.col("period") >= 4, pl.col("home_score") == pl.col("away_score"),
                       pl.col("period_type") != "SHOOTOUT").head(1)  # fmt: skip
 p3_pulled = real.filter(pl.col("period") == 3, pl.col("home_goalie_in") == 0).head(1)
-shootout = real.filter(pl.col("period_type") == "SHOOTOUT").head(1)
+shootout = real.filter(pl.col("game_id") == 2025020006, pl.col("period_type") == "SHOOTOUT").head(1)
 nulls = {c: pl.lit(None, dtype=real.schema[c]) for c in COLS}
 edges = [
     ("null period", reg, {"period": nulls["period"]}),
@@ -100,6 +111,8 @@ edges = [
     ("tied end of regulation", reg.with_columns(pl.lit(3, dtype=real.schema["period"]).alias("period")),
      {"game_seconds_remaining": pl.lit(0, dtype=real.schema["game_seconds_remaining"])}),
     ("shootout attempt without period_type", shootout, {"period_type": nulls["period_type"]}),
+    ("untied shootout row without period_type", old_shootouts.filter(pl.col("home_score") != pl.col("away_score")).head(1),
+     {"period_type": nulls["period_type"]}),
     ("null score in a tied overtime", ot_tied, {"home_score": nulls["home_score"]}),
     ("null score in regulation", reg, {"away_score": nulls["away_score"]}),
 ]  # fmt: skip
@@ -125,7 +138,7 @@ sha = subprocess.run(
     text=True,
 )
 print(
-    f"{OUT}: {df.height} rows ({len(edge_rows)} edge rows), games {[*games, multi_ot]}, prior {prior!r}"
+    f"{OUT}: {df.height} rows ({len(edge_rows)} edge rows), games {[*games, multi_ot, *SHOOTOUT_GAMES]}, prior {prior!r}"
 )
 print(
     f"captured {dt.date.today().isoformat()} from sportsdataverse-py {sha.stdout.strip()} (polars {pl.__version__})"

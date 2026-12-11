@@ -460,7 +460,9 @@ pwhl_game_story <- function(pbp, schedule, skater_box, xg_shots = NULL) {
   # regulation time left as a share of 60 minutes: 0 from overtime on (its clock restarts each period)
   period <- as.double(p$period)
   t <- ifelse(period <= 3, pmin(pmax(as.double(p$game_seconds_remaining), 0), 3600), 0) / 3600
-  d <- as.double(p$home_score) - as.double(p$away_score)
+  # a shootout starts tied; 2010-2020 pbp adds the winner's shootout goal to the score on some of its rows,
+  # sometimes before the shootout is decided, so every shootout row reads as tied (NA * 0 stays NA)
+  d <- (as.double(p$home_score) - as.double(p$away_score)) * !so
   logit <- log(prior / (1 - prior))
   x <- list(
     score_diff = d,
