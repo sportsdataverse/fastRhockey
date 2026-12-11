@@ -78,14 +78,14 @@ Saiem Gilani
 # \donttest{
   # NOTE: Returns empty tibble for MCH (ESPN does not publish powerindex for hockey)
   try(espn_mch_season_powerindex(season = 2026))
-#> ! 2026-12-11 07:37:50.651003: ESPN mens-college-hockey season powerindex for 2026 not available (not published for NHL).
+#> ! 2026-12-11 13:43:54.507827: ESPN mens-college-hockey season powerindex for 2026 not available (not published for NHL).
 #> ! Warning: HTTP 400 Bad Request from https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/seasons/2026/powerindex
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   # NOTE: Returns empty tibble for WCH (ESPN does not publish powerindex for hockey)
   try(espn_wch_season_powerindex(season = 2026))
-#> ! 2026-12-11 07:37:50.689576: ESPN womens-college-hockey season powerindex for 2026 not available (not published for NHL).
+#> ! 2026-12-11 13:43:54.551956: ESPN womens-college-hockey season powerindex for 2026 not available (not published for NHL).
 #> ! Warning: HTTP 400 Bad Request from https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/seasons/2026/powerindex
 #> data frame with 0 columns and 0 rows
 # }

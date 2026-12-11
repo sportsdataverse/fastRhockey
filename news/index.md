@@ -11,6 +11,7 @@ returned. Code that upgrades from 1.0.0 may need to change.
   `home_score` and `away_score` are now always character, as documented.
   A fully played season used to return them as double
   ([\#84](https://github.com/sportsdataverse/fastRhockey/issues/84)).
+
 - [`ahl_schedule()`](https://fastRhockey.sportsdataverse.org/reference/ahl_schedule.md),
   [`ohl_schedule()`](https://fastRhockey.sportsdataverse.org/reference/ohl_schedule.md),
   [`whl_schedule()`](https://fastRhockey.sportsdataverse.org/reference/whl_schedule.md)
@@ -20,6 +21,7 @@ returned. Code that upgrades from 1.0.0 may need to change.
   schedule view’s strings (`Final OT` where 1.0.0 returned
   `Final 1st OT`)
   ([\#74](https://github.com/sportsdataverse/fastRhockey/issues/74)).
+
 - [`load_pwhl_schedule()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_schedule.md)
   /
   [`load_pwhl_schedules()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_schedules.md):
@@ -29,6 +31,7 @@ returned. Code that upgrades from 1.0.0 may need to change.
   the new types: the PWHL schedules and rosters are now built by the
   Python producer in fastRhockey-pwhl-data, which republished 2024-2026
   and added 2027.
+
 - [`pwhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_pbp.md)
   and the AHL / OHL / WHL / QMJHL `*_pbp()` functions: the derived
   coordinates are now rotations of the feet frame. `x_coord_fixed` /
@@ -38,6 +41,7 @@ returned. Code that upgrades from 1.0.0 may need to change.
   vertical columns are `NA` when an event’s side is unknown. See the bug
   fix below for the details
   ([\#75](https://github.com/sportsdataverse/fastRhockey/issues/75)).
+
 - NHL play-by-play
   ([`nhl_game_pbp()`](https://fastRhockey.sportsdataverse.org/reference/nhl_game_pbp.md),
   [`nhl_game_feed()`](https://fastRhockey.sportsdataverse.org/reference/nhl_game_feed.md)):
@@ -48,8 +52,7 @@ returned. Code that upgrades from 1.0.0 may need to change.
   numbers computed with 1.0.0 are not comparable with 1.1.0 ones. See
   the bug fix below for the details
   ([\#103](https://github.com/sportsdataverse/fastRhockey/issues/103)).
-
-#### New features
+  \### New features
 
 - European hockey and ESPN college hockey (453 wrappers), at parity with
   sportsdataverse-py. Seasons are END years (2027 = 2026-27). Every
@@ -62,6 +65,7 @@ returned. Code that upgrades from 1.0.0 may need to change.
   all inheriting `fastRhockey_error`. Results are `fastRhockey_data`;
   `return_parsed = FALSE` returns the raw payload
   ([\#83](https://github.com/sportsdataverse/fastRhockey/issues/83)).
+
   - eSports (DEL, ICE Hockey League, EIHL, Metal Ligaen): 41 wrappers,
     `del_*` (12), `icehl_*` (12), `eihl_*` (9), `metal_*` (8).
   - KHL: 23 `khl_*` wrappers over khl.ru and the webcaster API.
@@ -84,12 +88,14 @@ returned. Code that upgrades from 1.0.0 may need to change.
     [`vhl_tn()`](https://fastRhockey.sportsdataverse.org/reference/vhl_tn.md).
   - ESPN men’s and women’s college hockey: 242 wrappers, 121 per league
     (`espn_mch_*` and `espn_wch_*`).
+
 - Deliberate differences from sportsdataverse-py: R has no 64-bit
   integer, so ids past 2^31 (SIHF `game_id`, National League `game_id`
   and unix times, eSports epoch-millisecond timestamps, KHL webcaster
   `*_ts`, Czech Extraliga `sort_order`) are doubles, and
   `return_as_pandas` and `**kwargs` are dropped
   ([\#83](https://github.com/sportsdataverse/fastRhockey/issues/83)).
+
 - [`load_nhl_groups()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_groups.md),
   [`load_nhl_group_seasons()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_group_seasons.md),
   [`load_nhl_group_aliases()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_group_aliases.md)
@@ -101,11 +107,13 @@ returned. Code that upgrades from 1.0.0 may need to change.
   each team’s conference and division by season (1918+, keyed by the
   season’s end year)
   ([\#70](https://github.com/sportsdataverse/fastRhockey/issues/70)).
+
 - [`load_nhl_team_aliases()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_team_aliases.md)
   reads the `nhl_team_aliases` table from the same release: every CBS,
   Fox and Yahoo team id and name, and every NHL team id, mapped to the
   ESPN team id with the seasons it is valid for
   ([\#122](https://github.com/sportsdataverse/fastRhockey/issues/122)).
+
 - [`nhl_pbp_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_pbp_game_story.md)
   and
   [`pwhl_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_pbp_game_story.md):
@@ -136,6 +144,21 @@ returned. Code that upgrades from 1.0.0 may need to change.
   NHL one is not
   [`nhl_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_game_story.md),
   the existing wrapper for the NHL web service’s recap of one game.
+
+- [`nhl_pbp_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_pbp_game_story.md)
+  scores its moment with sportsdataverse-py’s 2026-12-11 in-game win
+  probability, trained on the 2010-11 to 2023-24 seasons. A lead is
+  worth more as the regulation clock runs down, the pregame prior fades
+  through the game and returns for overtime (a tie at the end of
+  regulation scores as the overtime it goes to), and a play with no
+  regulation clock left and a side ahead (an overtime goal, the end of a
+  decided regulation) scores 1 or 0. On the 2024-25 and 2025-26 holdout
+  seasons the Brier score falls from 0.1767 to 0.1740 and the
+  calibration error in the last five minutes of the third period from
+  0.060 to 0.007. Until the `nhl_xg_models` release carries this model
+  file, the game story scores with the same fit bundled in the package,
+  with a message.
+
 - Loaders for the NHL and PWHL analytics that sportsdataverse-py
   computes and the data repos publish, one release tag per analytic,
   named after the sportsdataverse-py function:
@@ -153,6 +176,7 @@ returned. Code that upgrades from 1.0.0 may need to change.
   Their `@return` tables and offline tests come from the producers’
   dry-run builds; until a tag is published its loader returns an empty
   frame with a warning.
+
 - [`nhl_pbp_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_pbp_game_story.md)
   reads its in-game win-probability model and home-ice prior from the
   sportsdataverse-data `nhl_xg_models` release instead of coefficients
@@ -171,6 +195,7 @@ returned. Code that upgrades from 1.0.0 may need to change.
   be read (offline, mid-update) the last complete cached set is used;
   with none, the game story uses the constants bundled in the package,
   with a message, for the rest of the session.
+
 - [`nhl_goalie_gsax()`](https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_gsax.md):
   goals saved above expected per goalie over a
   [`load_nhl_pbp_full()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_pbp_full.md)
@@ -181,6 +206,7 @@ returned. Code that upgrades from 1.0.0 may need to change.
   [`helper_nhl_calculate_xg()`](https://fastRhockey.sportsdataverse.org/reference/helper_nhl_calculate_xg.md).
   A parity test replays sportsdataverse-py’s output on six real 2025-26
   games.
+
 - ESPN college hockey follow-ups: the `espn_mch_*` / `espn_wch_*`
   wrappers take the sportsdataverse-py arguments the shared helpers used
   to drop (scoreboard `week`, `season_type`, `groups`, `limit`;
@@ -192,9 +218,11 @@ returned. Code that upgrades from 1.0.0 may need to change.
   mch/wch bodies (30 verified; injuries, transactions and rosters were
   empty in every capture and say so)
   ([\#84](https://github.com/sportsdataverse/fastRhockey/issues/84)).
+
 - VHL: requests use the shared polite retry (429/5xx with `Retry-After`)
   and HTML tables parse about 6x faster (a stats page 24.7 s -\> 4.0 s)
   ([\#84](https://github.com/sportsdataverse/fastRhockey/issues/84)).
+
 - Documentation: a data status section and navbar link
   ([\#71](https://github.com/sportsdataverse/fastRhockey/issues/71)),
   the HockeyTech raw-coordinate canvas documented
@@ -212,6 +240,7 @@ returned. Code that upgrades from 1.0.0 may need to change.
   ([\#68](https://github.com/sportsdataverse/fastRhockey/issues/68)),
   and the README and site link the package cheat sheet and cite the
   current release year.
+
 - Testing and CI: live tests now always skip on CRAN and CI and run only
   when their `RUN_*_TESTS` toggle is `1` or `true`; an unset toggle
   skips. CI adds an R-devel check job, a urlchecker job and a

@@ -74,7 +74,7 @@ Saiem Gilani
     if (nrow(fcs) > 0) espn_mch_franchise(franchise_id = fcs$franchise_id[1])
   })
 #> ── MENS-COLLEGE-HOCKEY Franchise data from ESPN core-v2 ─── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 07:37:18 UTC
+#> ℹ Data updated: 2026-12-11 13:43:18 UTC
 #> # A tibble: 1 × 15
 #>   franchise_id id    uid           slug     location name  nickname abbreviation
 #>   <chr>        <chr> <chr>         <chr>    <chr>    <chr> <chr>    <chr>       
@@ -89,7 +89,7 @@ Saiem Gilani
     if (nrow(fcs) > 0) espn_wch_franchise(franchise_id = fcs$franchise_id[1])
   })
 #> ── WOMENS-COLLEGE-HOCKEY Franchise data from ESPN core-v2 ──────────────────────
-#> ℹ Data updated: 2026-12-11 07:37:18 UTC
+#> ℹ Data updated: 2026-12-11 13:43:19 UTC
 #> # A tibble: 1 × 15
 #>   franchise_id id    uid            slug    location name  nickname abbreviation
 #>   <chr>        <chr> <chr>          <chr>   <chr>    <chr> <chr>    <chr>       

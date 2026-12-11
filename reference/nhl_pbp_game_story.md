@@ -34,25 +34,30 @@ goalie less the goals he allowed (empty nets and the shootout left out).
 PWHL: `xg` and `goaltending` from `xg_shots`, when given.
 
 The NHL moment is the play with the largest home win-probability change.
-Each play's home win probability is a logistic of the score difference,
-the square root of the seconds left, the skater difference, whether
-either goalie is pulled and a home-ice prior `pnorm(hfa / margin_sd)`:
-the coefficients and prior of sportsdataverse-py's in-game model. They
-are read from the sportsdataverse-data `nhl_xg_models` release
-(`nhl_in_game_wp.json` and `nhl_prediction_constants.json`, checked
-against the sha256s in their manifest `nhl_model_constants_meta.json`)
-on the first game story of a session and cached with the xG models, so a
-refit in sportsdataverse-py reaches installed copies without a
-fastRhockey release. When the release cannot be read (offline,
-mid-update, or a model this version cannot score with) the last complete
-cached copy is used, and with none the constants bundled in the package
-(the 2026-11-13 fit, a prior of `pnorm(0.0298 / 0.5109)`, about 0.523),
-with a message; that choice holds for the rest of the session. The first
-play's change is taken from the prior. Shootout attempts are not scored:
-one closing `Shootout` row carries the swing from the end of overtime to
-the result. The PWHL has no in-game model, so its moment is the deciding
-score: the winner's first goal after the last play it was level or
-behind after (the shootout, when the game went to one).
+Each play's home win probability is a logistic of the score difference
+over the square root of the regulation time left, the skater difference,
+whether either goalie is pulled and a home-ice prior
+`pnorm(hfa / margin_sd)` that fades with the clock and returns for
+overtime (from overtime on, the regulation clock is spent; a tie at the
+end of regulation scores as the overtime it goes to, and a play with no
+regulation clock left and a side ahead, such as an overtime goal or a
+decided end of regulation, scores 1 or 0): the coefficients and prior of
+sportsdataverse-py's in-game model. They are read from the
+sportsdataverse-data `nhl_xg_models` release (`nhl_in_game_wp.json` and
+`nhl_prediction_constants.json`, checked against the sha256s in their
+manifest `nhl_model_constants_meta.json`) on the first game story of a
+session and cached with the xG models, so a refit in sportsdataverse-py
+reaches installed copies without a fastRhockey release. When the release
+cannot be read (offline or mid-update) the last complete cached copy is
+used; a model this version cannot score with, or no cache, uses the
+constants bundled in the package (the 2026-12-11 fit, a prior of
+`pnorm(0.0298 / 0.5109)`, about 0.523), with a message; that choice
+holds for the rest of the session. The first play's change is taken from
+the prior. Shootout attempts are not scored: one closing `Shootout` row
+carries the swing from the end of overtime to the result. The PWHL has
+no in-game model, so its moment is the deciding score: the winner's
+first goal after the last play it was level or behind after (the
+shootout, when the game went to one).
 
 Periods are `P1`-`P3`, then `OT` (`OT2`, ... in the playoffs or a PWHL
 game with more overtimes) and `SO`. The top performer is the side's
@@ -253,10 +258,18 @@ try({
   story$moment[, c("text", "rule")]
 })
 #> Warning: game_story: dropped rows without a game_id (656504 pbp)
+#> ! Scoring the NHL win probability with the constants bundled in fastRhockey.
+#> ℹ Could not load the "nhl_xg_models" release's in-game model: The released
+#>   in-game win-probability model is not one this version of fastRhockey can
+#>   score with. ℹ It needs coef for score_diff, score_diff_per_sqrt_time,
+#>   strength_diff, home_goalie_pulled, away_goalie_pulled,
+#>   pregame_logit_x_sqrt_time, sqrt_time, and pregame_logit_x_overtime, in that
+#>   order, an intercept, a positive time_floor_sec, and an NHL hfa and positive
+#>   margin_sd.
 #> # A tibble: 1 × 2
-#>   text                                                        rule       
-#>   <chr>                                                       <chr>      
-#> 1 Frank Nazar snap, assists: Tyler Bertuzzi, Teuvo Teravainen max_abs_wpa
+#>   text                                                                  rule    
+#>   <chr>                                                                 <chr>   
+#> 1 Jesper Boqvist deflected, assists: Mackie Samoskevich, Evan Rodrigues max_abs…
 # }
 # \donttest{
 try({

@@ -106,7 +106,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_leaders(category = "offensive", limit = 25))
 #> ── NHL Leaders data from ESPN.com ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 07:38:19 UTC
+#> ℹ Data updated: 2026-12-11 13:44:25 UTC
 #> # A tibble: 25 × 51
 #>    season season_type requested_season_year  page pagination_count
 #>     <int>       <int>                 <int> <int>            <int>

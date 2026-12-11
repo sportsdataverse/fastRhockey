@@ -25,18 +25,23 @@ saved above expected: the opponent's xG on the side's goalie less the
 goals he allowed (empty nets and the shootout left out). PWHL: xg and
 goaltending from xg_shots, when given.
 The NHL moment is the play with the largest home win-probability change.
-Each play's home win probability is a logistic of the score difference,
-the square root of the seconds left, the skater difference, whether either
-goalie is pulled and a home-ice prior pnorm(hfa / margin_sd): the
+Each play's home win probability is a logistic of the score difference
+over the square root of the regulation time left, the skater difference,
+whether either goalie is pulled and a home-ice prior
+pnorm(hfa / margin_sd) that fades with the clock and returns for
+overtime (from overtime on, the regulation clock is spent; a tie at the end
+of regulation scores as the overtime it goes to, and a play with no
+regulation clock left and a side ahead, such as an overtime goal or a
+decided end of regulation, scores 1 or 0): the
 coefficients and prior of sportsdataverse-py's in-game model. They are
 read from the sportsdataverse-data nhl_xg_models release
 (nhl_in_game_wp.json and nhl_prediction_constants.json, checked
 against the sha256s in their manifest nhl_model_constants_meta.json) on
 the first game story of a session and cached with the xG models, so a
 refit in sportsdataverse-py reaches installed copies without a fastRhockey
-release. When the release cannot be read (offline, mid-update, or a model
-this version cannot score with) the last complete cached copy is used, and
-with none the constants bundled in the package (the 2026-11-13 fit, a prior
+release. When the release cannot be read (offline or mid-update) the last
+complete cached copy is used; a model this version cannot score with, or no
+cache, uses the constants bundled in the package (the 2026-12-11 fit, a prior
 of pnorm(0.0298 / 0.5109), about 0.523), with a message; that choice
 holds for the rest of the session. The first play's change is taken from
 the prior. Shootout attempts are not
@@ -74,18 +79,23 @@ saved above expected: the opponent's xG on the side's goalie less the
 goals he allowed (empty nets and the shootout left out). PWHL: xg and
 goaltending from xg_shots, when given.
 The NHL moment is the play with the largest home win-probability change.
-Each play's home win probability is a logistic of the score difference,
-the square root of the seconds left, the skater difference, whether either
-goalie is pulled and a home-ice prior pnorm(hfa / margin_sd): the
+Each play's home win probability is a logistic of the score difference
+over the square root of the regulation time left, the skater difference,
+whether either goalie is pulled and a home-ice prior
+pnorm(hfa / margin_sd) that fades with the clock and returns for
+overtime (from overtime on, the regulation clock is spent; a tie at the end
+of regulation scores as the overtime it goes to, and a play with no
+regulation clock left and a side ahead, such as an overtime goal or a
+decided end of regulation, scores 1 or 0): the
 coefficients and prior of sportsdataverse-py's in-game model. They are
 read from the sportsdataverse-data nhl_xg_models release
 (nhl_in_game_wp.json and nhl_prediction_constants.json, checked
 against the sha256s in their manifest nhl_model_constants_meta.json) on
 the first game story of a session and cached with the xG models, so a
 refit in sportsdataverse-py reaches installed copies without a fastRhockey
-release. When the release cannot be read (offline, mid-update, or a model
-this version cannot score with) the last complete cached copy is used, and
-with none the constants bundled in the package (the 2026-11-13 fit, a prior
+release. When the release cannot be read (offline or mid-update) the last
+complete cached copy is used; a model this version cannot score with, or no
+cache, uses the constants bundled in the package (the 2026-12-11 fit, a prior
 of pnorm(0.0298 / 0.5109), about 0.523), with a message; that choice
 holds for the rest of the session. The first play's change is taken from
 the prior. Shootout attempts are not
@@ -229,18 +239,23 @@ saved above expected: the opponent's xG on the side's goalie less the
 goals he allowed (empty nets and the shootout left out). PWHL: <code>xg</code> and
 <code>goaltending</code> from <code>xg_shots</code>, when given.</p>
 <p>The NHL moment is the play with the largest home win-probability change.
-Each play's home win probability is a logistic of the score difference,
-the square root of the seconds left, the skater difference, whether either
-goalie is pulled and a home-ice prior <code>pnorm(hfa / margin_sd)</code>: the
+Each play's home win probability is a logistic of the score difference
+over the square root of the regulation time left, the skater difference,
+whether either goalie is pulled and a home-ice prior
+<code>pnorm(hfa / margin_sd)</code> that fades with the clock and returns for
+overtime (from overtime on, the regulation clock is spent; a tie at the end
+of regulation scores as the overtime it goes to, and a play with no
+regulation clock left and a side ahead, such as an overtime goal or a
+decided end of regulation, scores 1 or 0): the
 coefficients and prior of sportsdataverse-py's in-game model. They are
 read from the sportsdataverse-data <code>nhl_xg_models</code> release
 (<code>nhl_in_game_wp.json</code> and <code>nhl_prediction_constants.json</code>, checked
 against the sha256s in their manifest <code>nhl_model_constants_meta.json</code>) on
 the first game story of a session and cached with the xG models, so a
 refit in sportsdataverse-py reaches installed copies without a fastRhockey
-release. When the release cannot be read (offline, mid-update, or a model
-this version cannot score with) the last complete cached copy is used, and
-with none the constants bundled in the package (the 2026-11-13 fit, a prior
+release. When the release cannot be read (offline or mid-update) the last
+complete cached copy is used; a model this version cannot score with, or no
+cache, uses the constants bundled in the package (the 2026-12-11 fit, a prior
 of <code>pnorm(0.0298 / 0.5109)</code>, about 0.523), with a message; that choice
 holds for the rest of the session. The first play's change is taken from
 the prior. Shootout attempts are not
@@ -339,10 +354,18 @@ different thing.</p></div>
 <span class="r-in"><span>  <span class="va">story</span><span class="op">$</span><span class="va">moment</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"text"</span>, <span class="st">"rule"</span><span class="op">)</span><span class="op">]</span></span></span>
 <span class="r-in"><span><span class="op">}</span><span class="op">)</span></span></span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>game_story: dropped rows without a <span style="color: #00BB00;">game_id</span> (656504 pbp)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Scoring the NHL win probability with the constants bundled in fastRhockey.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Could not load the <span style="color: #0000BB;">"nhl_xg_models"</span> release's in-game model: The released</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   in-game win-probability model is not one this version of fastRhockey can</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   score with. <span style="color: #00BBBB;">ℹ</span> It needs <span style="color: #00BB00;">coef</span> for <span style="color: #00BB00;">score_diff</span>, <span style="color: #00BB00;">score_diff_per_sqrt_time</span>,</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   <span style="color: #00BB00;">strength_diff</span>, <span style="color: #00BB00;">home_goalie_pulled</span>, <span style="color: #00BB00;">away_goalie_pulled</span>,</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   <span style="color: #00BB00;">pregame_logit_x_sqrt_time</span>, <span style="color: #00BB00;">sqrt_time</span>, and <span style="color: #00BB00;">pregame_logit_x_overtime</span>, in that</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   order, an <span style="color: #00BB00;">intercept</span>, a positive <span style="color: #00BB00;">time_floor_sec</span>, and an NHL <span style="color: #00BB00;">hfa</span> and positive</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   <span style="color: #00BB00;">margin_sd</span>.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 2</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   text                                                        rule       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Frank Nazar snap, assists: Tyler Bertuzzi, Teuvo Teravainen max_abs_wpa</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   text                                                                  rule    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Jesper Boqvist deflected, assists: Mackie Samoskevich, Evan Rodrigues max_abs…</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="op">{</span></span></span>

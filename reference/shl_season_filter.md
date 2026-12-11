@@ -65,7 +65,7 @@ lists every function in this family.
 # \donttest{
   try(shl_season_filter(series_uuid = "qQ9-bb0bzEWUk", season_uuid = "xs4m9qupsi"))
 #> ── SHL Season Filter Information from www.shl.se ────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 07:45:17 UTC
+#> ℹ Data updated: 2026-12-11 13:52:31 UTC
 #> # A tibble: 57 × 5
 #>    kind   code  name      uuid           deleted
 #>    <chr>  <chr> <chr>     <chr>          <lgl>  

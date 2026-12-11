@@ -47,7 +47,7 @@ Returns `NULL` on failure / empty response.
 # \donttest{
   try(nhl_edge_skater_detail(player_id = 8478402))
 #> ── NHL Edge Skater Detail ───────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 07:42:33 UTC
+#> ℹ Data updated: 2026-12-11 13:49:35 UTC
 #> # A tibble: 6 × 2
 #>         id game_types
 #>      <int> <list>    
