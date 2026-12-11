@@ -168,8 +168,8 @@
 #' @keywords internal
 #' @noRd
 .wp_features <- c(
-  "score_diff", "sqrt_sec_remaining", "strength_diff", "home_goalie_pulled",
-  "away_goalie_pulled", "pregame_logit"
+  "score_diff", "score_diff_per_sqrt_time", "strength_diff", "home_goalie_pulled",
+  "away_goalie_pulled", "pregame_logit_x_sqrt_time", "sqrt_time", "pregame_logit_x_overtime"
 )
 
 #' One finite number
@@ -180,27 +180,29 @@
 #' The model as `.nhl_gs_win_prob()` reads it, from the released model and
 #' the NHL prediction constants (the home-ice prior)
 #'
-#' @return `list(coef, intercept, hfa, margin_sd, version)`, `coef` named by
-#'   feature. Errors when the model names other features than the ones this
-#'   version builds (a retrain on new features needs a fastRhockey release).
+#' @return `list(coef, intercept, time_floor_sec, hfa, margin_sd, version)`,
+#'   `coef` named by feature. Errors when the model names other features than
+#'   the ones this version builds (a retrain on new features needs a
+#'   fastRhockey release).
 #' @keywords internal
 #' @noRd
 .wp_parse <- function(w, nhl) {
   ok <- is.list(w) && is.list(nhl) && identical(w[["features"]], .wp_features) &&
     is.numeric(w[["coef"]]) && length(w[["coef"]]) == length(.wp_features) && all(is.finite(w[["coef"]])) &&
-    .wp_is_number(w[["intercept"]]) && .wp_is_number(nhl[["hfa"]]) && .wp_is_number(nhl[["margin_sd"]]) &&
-    nhl[["margin_sd"]] > 0
+    .wp_is_number(w[["intercept"]]) && .wp_is_number(w[["time_floor_sec"]]) && w[["time_floor_sec"]] > 0 &&
+    .wp_is_number(nhl[["hfa"]]) && .wp_is_number(nhl[["margin_sd"]]) && nhl[["margin_sd"]] > 0
   if (!isTRUE(ok)) {
     features <- .wp_features
     cli::cli_abort(c(
       "The released in-game win-probability model is not one this version of fastRhockey can score with.",
-      "i" = "It needs {.field coef} for {.field {features}}, in that order, an {.field intercept}, and an NHL {.field hfa} and positive {.field margin_sd}."
+      "i" = "It needs {.field coef} for {.field {features}}, in that order, an {.field intercept}, a positive {.field time_floor_sec}, and an NHL {.field hfa} and positive {.field margin_sd}."
     ))
   }
   trained <- w[["trained_date"]]
   list(
     coef = stats::setNames(as.double(w[["coef"]]), .wp_features),
     intercept = as.double(w[["intercept"]]),
+    time_floor_sec = as.double(w[["time_floor_sec"]]),
     hfa = as.double(nhl[["hfa"]]),
     margin_sd = as.double(nhl[["margin_sd"]]),
     version = if (is.character(trained) && length(trained) == 1L) trained else NA_character_

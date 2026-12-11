@@ -108,7 +108,7 @@ test_that("nhl_pbp_game_story and pwhl_game_story match sdv-py on every frame, r
     }
   }
   # the NHL frames were scored with the released model, not the bundled fallback
-  expect_identical(fastRhockey:::.mc_env$wp$version, "2026-11-13")
+  expect_identical(fastRhockey:::.mc_env$wp$version, "2026-12-11")
 })
 
 test_that("the frames have their documented columns and types, and the accounting adds up", {
@@ -160,16 +160,58 @@ test_that("a shootout is its own period and its goal settles the game", {
 
 test_that("the in-game win probability matches the model's constants", {
   model <- fastRhockey:::.NHL_GS_WP
+  b <- model$coef
   prior <- fastRhockey:::.nhl_gs_prior(model)
+  wp <- function(p) fastRhockey:::.nhl_gs_win_prob(p, prior, model)
   # the home-ice prior, Phi(hfa / margin_sd)
   expect_equal(prior, stats::pnorm(0.0298 / 0.5109), tolerance = 1e-15)
   one <- data.frame(
-    home_score = 1L, away_score = 0L, game_seconds_remaining = 600L, home_skaters = 5L,
+    period = 3L, home_score = 1L, away_score = 0L, game_seconds_remaining = 600L, home_skaters = 5L,
     away_skaters = 4L, home_goalie_in = NA_integer_, away_goalie_in = 0L
   )
-  z <- 1.041939542832536 + 0.0014537238871545613 * sqrt(600) + 0.06495113818996276 +
-    0.888518488716318 + 0.8997459886687961 * log(prior / (1 - prior)) + 0.012366167060471061
-  expect_equal(fastRhockey:::.nhl_gs_win_prob(one, prior, model), 1 / (1 + exp(-z)), tolerance = 1e-12)
+  t <- 600 / 3600
+  lg <- log(prior / (1 - prior))
+  z <- b[["score_diff"]] + b[["score_diff_per_sqrt_time"]] / sqrt(t + model$time_floor_sec / 3600) +
+    b[["strength_diff"]] + b[["away_goalie_pulled"]] + b[["pregame_logit_x_sqrt_time"]] * lg * sqrt(t) +
+    b[["sqrt_time"]] * sqrt(t) + model$intercept
+  expect_equal(wp(one), 1 / (1 + exp(-z)), tolerance = 1e-12)
+  # overtime: the regulation clock is spent, a tie leans on the prior's own term, a goal ends it
+  ot <- transform(one, period = 4L, home_score = 0L, game_seconds_remaining = 1200L, away_skaters = 5L,
+                  away_goalie_in = 1L)
+  z_ot <- b[["pregame_logit_x_overtime"]] * lg + model$intercept
+  expect_equal(wp(ot), 1 / (1 + exp(-z_ot)), tolerance = 1e-12)
+  expect_identical(wp(transform(ot, home_score = 1L)), 1)
+  expect_identical(wp(transform(ot, away_score = 1L)), 0)
+  expect_true(is.nan(wp(transform(one, period = NA_integer_))))
+  # a tie at 0:00 of the third scores as the overtime it goes to
+  expect_equal(wp(transform(ot, period = 3L, game_seconds_remaining = 0L)), wp(ot), tolerance = 1e-15)
+  # the regulation clock is clamped to [0, 3600]
+  level <- transform(one, home_score = 0L)
+  expect_identical(wp(transform(level, period = 2L, game_seconds_remaining = -5L)),
+                   wp(transform(level, period = 2L, game_seconds_remaining = 0L)))
+  expect_identical(wp(transform(level, period = 1L, game_seconds_remaining = 4000L)),
+                   wp(transform(level, period = 1L, game_seconds_remaining = 3600L)))
+  # a shootout attempt's 1-v-0 skaters and empty net are not a power play or a pulled goalie
+  so <- transform(ot, period = 5L, game_seconds_remaining = 0L, home_skaters = 1L, away_skaters = 0L,
+                  home_goalie_in = 0L, period_type = "SHOOTOUT")
+  expect_equal(wp(so), wp(ot), tolerance = 1e-15)
+})
+
+test_that("the in-game win probability matches sportsdataverse-py on real plays", {
+  # data-raw/nhl_in_game_wp_parity.py: every play of four 2025-26 games (regulation, overtime,
+  # shootout, pulled goalies) and a 2024-25 double-overtime playoff game, then edge rows (`edge`:
+  # a real play with a column nulled or pushed out of range), scored by sportsdataverse-py's
+  # nhl_in_game_win_prob
+  fx <- utils::read.csv(test_path("fixtures", "nhl", "in_game_wp_parity.csv"))
+  model <- fastRhockey:::.NHL_GS_WP
+  prior <- fastRhockey:::.nhl_gs_prior(model)
+  expect_gt(nrow(fx), 1000L)
+  real <- fx$edge == ""
+  expect_true(any(fx$period[real] >= 5 & !fx$period_type[real] %in% "SHOOTOUT")) # a second overtime
+  expect_true(any(fx$period_type[real] %in% "SHOOTOUT"))
+  expect_true(any(fx$period[real] <= 3 & (fx$home_goalie_in[real] == 0 | fx$away_goalie_in[real] == 0)))
+  expect_gte(sum(!real), 13L)
+  expect_equal(fastRhockey:::.nhl_gs_win_prob(fx, prior, model), fx$wp, tolerance = 1e-12)
 })
 
 test_that("a blank, whitespace-only, non-numeric or NaN game_id counts as missing", {
@@ -229,11 +271,11 @@ test_that("the NHL story scores with the model the release carries", {
   jsonlite::write_json(m, file.path(dir, "nhl_model_constants_meta.json"), auto_unbox = TRUE)
   local_released_wp(dir = dir)
   flat <- gs_story("nhl", gs_case(gs_inputs("nhl"), "as_released"))
-  # only the first play moves off the even prior (by plogis(intercept) - 0.5), except the shootout,
-  # which settles from plogis(intercept) to the result
+  # the first play moves off the even prior by plogis(intercept) - 0.5 and nothing else moves until the
+  # game is decided: then the play that settles it (a lead with no regulation clock left, or the
+  # shootout) goes from plogis(intercept) to the result, every game's largest swing
   wp0 <- stats::plogis(w$intercept)
-  so <- flat$moment$text == "Shootout"
-  expect_identical(sum(so), 1L)
-  expect_equal(flat$moment$wpa[!so], rep(wp0 - 0.5, sum(!so)), tolerance = 1e-12)
-  expect_true(min(abs(flat$moment$wpa[so] - c(1 - wp0, -wp0))) < 1e-12)
+  expect_identical(sum(flat$moment$text == "Shootout"), 1L)
+  settle <- vapply(flat$moment$wpa, function(x) min(abs(x - c(1 - wp0, -wp0))), double(1))
+  expect_true(all(settle < 1e-12))
 })

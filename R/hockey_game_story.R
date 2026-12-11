@@ -31,18 +31,23 @@
 #' `goaltending` from `xg_shots`, when given.
 #'
 #' The NHL moment is the play with the largest home win-probability change.
-#' Each play's home win probability is a logistic of the score difference,
-#' the square root of the seconds left, the skater difference, whether either
-#' goalie is pulled and a home-ice prior `pnorm(hfa / margin_sd)`: the
+#' Each play's home win probability is a logistic of the score difference
+#' over the square root of the regulation time left, the skater difference,
+#' whether either goalie is pulled and a home-ice prior
+#' `pnorm(hfa / margin_sd)` that fades with the clock and returns for
+#' overtime (from overtime on, the regulation clock is spent; a tie at the end
+#' of regulation scores as the overtime it goes to, and a play with no
+#' regulation clock left and a side ahead, such as an overtime goal or a
+#' decided end of regulation, scores 1 or 0): the
 #' coefficients and prior of sportsdataverse-py's in-game model. They are
 #' read from the sportsdataverse-data `nhl_xg_models` release
 #' (`nhl_in_game_wp.json` and `nhl_prediction_constants.json`, checked
 #' against the sha256s in their manifest `nhl_model_constants_meta.json`) on
 #' the first game story of a session and cached with the xG models, so a
 #' refit in sportsdataverse-py reaches installed copies without a fastRhockey
-#' release. When the release cannot be read (offline, mid-update, or a model
-#' this version cannot score with) the last complete cached copy is used, and
-#' with none the constants bundled in the package (the 2026-11-13 fit, a prior
+#' release. When the release cannot be read (offline or mid-update) the last
+#' complete cached copy is used; a model this version cannot score with, or no
+#' cache, uses the constants bundled in the package (the 2026-12-11 fit, a prior
 #' of `pnorm(0.0298 / 0.5109)`, about 0.523), with a message; that choice
 #' holds for the rest of the session. The first play's change is taken from
 #' the prior. Shootout attempts are not
@@ -262,20 +267,24 @@ pwhl_game_story <- function(pbp, schedule, skater_box, xg_shots = NULL) {
 )
 
 # The NHL in-game win-probability logistic and its home-ice prior, as sportsdataverse-py shipped them
-# on 2026-11-13: coefficients from sportsdataverse/nhl/models/nhl_in_game_wp.json (trained on 2022
-# plays), hfa and margin_sd from sportsdataverse/nhl/nhl_prediction_constants.py
-# (LEAGUE_CONSTANTS["nhl"]). Game stories score with the copy on the `nhl_xg_models` release
-# (.nhl_gs_wp(), nhl_model_constants.R); these are its offline fallback.
+# on 2026-12-11: coefficients and the time floor from sportsdataverse/nhl/models/nhl_in_game_wp.json
+# (trained on the 2010-11 to 2023-24 seasons), hfa and margin_sd from
+# sportsdataverse/nhl/nhl_prediction_constants.py (LEAGUE_CONSTANTS["nhl"]). Game stories score with
+# the copy on the `nhl_xg_models` release (.nhl_gs_wp(), nhl_model_constants.R); these are its
+# offline fallback.
 .NHL_GS_WP <- list(
   coef = c(
-    score_diff = 1.041939542832536,
-    sqrt_sec_remaining = 0.0014537238871545613,
-    strength_diff = 0.06495113818996276,
-    home_goalie_pulled = -0.9015294614080716,
-    away_goalie_pulled = 0.888518488716318,
-    pregame_logit = 0.8997459886687961
+    score_diff = -0.03841729881107541,
+    score_diff_per_sqrt_time = 0.7173563570118762,
+    strength_diff = 0.06311701006217123,
+    home_goalie_pulled = 0.03396792645392122,
+    away_goalie_pulled = -0.09415524513103787,
+    pregame_logit_x_sqrt_time = 0.8790970555124211,
+    sqrt_time = 0.06473221160580317,
+    pregame_logit_x_overtime = 0.11229776753305382
   ),
-  intercept = 0.012366167060471061,
+  intercept = 0.01602914450755666,
+  time_floor_sec = 120,
   hfa = 0.0298,
   margin_sd = 0.5109,
   version = "bundled"
@@ -442,18 +451,35 @@ pwhl_game_story <- function(pbp, schedule, skater_box, xg_shots = NULL) {
 #' @keywords internal
 #' @noRd
 .nhl_gs_win_prob <- function(p, prior, model) {
+  # the pbp marks each shootout attempt 1 skater against 0 with the shooter's goalie out: no power play, no pull
+  so <- if (is.null(p[["period_type"]])) rep(FALSE, nrow(p)) else as.character(p[["period_type"]]) %in% "SHOOTOUT"
   pulled <- function(x) {
     x <- as.double(x)
-    as.double(!is.na(x) & x == 0)
+    as.double(!is.na(x) & x == 0 & !so)
   }
-  b <- model$coef
-  z <- b[["score_diff"]] * (as.double(p$home_score) - as.double(p$away_score)) +
-    b[["sqrt_sec_remaining"]] * suppressWarnings(sqrt(as.double(p$game_seconds_remaining))) +
-    b[["strength_diff"]] * (as.double(p$home_skaters) - as.double(p$away_skaters)) +
-    b[["home_goalie_pulled"]] * pulled(p$home_goalie_in) +
-    b[["away_goalie_pulled"]] * pulled(p$away_goalie_in) +
-    b[["pregame_logit"]] * log(prior / (1 - prior))
-  wp <- 1 / (1 + exp(-(z + model$intercept)))
+  # regulation time left as a share of 60 minutes: 0 from overtime on (its clock restarts each period)
+  period <- as.double(p$period)
+  t <- ifelse(period <= 3, pmin(pmax(as.double(p$game_seconds_remaining), 0), 3600), 0) / 3600
+  d <- as.double(p$home_score) - as.double(p$away_score)
+  logit <- log(prior / (1 - prior))
+  x <- list(
+    score_diff = d,
+    score_diff_per_sqrt_time = d / sqrt(t + model$time_floor_sec / 3600),
+    strength_diff = ifelse(so, 0, as.double(p$home_skaters) - as.double(p$away_skaters)),
+    home_goalie_pulled = pulled(p$home_goalie_in),
+    away_goalie_pulled = pulled(p$away_goalie_in),
+    pregame_logit_x_sqrt_time = logit * sqrt(t),
+    sqrt_time = sqrt(t),
+    # no regulation clock left, not period > 3: a tie at 0:00 of the third scores as the overtime it goes to
+    pregame_logit_x_overtime = logit * as.double(t == 0)
+  )
+  stopifnot(all(names(model$coef) %in% names(x))) # .wp_parse checks the features; an unknown one would empty z
+  z <- model$intercept
+  for (f in names(model$coef)) z <- z + model$coef[[f]] * x[[f]]
+  wp <- 1 / (1 + exp(-z))
+  # no regulation clock left and a side ahead: the game is over (overtime is sudden death)
+  decided <- !is.na(t) & t == 0 & !is.na(d) & d != 0
+  wp[decided] <- as.double(d[decided] > 0)
   wp[is.na(wp)] <- NaN
   unname(wp)
 }

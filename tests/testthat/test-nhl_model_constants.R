@@ -25,13 +25,14 @@ mc_mock_release <- function(env) {
 }
 
 # A release in `dir`: the fixture set with the model's coefficients scaled by `k` (and its features
-# and the NHL hfa replaceable), and a manifest for it.
-mc_fake_release <- function(dir, k = 1, features = .wp_features, hfa = 0.05, tag = "v") {
+# and the NHL hfa replaceable, and any other change `edit` makes to the model), and a manifest for it.
+mc_fake_release <- function(dir, k = 1, features = .wp_features, hfa = 0.05, tag = "v", edit = identity) {
   for (f in .mc_files) file.copy(file.path(mc_fixture_dir, f), dir)
   w <- jsonlite::fromJSON(file.path(dir, "nhl_in_game_wp.json"))
   w$coef <- w$coef * k
   w$features <- features
   w$trained_date <- tag
+  w <- edit(w)
   writeBin(charToRaw(as.character(jsonlite::toJSON(w, auto_unbox = TRUE, digits = NA))),
            file.path(dir, "nhl_in_game_wp.json"))
   p <- jsonlite::fromJSON(file.path(dir, "nhl_prediction_constants.json"), simplifyVector = FALSE)
@@ -95,9 +96,9 @@ test_that("the published model and home-ice prior are the bundled constants' val
   wp <- .wp_parse(jsonlite::fromJSON(rel[["nhl_in_game_wp.json"]]),
                   jsonlite::fromJSON(rel[["nhl_prediction_constants.json"]])$constants$nhl)
   expect_identical(names(wp$coef), names(.NHL_GS_WP$coef))
-  expect_equal(wp[c("coef", "intercept", "hfa", "margin_sd")], .NHL_GS_WP[c("coef", "intercept", "hfa", "margin_sd")],
-               tolerance = 1e-15)
-  expect_identical(wp$version, "2026-11-13")
+  keys <- c("coef", "intercept", "time_floor_sec", "hfa", "margin_sd")
+  expect_identical(wp[keys], .NHL_GS_WP[keys]) # to the last digit: a refit copied by hand must match exactly
+  expect_identical(wp$version, "2026-12-11")
 })
 
 test_that("every constants set is read by name, synced once per session", {
@@ -229,13 +230,34 @@ test_that("a released model on features this version cannot build falls back", {
   expect_identical(wp, .NHL_GS_WP)
 })
 
+test_that("a released model without a positive time floor falls back", {
+  # the model divides by sqrt(time left + floor): with no floor a tie at the end of regulation is 0 / 0,
+  # and a missing one silently empties the score vector
+  no_floor <- function(w) {
+    w$time_floor_sec <- NULL
+    w
+  }
+  zero_floor <- function(w) {
+    w$time_floor_sec <- 0
+    w
+  }
+  for (edit in list(no_floor, zero_floor)) {
+    src <- withr::local_tempdir(); cache <- withr::local_tempdir()
+    env <- new.env(); env$files <- mc_fake_release(src, edit = edit)
+    local_mocked_bindings(download.file = mc_mock_release(env), .package = "utils")
+    local_mc_session(cache)
+    expect_message(wp <- .nhl_gs_wp(), "can score with")
+    expect_identical(wp, .NHL_GS_WP)
+  }
+})
+
 test_that("the game story scores with the released model", {
   src <- withr::local_tempdir(); cache <- withr::local_tempdir()
   env <- new.env(); env$files <- mc_fake_release(src, k = 0, hfa = 0)
   local_mocked_bindings(download.file = mc_mock_release(env), .package = "utils")
   local_mc_session(cache)
   model <- .nhl_gs_wp()
-  one <- data.frame(home_score = 3L, away_score = 0L, game_seconds_remaining = 60L, home_skaters = 5L,
+  one <- data.frame(period = 3L, home_score = 3L, away_score = 0L, game_seconds_remaining = 60L, home_skaters = 5L,
                     away_skaters = 5L, home_goalie_in = 1L, away_goalie_in = 1L)
   # every coefficient zeroed and no home edge: the probability is the intercept's alone
   expect_equal(.nhl_gs_prior(model), 0.5)
