@@ -168,7 +168,7 @@ csv_from_url <- function(...) {
     ))$n
     if (n == 0) {
       cli::cli_warn(c(
-        "Reloading season{?s} {.val {seasons}} returned no rows.",
+        "Reloading {cli::qty(length(seasons))}season{?s} {.val {seasons}} returned no rows.",
         "i" = "The data table {.val {tblname}} was left as it was."
       ))
       DBI::dbBreak()

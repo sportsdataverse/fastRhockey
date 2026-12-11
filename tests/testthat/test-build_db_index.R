@@ -88,3 +88,22 @@ test_that("update_nhl_db() aborts on an unreadable games index", {
   )
   expect_table_kept(con, "pbp")
 })
+
+test_that(".replace_seasons() replaces, or rolls back a reload that writes nothing or fails", {
+  con <- local_pbp_db()
+  start <- data.frame(season = c(2024L, 2025L, 2026L), game_id = 1:3)
+  DBI::dbWriteTable(con, "pbp", start)
+  rows <- function() DBI::dbGetQuery(con, "SELECT season, game_id FROM pbp ORDER BY game_id")
+  writes <- function(df) function(seasons, ..., dbConnection, tablename) {
+    DBI::dbWriteTable(dbConnection, tablename, df[df$season %in% seasons, ], append = TRUE)
+  }
+
+  expect_warning(.replace_seasons(con, "pbp", c(2024L, 2025L), function(...) NULL), "seasons .* returned no rows")
+  expect_equal(rows(), start)
+
+  expect_error(.replace_seasons(con, "pbp", 2024L, function(...) stop("boom")), "boom")
+  expect_equal(rows(), start)
+
+  .replace_seasons(con, "pbp", 2024L, writes(data.frame(season = 2024L, game_id = 10:11)))
+  expect_equal(rows()$game_id, c(2L, 3L, 10L, 11L))
+})
