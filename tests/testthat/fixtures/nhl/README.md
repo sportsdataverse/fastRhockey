@@ -43,7 +43,7 @@ goalie) and of 2024030143 (a 2024-25 playoff game into a second overtime), every
 each: a real play with a null period, clock, score, skater count or goalie flag, a clock outside 0..3600, a tied
 end of regulation, a shootout attempt, tied or untied, without `period_type`): the columns `.nhl_gs_win_prob()` reads and
 sportsdataverse-py's `nhl_in_game_win_prob()` home win probability at the constant home-ice prior (`NaN`
-where it scores none). Captured 2026-12-11 from sportsdataverse-py `SDVPY_SHA` (polars 2.2.0);
+where it scores none). Captured 2026-12-11 from sportsdataverse-py `65858c2585e` (polars 2.2.0);
 `data-raw/nhl_in_game_wp_parity.py` rebuilds it and prints both. `test-game_story.R` checks the R scorer
 against it to 1e-12.
 

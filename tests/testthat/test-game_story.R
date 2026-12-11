@@ -200,7 +200,7 @@ test_that("the in-game win probability matches the model's constants", {
 test_that("the in-game win probability matches sportsdataverse-py on real plays", {
   # data-raw/nhl_in_game_wp_parity.py: every play of four 2025-26 games (regulation, overtime,
   # shootout, pulled goalies), a 2024-25 double-overtime playoff game and the shootout rows of eight
-  # 2011-2014 games, then edge rows (`edge`:
+  # 2010-11 to 2013-14 games, then edge rows (`edge`:
   # a real play with a column nulled or pushed out of range), scored by sportsdataverse-py's
   # nhl_in_game_win_prob
   fx <- utils::read.csv(test_path("fixtures", "nhl", "in_game_wp_parity.csv"))
@@ -214,7 +214,7 @@ test_that("the in-game win probability matches sportsdataverse-py on real plays"
   expect_gte(sum(!real), 14L)
   got <- fastRhockey:::.nhl_gs_win_prob(fx, prior, model)
   expect_equal(got, fx$wp, tolerance = 1e-12)
-  # 2011-2014 shootout rows whose pbp already carries the winner's shootout goal: tied overtime, not 1 / 0
+  # 2010-11 to 2013-14 shootout rows whose pbp already carries the winner's shootout goal: tied overtime, not 1 / 0
   old_so <- real & fx$game_id < 2014000000 & fx$period_type %in% "SHOOTOUT"
   untied <- old_so & fx$home_score != fx$away_score
   expect_equal(length(unique(fx$game_id[untied])), 8L)
@@ -225,6 +225,11 @@ test_that("the in-game win probability matches sportsdataverse-py on real plays"
     prior, model
   )
   expect_equal(got[old_so], rep(tied_ot, sum(old_so)), tolerance = 1e-12)
+  # read.csv reads the blank period_type as "": pin a true NA too (a regular play, so an untied row settles)
+  na_row <- fx[fx$edge %in% "untied shootout row without period_type", , drop = FALSE]
+  expect_equal(nrow(na_row), 1L)
+  expect_equal(fastRhockey:::.nhl_gs_win_prob(transform(na_row, period_type = NA_character_), prior, model),
+               na_row$wp, tolerance = 1e-12)
 })
 
 test_that("a blank, whitespace-only, non-numeric or NaN game_id counts as missing", {
