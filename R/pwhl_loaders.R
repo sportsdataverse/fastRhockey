@@ -323,14 +323,14 @@ NULL
 #'
 #'    |col_name        |types     |description                                     |
 #'    |:---------------|:---------|:-----------------------------------------------|
-#'    |game_id         |character |Unique game identifier.                         |
+#'    |game_id         |integer   |Unique game identifier.                         |
 #'    |season          |integer   |Season (concluding year, YYYY).                 |
 #'    |game_date       |character |Game date.                                      |
 #'    |game_status     |character |Game status text.                               |
 #'    |home_team       |character |Home team name.                                 |
-#'    |home_team_id    |character |Home team identifier.                           |
+#'    |home_team_id    |integer   |Home team identifier.                           |
 #'    |away_team       |character |Away team name.                                 |
-#'    |away_team_id    |character |Away team identifier.                           |
+#'    |away_team_id    |integer   |Away team identifier.                           |
 #'    |home_score      |character |Home team final score.                          |
 #'    |away_score      |character |Away team final score.                          |
 #'    |winner          |character |Winning team.                                   |
@@ -338,7 +338,7 @@ NULL
 #'    |venue_url       |character |Venue URL.                                      |
 #'    |game_type       |character |Game type the row belongs to.                   |
 #'    |game_json       |logical   |Whether the game JSON is available.             |
-#'    |game_json_url   |glue      |URL to the game JSON feed.                      |
+#'    |game_json_url   |character |URL to the game JSON feed.                      |
 #'    |PBP             |logical   |Whether play-by-play data is available.         |
 #'    |player_box      |logical   |Whether player box data is available.           |
 #'    |skater_box      |logical   |Whether skater box data is available.           |
@@ -1133,18 +1133,10 @@ load_pwhl_schedules <- function(seasons = most_recent_pwhl_season(), ...) {
   "releases/download/pwhl_schedules/pwhl_games_in_data_repo.rds"
 )
 
+# The release is the only source: an unreadable index comes back as an empty
+# table, which .db_games_index() turns into an error that leaves the db alone.
 load_pwhl_games <- function() {
-  release_url <- .pwhl_games_url
-  dat <- tryCatch(rds_from_url(release_url), error = function(e) NULL)
-  if (is.null(dat)) {
-    # Fall back to raw repo file if release not yet populated
-    fallback <- paste0(
-      "https://raw.githubusercontent.com/sportsdataverse/",
-      "fastRhockey-pwhl-data/main/pwhl/pwhl_games_in_data_repo.rds"
-    )
-    dat <- rds_from_url(fallback)
-  }
-  return(dat)
+  rds_from_url(.pwhl_games_url)
 }
 
 
@@ -1161,7 +1153,10 @@ load_pwhl_games <- function() {
 #'   located in `dbdir` and named `dbname`.
 #'   The data table combines all play-by-play data for every available game back
 #'   to the 2024 season and adds the most recent completed games as soon as they
-#'   are available for `fastRhockey`.
+#'   are available for `fastRhockey`. Play-by-play loads a season at a time,
+#'   so each season with a missing game is replaced once it has been read (a
+#'   failed read keeps the rows you had), and games the release still lacks
+#'   raise a warning.
 #'
 #'   The argument `force_rebuild` is of hybrid type. It can rebuild the play-
 #'   by-play data table either for the whole fastRhockey PWHL era
@@ -1249,21 +1244,23 @@ update_pwhl_db <- function(dbdir = ".",
 
   # get completed games
   user_message("Checking for missing completed games...", "todo")
-  completed_games <- load_pwhl_games() %>%
-    dplyr::filter(.data$season >= 2024) %>%
-    dplyr::pull("game_id")
+  games <- .db_games_index(load_pwhl_games(), .pwhl_games_url, tblname) %>%
+    dplyr::filter(.data$season >= 2024)
+  completed_games <- games$game_id
 
   missing <- get_missing_pwhl_games(completed_games, connection, tblname)
 
-  # rebuild db if number of missing games is too large
-  if (length(missing) > 50) {
+  # Games load a season at a time: reload every season a missing game belongs
+  # to. PWHL game ids are HockeyTech ids, not season-prefixed, so the seasons
+  # come from the index.
+  if (length(missing) > 0) {
     build_pwhl_db(
       tblname,
       connection,
       show_message = FALSE,
-      rebuild = as.numeric(unique(stringr::str_sub(missing, 1, 4)))
+      rebuild = as.numeric(unique(games$season[games$game_id %in% missing]))
     )
-    missing <- get_missing_pwhl_games(completed_games, connection, tblname)
+    .warn_still_missing(get_missing_pwhl_games(completed_games, connection, tblname))
   }
 
   message_completed("Database update completed", in_builder = TRUE)
@@ -1280,6 +1277,7 @@ build_pwhl_db <- function(tblname = "fastRhockey_pwhl_pbp", db_conn,
   old <- options(list(stringsAsFactors = FALSE, scipen = 999))
   on.exit(options(old))
 
+  purge <- FALSE
   valid_seasons <- .db_games_index(load_pwhl_games(), .pwhl_games_url, tblname) %>%
     dplyr::filter(.data$season >= 2024) %>%
     dplyr::group_by(.data$season) %>%
@@ -1302,13 +1300,7 @@ build_pwhl_db <- function(tblname = "fastRhockey_pwhl_pbp", db_conn,
         "{my_time()} | Purging {string} season(s) from the data table {.val {tblname}} in your connected database..."
       )
     }
-    DBI::dbExecute(
-      db_conn,
-      glue::glue_sql(
-        "DELETE FROM {`tblname`} WHERE season IN ({vals*})",
-        vals = rebuild, .con = db_conn
-      )
-    )
+    purge <- TRUE  # the reload below replaces each season once it has been read
     seasons <- valid_seasons %>%
       dplyr::filter(.data$season %in% rebuild) %>%
       dplyr::pull("season")
@@ -1330,7 +1322,12 @@ build_pwhl_db <- function(tblname = "fastRhockey_pwhl_pbp", db_conn,
     )
   }
 
-  if (!is.null(seasons)) {
+  if (isTRUE(purge)) {
+    # PWHL rows have no season column (`game_season` is the calendar year),
+    # so a season's rows are the game ids its file holds.
+    .replace_seasons(db_conn, tblname, seasons, load_pwhl_pbp,
+                     key = function(season, data) list(column = "game_id", values = data$game_id))
+  } else if (!is.null(seasons)) {
     load_pwhl_pbp(seasons, dbConnection = db_conn, tablename = tblname)
   }
 }

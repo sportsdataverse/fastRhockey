@@ -25,14 +25,14 @@ the season data into a database.}
 \value{
 A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    col_name \tab types \tab description \cr
-   game_id \tab character \tab Unique game identifier. \cr
+   game_id \tab integer \tab Unique game identifier. \cr
    season \tab integer \tab Season (concluding year, YYYY). \cr
    game_date \tab character \tab Game date. \cr
    game_status \tab character \tab Game status text. \cr
    home_team \tab character \tab Home team name. \cr
-   home_team_id \tab character \tab Home team identifier. \cr
+   home_team_id \tab integer \tab Home team identifier. \cr
    away_team \tab character \tab Away team name. \cr
-   away_team_id \tab character \tab Away team identifier. \cr
+   away_team_id \tab integer \tab Away team identifier. \cr
    home_score \tab character \tab Home team final score. \cr
    away_score \tab character \tab Away team final score. \cr
    winner \tab character \tab Winning team. \cr
@@ -40,7 +40,7 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    venue_url \tab character \tab Venue URL. \cr
    game_type \tab character \tab Game type the row belongs to. \cr
    game_json \tab logical \tab Whether the game JSON is available. \cr
-   game_json_url \tab glue \tab URL to the game JSON feed. \cr
+   game_json_url \tab character \tab URL to the game JSON feed. \cr
    PBP \tab logical \tab Whether play-by-play data is available. \cr
    player_box \tab logical \tab Whether player box data is available. \cr
    skater_box \tab logical \tab Whether skater box data is available. \cr
