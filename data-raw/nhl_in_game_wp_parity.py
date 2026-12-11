@@ -100,6 +100,8 @@ edges = [
     ("tied end of regulation", reg.with_columns(pl.lit(3, dtype=real.schema["period"]).alias("period")),
      {"game_seconds_remaining": pl.lit(0, dtype=real.schema["game_seconds_remaining"])}),
     ("shootout attempt without period_type", shootout, {"period_type": nulls["period_type"]}),
+    ("null score in a tied overtime", ot_tied, {"home_score": nulls["home_score"]}),
+    ("null score in regulation", reg, {"away_score": nulls["away_score"]}),
 ]  # fmt: skip
 edge_rows = []
 for name, row, change in edges:

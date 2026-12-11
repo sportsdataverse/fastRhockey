@@ -199,12 +199,18 @@ test_that("the in-game win probability matches the model's constants", {
 
 test_that("the in-game win probability matches sportsdataverse-py on real plays", {
   # data-raw/nhl_in_game_wp_parity.py: every play of four 2025-26 games (regulation, overtime,
-  # shootout, pulled goalies) scored by sportsdataverse-py's nhl_in_game_win_prob
+  # shootout, pulled goalies) and a 2024-25 double-overtime playoff game, then edge rows (`edge`:
+  # a real play with a column nulled or pushed out of range), scored by sportsdataverse-py's
+  # nhl_in_game_win_prob
   fx <- utils::read.csv(test_path("fixtures", "nhl", "in_game_wp_parity.csv"))
   model <- fastRhockey:::.NHL_GS_WP
   prior <- fastRhockey:::.nhl_gs_prior(model)
   expect_gt(nrow(fx), 1000L)
-  expect_true(any(fx$period > 3) && any(fx$period <= 3 & (fx$home_goalie_in == 0 | fx$away_goalie_in == 0)))
+  real <- fx$edge == ""
+  expect_true(any(fx$period[real] >= 5 & !fx$period_type[real] %in% "SHOOTOUT")) # a second overtime
+  expect_true(any(fx$period_type[real] %in% "SHOOTOUT"))
+  expect_true(any(fx$period[real] <= 3 & (fx$home_goalie_in[real] == 0 | fx$away_goalie_in[real] == 0)))
+  expect_gte(sum(!real), 13L)
   expect_equal(fastRhockey:::.nhl_gs_win_prob(fx, prior, model), fx$wp, tolerance = 1e-12)
 })
 

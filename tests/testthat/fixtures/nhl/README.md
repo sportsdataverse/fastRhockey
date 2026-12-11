@@ -34,10 +34,10 @@ from sportsdataverse-py `5e2fc0cb5`; `nhl_in_game_wp.json` and its manifest sha2
 `nhl_model_constants_meta.json` with each file's sha256. `test-nhl_model_constants.R` and
 `test-game_story.R` serve them as a mocked release.
 
-`in_game_wp_parity.csv`: 1,828 rows from the released `nhl_pbp_full`: every play of four 2025-26 games
+`in_game_wp_parity.csv`: 1,830 rows from the released `nhl_pbp_full`: every play of four 2025-26 games
 (2025020001 regulation, 2025020008 overtime, 2025020006 shootout, 2025020002 regulation with a pulled
-goalie) and of 2024030143 (a 2024-25 playoff game into a second overtime), then 11 edge rows (`edge` names
-each: a real play with a null period, clock, skater count or goalie flag, a clock outside 0..3600, a tied
+goalie) and of 2024030143 (a 2024-25 playoff game into a second overtime), then 13 edge rows (`edge` names
+each: a real play with a null period, clock, score, skater count or goalie flag, a clock outside 0..3600, a tied
 end of regulation, a shootout attempt without `period_type`): the columns `.nhl_gs_win_prob()` reads and
 sportsdataverse-py's `nhl_in_game_win_prob()` home win probability at the constant home-ice prior (`NaN`
 where it scores none). Captured 2026-12-11 from sportsdataverse-py `93ad42a1a56` (polars 2.2.0);

@@ -97,7 +97,7 @@ test_that("the published model and home-ice prior are the bundled constants' val
                   jsonlite::fromJSON(rel[["nhl_prediction_constants.json"]])$constants$nhl)
   expect_identical(names(wp$coef), names(.NHL_GS_WP$coef))
   keys <- c("coef", "intercept", "time_floor_sec", "hfa", "margin_sd")
-  expect_equal(wp[keys], .NHL_GS_WP[keys], tolerance = 1e-15)
+  expect_identical(wp[keys], .NHL_GS_WP[keys]) # to the last digit: a refit copied by hand must match exactly
   expect_identical(wp$version, "2026-12-11")
 })
 

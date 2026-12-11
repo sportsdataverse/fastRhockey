@@ -452,7 +452,7 @@ pwhl_game_story <- function(pbp, schedule, skater_box, xg_shots = NULL) {
 #' @noRd
 .nhl_gs_win_prob <- function(p, prior, model) {
   # the pbp marks each shootout attempt 1 skater against 0 with the shooter's goalie out: no power play, no pull
-  so <- if (is.null(p$period_type)) rep(FALSE, nrow(p)) else as.character(p$period_type) %in% "SHOOTOUT"
+  so <- if (is.null(p[["period_type"]])) rep(FALSE, nrow(p)) else as.character(p[["period_type"]]) %in% "SHOOTOUT"
   pulled <- function(x) {
     x <- as.double(x)
     as.double(!is.na(x) & x == 0 & !so)
