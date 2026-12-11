@@ -1432,18 +1432,21 @@ update_nhl_db <- function(dbdir = ".",
 
   # get completed games
   user_message("Checking for missing completed games...", "todo")
-  completed_games <- load_nhl_games() %>%
+  games <- .db_games_index(load_nhl_games(), .nhl_games_url, tblname) %>%
     # completed games since 2010-11 (end year >= 2011)
-    dplyr::filter(.data$season >= 2011) %>%
-    dplyr::pull("game_id")
+    dplyr::filter(.data$season >= 2011)
+  completed_games <- games$game_id
 
   # function below
   missing <- get_missing_nhl_games(completed_games, connection, tblname)
 
-  # rebuild db if number of missing games is too large
-  if(length(missing) > 100) {
-    build_nhl_db(tblname, connection, show_message = FALSE, rebuild = as.numeric(unique(stringr::str_sub(missing, 1, 4))))
-    missing <- get_missing_nhl_games(completed_games, connection, tblname)
+  # Games load a season at a time: reload every season a missing game belongs
+  # to. An NHL game id starts with the season's START year (2024020001 is a
+  # 2025 game), so the seasons come from the index, not the id.
+  if (length(missing) > 0) {
+    build_nhl_db(tblname, connection, show_message = FALSE,
+                 rebuild = as.numeric(unique(games$season[games$game_id %in% missing])))
+    .warn_still_missing(get_missing_nhl_games(completed_games, connection, tblname))
   }
 
   message_completed("Database update completed", in_builder = TRUE)

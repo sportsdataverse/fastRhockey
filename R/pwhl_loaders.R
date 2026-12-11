@@ -1247,16 +1247,17 @@ update_pwhl_db <- function(dbdir = ".",
 
   missing <- get_missing_pwhl_games(completed_games, connection, tblname)
 
-  # rebuild db if number of missing games is too large
-  if (length(missing) > 50) {
+  # Games load a season at a time: reload every season a missing game belongs
+  # to. PWHL game ids are HockeyTech ids, not season-prefixed, so the seasons
+  # come from the index.
+  if (length(missing) > 0) {
     build_pwhl_db(
       tblname,
       connection,
       show_message = FALSE,
-      # PWHL game ids are HockeyTech ids, not season-prefixed: take seasons from the index
       rebuild = as.numeric(unique(games$season[games$game_id %in% missing]))
     )
-    missing <- get_missing_pwhl_games(completed_games, connection, tblname)
+    .warn_still_missing(get_missing_pwhl_games(completed_games, connection, tblname))
   }
 
   message_completed("Database update completed", in_builder = TRUE)

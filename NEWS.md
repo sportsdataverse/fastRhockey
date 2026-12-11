@@ -143,14 +143,17 @@ Code that upgrades from 1.0.0 may need to change.
 ### Bug fixes
 
 * `update_pwhl_db()` / `update_nhl_db()`: the games index is read only from
-  the release. The fallback to a copy on the data repo's main branch could
-  never run (the reader returns an empty table rather than an error); the PWHL
-  copy was last refreshed in July 2026.
-* `update_pwhl_db()` catches up a database that is more than 50 games behind.
-  It took the seasons to rebuild from the first four digits of each missing
-  `game_id`, which PWHL ids do not carry, so it rebuilt nothing. An unreadable
-  games index now stops it with an error naming the index, as
-  `build_pwhl_db()` does, instead of a missing-column error.
+  the release. The fallback to a copy on the data repo's main branch could run
+  only in edge cases such as `options(warn = 2)` (the reader warns and returns
+  an empty table rather than an error); the PWHL copy has been deleted.
+* `update_pwhl_db()` / `update_nhl_db()` now catch up any database that is
+  missing games, by reloading each season a missing game belongs to, and warn
+  about games still missing afterwards. They used to act only past 50 (PWHL) or
+  100 (NHL) missing games, and then took the seasons from the first four digits
+  of each `game_id`: PWHL ids carry no season, so nothing was rebuilt, and NHL
+  ids start with the season's start year, so the previous season was reloaded
+  instead. An unreadable games index now stops them with an error naming the
+  index, as `build_*_db()` does, instead of a missing-column error.
 
 * `espn_nhl_player_injuries()`, `espn_mch_player_injuries()` and
   `espn_wch_player_injuries()` gain a `season` argument (season end year) and

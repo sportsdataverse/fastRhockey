@@ -61,15 +61,37 @@ test_that("update_pwhl_db() builds, tops up and rebuilds a database", {
   expect_db_update(update_pwhl_db, "load_pwhl_games", "load_pwhl_pbp", c(2024, 2025))
 })
 
-test_that("update_pwhl_db() catches up a table more than 50 games behind", {
-  skip_on_cran()
+expect_catch_up <- function(update, loader_games, loader_pbp, games, have) {
   con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
   withr::defer(DBI::dbDisconnect(con))
+  mocks <- list(function() games, fake_pbp_loader(games))
+  names(mocks) <- c(loader_games, loader_pbp)
+  testthat::local_mocked_bindings(!!!mocks)
+  DBI::dbWriteTable(con, "pbp", cbind(games[games$game_id %in% have, c("season", "game_id")], event = "Shot"))
+
+  quietly(update(db_connection = con, tblname = "pbp"))
+  expect_setequal(DBI::dbGetQuery(con, "SELECT DISTINCT game_id FROM pbp")$game_id, games$game_id)
+  expect_equal(DBI::dbGetQuery(con, "SELECT COUNT(*) AS n FROM pbp")$n, nrow(games))
+}
+
+test_that("update_pwhl_db() catches up a table that is missing games", {
+  skip_on_cran()
+  skip_if_not_installed("DBI")
+  skip_if_not_installed("RSQLite")
   # Real PWHL ids are small HockeyTech ids with no season prefix.
   games <- data.frame(season = rep(c(2024L, 2025L), each = 40), game_id = 1:80)
-  testthat::local_mocked_bindings(load_pwhl_games = function() games, load_pwhl_pbp = fake_pbp_loader(games))
-  DBI::dbWriteTable(con, "pbp", data.frame(season = 2024L, game_id = 1L, event = "Shot"))
+  expect_catch_up(update_pwhl_db, "load_pwhl_games", "load_pwhl_pbp", games, have = 1:41)  # 39 behind
+  expect_catch_up(update_pwhl_db, "load_pwhl_games", "load_pwhl_pbp", games, have = 1L)  # 79 behind
+})
 
-  quietly(update_pwhl_db(db_connection = con, tblname = "pbp"))
-  expect_setequal(DBI::dbGetQuery(con, "SELECT DISTINCT game_id FROM pbp")$game_id, games$game_id)
+test_that("update_nhl_db() reloads the season the missing games belong to", {
+  skip_on_cran()
+  skip_if_not_installed("DBI")
+  skip_if_not_installed("RSQLite")
+  # A 2025 NHL game's id starts with 2024, the season's start year.
+  games <- data.frame(
+    season = rep(c(2024L, 2025L), each = 120),
+    game_id = c(2023020001 + 0:119, 2024020001 + 0:119)
+  )
+  expect_catch_up(update_nhl_db, "load_nhl_games", "load_nhl_pbp", games, have = games$game_id[1:120])
 })

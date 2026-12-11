@@ -149,6 +149,18 @@ csv_from_url <- function(...) {
 #' @keywords Internal
 #' @importFrom data.table data.table setDT
 #' @import rvest
+# After update_*_db() reloads the seasons of its missing games, say which are
+# still absent (listed in the index but not in the season's play-by-play file).
+.warn_still_missing <- function(missing) {
+  if (length(missing) > 0) {
+    cli::cli_warn(c(
+      "{length(missing)} game{?s} in the games index {?is/are} still missing after the reload.",
+      "i" = "The play-by-play release may not include {?it/them} yet: {.val {utils::head(missing, 5)}}"
+    ))
+  }
+  invisible(missing)
+}
+
 rds_from_url <- function(url) {
   load <- .read_release_asset(url, .read_rds_url)
   if (inherits(load, "try-error")) return(data.table::data.table())
