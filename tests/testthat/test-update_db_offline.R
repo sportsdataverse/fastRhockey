@@ -95,3 +95,38 @@ test_that("update_nhl_db() reloads the season the missing games belong to", {
   )
   expect_catch_up(update_nhl_db, "load_nhl_games", "load_nhl_pbp", games, have = games$game_id[1:120])
 })
+
+test_that("update_pwhl_db() warns about games the release still lacks", {
+  skip_on_cran()
+  skip_if_not_installed("DBI")
+  skip_if_not_installed("RSQLite")
+  con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  withr::defer(DBI::dbDisconnect(con))
+  games <- data.frame(season = 2024L, game_id = 1:10)
+  published <- games[games$game_id <= 8, ]  # the pbp release lacks games 9 and 10
+  testthat::local_mocked_bindings(load_pwhl_games = function() games, load_pwhl_pbp = fake_pbp_loader(published))
+  DBI::dbWriteTable(con, "pbp", data.frame(season = 2024L, game_id = 1L, event = "Shot"))
+
+  expect_warning(quietly(update_pwhl_db(db_connection = con, tblname = "pbp")), "2 games .* still missing")
+  expect_equal(DBI::dbGetQuery(con, "SELECT COUNT(*) AS n FROM pbp")$n, 8)
+})
+
+test_that("a failed season reload keeps the rows that were there", {
+  skip_on_cran()
+  skip_if_not_installed("DBI")
+  skip_if_not_installed("RSQLite")
+  con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  withr::defer(DBI::dbDisconnect(con))
+  games <- data.frame(season = 2025L, game_id = 1:3)
+  testthat::local_mocked_bindings(
+    load_pwhl_games = function() games,
+    load_pwhl_pbp = function(seasons, ..., dbConnection = NULL, tablename = NULL) invisible(NULL)  # read failed
+  )
+  DBI::dbWriteTable(con, "pbp", data.frame(season = 2025L, game_id = 1:2, event = "Shot"))
+
+  expect_warning(
+    expect_warning(quietly(update_pwhl_db(db_connection = con, tblname = "pbp")), "returned no rows"),
+    "still missing"
+  )
+  expect_equal(DBI::dbGetQuery(con, "SELECT COUNT(*) AS n FROM pbp")$n, 2)
+})

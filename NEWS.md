@@ -154,6 +154,9 @@ Code that upgrades from 1.0.0 may need to change.
   ids start with the season's start year, so the previous season was reloaded
   instead. An unreadable games index now stops them with an error naming the
   index, as `build_*_db()` does, instead of a missing-column error.
+* `build_nhl_db()` / `build_pwhl_db()`: rebuilding given seasons now deletes and
+  reloads them in one transaction, rolled back when the reload returns no rows,
+  so a failed release read no longer leaves those seasons empty.
 
 * `espn_nhl_player_injuries()`, `espn_mch_player_injuries()` and
   `espn_wch_player_injuries()` gain a `season` argument (season end year) and

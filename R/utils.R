@@ -142,6 +142,40 @@ csv_from_url <- function(...) {
   games
 }
 
+# After update_*_db() reloads the seasons of its missing games, say which are
+# still absent (listed in the index but not in the season's play-by-play file).
+.warn_still_missing <- function(missing) {
+  if (length(missing) > 0) {
+    cli::cli_warn(c(
+      "{length(missing)} game{?s} in the games index {?is/are} still missing after the reload.",
+      "i" = "{cli::qty(length(missing))}The play-by-play release may not include {?it/them} yet: {.val {utils::head(missing, 5)}}"
+    ))
+  }
+  invisible(missing)
+}
+
+# Replace `seasons` in the table: delete and reload in one transaction, rolled
+# back when the reload writes no rows for them (a failed release read), so a
+# failed read never leaves a season empty.
+.replace_seasons <- function(db_conn, tblname, seasons, load) {
+  DBI::dbWithTransaction(db_conn, {
+    DBI::dbExecute(db_conn, glue::glue_sql(
+      "DELETE FROM {`tblname`} WHERE season IN ({vals*})", vals = seasons, .con = db_conn
+    ))
+    load(seasons, dbConnection = db_conn, tablename = tblname)
+    n <- DBI::dbGetQuery(db_conn, glue::glue_sql(
+      "SELECT COUNT(*) AS n FROM {`tblname`} WHERE season IN ({vals*})", vals = seasons, .con = db_conn
+    ))$n
+    if (n == 0) {
+      cli::cli_warn(c(
+        "Reloading season{?s} {.val {seasons}} returned no rows.",
+        "i" = "The data table {.val {tblname}} was left as it was."
+      ))
+      DBI::dbBreak()
+    }
+  })
+}
+
 #' @title
 #' **Load .rds file from a remote connection**
 #' @param url a character url
@@ -149,18 +183,6 @@ csv_from_url <- function(...) {
 #' @keywords Internal
 #' @importFrom data.table data.table setDT
 #' @import rvest
-# After update_*_db() reloads the seasons of its missing games, say which are
-# still absent (listed in the index but not in the season's play-by-play file).
-.warn_still_missing <- function(missing) {
-  if (length(missing) > 0) {
-    cli::cli_warn(c(
-      "{length(missing)} game{?s} in the games index {?is/are} still missing after the reload.",
-      "i" = "The play-by-play release may not include {?it/them} yet: {.val {utils::head(missing, 5)}}"
-    ))
-  }
-  invisible(missing)
-}
-
 rds_from_url <- function(url) {
   load <- .read_release_asset(url, .read_rds_url)
   if (inherits(load, "try-error")) return(data.table::data.table())

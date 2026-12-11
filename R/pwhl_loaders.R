@@ -1153,7 +1153,10 @@ load_pwhl_games <- function() {
 #'   located in `dbdir` and named `dbname`.
 #'   The data table combines all play-by-play data for every available game back
 #'   to the 2024 season and adds the most recent completed games as soon as they
-#'   are available for `fastRhockey`.
+#'   are available for `fastRhockey`. Play-by-play loads a season at a time,
+#'   so each season with a missing game is replaced (in one transaction: a failed
+#'   read keeps the rows you had), and games the release still lacks raise a
+#'   warning.
 #'
 #'   The argument `force_rebuild` is of hybrid type. It can rebuild the play-
 #'   by-play data table either for the whole fastRhockey PWHL era
@@ -1274,6 +1277,7 @@ build_pwhl_db <- function(tblname = "fastRhockey_pwhl_pbp", db_conn,
   old <- options(list(stringsAsFactors = FALSE, scipen = 999))
   on.exit(options(old))
 
+  purge <- FALSE
   valid_seasons <- .db_games_index(load_pwhl_games(), .pwhl_games_url, tblname) %>%
     dplyr::filter(.data$season >= 2024) %>%
     dplyr::group_by(.data$season) %>%
@@ -1296,13 +1300,7 @@ build_pwhl_db <- function(tblname = "fastRhockey_pwhl_pbp", db_conn,
         "{my_time()} | Purging {string} season(s) from the data table {.val {tblname}} in your connected database..."
       )
     }
-    DBI::dbExecute(
-      db_conn,
-      glue::glue_sql(
-        "DELETE FROM {`tblname`} WHERE season IN ({vals*})",
-        vals = rebuild, .con = db_conn
-      )
-    )
+    purge <- TRUE  # the reload below replaces these seasons in one transaction
     seasons <- valid_seasons %>%
       dplyr::filter(.data$season %in% rebuild) %>%
       dplyr::pull("season")
@@ -1324,7 +1322,9 @@ build_pwhl_db <- function(tblname = "fastRhockey_pwhl_pbp", db_conn,
     )
   }
 
-  if (!is.null(seasons)) {
+  if (isTRUE(purge)) {
+    .replace_seasons(db_conn, tblname, seasons, load_pwhl_pbp)
+  } else if (!is.null(seasons)) {
     load_pwhl_pbp(seasons, dbConnection = db_conn, tablename = tblname)
   }
 }
