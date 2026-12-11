@@ -1361,8 +1361,8 @@ load_nhl_games <- function() {
 #' The data table combines all play by play data for every available game back
 #' to the 2010 season and adds the most recent completed games as soon as they
 #' are available for `fastRhockey`. Play-by-play loads a season at a time, so
-#' each season with a missing game is replaced (in one transaction: a failed read
-#' keeps the rows you had), and games the release still lacks raise a warning.
+#' each season with a missing game is replaced once it has been read (a failed
+#' read keeps the rows you had), and games the release still lacks raise a warning.
 #'
 #' The argument `force_rebuild` is of hybrid type. It can rebuild the play
 #' by play data table either for the whole fastRhockey era (with `force_rebuild = TRUE`)
@@ -1477,7 +1477,7 @@ build_nhl_db <- function(tblname = "fastRhockey_nhl_pbp", db_conn, rebuild = FAL
   } else if (is.numeric(rebuild) & all(rebuild %in% valid_seasons$season)) {
     string <- paste0(rebuild, collapse = ", ")
     if (show_message){cli::cli_ul("{my_time()} | Purging {string} season(s) from the data table {.val {tblname}} in your connected database...")}
-    purge <- TRUE  # the reload below replaces these seasons in one transaction
+    purge <- TRUE  # the reload below replaces each season once it has been read
     seasons <- valid_seasons %>% dplyr::filter(.data$season %in% rebuild) %>% dplyr::pull("season")
     cli::cli_ul("{my_time()} | Starting download of the {string} season(s)...")
   } else if (all(rebuild == "NEW")) {
@@ -1490,7 +1490,10 @@ build_nhl_db <- function(tblname = "fastRhockey_nhl_pbp", db_conn, rebuild = FAL
   }
 
   if (isTRUE(purge)) {
-    .replace_seasons(db_conn, tblname, seasons, load_nhl_pbp)
+    # NHL rows carry `season` as "20242025". Line changes (CHANGE) have no
+    # game_id in the release, so a season is matched on `season`, not game ids.
+    .replace_seasons(db_conn, tblname, seasons, load_nhl_pbp,
+                     key = function(season, data) list(column = "season", values = paste0(season - 1, season)))
   } else if (!is.null(seasons)) {
     load_nhl_pbp(seasons, dbConnection = db_conn, tablename = tblname)
   }

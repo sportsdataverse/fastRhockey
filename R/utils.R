@@ -154,26 +154,41 @@ csv_from_url <- function(...) {
   invisible(missing)
 }
 
-# Replace `seasons` in the table: delete and reload in one transaction, rolled
-# back when the reload writes no rows for them (a failed release read), so a
-# failed read never leaves a season empty.
-.replace_seasons <- function(db_conn, tblname, seasons, load) {
-  DBI::dbWithTransaction(db_conn, {
-    DBI::dbExecute(db_conn, glue::glue_sql(
-      "DELETE FROM {`tblname`} WHERE season IN ({vals*})", vals = seasons, .con = db_conn
-    ))
-    load(seasons, dbConnection = db_conn, tablename = tblname)
-    n <- DBI::dbGetQuery(db_conn, glue::glue_sql(
-      "SELECT COUNT(*) AS n FROM {`tblname`} WHERE season IN ({vals*})", vals = seasons, .con = db_conn
-    ))$n
-    if (n == 0) {
-      cli::cli_warn(c(
-        "Reloading {cli::qty(length(seasons))}season{?s} {.val {seasons}} returned no rows.",
-        "i" = "The data table {.val {tblname}} was left as it was."
-      ))
-      DBI::dbBreak()
+# Replace `seasons` in the table, one season at a time. Each season is read
+# first, into memory; a read that returns no rows (a failed release read) leaves
+# that season's rows as they were, and the seasons that failed are named in one
+# warning. A season that was read is swapped in one transaction: delete its old
+# rows, append the new ones. `key(season, data)` returns the column and values
+# that pick a season's rows out of the table (`list(column = , values = )`),
+# because the leagues' play-by-play files mark the season differently: NHL rows
+# carry `season` ("20242025"), while PWHL rows carry only a calendar-year
+# `game_season`, so those are matched on the season's game ids.
+.replace_seasons <- function(db_conn, tblname, seasons, load, key) {
+  failed <- c()
+  for (s in seasons) {
+    data <- load(s)
+    if (NROW(data) == 0L) {
+      failed <- c(failed, s)
+      next
     }
-  })
+    class(data) <- "data.frame"
+    k <- key(s, data)
+    col <- k$column
+    DBI::dbWithTransaction(db_conn, {
+      DBI::dbExecute(db_conn, glue::glue_sql(
+        "DELETE FROM {`tblname`} WHERE {`col`} IN ({vals*})",
+        vals = unique(k$values), .con = db_conn
+      ))
+      DBI::dbWriteTable(db_conn, tblname, data, append = TRUE)
+    })
+  }
+  if (length(failed) > 0) {
+    cli::cli_warn(c(
+      "Reloading {cli::qty(length(failed))}season{?s} {.val {failed}} returned no rows.",
+      "i" = "{cli::qty(length(failed))}The rows {?that season/those seasons} had in the data table {.val {tblname}} were kept."
+    ))
+  }
+  invisible(failed)
 }
 
 #' @title

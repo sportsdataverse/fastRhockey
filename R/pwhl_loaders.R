@@ -1154,9 +1154,9 @@ load_pwhl_games <- function() {
 #'   The data table combines all play-by-play data for every available game back
 #'   to the 2024 season and adds the most recent completed games as soon as they
 #'   are available for `fastRhockey`. Play-by-play loads a season at a time,
-#'   so each season with a missing game is replaced (in one transaction: a failed
-#'   read keeps the rows you had), and games the release still lacks raise a
-#'   warning.
+#'   so each season with a missing game is replaced once it has been read (a
+#'   failed read keeps the rows you had), and games the release still lacks
+#'   raise a warning.
 #'
 #'   The argument `force_rebuild` is of hybrid type. It can rebuild the play-
 #'   by-play data table either for the whole fastRhockey PWHL era
@@ -1300,7 +1300,7 @@ build_pwhl_db <- function(tblname = "fastRhockey_pwhl_pbp", db_conn,
         "{my_time()} | Purging {string} season(s) from the data table {.val {tblname}} in your connected database..."
       )
     }
-    purge <- TRUE  # the reload below replaces these seasons in one transaction
+    purge <- TRUE  # the reload below replaces each season once it has been read
     seasons <- valid_seasons %>%
       dplyr::filter(.data$season %in% rebuild) %>%
       dplyr::pull("season")
@@ -1323,7 +1323,10 @@ build_pwhl_db <- function(tblname = "fastRhockey_pwhl_pbp", db_conn,
   }
 
   if (isTRUE(purge)) {
-    .replace_seasons(db_conn, tblname, seasons, load_pwhl_pbp)
+    # PWHL rows have no season column (`game_season` is the calendar year),
+    # so a season's rows are the game ids its file holds.
+    .replace_seasons(db_conn, tblname, seasons, load_pwhl_pbp,
+                     key = function(season, data) list(column = "game_id", values = data$game_id))
   } else if (!is.null(seasons)) {
     load_pwhl_pbp(seasons, dbConnection = db_conn, tablename = tblname)
   }
