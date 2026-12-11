@@ -99,8 +99,8 @@ lists every function in this family.
 # \donttest{
   try(shl_next_game_day())
 #> ── SHL Next Game Day Information from www.shl.se ────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:14:00 UTC
-#> # A tibble: 7 × 39
+#> ℹ Data updated: 2026-12-11 07:45:09 UTC
+#> # A tibble: 7 × 40
 #>   game_uuid  start_date_time  state overtime shootout ssgt_uuid home_team_status
 #>   <chr>      <chr>            <chr> <lgl>    <lgl>    <chr>     <chr>           
 #> 1 b6wbeq7dcb 2026-12-17T18:0… pre-… FALSE    FALSE    qa98unlb… N/A             
@@ -110,7 +110,7 @@ lists every function in this family.
 #> 5 os6oclyldd 2026-12-17T18:0… pre-… FALSE    FALSE    qa98unlb… N/A             
 #> 6 x2feegdo4x 2026-12-17T18:0… pre-… FALSE    FALSE    qa98unlb… N/A             
 #> 7 zzvh3mzag0 2026-12-17T18:0… pre-… FALSE    FALSE    qa98unlb… N/A             
-#> # ℹ 32 more variables: home_team_uuid <chr>, home_team_owner_instance_id <chr>,
+#> # ℹ 33 more variables: home_team_uuid <chr>, home_team_owner_instance_id <chr>,
 #> #   home_team_code <chr>, home_team_names_code <chr>,
 #> #   home_team_names_short <chr>, home_team_names_long <chr>,
 #> #   home_team_names_full <chr>, home_team_names_code_site <chr>,

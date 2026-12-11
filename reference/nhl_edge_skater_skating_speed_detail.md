@@ -67,7 +67,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_edge_skater_skating_speed_detail(player_id = 8478402))
 #> ── NHL Edge Skater Skating Speed Detail ─────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:11:20 UTC
+#> ℹ Data updated: 2026-12-11 07:42:36 UTC
 #> # A tibble: 10 × 24
 #>    game_center_link       game_date game_type player_on_home_team time_in_period
 #>    <chr>                  <chr>         <int> <lgl>               <chr>         
@@ -79,8 +79,8 @@ A data frame (`fastRhockey_data`) with the following columns:
 #>  6 /gamecenter/cgy-vs-ed… 2026-10-…         2 TRUE                16:25         
 #>  7 /gamecenter/buf-vs-ed… 2026-12-…         2 TRUE                04:30         
 #>  8 /gamecenter/edm-vs-ny… 2026-11-…         2 FALSE               14:22         
-#>  9 /gamecenter/wsh-vs-ed… 2026-12-…         2 TRUE                04:00         
-#> 10 /gamecenter/edm-vs-st… 2026-11-…         2 FALSE               06:36         
+#>  9 /gamecenter/edm-vs-mi… 2026-12-…         2 FALSE               14:53         
+#> 10 /gamecenter/wsh-vs-ed… 2026-12-…         2 TRUE                04:00         
 #> # ℹ 19 more variables: skating_speed_imperial <dbl>,
 #> #   skating_speed_metric <dbl>, period_descriptor_number <int>,
 #> #   period_descriptor_period_type <chr>,

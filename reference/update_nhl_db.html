@@ -159,7 +159,9 @@ within a SQLite database (other drivers via <code>db_connection</code>) located 
 <code>dbdir</code> and named <code>dbname</code>.
 The data table combines all play by play data for every available game back
 to the 2010 season and adds the most recent completed games as soon as they
-are available for <code>fastRhockey</code>.</p>
+are available for <code>fastRhockey</code>. Play-by-play loads a season at a time, so
+each season with a missing game is replaced once it has been read (a failed
+read keeps the rows you had), and games the release still lacks raise a warning.</p>
 <p>The argument <code>force_rebuild</code> is of hybrid type. It can rebuild the play
 by play data table either for the whole fastRhockey era (with <code>force_rebuild = TRUE</code>)
 or just for specified seasons (e.g. <code>force_rebuild = c(2019, 2020)</code>).

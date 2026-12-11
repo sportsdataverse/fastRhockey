@@ -112,8 +112,8 @@ lists every function in this family.
 # \donttest{
   try(liiga_games(season = 2026, tournament = "playoffs"))
 #> ── Liiga games Information from liiga.fi ────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:09:02 UTC
-#> # A tibble: 60 × 59
+#> ℹ Data updated: 2026-12-11 07:40:24 UTC
+#> # A tibble: 60 × 60
 #>    game_id season start      end   periods finished_type started ended game_time
 #>      <int>  <int> <chr>      <chr> <chr>   <chr>         <lgl>   <lgl>     <int>
 #>  1   55080   2026 2026-03-2… 2026… "[{\"i… ENDED_DURING… TRUE    TRUE       3600
@@ -127,11 +127,11 @@ lists every function in this family.
 #>  9   55089   2026 2026-03-2… 2026… "[{\"i… ENDED_DURING… TRUE    TRUE       3600
 #> 10   55088   2026 2026-03-2… 2026… "[{\"i… ENDED_DURING… TRUE    TRUE       4021
 #> # ℹ 50 more rows
-#> # ℹ 50 more variables: spectators <int>, play_off_pair <int>,
+#> # ℹ 51 more variables: spectators <int>, play_off_pair <int>,
 #> #   play_off_phase <int>, play_off_req_wins <int>, buy_tickets_url <chr>,
 #> #   ice_rink_id <int>, ice_rink_name <chr>, ice_rink_latitude <dbl>,
 #> #   ice_rink_longitude <dbl>, ice_rink_street_address <chr>,
-#> #   ice_rink_zip <chr>, ice_rink_city <chr>, current_period <int>, stale <lgl>,
-#> #   serie <chr>, game_week <int>, home_team_id <int>, home_team_slug <chr>, …
+#> #   ice_rink_zip <chr>, ice_rink_city <chr>, current_period <int>,
+#> #   cache_update_date <chr>, stale <lgl>, serie <chr>, game_week <int>, …
 # }
 ```

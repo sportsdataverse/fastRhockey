@@ -100,16 +100,16 @@ lists every function in this family.
 # \donttest{
   try(nl_current_games(season = 2027))
 #> ── National League Current Games Information from nationalleague.ch ────────────
-#> ℹ Data updated: 2026-12-05 19:12:53 UTC
+#> ℹ Data updated: 2026-12-11 07:44:08 UTC
 #> # A tibble: 6 × 29
-#>   game_id home_team_short_name home_team_name  away_team_short_name
-#>     <dbl> <chr>                <chr>           <chr>               
-#> 1 2.03e13 HCA                  HC Ajoie        GSHC                
-#> 2 2.03e13 HCAP                 HC Ambri-Piotta SCRJ                
-#> 3 2.03e13 SCB                  SC Bern         HCD                 
-#> 4 2.03e13 EHCB                 EHC Biel-Bienne FRI                 
-#> 5 2.03e13 LHC                  Lausanne HC     EVZ                 
-#> 6 2.03e13 ZSC                  ZSC Lions       SCL                 
+#>   game_id home_team_short_name home_team_name     away_team_short_name
+#>     <dbl> <chr>                <chr>              <chr>               
+#> 1 2.03e13 HCAP                 HC Ambri-Piotta    HCA                 
+#> 2 2.03e13 SCB                  SC Bern            HCL                 
+#> 3 2.03e13 HCD                  HC Davos           SCL                 
+#> 4 2.03e13 GSHC                 Genève-Servette HC ZSC                 
+#> 5 2.03e13 EHCK                 EHC Kloten         SCRJ                
+#> 6 2.03e13 EVZ                  EV Zug             EHCB                
 #> # ℹ 25 more variables: away_team_name <chr>, home_team_id <dbl>,
 #> #   away_team_id <dbl>, vimeo_video_id <dbl>, date <chr>, status <chr>,
 #> #   base_status <chr>, home_team_result <int>, away_team_result <int>,

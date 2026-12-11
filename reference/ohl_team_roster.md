@@ -48,8 +48,8 @@ Other OHL Functions:
 ``` r
  try(ohl_team_roster(team_id = 1)) 
 #> ── OHL Team Roster from HockeyTech ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:13:22 UTC
-#> # A tibble: 24 × 46
+#> ℹ Data updated: 2026-12-11 07:44:34 UTC
+#> # A tibble: 23 × 46
 #>    id    person_id active first_name last_name phonetic_name display_name shoots
 #>    <chr> <chr>     <chr>  <chr>      <chr>     <chr>         <chr>        <chr> 
 #>  1 9509  9270      1      George     Komadoski JORJ koh-muh… ""           R     
@@ -62,7 +62,7 @@ Other OHL Functions:
 #>  8 9579  9340      1      Aleksandr  Sementsov ah-lik-SAHN-… ""           L     
 #>  9 9141  8830      1      Camden     McCuaig   KAM-dun muh-… ""           L     
 #> 10 9658  9423      1      Brayden    Lappalai… BRAY-dun lah… ""           L     
-#> # ℹ 14 more rows
+#> # ℹ 13 more rows
 #> # ℹ 38 more variables: hometown <chr>, homeprov <chr>, homecntry <chr>,
 #> #   homeplace <chr>, birthtown <chr>, birthprov <chr>, birthcntry <chr>,
 #> #   birthplace <chr>, height <chr>, weight <chr>, height_hyphenated <chr>,

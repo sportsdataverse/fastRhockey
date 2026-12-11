@@ -118,20 +118,20 @@ lists every function in this family.
 # \donttest{
   try(liiga_player_stats(season_from = 2026, season_to = 2026, tournament = "runkosarja"))
 #> ── Liiga player stat tables Information from liiga.fi ───── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:09:10 UTC
+#> ℹ Data updated: 2026-12-11 07:40:31 UTC
 #> # A tibble: 531 × 45
-#>    player_id    team_id team_name team_short_name role  first_name last_name    
-#>        <int>      <int> <chr>     <chr>           <chr> <chr>      <chr>        
-#>  1  23017821 1368624751 K-Espoo   KES             OL    Joonas     Rask         
-#>  2  60667806  624554857 Lukko     LUK             OL    Petr       Vechet       
-#>  3  60665758  495643563 Kärpät    KÄR             VL    Samuel     Jung         
-#>  4  40078944  679171680 Ässät     ÄSS             KH    Eeli       Äijälä       
-#>  5  28471734  933686567 SaiPa     SAI             OP    Samuli     Niinisaari   
-#>  6  60954533  859884935 KalPa     KAL             OL    Cade       Borchardt    
-#>  7  60900264  859884935 KalPa     KAL             VL    Tim        Söderlund Le…
-#>  8  31296980 1368624751 K-Espoo   KES             VL    Jere       Väisänen     
-#>  9  24509817  875886777 Pelicans  PEL             VP    Casimir    Jürgens      
-#> 10  40077933  292293444 Jukurit   JUK             VP    Joonas     Eronen       
+#>    player_id    team_id team_name team_short_name role  first_name last_name 
+#>        <int>      <int> <chr>     <chr>           <chr> <chr>      <chr>     
+#>  1  23017821 1368624751 K-Espoo   KES             OL    Joonas     Rask      
+#>  2  60667806  624554857 Lukko     LUK             OL    Petr       Vechet    
+#>  3  60665758  495643563 Kärpät    KÄR             VL    Samuel     Jung      
+#>  4  40078944  679171680 Ässät     ÄSS             KH    Eeli       Äijälä    
+#>  5  28471734  933686567 SaiPa     SAI             OP    Samuli     Niinisaari
+#>  6  60954533  859884935 KalPa     KAL             OL    Cade       Borchardt 
+#>  7  60900264  859884935 KalPa     KAL             VL    Tim        Söderlund 
+#>  8  31296980 1368624751 K-Espoo   KES             VL    Jere       Väisänen  
+#>  9  24509817  875886777 Pelicans  PEL             VP    Casimir    Jürgens   
+#> 10  40077933  292293444 Jukurit   JUK             VP    Joonas     Eronen    
 #> # ℹ 521 more rows
 #> # ℹ 38 more variables: nationality <chr>, tournament <chr>, picture_url <chr>,
 #> #   previous_teams_for_tournament <chr>, injured <lgl>, jersey <int>,

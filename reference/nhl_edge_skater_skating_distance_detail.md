@@ -76,20 +76,20 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_edge_skater_skating_distance_detail(player_id = 8478402))
 #> ── NHL Edge Skater Skating Distance Detail ──────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:11:19 UTC
+#> ℹ Data updated: 2026-12-11 07:42:36 UTC
 #> # A tibble: 10 × 29
 #>    game_center_link game_date player_on_home_team toi_all toi_even toi_pp toi_pk
 #>    <chr>            <chr>     <lgl>                 <int>    <int>  <int>  <int>
-#>  1 /gamecenter/wsh… 2026-12-… TRUE                   1405     1168    165     72
-#>  2 /gamecenter/buf… 2026-12-… TRUE                   1507     1161    205    141
-#>  3 /gamecenter/edm… 2026-11-… FALSE                  1598     1261    217    120
-#>  4 /gamecenter/sea… 2026-11-… TRUE                   1458      755    630     73
-#>  5 /gamecenter/vgk… 2026-11-… TRUE                   1394     1181    120     93
-#>  6 /gamecenter/edm… 2026-11-… FALSE                  1618     1189    405     24
-#>  7 /gamecenter/edm… 2026-11-… FALSE                  1504     1037    370     97
-#>  8 /gamecenter/edm… 2026-11-… FALSE                  1377     1019    285     73
-#>  9 /gamecenter/edm… 2026-11-… FALSE                  1289      977    241     71
-#> 10 /gamecenter/edm… 2026-11-… FALSE                  1349      829    194    326
+#>  1 /gamecenter/edm… 2026-12-… FALSE                  1467     1189    128    150
+#>  2 /gamecenter/edm… 2026-12-… FALSE                  1319     1156    109     54
+#>  3 /gamecenter/edm… 2026-12-… FALSE                  1417     1218    197     NA
+#>  4 /gamecenter/wsh… 2026-12-… TRUE                   1405     1168    165     72
+#>  5 /gamecenter/buf… 2026-12-… TRUE                   1507     1161    205    141
+#>  6 /gamecenter/edm… 2026-11-… FALSE                  1598     1261    217    120
+#>  7 /gamecenter/sea… 2026-11-… TRUE                   1458      755    630     73
+#>  8 /gamecenter/vgk… 2026-11-… TRUE                   1394     1181    120     93
+#>  9 /gamecenter/edm… 2026-11-… FALSE                  1618     1189    405     24
+#> 10 /gamecenter/edm… 2026-11-… FALSE                  1504     1037    370     97
 #> # ℹ 22 more variables: distance_skated_all_imperial <dbl>,
 #> #   distance_skated_all_metric <dbl>, distance_skated_even_imperial <dbl>,
 #> #   distance_skated_even_metric <dbl>, distance_skated_pp_imperial <dbl>,

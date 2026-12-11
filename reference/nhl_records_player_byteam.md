@@ -105,7 +105,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_records_player_byteam(team_id = 10))
 #> ── NHL Records Player by Team ───────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:12:30 UTC
+#> ℹ Data updated: 2026-12-11 07:43:44 UTC
 #> # A tibble: 80 × 16
 #>         id birth_city   birth_country birth_date birth_state_province
 #>      <int> <chr>        <chr>         <chr>      <chr>               
@@ -113,12 +113,12 @@ A data frame (`fastRhockey_data`) with the following columns:
 #>  2 8477425 Buffalo      USA           1995-09-13 NY                  
 #>  3 8483546 Beaconsfield CAN           1998-03-16 QC                  
 #>  4 8484287 Fenton       USA           2001-06-09 MO                  
-#>  5 8477503 Winnipeg     CAN           1995-03-02 MB                  
-#>  6 8478007 Riga         LVA           1994-04-13 NA                  
-#>  7 8479026 Moncton      CAN           1997-01-25 NB                  
-#>  8 8479528 Lipetsk      RUS           1997-04-18 NA                  
-#>  9 8479543 Toronto      CAN           1998-03-13 ON                  
-#> 10 8479599 Moscow       RUS           1997-08-01 NA                  
+#>  5 8486067 Whitehorse   CAN           2007-12-20 YT                  
+#>  6 8477503 Winnipeg     CAN           1995-03-02 MB                  
+#>  7 8478007 Riga         LVA           1994-04-13 NA                  
+#>  8 8479026 Moncton      CAN           1997-01-25 NB                  
+#>  9 8479528 Lipetsk      RUS           1997-04-18 NA                  
+#> 10 8479543 Toronto      CAN           1998-03-13 ON                  
 #> # ℹ 70 more rows
 #> # ℹ 11 more variables: current_team_id <int>, first_name <chr>,
 #> #   full_name <chr>, height <int>, in_top100alltime <lgl>, last_name <chr>,

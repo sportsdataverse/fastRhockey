@@ -162,18 +162,18 @@ season that is not a year, or an argument outside its choices.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">shl_last_game_day</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── SHL Last Game Day Information from www.shl.se ────────── <span style="font-style: italic;">fastRhockey 1.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-05 19:13:58 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 7 × 39</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-11 07:45:07 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 7 × 40</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   game_uuid  start_date_time  state overtime shootout ssgt_uuid home_team_status</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> aio3ph6j0x 2026-12-03T18:0… post… TRUE     FALSE    qa98unlb… LOSE            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> joln4zkr5i 2026-12-03T18:0… post… FALSE    FALSE    qa98unlb… WIN             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> nihz6da5sk 2026-12-03T18:0… post… FALSE    FALSE    qa98unlb… WIN             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> nl433zm53f 2026-12-03T18:0… post… FALSE    TRUE     qa98unlb… LOSE            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> ottev8m4yn 2026-12-03T18:0… post… FALSE    TRUE     qa98unlb… WIN             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> udfvrbco71 2026-12-03T18:0… post… FALSE    FALSE    qa98unlb… WIN             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">7</span> zyfculzbn9 2026-12-03T18:0… post… FALSE    FALSE    qa98unlb… LOSE            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 32 more variables: home_team_uuid &lt;chr&gt;, home_team_owner_instance_id &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> cfxg0rj7w6 2026-12-05T14:1… post… FALSE    FALSE    qa98unlb… WIN             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> jwgqvr0349 2026-12-05T14:1… post… FALSE    FALSE    qa98unlb… WIN             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> ne5t8dh7um 2026-12-05T14:1… post… TRUE     FALSE    qa98unlb… WIN             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> xl0j9ghkbv 2026-12-05T14:1… post… FALSE    TRUE     qa98unlb… LOSE            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> otqf3dkijf 2026-12-05T17:0… post… FALSE    FALSE    qa98unlb… WIN             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> w02hr3ql1e 2026-12-05T17:0… post… TRUE     FALSE    qa98unlb… WIN             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">7</span> zyt3yj9ebd 2026-12-05T17:0… post… FALSE    FALSE    qa98unlb… WIN             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 33 more variables: home_team_uuid &lt;chr&gt;, home_team_owner_instance_id &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   home_team_code &lt;chr&gt;, home_team_names_code &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   home_team_names_short &lt;chr&gt;, home_team_names_long &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   home_team_names_full &lt;chr&gt;, home_team_names_code_site &lt;chr&gt;,</span></span>

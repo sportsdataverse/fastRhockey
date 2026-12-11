@@ -45,20 +45,20 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_transactions())
 #> ── NHL Transactions data from ESPN.com ──────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:06:50 UTC
+#> ℹ Data updated: 2026-12-11 07:39:07 UTC
 #> # A tibble: 25 × 8
 #>    date            description team_id team_location team_name team_abbreviation
 #>    <chr>           <chr>       <chr>   <chr>         <chr>     <chr>            
-#>  1 2026-12-04T08:… Activated … 124292  Seattle       Kraken    SEA              
-#>  2 2026-12-04T08:… Assigned D… 30      Minnesota     Wild      MIN              
-#>  3 2026-12-04T08:… Acquired D… 28      Winnipeg      Jets      WPG              
-#>  4 2026-12-04T08:… Acquired F… 27      Nashville     Predators NSH              
-#>  5 2026-12-04T08:… Activated … 25      Anaheim       Ducks     ANA              
-#>  6 2026-12-04T08:… Assigned D… 18      San Jose      Sharks    SJ               
-#>  7 2026-12-04T08:… Recalled F… 16      Pittsburgh    Penguins  PIT              
-#>  8 2026-12-04T08:… Recalled F… 11      New Jersey    Devils    NJ               
-#>  9 2026-12-04T08:… Assigned D… 5       Detroit       Red Wings DET              
-#> 10 2026-12-04T08:… Recalled F… 3       Calgary       Flames    CGY              
+#>  1 2026-12-10T08:… Recalled F… 124292  Seattle       Kraken    SEA              
+#>  2 2026-12-10T08:… Recalled D… 30      Minnesota     Wild      MIN              
+#>  3 2026-12-10T08:… Recalled F… 20      Tampa Bay     Lightning TB               
+#>  4 2026-12-10T08:… Assigned D… 19      St. Louis     Blues     STL              
+#>  5 2026-12-10T08:… Activated … 16      Pittsburgh    Penguins  PIT              
+#>  6 2026-12-10T08:… Assigned D… 14      Ottawa        Senators  OTT              
+#>  7 2026-12-10T08:… Loaned F R… 11      New Jersey    Devils    NJ               
+#>  8 2026-12-10T08:… Moved F Ch… 10      Montreal      Canadiens MTL              
+#>  9 2026-12-10T08:… Loaned D T… 9       Dallas        Stars     DAL              
+#> 10 2026-12-09T08:… Assigned F… 30      Minnesota     Wild      MIN              
 #> # ℹ 15 more rows
 #> # ℹ 2 more variables: team_display_name <chr>, team_color <chr>
 # }

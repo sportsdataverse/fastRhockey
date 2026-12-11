@@ -48,6 +48,6 @@ Other AHL Functions:
 ``` r
  try(ahl_team_roster(team_id = 341)) 
 #> ── AHL Team Roster from HockeyTech ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:04:09 UTC
+#> ℹ Data updated: 2026-12-11 07:36:40 UTC
 #> # A tibble: 0 × 0
 ```

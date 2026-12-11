@@ -61,7 +61,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(load_nhl_team_aliases())
 #> ── NHL team aliases from the SportsDataverse data repo ──── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:10:20 UTC
+#> ℹ Data updated: 2026-12-11 07:41:37 UTC
 #> # A tibble: 269 × 12
 #>    league team_id team_id_source source source_id id_kind name_kind    value    
 #>    <chr>  <chr>   <chr>          <chr>  <chr>     <chr>   <chr>        <chr>    

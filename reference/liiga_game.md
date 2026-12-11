@@ -108,16 +108,16 @@ lists every function in this family.
 # \donttest{
   try(liiga_game(game_id = 1, season = 2026))
 #> ── Liiga game header Information from liiga.fi ──────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:08:50 UTC
-#> # A tibble: 1 × 55
+#> ℹ Data updated: 2026-12-11 07:40:14 UTC
+#> # A tibble: 1 × 56
 #>   game_id season start  periods finished_type started ended game_time spectators
 #>     <int>  <int> <chr>  <chr>   <chr>         <lgl>   <lgl>     <int>      <int>
 #> 1       1   2026 2025-… "[{\"i… ENDED_DURING… TRUE    TRUE       3900       2810
-#> # ℹ 46 more variables: ice_rink_id <int>, ice_rink_name <chr>,
+#> # ℹ 47 more variables: ice_rink_id <int>, ice_rink_name <chr>,
 #> #   ice_rink_latitude <dbl>, ice_rink_longitude <dbl>,
 #> #   ice_rink_street_address <chr>, ice_rink_zip <chr>, ice_rink_city <chr>,
-#> #   current_period <int>, referees <chr>, stale <lgl>, serie <chr>,
-#> #   game_week <int>, home_team_id <int>, home_team_slug <chr>,
+#> #   current_period <int>, referees <chr>, cache_update_date <chr>, stale <lgl>,
+#> #   serie <chr>, game_week <int>, home_team_id <int>, home_team_slug <chr>,
 #> #   home_placeholder <chr>, home_name <chr>, home_goals <int>,
 #> #   home_time_out <int>, home_powerplay_instances <int>, …
 # }

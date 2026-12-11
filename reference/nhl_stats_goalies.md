@@ -64,20 +64,20 @@ Returns a data frame with goalie statistics.
 # \donttest{
   try(nhl_stats_goalies())
 #> ── NHL Stats Goalies ────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:12:46 UTC
+#> ℹ Data updated: 2026-12-11 07:43:59 UTC
 #> # A tibble: 50 × 23
 #>    assists games_played games_started goalie_full_name    goals goals_against
 #>      <int>        <int>         <int> <chr>               <int>         <int>
-#>  1       0           26            26 Jesper Wallstedt        1            58
-#>  2       0           22            21 Jake Oettinger          0            45
-#>  3       0           17            17 Linus Ullmark           0            30
-#>  4       0           17            17 Pyotr Kochetkov         0            32
-#>  5       0           20            19 Mackenzie Blackwood     0            48
-#>  6       1           17            17 Devon Levi              0            47
-#>  7       0           20            20 Andrei Vasilevskiy      0            48
-#>  8       0           14            14 Connor Hellebuyck       0            31
-#>  9       0           20            20 Ilya Sorokin            0            49
-#> 10       1           21            21 Joel Hofer              0            48
+#>  1       0           28            27 Jesper Wallstedt        1            65
+#>  2       0           20            20 Linus Ullmark           0            33
+#>  3       0           24            23 Jake Oettinger          0            47
+#>  4       1           18            18 Pyotr Kochetkov         0            32
+#>  5       1           19            19 Devon Levi              0            50
+#>  6       0           16            16 Connor Hellebuyck       0            34
+#>  7       0           20            19 Mackenzie Blackwood     0            48
+#>  8       0           19            19 Jacob Markstrom         0            44
+#>  9       1           23            23 Andrei Vasilevskiy      0            57
+#> 10       1           23            23 Joel Hofer              0            52
 #> # ℹ 40 more rows
 #> # ℹ 17 more variables: goals_against_average <dbl>, last_name <chr>,
 #> #   losses <int>, ot_losses <int>, penalty_minutes <int>, player_id <int>,

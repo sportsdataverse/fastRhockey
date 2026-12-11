@@ -126,7 +126,7 @@ lists every function in this family.
 # \donttest{
   try(khl_player_box(game_id = 898236, season = 2026))
 #> ── KHL Player Box Score from khl.ru ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:08:24 UTC
+#> ℹ Data updated: 2026-12-11 07:39:48 UTC
 #> # A tibble: 190 × 30
 #>    game_id tournament_id period team_side    jn player_id player_name   position
 #>      <int>         <int>  <int> <chr>     <int>     <int> <chr>         <chr>   

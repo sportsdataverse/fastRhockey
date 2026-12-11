@@ -40,6 +40,6 @@ Other AHL Functions:
 ``` r
  try(ahl_game_shifts(game_id = 1000093924)) 
 #> ── AHL Game Shifts from HockeyTech ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:04:03 UTC
+#> ℹ Data updated: 2026-12-11 07:36:36 UTC
 #> # A tibble: 0 × 0
 ```

@@ -86,14 +86,14 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_mch_player_stats(athlete_id = "5136656", season = 2025))
-#> ✖ 2026-12-05 19:05:15.572626: Invalid arguments or no ESPN mens-college-hockey player stats data available!
+#> ✖ 2026-12-11 07:37:43.402778: Invalid arguments or no ESPN mens-college-hockey player stats data available!
 #> ✖ Args: league = "mens-college-hockey", athlete_id = "5136656", season = 2025
 #> ✖ Error: HTTP 404 Not Found from https://site.web.api.espn.com/apis/common/v3/sports/hockey/mens-college-hockey/athletes/5136656/stats: Statistics not found
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(espn_wch_player_stats(athlete_id = "5263060", season = 2025))
-#> ✖ 2026-12-05 19:05:15.617994: Invalid arguments or no ESPN womens-college-hockey player stats data available!
+#> ✖ 2026-12-11 07:37:43.44818: Invalid arguments or no ESPN womens-college-hockey player stats data available!
 #> ✖ Args: league = "womens-college-hockey", athlete_id = "5263060", season = 2025
 #> ✖ Error: HTTP 404 Not Found from https://site.web.api.espn.com/apis/common/v3/sports/hockey/womens-college-hockey/athletes/5263060/stats: Statistics not found
 #> data frame with 0 columns and 0 rows

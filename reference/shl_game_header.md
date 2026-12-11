@@ -102,15 +102,15 @@ lists every function in this family.
 # \donttest{
   try(shl_game_header(game_uuid = "bdhvuc5tex"))
 #> ── SHL Game Header Information from www.shl.se ──────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:13:54 UTC
-#> # A tibble: 1 × 47
+#> ℹ Data updated: 2026-12-11 07:45:03 UTC
+#> # A tibble: 1 × 48
 #>   instance_context_site_team_is_…¹ instance_context_sit…² instance_context_sit…³
 #>   <lgl>                            <lgl>                  <lgl>                 
 #> 1 TRUE                             TRUE                   TRUE                  
 #> # ℹ abbreviated names: ¹​instance_context_site_team_is_in_game,
 #> #   ²​instance_context_site_team_is_home_team,
 #> #   ³​instance_context_site_team_is_away_team
-#> # ℹ 44 more variables: game_info_game_uuid <chr>, game_info_ext_id <int>,
+#> # ℹ 45 more variables: game_info_game_uuid <chr>, game_info_ext_id <int>,
 #> #   game_info_start_date_time <chr>, game_info_arena_name <chr>,
 #> #   game_info_state <chr>, game_info_overtime <lgl>, game_info_shootout <lgl>,
 #> #   game_info_series_code <chr>, game_info_series_name <chr>, …

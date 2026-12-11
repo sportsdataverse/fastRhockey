@@ -66,32 +66,33 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_goalie_stats_leaders())
 #> ── NHL Goalie Stats Leaders ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:11:50 UTC
+#> ℹ Data updated: 2026-12-11 07:43:04 UTC
 #> # A tibble: 20 × 16
 #>         id sweater_number headshot         team_abbrev team_logo position  value
 #>      <int>          <int> <chr>            <chr>       <chr>     <chr>     <dbl>
 #>  1 8482661             30 https://assets.… MIN         https://… G        18    
-#>  2 8479979             29 https://assets.… DAL         https://… G        15    
-#>  3 8478406             39 https://assets.… COL         https://… G        14    
-#>  4 8481611             52 https://assets.… CAR         https://… G        14    
-#>  5 8476999             35 https://assets.… OTT         https://… G        14    
-#>  6 8479979             29 https://assets.… DAL         https://… G         5    
-#>  7 8478872             70 https://assets.… UTA         https://… G         3    
-#>  8 8480981             30 https://assets.… STL         https://… G         3    
-#>  9 8475809             41 https://assets.… COL         https://… G         2    
-#> 10 8477465             35 https://assets.… EDM         https://… G         2    
-#> 11 8476999             35 https://assets.… OTT         https://… G         0.926
-#> 12 8480193             80 https://assets.… DET         https://… G         0.921
-#> 13 8480981             30 https://assets.… STL         https://… G         0.92 
-#> 14 8477424             74 https://assets.… NSH         https://… G         0.915
-#> 15 8478009             30 https://assets.… NYI         https://… G         0.915
-#> 16 8476999             35 https://assets.… OTT         https://… G         1.82 
-#> 17 8481611             52 https://assets.… CAR         https://… G         1.89 
-#> 18 8480193             80 https://assets.… DET         https://… G         2.07 
-#> 19 8479979             29 https://assets.… DAL         https://… G         2.11 
-#> 20 8482661             30 https://assets.… MIN         https://… G         2.21 
+#>  2 8479979             29 https://assets.… DAL         https://… G        17    
+#>  3 8476999             35 https://assets.… OTT         https://… G        17    
+#>  4 8481611             52 https://assets.… CAR         https://… G        15    
+#>  5 8482221             27 https://assets.… EDM         https://… G        15    
+#>  6 8479979             29 https://assets.… DAL         https://… G         6    
+#>  7 8481611             52 https://assets.… CAR         https://… G         3    
+#>  8 8478872             70 https://assets.… UTA         https://… G         3    
+#>  9 8480981             30 https://assets.… STL         https://… G         3    
+#> 10 8475809             41 https://assets.… COL         https://… G         2    
+#> 11 8476999             35 https://assets.… OTT         https://… G         0.930
+#> 12 8480981             30 https://assets.… STL         https://… G         0.922
+#> 13 8478009             30 https://assets.… NYI         https://… G         0.916
+#> 14 8476945             37 https://assets.… NJD         https://… G         0.914
+#> 15 8479979             29 https://assets.… DAL         https://… G         0.913
+#> 16 8476999             35 https://assets.… OTT         https://… G         1.69 
+#> 17 8481611             52 https://assets.… CAR         https://… G         1.78 
+#> 18 8479979             29 https://assets.… DAL         https://… G         2.01 
+#> 19 8476945             37 https://assets.… NJD         https://… G         2.22 
+#> 20 8480981             30 https://assets.… STL         https://… G         2.26 
 #> # ℹ 9 more variables: first_name_default <chr>, last_name_default <chr>,
-#> #   team_name_default <chr>, first_name_cs <chr>, first_name_fi <chr>,
-#> #   first_name_sk <chr>, last_name_fi <chr>, team_name_fr <chr>, category <chr>
+#> #   team_name_default <chr>, team_name_fr <chr>, first_name_cs <chr>,
+#> #   first_name_fi <chr>, first_name_sk <chr>, last_name_fi <chr>,
+#> #   category <chr>
 # }
 ```

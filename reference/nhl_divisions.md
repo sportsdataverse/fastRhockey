@@ -36,13 +36,13 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
    try(nhl_divisions())
 #> ── NHL Divisions from NHL.com ───────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:11:08 UTC
+#> ℹ Data updated: 2026-12-11 07:42:25 UTC
 #> # A tibble: 4 × 3
 #>   division_name division_abbrev conference_name
 #>   <chr>         <chr>           <chr>          
-#> 1 Central       C               Western        
+#> 1 Pacific       P               Western        
 #> 2 Metropolitan  M               Eastern        
-#> 3 Pacific       P               Western        
+#> 3 Central       C               Western        
 #> 4 Atlantic      A               Eastern        
 # }
 ```

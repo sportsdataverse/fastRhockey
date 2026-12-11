@@ -131,10 +131,10 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">nhl_partner_game_odds</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $currentOddsDate</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-05"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-10"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $lastUpdatedUTC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-05T19:00:38Z"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-11T04:00:38Z"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $bettingPartner</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $bettingPartner$partnerId</span>
@@ -164,96 +164,89 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $games</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        gameId gameType         startTimeUTC homeTeam.id homeTeam.abbrev</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  2026020464        2 2026-12-05T18:00:00Z           6             BOS</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2026020465        2 2026-12-05T18:00:00Z           8             MTL</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2026020466        2 2026-12-05T19:00:00Z          18             NSH</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  2026020467        2 2026-12-05T20:00:00Z           5             PIT</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  2026020468        2 2026-12-05T20:30:00Z          20             CGY</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  2026020469        2 2026-12-06T00:00:00Z           9             OTT</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  2026020470        2 2026-12-06T00:00:00Z           3             NYR</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  2026020471        2 2026-12-06T00:00:00Z          12             CAR</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  2026020472        2 2026-12-06T00:00:00Z          54             VGK</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 2026020473        2 2026-12-06T01:00:00Z          30             MIN</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 2026020474        2 2026-12-06T03:00:00Z          26             LAK</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 2026020475        2 2026-12-06T03:00:00Z          23             VAN</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  2026020499        2 2026-12-11T00:00:00Z           7             BUF</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2026020500        2 2026-12-11T00:00:00Z           8             MTL</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2026020501        2 2026-12-11T00:00:00Z           9             OTT</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  2026020502        2 2026-12-11T00:00:00Z          14             TBL</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  2026020503        2 2026-12-11T00:00:00Z          13             FLA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  2026020504        2 2026-12-11T00:00:00Z           2             NYI</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  2026020505        2 2026-12-11T00:00:00Z          29             CBJ</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  2026020506        2 2026-12-11T00:00:00Z          52             WPG</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  2026020507        2 2026-12-11T02:00:00Z          68             UTA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 2026020508        2 2026-12-11T02:00:00Z          23             VAN</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 2026020509        2 2026-12-11T02:30:00Z          55             SEA</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                          homeTeam.logo</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  https://assets.nhle.com/logos/nhl/svg/BOS_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  https://assets.nhle.com/logos/nhl/svg/BUF_light.svg</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2  https://assets.nhle.com/logos/nhl/svg/MTL_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  https://assets.nhle.com/logos/nhl/svg/NSH_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  https://assets.nhle.com/logos/nhl/svg/PIT_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  https://assets.nhle.com/logos/nhl/svg/CGY_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  https://assets.nhle.com/logos/nhl/svg/OTT_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  https://assets.nhle.com/logos/nhl/svg/NYR_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  https://assets.nhle.com/logos/nhl/svg/CAR_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  https://assets.nhle.com/logos/nhl/svg/VGK_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 https://assets.nhle.com/logos/nhl/svg/MIN_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 https://assets.nhle.com/logos/nhl/svg/LAK_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 https://assets.nhle.com/logos/nhl/svg/VAN_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                                                                  homeTeam.odds</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, -135, 300, 145, -200, -375, -625, -1.5, Draw, O7.5, , , </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2    OVER_UNDER, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, 100, -115, 240, 165, 215, -115, O6.5, , -1.5, , Draw, </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3                                  OVER_UNDER, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, 114, 135, 200, -120, 275, O6.5, , -1.5, , Draw</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4                                 PUCK_LINE, OVER_UNDER, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, -218, -118, 114, 165, 285, +1.5, O6.5, , , Draw</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                 MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, 295, -105, 136, -185, 195, Draw, O6.5, , +1.5, </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6                                 MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, OVER_UNDER, 265, 180, 120, -155, -102, Draw, -1.5, , , O5.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7                                  OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, 114, -205, 280, 124, 190, O6.5, +1.5, Draw, , </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8                               MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_2_WAY, 320, -150, -110, -115, -285, Draw, , O6.5, -1.5, </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                 MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, PUCK_LINE, OVER_UNDER, 110, 285, -162, 154, -102, , Draw, , -1.5, O6.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10                               OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, -135, -110, -198, 130, 280, O5.5, , , -1.5, Draw</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11                                 MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_3_WAY, PUCK_LINE, 150, -115, 100, 275, 210, , , O6.5, Draw, -1.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12                                  PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, 114, 102, 360, 295, 380, +1.5, O6.5, Draw, , </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  https://assets.nhle.com/logos/nhl/svg/OTT_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  https://assets.nhle.com/logos/nhl/svg/TBL_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  https://assets.nhle.com/logos/nhl/svg/FLA_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  https://assets.nhle.com/logos/nhl/svg/NYI_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  https://assets.nhle.com/logos/nhl/svg/WPG_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  https://assets.nhle.com/logos/nhl/svg/UTA_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 https://assets.nhle.com/logos/nhl/svg/VAN_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 https://assets.nhle.com/logos/nhl/svg/SEA_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                                                                      homeTeam.odds</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1      MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY_TNB, 2200, 105, 2200, 500, -110, 1500, , +2.5, , Draw, O4.5, </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, PUCK_LINE, OVER_UNDER, MONEY_LINE_2_WAY_TNB, 650, -450, -135, 1300, 550, -168, , Draw, , -1.5, O7.5, </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3      MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY_TNB, 230, -425, 154, -190, 100, -1025, Draw, , O7.5, , -1.5, </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4      MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, OVER_UNDER, MONEY_LINE_2_WAY_TNB, 8000, 1100, 850, -160, 160, 5000, , , Draw, +2.5, O5.5, </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5       MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, -145, 600, -200, 210, 340, -162, , -1.5, Draw, O1.5, , </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6       MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, 400, 105, -160, 390, 1700, 1200, Draw, O4.5, +1.5, , , </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7    MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, 220, 124, -520, -135, -230, -3500, Draw, -1.5, , O10.5, , </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8        OVER_UNDER, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 110, 215, 350, 105, -135, -135, O6.5, , -1.5, Draw, , </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9      PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 105, -110, 225, -175, -920, -775, -1.5, O4.5, Draw, , , </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY_TNB, -154, 8000, 60000, 40000, -125, 2500, +5.5, , , Draw, O6.5, </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11   PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, -180, 140, 50000, 20000, 2200, 425, +4.5, O9.5, , Draw, , </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    homeTeam.name.default homeTeam.name.fr awayTeam.id awayTeam.abbrev</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1                 Bruins             &lt;NA&gt;          17             DET</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2              Canadiens             &lt;NA&gt;          13             FLA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3              Predators             &lt;NA&gt;          29             CBJ</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4               Penguins             &lt;NA&gt;           1             NJD</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5                 Flames             &lt;NA&gt;          15             WSH</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6               Senators        Sénateurs          14             TBL</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7                Rangers             &lt;NA&gt;          21             COL</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8             Hurricanes             &lt;NA&gt;          10             TOR</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9         Golden Knights             &lt;NA&gt;          52             WPG</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10                  Wild             &lt;NA&gt;           4             PHI</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11                 Kings             &lt;NA&gt;          68             UTA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12               Canucks             &lt;NA&gt;          25             DAL</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                 Sabres             &lt;NA&gt;          22             EDM</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2              Canadiens             &lt;NA&gt;          24             ANA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3               Senators        Sénateurs          54             VGK</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4              Lightning             &lt;NA&gt;           6             BOS</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5               Panthers             &lt;NA&gt;           5             PIT</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6              Islanders             &lt;NA&gt;          20             CGY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7           Blue Jackets             &lt;NA&gt;          30             MIN</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8                   Jets             &lt;NA&gt;          16             CHI</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                Mammoth             &lt;NA&gt;          19             STL</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10               Canucks             &lt;NA&gt;          18             NSH</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11                Kraken             &lt;NA&gt;          15             WSH</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                    awayTeam.logo</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1            https://assets.nhle.com/logos/nhl/svg/DET_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2            https://assets.nhle.com/logos/nhl/svg/FLA_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3            https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4            https://assets.nhle.com/logos/nhl/svg/NJD_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6            https://assets.nhle.com/logos/nhl/svg/TBL_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7            https://assets.nhle.com/logos/nhl/svg/COL_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8            https://assets.nhle.com/logos/nhl/svg/TOR_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9            https://assets.nhle.com/logos/nhl/svg/WPG_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10           https://assets.nhle.com/logos/nhl/svg/PHI_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11           https://assets.nhle.com/logos/nhl/svg/UTA_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12           https://assets.nhle.com/logos/nhl/svg/DAL_light.svg</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                                                                  awayTeam.odds</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 105, 300, -188, 550, 270, 400, +1.5, Draw, U7.5, , , </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  OVER_UNDER, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, -130, -115, -330, 170, 215, -115, U6.5, , +1.5, , Draw, </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3                                 OVER_UNDER, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, -135, 155, -245, 100, 275, U6.5, , +1.5, , Draw</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4                                 PUCK_LINE, OVER_UNDER, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, 180, -102, -135, 125, 285, -1.5, U6.5, , , Draw</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                 MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, 295, -115, -162, 154, 105, Draw, U6.5, , -1.5, </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6                                 MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, OVER_UNDER, 265, -218, 180, 130, -118, Draw, +1.5, , , U5.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7                                 OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, -135, 170, 280, -148, 110, U6.5, -1.5, Draw, , </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8                                 MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_2_WAY, 320, 310, -110, -105, 230, Draw, , U6.5, +1.5, </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                 MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, PUCK_LINE, OVER_UNDER, 190, 285, 136, -185, -118, , Draw, , +1.5, U6.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10                                 OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, 114, 240, 164, -155, 280, U5.5, , , +1.5, Draw</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11                               MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_3_WAY, PUCK_LINE, 140, -105, -120, 275, -258, , , U6.5, Draw, +1.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12                              PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, -135, -122, 360, -375, -190, -1.5, U6.5, Draw, , </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1            https://assets.nhle.com/logos/nhl/svg/EDM_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2            https://assets.nhle.com/logos/nhl/svg/ANA_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3            https://assets.nhle.com/logos/nhl/svg/VGK_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4            https://assets.nhle.com/logos/nhl/svg/BOS_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5            https://assets.nhle.com/logos/nhl/svg/PIT_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6            https://assets.nhle.com/logos/nhl/svg/CGY_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7            https://assets.nhle.com/logos/nhl/svg/MIN_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8            https://assets.nhle.com/logos/nhl/svg/CHI_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9            https://assets.nhle.com/logos/nhl/svg/STL_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10           https://assets.nhle.com/logos/nhl/svg/NSH_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                                                                         awayTeam.odds</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY_TNB, -10000, -135, -500, 500, -120, -4500, , -2.5, , Draw, U4.5, </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2         MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, PUCK_LINE, OVER_UNDER, MONEY_LINE_2_WAY_TNB, 950, -450, 105, -3200, -920, 130, , Draw, , +1.5, U7.5, </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3           MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY_TNB, 230, 300, -200, 900, -130, 575, Draw, , U7.5, , +1.5, </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, OVER_UNDER, MONEY_LINE_2_WAY_TNB, -1100, -2500, 850, 124, -210, -2e+05, , , Draw, -2.5, U5.5, </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5         MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, 114, -1050, -200, -280, 500, 126, , +1.5, Draw, U1.5, , </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6        MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, 400, -135, 124, -600, -380, -3000, Draw, U4.5, -1.5, , , </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7         MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, 220, -160, 350, 105, 2200, 1300, Draw, +1.5, , U10.5, , </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8           OVER_UNDER, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, -140, 275, -520, 105, 105, 105, U6.5, , +1.5, Draw, , </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9           PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, -135, -120, 225, 750, 550, 475, +1.5, U4.5, Draw, , , </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY_TNB, 120, -1e+05, -8000, 40000, -105, -20000, -5.5, , , Draw, U6.5, </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11   PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 140, -180, -2500, 20000, -10000, -675, -4.5, U9.5, , Draw, , </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    awayTeam.name.default</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1              Red Wings</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2               Panthers</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3           Blue Jackets</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4                 Devils</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5               Capitals</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6              Lightning</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7              Avalanche</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8            Maple Leafs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9                   Jets</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10                Flyers</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11               Mammoth</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12                 Stars</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                 Oilers</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                  Ducks</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         Golden Knights</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                 Bruins</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5               Penguins</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6                 Flames</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7                   Wild</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8             Blackhawks</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                  Blues</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10             Predators</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11              Capitals</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>

@@ -147,8 +147,8 @@ tournament not played that season, a shot map before 2016) raises
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">liiga_games</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2026</span>, tournament <span class="op">=</span> <span class="st">"playoffs"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── Liiga games Information from liiga.fi ────────────────── <span style="font-style: italic;">fastRhockey 1.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-05 19:09:02 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 60 × 59</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-11 07:40:24 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 60 × 60</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    game_id season start      end   periods finished_type started ended game_time</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   <span style="text-decoration: underline;">55</span>080   <span style="text-decoration: underline;">2</span>026 2026-03-2… 2026… <span style="color: #949494;">"</span>[{\"i… ENDED_DURING… TRUE    TRUE       <span style="text-decoration: underline;">3</span>600</span>
@@ -162,12 +162,12 @@ tournament not played that season, a shot map before 2016) raises
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   <span style="text-decoration: underline;">55</span>089   <span style="text-decoration: underline;">2</span>026 2026-03-2… 2026… <span style="color: #949494;">"</span>[{\"i… ENDED_DURING… TRUE    TRUE       <span style="text-decoration: underline;">3</span>600</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   <span style="text-decoration: underline;">55</span>088   <span style="text-decoration: underline;">2</span>026 2026-03-2… 2026… <span style="color: #949494;">"</span>[{\"i… ENDED_DURING… TRUE    TRUE       <span style="text-decoration: underline;">4</span>021</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 50 more rows</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 50 more variables: spectators &lt;int&gt;, play_off_pair &lt;int&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 51 more variables: spectators &lt;int&gt;, play_off_pair &lt;int&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   play_off_phase &lt;int&gt;, play_off_req_wins &lt;int&gt;, buy_tickets_url &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ice_rink_id &lt;int&gt;, ice_rink_name &lt;chr&gt;, ice_rink_latitude &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ice_rink_longitude &lt;dbl&gt;, ice_rink_street_address &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ice_rink_zip &lt;chr&gt;, ice_rink_city &lt;chr&gt;, current_period &lt;int&gt;, stale &lt;lgl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   serie &lt;chr&gt;, game_week &lt;int&gt;, home_team_id &lt;int&gt;, home_team_slug &lt;chr&gt;, …</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ice_rink_zip &lt;chr&gt;, ice_rink_city &lt;chr&gt;, current_period &lt;int&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   cache_update_date &lt;chr&gt;, stale &lt;lgl&gt;, serie &lt;chr&gt;, game_week &lt;int&gt;, …</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

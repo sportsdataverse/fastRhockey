@@ -70,18 +70,19 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(pwhl_player_stats(player_id = 28))
 #> ── PWHL Player Season Stats ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:13:33 UTC
-#> # A tibble: 8 × 42
+#> ℹ Data updated: 2026-12-11 07:44:44 UTC
+#> # A tibble: 9 × 42
 #>   season_id season_name   shortname playoff career max_start_date veteran_status
 #>       <dbl> <chr>         <chr>     <chr>   <chr>  <chr>          <chr>         
-#> 1         8 2025-26 Regu… 2025-26 … 0       1      2025-11-21     2             
-#> 2         5 2024-25 Regu… 2024-25 … 0       1      2024-11-25     2             
-#> 3         1 2024 Regular… 2024 Reg  0       1      2023-11-01     2             
-#> 4        14 Total         Total     0       3      6072           6             
-#> 5         9 2026 Playoffs 2026 Pla… 1       1      2026-04-28     2             
-#> 6         6 2025 Playoffs 2025 Pla… 1       1      2025-05-06     2             
-#> 7         3 2024 Playoffs 2024 Pla… 1       1      2024-05-06     2             
-#> 8        18 Total         Total     1       3      6075           6             
+#> 1        11 2026-27 Regu… 2026-27 … 0       1      2026-12-04     2             
+#> 2         8 2025-26 Regu… 2025-26 … 0       1      2025-11-21     2             
+#> 3         5 2024-25 Regu… 2024-25 … 0       1      2024-11-25     2             
+#> 4         1 2024 Regular… 2024 Reg  0       1      2023-11-01     2             
+#> 5        25 Total         Total     0       4      8098           8             
+#> 6         9 2026 Playoffs 2026 Pla… 1       1      2026-04-28     2             
+#> 7         6 2025 Playoffs 2025 Pla… 1       1      2025-05-06     2             
+#> 8         3 2024 Playoffs 2024 Pla… 1       1      2024-05-06     2             
+#> 9        18 Total         Total     1       3      6075           6             
 #> # ℹ 35 more variables: veteran <chr>, goals_against <dbl>,
 #> #   shootout_goals_against <chr>, shootout_saves <chr>,
 #> #   goals_against_average <dbl>, games_played <dbl>, minutes_played <dbl>,

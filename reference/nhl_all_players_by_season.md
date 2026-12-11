@@ -56,20 +56,20 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_all_players_by_season(season = 2024))
 #> ── NHL All Players by Season ────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:11:05 UTC
+#> ℹ Data updated: 2026-12-11 07:42:23 UTC
 #> # A tibble: 853 × 15
-#>    player_id first_name last_name   full_name       sweater_number position_code
-#>        <int> <chr>      <chr>       <chr>                    <int> <chr>        
-#>  1   8481557 Matt       Boldy       Matt Boldy                  12 F            
-#>  2   8476329 Travis     Boyd        Travis Boyd                 72 F            
-#>  3   8479638 Justin     Brazeau     Justin Brazeau              15 F            
-#>  4   8478493 Joel       Eriksson Ek Joel Eriksson …             14 F            
-#>  5   8475220 Marcus     Foligno     Marcus Foligno              17 F            
-#>  6   8483452 Hunter     Haight      Hunter Haight               43 F            
-#>  7   8477451 Ryan       Hartman     Ryan Hartman                38 F            
-#>  8   8476994 Vinnie     Hinostroza  Vinnie Hinostr…             18 F            
-#>  9   8475149 Marcus     Johansson   Marcus Johanss…             90 F            
-#> 10   8480259 Ben        Jones       Ben Jones                   39 F            
+#>    player_id first_name last_name full_name        sweater_number position_code
+#>        <int> <chr>      <chr>     <chr>                     <int> <chr>        
+#>  1   8478042 Viktor     Arvidsson Viktor Arvidsson             33 F            
+#>  2   8477015 Connor     Brown     Connor Brown                 28 F            
+#>  3   8477934 Leon       Draisaitl Leon Draisaitl               29 F            
+#>  4   8479365 Trent      Frederic  Trent Frederic               10 F            
+#>  5   8480468 James      Hamblin   James Hamblin                52 F            
+#>  6   8474641 Adam       Henrique  Adam Henrique                19 F            
+#>  7   8475786 Zach       Hyman     Zach Hyman                   18 F            
+#>  8   8477406 Mattias    Janmark   Mattias Janmark              13 F            
+#>  9   8479368 Max        Jones     Max Jones                    46 F            
+#> 10   8477953 Kasperi    Kapanen   Kasperi Kapanen              42 F            
 #> # ℹ 843 more rows
 #> # ℹ 9 more variables: shoots_catches <chr>, height_inches <int>,
 #> #   weight_pounds <int>, birth_date <chr>, birth_city <chr>,

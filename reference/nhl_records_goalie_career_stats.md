@@ -74,7 +74,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_records_goalie_career_stats(limit = 5))
 #> ── NHL Records Goalie Career Stats ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-05 19:12:27 UTC
+#> ℹ Data updated: 2026-12-11 07:43:42 UTC
 #> # A tibble: 5 × 37
 #>      id active_player first_name first_season_for_game_type franchise_id
 #>   <int> <lgl>         <chr>                           <int>        <int>

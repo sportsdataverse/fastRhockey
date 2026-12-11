@@ -20,6 +20,15 @@ returned. Code that upgrades from 1.0.0 may need to change.
   schedule view’s strings (`Final OT` where 1.0.0 returned
   `Final 1st OT`)
   ([\#74](https://github.com/sportsdataverse/fastRhockey/issues/74)).
+- [`load_pwhl_schedule()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_schedule.md)
+  /
+  [`load_pwhl_schedules()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_schedules.md):
+  `game_id`, `home_team_id` and `away_team_id` are now integer (were
+  character) and `game_json_url` is character (was glue), for every
+  season. The release data changed, so every fastRhockey version reads
+  the new types: the PWHL schedules and rosters are now built by the
+  Python producer in fastRhockey-pwhl-data, which republished 2024-2026
+  and added 2027.
 - [`pwhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_pbp.md)
   and the AHL / OHL / WHL / QMJHL `*_pbp()` functions: the derived
   coordinates are now rotations of the feet frame. `x_coord_fixed` /
@@ -210,6 +219,38 @@ returned. Code that upgrades from 1.0.0 may need to change.
   ([\#88](https://github.com/sportsdataverse/fastRhockey/issues/88)).
 
 #### Bug fixes
+
+- [`update_pwhl_db()`](https://fastRhockey.sportsdataverse.org/reference/update_pwhl_db.md)
+  /
+  [`update_nhl_db()`](https://fastRhockey.sportsdataverse.org/reference/update_nhl_db.md):
+  the games index is read only from the release. The fallback to a copy
+  on the data repo’s main branch could run only in edge cases such as
+  `options(warn = 2)` (the reader warns and returns an empty table
+  rather than an error); the PWHL copy has been deleted.
+
+- [`update_pwhl_db()`](https://fastRhockey.sportsdataverse.org/reference/update_pwhl_db.md)
+  /
+  [`update_nhl_db()`](https://fastRhockey.sportsdataverse.org/reference/update_nhl_db.md)
+  now catch up any database that is missing games, by reloading each
+  season a missing game belongs to, and warn about games still missing
+  afterwards. They used to act only past 50 (PWHL) or 100 (NHL) missing
+  games, and then took the seasons from the first four digits of each
+  `game_id`: PWHL ids carry no season, so nothing was rebuilt, and NHL
+  ids start with the season’s start year, so the previous season was
+  reloaded instead. An unreadable games index now stops them with an
+  error naming the index, as `build_*_db()` does, instead of a
+  missing-column error.
+
+- `build_nhl_db()` / `build_pwhl_db()`: rebuilding given seasons now
+  reads each season before touching the table, then swaps its rows in
+  one transaction, so a failed release read keeps the rows that season
+  had instead of leaving it empty. The old delete matched `season`, a
+  column the PWHL play-by-play files do not have (they carry a
+  calendar-year `game_season`), so a PWHL season rebuild failed; PWHL
+  seasons are now matched on their game ids. NHL seasons are matched on
+  `season` in its `"20242025"` form (the numeric end year never matched,
+  so rebuilt NHL seasons were appended twice); not on game ids, because
+  the release leaves `game_id` empty on line changes (`CHANGE`).
 
 - [`espn_nhl_player_injuries()`](https://fastRhockey.sportsdataverse.org/reference/espn_nhl_player_injuries.md),
   [`espn_mch_player_injuries()`](https://fastRhockey.sportsdataverse.org/reference/espn_mch_player_injuries.md)
