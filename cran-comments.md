@@ -14,7 +14,8 @@ changes to returned output are listed under "Breaking changes" in NEWS.md.
 ## Test environments
 
 The package files (R code, help pages, tests) are as at f9e146990
-(2026-12-11), which differs from the submitted commit only in this file.
+(2026-12-11). The submitted commit differs from it only in this file and
+one spelling fix in NEWS.md ("center-origin").
 
 * Local Windows 10 x64, R 4.6.0 (ucrt), at f9e146990: `R CMD check
   --as-cran --timings --run-donttest` on the tarball built from a clean
