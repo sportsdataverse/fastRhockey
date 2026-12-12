@@ -101,7 +101,7 @@ Other EIHL eSports functions:
 # \donttest{
   try(eihl_goalie_box(match_id = 4440))
 #> ── EIHL goalie_box from the eSports hokejovyzapis bucket ── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:02:26 UTC
+#> ℹ Data updated: 2026-12-12 04:27:39 UTC
 #> # A tibble: 6 × 28
 #>   player_id name     surname    birthdate team_id team_name team_shortcut jersey
 #>       <int> <chr>    <chr>      <chr>       <int> <chr>     <chr>          <int>

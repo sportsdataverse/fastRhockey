@@ -25,15 +25,15 @@ Returns a data frame with game scores.
 # \donttest{
   try(nhl_scores())
 #> ── NHL Scores ───────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:09:45 UTC
-#> # A tibble: 4 × 49
+#> ℹ Data updated: 2026-12-12 04:33:35 UTC
+#> # A tibble: 4 × 41
 #>           id   season game_type game_date  start_time_utc     eastern_utc_offset
 #>        <int>    <int>     <int> <chr>      <chr>              <chr>             
 #> 1 2026020510 20262027         2 2026-12-11 2026-12-12T00:00:… -05:00            
 #> 2 2026020511 20262027         2 2026-12-11 2026-12-12T00:00:… -05:00            
 #> 3 2026020512 20262027         2 2026-12-11 2026-12-12T00:00:… -05:00            
 #> 4 2026020513 20262027         2 2026-12-11 2026-12-12T03:00:… -05:00            
-#> # ℹ 43 more variables: venue_utc_offset <chr>, tv_broadcasts <list>,
+#> # ℹ 35 more variables: venue_utc_offset <chr>, tv_broadcasts <list>,
 #> #   game_state <chr>, game_schedule_state <chr>, game_center_link <chr>,
 #> #   three_min_recap <chr>, three_min_recap_fr <chr>, condensed_game <chr>,
 #> #   condensed_game_fr <chr>, neutral_site <lgl>, venue_timezone <chr>,

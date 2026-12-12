@@ -107,6 +107,6 @@ lists every function in this family.
 #>   www.nationalleague.ch/api/games/20261105000325 answered HTTP 500:
 #> {"type":"https://tools.ietf.org/html/rfc9110#section-15.6.1","title":"An error
 #> occurred while processing your
-#> request.","status":500,"traceId":"00-f0d3dae19b411a02e1293bbd95a394df-ac78629027ec0b36-00"
+#> request.","status":500,"traceId":"00-b97f1e01f689a6434f45da7216f2a2cd-6dffb0dd381013dd-00"
 # }
 ```

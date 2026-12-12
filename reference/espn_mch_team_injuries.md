@@ -74,9 +74,7 @@ Saiem Gilani
 # }
 # \donttest{
   try(espn_wch_team_injuries(team_id = "2137"))
-#> ✖ 2026-12-12 04:03:23.570666: Invalid arguments or no ESPN womens-college-hockey team injuries data for team_id=2137 available!
-#> ✖ Args: league = "womens-college-hockey", team_id = "2137"
-#> ✖ Error: HTTP 500 Internal Server Error from https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/teams/2137/injuries
+#> ! ESPN WOMENS-COLLEGE-HOCKEY team injuries returned no data for team_id=2137. This endpoint may not be populated for WOMENS-COLLEGE-HOCKEY.
 #> data frame with 0 columns and 0 rows
 # }
 ```

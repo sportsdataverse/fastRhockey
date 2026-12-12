@@ -133,6 +133,6 @@ lists every function in this family.
 #>   www.nationalleague.ch/api/games/20261105000325 answered HTTP 500:
 #> {"type":"https://tools.ietf.org/html/rfc9110#section-15.6.1","title":"An error
 #> occurred while processing your
-#> request.","status":500,"traceId":"00-4792ef7529a130b85c1fa72dfc9793e6-c3a7b9252a42e678-00"
+#> request.","status":500,"traceId":"00-7a68de213fe0e815d81a540d9cdcfb59-88b5bd2873c741d1-00"
 # }
 ```

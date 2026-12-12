@@ -45,7 +45,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_edge_goalie_comparison(player_id = 8475883))
 #> ── NHL Edge Goalie Comparison ───────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:08:24 UTC
+#> ℹ Data updated: 2026-12-12 04:32:39 UTC
 #> # A tibble: 5 × 2
 #>         id game_types
 #>      <int> <list>    

@@ -104,7 +104,7 @@ Other VHL Functions:
 # \donttest{
   try(vhl_goalie_stats(season = 2026, stage = "playoff"))
 #> ── VHL Goalie Stats Information from vhlru.ru ───────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:12:15 UTC
+#> ℹ Data updated: 2026-12-12 04:35:43 UTC
 #> # A tibble: 58 × 21
 #>    season stage      tn player_id player  jersey team  games_played  wins losses
 #>     <int> <chr>   <int>     <int> <chr>    <int> <chr>        <int> <int>  <int>

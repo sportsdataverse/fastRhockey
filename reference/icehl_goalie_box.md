@@ -137,7 +137,7 @@ Other ICE Hockey League eSports functions:
 # \donttest{
   try(icehl_goalie_box(match_id = 8161))
 #> ── ICE Hockey League goalie_box from the eSports hokejovyzapis bucket ──────────
-#> ℹ Data updated: 2026-12-12 04:05:26 UTC
+#> ℹ Data updated: 2026-12-12 04:30:07 UTC
 #> # A tibble: 5 × 61
 #>   player_id name    surname photo      birthdate team_id team_name team_shortcut
 #>       <int> <chr>   <chr>   <chr>      <chr>       <int> <chr>     <chr>        

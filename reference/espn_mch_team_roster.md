@@ -114,7 +114,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_team_roster(team_id = "104"))
 #> ── MENS-COLLEGE-HOCKEY Team Roster data from ESPN.com ───── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:03:25 UTC
+#> ℹ Data updated: 2026-12-12 04:28:26 UTC
 #> # A tibble: 14 × 53
 #>    position_group id      uid    guid  alternate_id alternate_ids_sdr first_name
 #>    <chr>          <chr>   <chr>  <chr> <chr>        <chr>             <chr>     
