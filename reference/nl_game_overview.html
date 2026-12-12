@@ -163,19 +163,11 @@ for a 400/422 or an argument that is not a whole number.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">nl_game_overview</span><span class="op">(</span>game_id <span class="op">=</span> <span class="fl">20261105000325</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> ── National League Game Overview Information from nationalleague.ch ────────────</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-11 19:40:40 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 47</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   game_id home_team_short_name home_team_name away_team_short_name</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 2.03<span style="color: #949494;">e</span>13 HCD                  HC Davos       SCL                 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 43 more variables: away_team_name &lt;chr&gt;, home_team_id &lt;dbl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   away_team_id &lt;dbl&gt;, vimeo_video_id &lt;dbl&gt;, date &lt;chr&gt;, status &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   base_status &lt;chr&gt;, home_team_result &lt;int&gt;, away_team_result &lt;int&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   is_overtime &lt;lgl&gt;, is_shootout &lt;lgl&gt;, highlight_vimeo_video_id &lt;dbl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   has_highlight &lt;lgl&gt;, is_current &lt;lgl&gt;, is_current_for_team &lt;lgl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   tv_partner &lt;chr&gt;, spectators &lt;int&gt;, has_my_sports &lt;lgl&gt;, referees &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   is_exhibition &lt;lgl&gt;, home_team_coach &lt;chr&gt;, away_team_coach &lt;chr&gt;, …</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Error in .euro_check_status(resp) : </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   www.nationalleague.ch/api/games/20261105000325 answered HTTP 500:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> {"type":"https://tools.ietf.org/html/rfc9110#section-15.6.1","title":"An error</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> occurred while processing your</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> request.","status":500,"traceId":"00-4792ef7529a130b85c1fa72dfc9793e6-c3a7b9252a42e678-00"</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

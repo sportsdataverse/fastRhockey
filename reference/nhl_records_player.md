@@ -108,7 +108,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_records_player())
 #> ── NHL Records Player ───────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 19:40:19 UTC
+#> ℹ Data updated: 2026-12-12 04:09:34 UTC
 #> # A tibble: 23,584 × 16
 #>         id birth_city       birth_country birth_date birth_state_province
 #>      <int> <chr>            <chr>         <chr>      <chr>               

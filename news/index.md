@@ -566,7 +566,7 @@ returned. Code that upgrades from 1.0.0 may need to change.
   [`pwhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_pbp.md)
   and the AHL / OHL / WHL / QMJHL `*_pbp()` functions put home-team
   events off the rink: the home flip applied a 0-200 x 0-85 mirror to
-  coordinates already in centre-origin feet, so home `x_coord_right` ran
+  coordinates already in center-origin feet, so home `x_coord_right` ran
   191 to 290 ft (PWHL game 42). The feed puts the home team’s attack
   toward x = 0 in every period (320 PWHL games), and the columns are now
   rotations of the feet frame: `x_coord_fixed` / `y_coord_fixed` = (-x,

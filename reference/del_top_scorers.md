@@ -95,20 +95,20 @@ Other DEL eSports functions:
 # \donttest{
   try(del_top_scorers(season = 2027, league_id = 1))
 #> ── DEL top_scorers from the eSports hokejovyzapis bucket ── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 19:33:50 UTC
+#> ℹ Data updated: 2026-12-12 04:02:23 UTC
 #> # A tibble: 384 × 13
 #>    player_id name   surname team_id team_name team_shortcut goals assists points
 #>        <int> <chr>  <chr>     <int> <chr>     <chr>         <int>   <int>  <int>
-#>  1      3410 Liam   Kirk          3 Eisbären… EBB              15      17     32
-#>  2      1553 Alexa… Blank        13 Augsburg… AEV              11      20     31
-#>  3      3950 Mathew Santos        5 Krefeld … KEV              16      14     30
-#>  4      2209 Ty     Ronning       3 Eisbären… EBB              14      14     28
-#>  5      2411 Nicol… Mattin…       2 Adler Ma… MAN              11      16     27
-#>  6        80 Yasin  Ehliz        12 EHC Red … RBM               9      17     26
-#>  7       648 Louis… Aubry        11 Kölner H… KEC              11      14     25
+#>  1      3410 Liam   Kirk          3 Eisbären… EBB              15      18     33
+#>  2      3950 Mathew Santos        5 Krefeld … KEV              16      15     31
+#>  3      1553 Alexa… Blank        13 Augsburg… AEV              11      20     31
+#>  4      2411 Nicol… Mattin…       2 Adler Ma… MAN              12      17     29
+#>  5      2209 Ty     Ronning       3 Eisbären… EBB              14      14     28
+#>  6        80 Yasin  Ehliz        12 EHC Red … RBM               9      18     27
+#>  7       648 Louis… Aubry        11 Kölner H… KEC              12      13     25
 #>  8      2935 Max    Newton        5 Krefeld … KEV               7      18     25
 #>  9      3442 Samuel Dove-M…      14 Nürnberg… NIT              13      11     24
-#> 10       442 Daniel Schmölz       1 ERC Ingo… ING              11      12     23
+#> 10      4260 Markus Ljungh       11 Kölner H… KEC              10      14     24
 #> # ℹ 374 more rows
 #> # ℹ 4 more variables: shots <int>, games <int>, penalty_minutes <int>,
 #> #   time_on_ice <int>

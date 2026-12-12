@@ -27,7 +27,7 @@ try(nhl_partner_game_odds())
 #> [1] "2026-12-11"
 #> 
 #> $lastUpdatedUTC
-#> [1] "2026-12-11T19:30:37Z"
+#> [1] "2026-12-12T04:00:37Z"
 #> 
 #> $bettingPartner
 #> $bettingPartner$partnerId
@@ -66,11 +66,11 @@ try(nhl_partner_game_odds())
 #> 2 https://assets.nhle.com/logos/nhl/svg/PHI_light.svg
 #> 3 https://assets.nhle.com/logos/nhl/svg/CAR_light.svg
 #> 4 https://assets.nhle.com/logos/nhl/svg/SJS_light.svg
-#>                                                                                                                    homeTeam.odds
-#> 1    OVER_UNDER, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, 114, -122, 205, 130, 285, O6.5, , -1.5, , Draw
-#> 2  PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, 124, -205, -130, -130, 285, -1.5, , , O5.5, Draw
-#> 3 MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, -250, -102, 400, -155, -395, , O6.5, Draw, -1.5, 
-#> 4   MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, 114, 280, -225, 165, -105, , Draw, +1.5, , O6.5
+#>                                                                                                                                                     homeTeam.odds
+#> 1       OVER_UNDER, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, -110, 400, -175, 600, 190, 350, O8.5, , +1.5, , Draw, 
+#> 2 PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, 220, -20000, -4000, 124, 2200, -2200, -4.5, , , O4.5, Draw, 
+#> 3      MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 235, 175, -175, 380, -210, -285, , O5.5, Draw, -1.5, , 
+#> 4      MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY_TNB, -115, 220, 230, 155, -135, -120, , Draw, -1.5, , O6.5, 
 #>   homeTeam.name.default awayTeam.id awayTeam.abbrev
 #> 1             Red Wings           3             NYR
 #> 2                Flyers          20             CGY
@@ -81,11 +81,11 @@ try(nhl_partner_game_odds())
 #> 2 https://assets.nhle.com/logos/nhl/svg/CGY_light.svg
 #> 3 https://assets.nhle.com/logos/nhl/svg/NYI_light.svg
 #> 4 https://assets.nhle.com/logos/nhl/svg/LAK_light.svg
-#>                                                                                                                  awayTeam.odds
-#> 1 OVER_UNDER, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, -135, 102, -250, 155, 285, U6.5, , +1.5, , Draw
-#> 2  PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, -148, 170, 280, 110, 285, +1.5, , , U5.5, Draw
-#> 3  MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, 500, -118, 400, 130, 310, , U6.5, Draw, +1.5, 
-#> 4 MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, -135, 280, 185, 130, -115, , Draw, -1.5, , U6.5
+#>                                                                                                                                                    awayTeam.odds
+#> 1    OVER_UNDER, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, -120, -620, 135, -135, 190, -525, U8.5, , -1.5, , Draw, 
+#> 2 PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, -298, 3000, 13000, -160, 2200, 1000, +4.5, , , U4.5, Draw, 
+#> 3     MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 700, -230, -175, -580, 160, 210, , U5.5, Draw, +1.5, , 
+#> 4     MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY_TNB, -115, 220, -315, 175, 105, -110, , Draw, +1.5, , U6.5, 
 #>   awayTeam.name.default
 #> 1               Rangers
 #> 2                Flames

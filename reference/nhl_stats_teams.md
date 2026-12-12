@@ -66,12 +66,12 @@ Returns a data frame with team statistics.
 # \donttest{
   try(nhl_stats_teams())
 #> ── NHL Stats Teams ──────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 19:40:35 UTC
+#> ℹ Data updated: 2026-12-12 04:09:52 UTC
 #> # A tibble: 32 × 25
 #>    faceoff_win_pct games_played goals_against goals_against_per_game goals_for
 #>              <dbl>        <int>         <int>                  <dbl>     <int>
-#>  1           0.493           34            93                   2.74       126
-#>  2           0.498           30            63                   2.1        123
+#>  1           0.496           31            65                   2.10       126
+#>  2           0.493           34            93                   2.74       126
 #>  3           0.488           32            91                   2.84       132
 #>  4           0.480           34            87                   2.56       120
 #>  5           0.540           34            92                   2.71       111

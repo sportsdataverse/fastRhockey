@@ -70,7 +70,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(pwhl_player_stats(player_id = 28))
 #> ── PWHL Player Season Stats ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 19:41:08 UTC
+#> ℹ Data updated: 2026-12-12 04:10:49 UTC
 #> # A tibble: 9 × 42
 #>   season_id season_name   shortname playoff career max_start_date veteran_status
 #>       <dbl> <chr>         <chr>     <chr>   <chr>  <chr>          <chr>         

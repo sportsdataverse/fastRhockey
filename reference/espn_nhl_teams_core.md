@@ -46,7 +46,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_teams_core(limit = 100))
 #> ── NHL Teams Core data from ESPN core-v2 ────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 19:35:31 UTC
+#> ℹ Data updated: 2026-12-12 04:04:23 UTC
 #> # A tibble: 32 × 4
 #>    ref                                                  team_id count page_count
 #>    <chr>                                                <chr>   <int>      <int>

@@ -72,7 +72,7 @@ Saiem Gilani
     sb <- espn_mch_scoreboard(dates = "20250110")
     espn_mch_game_propbets(event_id = sb$game_id[1])
   })
-#> ✖ 2026-12-11 19:34:18.998857: Invalid arguments or no ESPN mens-college-hockey propbets for event 401715296 available!
+#> ✖ 2026-12-12 04:02:54.626806: Invalid arguments or no ESPN mens-college-hockey propbets for event 401715296 available!
 #> ✖ Args: league = "mens-college-hockey", event_id = "401715296", cid = "401715296"
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/events/401715296/competitions/401715296/propbets
 #> data frame with 0 columns and 0 rows
@@ -82,7 +82,7 @@ Saiem Gilani
     sb <- espn_wch_scoreboard(dates = "20260110")
     espn_wch_game_propbets(event_id = sb$game_id[1])
   })
-#> ✖ 2026-12-11 19:34:19.143345: Invalid arguments or no ESPN womens-college-hockey propbets for event 401814005 available!
+#> ✖ 2026-12-12 04:02:54.80715: Invalid arguments or no ESPN womens-college-hockey propbets for event 401814005 available!
 #> ✖ Args: league = "womens-college-hockey", event_id = "401814005", cid = "401814005"
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/events/401814005/competitions/401814005/propbets
 #> data frame with 0 columns and 0 rows

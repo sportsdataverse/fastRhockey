@@ -103,25 +103,8 @@ Other HA Functions:
 ``` r
 # \donttest{
   try(ha_leaders(metric = "TP"))
-#> ── HA Leaders Information from hockeyallsvenskan.se ─────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 19:36:25 UTC
-#> # A tibble: 25 × 18
-#>     rank player_name     team_code team_statnet_id jersey_number position metric
-#>    <int> <chr>           <chr>     <chr>                   <int> <chr>    <chr> 
-#>  1     1 Tyler Kelleher  LIF       LIF                        16 F        TP    
-#>  2     2 Joel Svensson   IKO       IKO                        13 F        TP    
-#>  3     3 Calle Karlsson  IKO       IKO                        14 F        TP    
-#>  4     4 Scott Pooley    AIK       AIK                        12 F        TP    
-#>  5     5 Hugo Lejon      VHC       VHC                        58 F        TP    
-#>  6     6 Oliver Tärnstr… MORA      MIK                        19 F        TP    
-#>  7     7 Travis Treloar  BIK       BIK                        10 F        TP    
-#>  8     8 Viktor Klingse… KHC       KHC                         9 F        TP    
-#>  9     9 Matt Brown      IKO       IKO                        10 F        TP    
-#> 10    10 Åke Stakkestad  LIF       LIF                        15 F        TP    
-#> # ℹ 15 more rows
-#> # ℹ 11 more variables: metric_value <chr>, player_statnet_id <int>,
-#> #   first_name <chr>, family_name <chr>, slug <chr>, headshot <chr>,
-#> #   headshot_small <chr>, headshot_medium <chr>, team_logo <chr>,
-#> #   team_name <chr>, team_main_color <chr>
+#> Error in .euro_check_status(resp) : 
+#>   hockeyallsvenskan.se/api/player-leaderboard answered HTTP 502:
+#> {"error_code":502,"error_detail":"Dallas HTTP 502","error_source":"statnet"}
 # }
 ```

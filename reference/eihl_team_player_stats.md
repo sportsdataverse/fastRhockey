@@ -131,8 +131,8 @@ Other EIHL eSports functions:
 # \donttest{
   try(eihl_team_player_stats(season = 2027, team_id = 96, league_id = 3))
 #> ── EIHL team_player_stats from the eSports hokejovyzapis bucket ────────────────
-#> ℹ Data updated: 2026-12-11 19:33:59 UTC
-#> # A tibble: 27 × 70
+#> ℹ Data updated: 2026-12-12 04:02:32 UTC
+#> # A tibble: 28 × 70
 #>    player_id name       firstname surname birthdate active position stick weight
 #>        <int> <chr>      <chr>     <chr>   <chr>     <lgl>  <chr>    <chr>  <int>
 #>  1      4898 Cade Neil… Cade      Neilson 2001-05-… TRUE   FW       left      89
@@ -145,7 +145,7 @@ Other EIHL eSports functions:
 #>  8      4899 Deven Sid… Deven     Sidero… 1997-04-… TRUE   FW       right     79
 #>  9      5150 Jake John… Jake      Johnson 1998-08-… TRUE   DE       left      84
 #> 10      5013 Tristin L… Tristin   Langan  1998-12-… TRUE   FW       left      88
-#> # ℹ 17 more rows
+#> # ℹ 18 more rows
 #> # ℹ 61 more variables: height <int>, jersey <int>, birth_country <chr>,
 #> #   nationality <chr>, nationality_short <chr>, team_shortcut <chr>,
 #> #   games <int>, goals <int>, goals_home <int>, goals_away <int>,

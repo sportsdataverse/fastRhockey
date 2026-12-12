@@ -93,7 +93,7 @@ Other EIHL eSports functions:
 # \donttest{
   try(eihl_top_scorers(season = 2027, league_id = 3))
 #> ── EIHL top_scorers from the eSports hokejovyzapis bucket ──────────────────────
-#> ℹ Data updated: 2026-12-11 19:34:00 UTC
+#> ℹ Data updated: 2026-12-12 04:02:33 UTC
 #> # A tibble: 264 × 16
 #>    player_id name     surname   jersey birthdate team_id team_name team_shortcut
 #>        <int> <chr>    <chr>      <int> <chr>       <int> <chr>     <chr>        
@@ -106,7 +106,7 @@ Other EIHL eSports functions:
 #>  7      5171 Olivier  Archamba…     93 1993-02-…     100 Sheffiel… SHE          
 #>  8      5104 Tim      McGauley      23 1995-07-…      98 Manchest… MAN          
 #>  9      4757 Mitchell Balmas        92 1998-03-…     100 Sheffiel… SHE          
-#> 10      4210 Drydn    Dow           90 1992-09-…      98 Manchest… MAN          
+#> 10      4879 Kristoff Kontos        27 1993-12-…      92 Cardiff … CAR          
 #> # ℹ 254 more rows
 #> # ℹ 8 more variables: matches <int>, goals <int>, assists <int>, points <int>,
 #> #   shots <int>, positives <int>, negatives <int>, positives_negatives <int>

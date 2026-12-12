@@ -123,18 +123,10 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(nl_team_stats(game_id = 20261105000325))
-#> ── National League Team Stats Information from nationalleague.ch ───────────────
-#> ℹ Data updated: 2026-12-11 19:40:56 UTC
-#> # A tibble: 2 × 40
-#>   game_id team_side team_id     g    ga    sa  sog1  sog2  sog3 sog_ot sog_ot1
-#>     <dbl> <chr>       <dbl> <int> <int> <int> <int> <int> <int>  <int>   <int>
-#> 1 2.03e13 home       101151     4     3    22    11    16     9      0       0
-#> 2 2.03e13 away       102127     3     4    36     7     8     7      0       0
-#> # ℹ 29 more variables: sog_ot2 <int>, sog_ot3 <int>, shm <int>, shp <int>,
-#> #   shb <int>, bks <int>, fow_d <int>, fow_n <int>, fow_o <int>, fol_n <int>,
-#> #   fol_o <int>, fol_d <int>, ppt <int>, ppo <int>, ppg <int>, ppga <int>,
-#> #   pkt <int>, pks <int>, pkg <int>, pkga <int>, faceoffs <int>, pim <int>,
-#> #   sog <int>, sog_percentage <dbl>, pp_percentage <dbl>, pk_percentage <dbl>,
-#> #   fow <int>, fol <int>, faceoffs_percentage <dbl>
+#> Error in .euro_check_status(resp) : 
+#>   www.nationalleague.ch/api/games/20261105000325 answered HTTP 500:
+#> {"type":"https://tools.ietf.org/html/rfc9110#section-15.6.1","title":"An error
+#> occurred while processing your
+#> request.","status":500,"traceId":"00-1eec6b7b28abc90a3b2faab37af8682a-aad9a59bef970d5a-00"
 # }
 ```

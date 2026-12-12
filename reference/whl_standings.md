@@ -44,20 +44,20 @@ Other WHL Functions:
 ``` r
  try(whl_standings()) 
 #> ── WHL Standings from HockeyTech ────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 19:42:45 UTC
+#> ℹ Data updated: 2026-12-12 04:12:40 UTC
 #> # A tibble: 23 × 21
 #>    team_code wins  losses ties  ot_losses ot_wins shootout_wins shootout_losses
 #>    <chr>     <chr>  <dbl> <chr> <chr>     <chr>   <chr>         <chr>          
-#>  1 BDN       17         9 0     2         4       2             2              
-#>  2 SAS       15         6 0     6         2       2             1              
-#>  3 PA        16        10 0     1         0       1             2              
-#>  4 REG       14        11 0     0         1       1             3              
-#>  5 SC        13        15 0     0         1       2             0              
-#>  6 MJ        11        15 0     1         3       5             0              
-#>  7 MH        19         6 0     1         2       1             2              
-#>  8 RD        19         7 0     1         2       1             2              
+#>  1 BDN       17         9 0     3         4       2             2              
+#>  2 PA        17        10 0     1         0       1             2              
+#>  3 SAS       15         7 0     6         2       2             1              
+#>  4 REG       15        11 0     0         1       1             3              
+#>  5 SC        13        16 0     0         1       2             0              
+#>  6 MJ        11        16 0     1         3       5             0              
+#>  7 MH        20         6 0     1         2       1             2              
+#>  8 RD        19         8 0     1         2       1             2              
 #>  9 CGY       15        12 0     1         3       1             1              
-#> 10 EDM       12        10 0     3         0       2             2              
+#> 10 EDM       13        10 0     3         1       2             2              
 #> # ℹ 13 more rows
 #> # ℹ 13 more variables: regulation_wins <dbl>, row <chr>, points <dbl>,
 #> #   penalty_minutes <chr>, streak <chr>, goals_for <chr>, goals_against <chr>,
