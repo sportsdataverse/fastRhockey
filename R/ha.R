@@ -1728,7 +1728,7 @@ ha_games <- function(
 #' @keywords HA Standings
 #' @family HA Functions
 #' @export
-#' @examples
+#' @examplesIf interactive()
 #' \donttest{
 #'   try(ha_standings(season = 2026))
 #' }
@@ -1805,7 +1805,7 @@ ha_standings <- function(season = NULL, phase = "HA", location = "all", return_p
 #' @keywords HA Skater Stats
 #' @family HA Functions
 #' @export
-#' @examples
+#' @examplesIf interactive()
 #' \donttest{
 #'   try(ha_skater_stats(season = 2026, category = "summary"))
 #' }
@@ -1899,7 +1899,7 @@ ha_skater_stats <- function(
 #' @keywords HA Goalie Stats
 #' @family HA Functions
 #' @export
-#' @examples
+#' @examplesIf interactive()
 #' \donttest{
 #'   try(ha_goalie_stats(season = 2026, category = "summary"))
 #' }
@@ -1995,7 +1995,7 @@ ha_goalie_stats <- function(
 #' @keywords HA Team Stats
 #' @family HA Functions
 #' @export
-#' @examples
+#' @examplesIf interactive()
 #' \donttest{
 #'   try(ha_team_stats(season = 2026, category = "results"))
 #' }
@@ -2069,7 +2069,7 @@ ha_team_stats <- function(
 #' @keywords HA Teams
 #' @family HA Functions
 #' @export
-#' @examples
+#' @examplesIf interactive()
 #' \donttest{
 #'   try(ha_teams(season = 2026))
 #' }
@@ -2129,7 +2129,7 @@ ha_teams <- function(season = NULL, phase = "HA", return_parsed = TRUE) {
 #' @keywords HA Leaders
 #' @family HA Functions
 #' @export
-#' @examples
+#' @examplesIf interactive()
 #' \donttest{
 #'   try(ha_leaders(metric = "TP"))
 #' }

@@ -199,6 +199,7 @@ xG from the NHL release's boosters runs high before 2024-25; both sides of
 a game carry the same bias, so a difference is less affected than a sum.
 }
 \examples{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 \donttest{
 # Downloads a season of play-by-play, schedules and box scores.
 try({
@@ -213,6 +214,8 @@ try({
   story$moment[, c("text", "rule")]
 })
 }
+\dontshow{\}) # examplesIf}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 \donttest{
 try({
   story <- pwhl_game_story(
@@ -224,6 +227,7 @@ try({
   story$periods[story$periods$period_label == "SO", ]
 })
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=load_nhl_pbp_full]{load_nhl_pbp_full()}}, \code{\link[=load_nhl_schedules]{load_nhl_schedules()}},
