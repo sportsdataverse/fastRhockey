@@ -95,9 +95,11 @@ non-JSON, error-shaped, truncated or out-of-scope 200 (the answer is unknown, no
 }
 
 \examples{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 \donttest{
   try(ha_skater_stats(season = 2026, category = "summary"))
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Other HA Functions:

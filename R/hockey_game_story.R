@@ -191,7 +191,7 @@
 #'   [nhl_game_story()] for the NHL web service's recap of one game, a
 #'   different thing.
 #' @export
-#' @examples
+#' @examplesIf interactive()
 #' \donttest{
 #' # Downloads a season of play-by-play, schedules and box scores.
 #' try({
@@ -218,7 +218,7 @@ nhl_pbp_game_story <- function(pbp, schedule, skater_box) {
 
 #' @rdname nhl_pbp_game_story
 #' @export
-#' @examples
+#' @examplesIf interactive()
 #' \donttest{
 #' try({
 #'   story <- pwhl_game_story(

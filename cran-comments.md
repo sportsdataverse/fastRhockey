@@ -6,8 +6,10 @@ hockey, four NHL conference/division reference loaders and
 `load_nhl_team_aliases()` (every CBS, Fox, NHL and Yahoo team id mapped to
 ESPN's), `nhl_pbp_game_story()` and `pwhl_game_story()` (how the winner won
 a game, from the released play-by-play and box scores; `arrow` and `bit64`
-join Suggests), and several fixes; four changes to returned output are
-listed under "Breaking changes" in NEWS.md.
+join Suggests), `nhl_goalie_gsax()` (goals saved above expected, a port of
+sportsdataverse-py's), nine loaders for the NHL and PWHL analytics releases,
+a `season` argument for the ESPN injury functions, and several fixes; five
+changes to returned output are listed under "Breaking changes" in NEWS.md.
 
 ## Test environments
 
@@ -114,8 +116,9 @@ There is one INFO:
   outside `\donttest{}` are `most_recent_nhl_season()`,
   `most_recent_nhl_season_api_param()` and `most_recent_pwhl_season()`,
   which compute a season from the date.
-* 39 examples run only in interactive sessions (`@examplesIf interactive()`,
-  still inside `\donttest{}` and `try()`):
+* 59 help pages have examples that run only in interactive sessions
+  (`@examplesIf interactive()`; the older ones are also inside `\donttest{}`,
+  and all wrap their calls in `try()`):
   * All 17 Swiss National League examples (`nl_*()`). The functions read
     www.nationalleague.ch/api, and that site's robots.txt disallows `/api`,
     so we do not want CRAN's automated checks to request it. The help pages
@@ -134,6 +137,19 @@ There is one INFO:
     (15.5 s CPU, 16.6 s), `nhl_records_draft_prospect()` (8.1 s, 12.3 s),
     `liiga_teams()` (7.2 s, 10.5 s) and `icehl_league_part_player_stats()`
     (8.5 s, 9.5 s).
+  * Six Hockey Allsvenskan statistics pages (`ha_standings()`,
+    `ha_skater_stats()`, `ha_goalie_stats()`, `ha_team_stats()`,
+    `ha_teams()`, `ha_leaders()`), joining `ha_games()` and
+    `ha_schedule()`: on 2026-12-11 the site's statistics API answered
+    HTTP 502 after its own 20 s upstream timeout, about 60 s per example
+    with the retries, while `ha_game()`, `ha_pbp()` and `ha_players()`
+    (still run under `--run-donttest`) answered at once.
+  * The game-story functions (`nhl_pbp_game_story()`, `pwhl_game_story()`):
+    their examples load a full season of play-by-play, schedules and box
+    scores first, and took 11.9 s of CPU together.
+  * The nine NHL and PWHL analytics loaders (`load_nhl_goalie_gsax()` and
+    the others listed in NEWS.md) and `nhl_goalie_gsax()`, which downloads
+    a full season of play-by-play and the xG models.
 * Three more examples keep a `--run-donttest` call and put only their slow
   calls behind `@examplesIf interactive()`: the parsed calls of
   `nhl_game_feed()` and `nhl_game_pbp()` (the first parsed game downloads
@@ -160,6 +176,14 @@ manifest; a cached file that does not match it is replaced, and offline the
 last manifest seen is used. A failed download makes
 `helper_nhl_calculate_xg()` raise an informative error; `nhl_game_pbp()` /
 `nhl_game_feed()` catch it, give a message and return `xg = NA`.
+`nhl_goalie_gsax()` rescores shots with the same models.
+
+`nhl_pbp_game_story()` reads its in-game win-probability model and
+league constants the same way: four small JSON files under their own
+manifest (`nhl_model_constants_meta.json`) from the same release, cached
+with the xG models (so in `tempdir()` under R CMD check). When the release
+cannot be read and nothing is cached, it uses the constants bundled in the
+package and says so in a message.
 
 ## Defunct PHF functions
 
@@ -182,7 +206,7 @@ committed fixtures and mock the HTTP layer.
 
 There are no reverse dependencies on CRAN
 (`tools::package_dependencies("fastRhockey", reverse = TRUE, which = "most", db = available.packages(repos = "https://cloud.r-project.org"))`
-is empty, 2026-11-29).
+is empty, 2026-12-11).
 
 ## Internet resources
 
