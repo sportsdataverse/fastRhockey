@@ -5,7 +5,7 @@
 #'   Defaults to `most_recent_pwhl_season()`.
 #' @return A data frame with playoff bracket / series data, or NULL if unavailable.
 #'
-#'   * `series_id` - Series identifier.
+#'   * `series_letter` - Series letter.
 #'   * `round` - Playoff round number.
 #'   * `series_name` - Series name or label.
 #'   * `team_1_id` - First team ID.

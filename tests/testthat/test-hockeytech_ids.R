@@ -20,11 +20,36 @@ test_that(".hockeytech_ids() converts whole ids only and keeps the rest", {
 })
 
 .ht_id_types <- function(x) {
-  if (is.data.frame(x)) return(vapply(x[grepl("(^|_)id$", names(x))], function(v) class(v)[1], ""))
+  if (is.data.frame(x)) return(vapply(x[grepl("(^|_)id(_|$)", names(x))], function(v) class(v)[1], ""))
   if (is.list(x)) unlist(lapply(x, .ht_id_types)) else character()
 }
 
-test_that("PWHL and AHL results carry integer ids and join on them", {
+# every recorded call of a HockeyTech function: the CALLS below are the pwhl_ / ahl_ / ohl_ / whl_ / qmjhl_ lines of
+# data-raw/http_fixtures/calls.txt, read off the generated replay tests
+.ht_recorded_calls <- function() {
+  files <- testthat::test_path(paste0("test-", c("pwhl", "ahl", "ohl", "whl", "qmjhl"), "_offline.R"))
+  calls <- lapply(files, function(f) {
+    named <- unlist(lapply(as.list(parse(f)), function(e) if (identical(e[[1]], quote(test_that))) e[[2]]))
+    sub(" parses a recorded response$", "", grep(" parses a recorded response$", named, value = TRUE))
+  })
+  unlist(calls)
+}
+
+test_that("every HockeyTech result has integer ids", {
+  skip_on_cran()
+  local_http_fixtures()
+  calls <- .ht_recorded_calls()
+  expect_gt(length(calls), 50)
+  types <- lapply(calls, function(call) {
+    .ht_id_types(suppressWarnings(suppressMessages(eval(str2lang(call), asNamespace("fastRhockey")))))
+  })
+  wrong <- calls[vapply(types, function(t) any(t != "integer"), NA)]
+  expect_identical(wrong, character())
+  # the check read ids from nearly all of them (standings and a few summaries have none)
+  expect_gt(sum(lengths(types) > 0), 45)
+})
+
+test_that("PWHL results join on their ids", {
   skip_on_cran()
   local_http_fixtures()
   quiet <- function(expr) suppressWarnings(suppressMessages(expr))
@@ -32,17 +57,6 @@ test_that("PWHL and AHL results carry integer ids and join on them", {
   pbp <- quiet(pwhl_pbp(game_id = 27))
   teams <- quiet(pwhl_teams())
   box <- quiet(pwhl_player_box(game_id = 27))
-  results <- list(
-    leaders, pbp, teams, box, quiet(pwhl_schedule(season = 2024)), quiet(pwhl_season_id()),
-    quiet(pwhl_team_roster(season = 2023, team = "Toronto")), quiet(pwhl_player_game_log(player_id = 28, season = 2025)),
-    quiet(pwhl_stats(position = "goalie", season = 2024)), quiet(pwhl_game_info(game_id = 27)),
-    quiet(pwhl_game_summary(game_id = 27)), quiet(ahl_schedule()), quiet(ahl_teams()),
-    quiet(ahl_team_roster(team_id = 440)), quiet(ahl_pbp(game_id = 1029281)),
-    quiet(ahl_game_summary(game_id = 1000093924))
-  )
-  types <- lapply(results, .ht_id_types)
-  expect_true(all(lengths(types) > 0))
-  expect_identical(unique(unlist(types)), "integer")
   # these joins stopped with "incompatible types" while one side was character
   goals <- dplyr::inner_join(pbp[!is.na(pbp$player_id), c("player_id", "event")], box$skaters, by = "player_id")
   expect_gt(nrow(goals), 0)

@@ -20,7 +20,9 @@ Code that upgrades from 1.0.0 may need to change.
   `load_pwhl_*()` loaders do the same (`team_id` in `load_pwhl_pbp()` and
   `player_id` in `load_pwhl_player_box()` were character), so releases and live
   results join too, and the ids match sportsdataverse-py's. Drop any
-  `as.character()` around these ids before a join.
+  `as.character()` around these ids before a join. A database table built by an
+  earlier version keeps its text ids: rebuild it once with
+  `update_pwhl_db(force_rebuild = TRUE)`.
 * `load_pwhl_schedule()` / `load_pwhl_schedules()`: `game_id`, `home_team_id`
   and `away_team_id` are now integer (were character) and `game_json_url` is
   character (was glue), for every season. The release data changed, so every

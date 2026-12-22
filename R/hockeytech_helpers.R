@@ -63,7 +63,9 @@
 #' `player_id` from `pwhl_leaders()` (character) could not join `pwhl_pbp()`
 #' (integer). Every `id` / `*_id` column becomes integer, as sportsdataverse-py
 #' and the `load_pwhl_*()` releases have them. A column holding a value that is
-#' not a whole number within integer range is left alone.
+#' not a whole number within integer range is left alone. `player_id_2` is an id
+#' too: the CHL / AHL rosters send `player_id` and `playerId`, and
+#' `clean_names()` numbers the second.
 #'
 #' @param x A data frame, a list of them, or `NULL`.
 #' @return `x` with its attributes, the ids integer.
@@ -74,7 +76,7 @@
     if (is.list(x)) x[] <- lapply(x, .hockeytech_ids)
     return(x)
   }
-  for (col in grep("(^|_)id$", names(x), value = TRUE)) {
+  for (col in grep("(^|_)id(_[0-9]+)?$", names(x), value = TRUE)) {
     v <- x[[col]]
     if (is.integer(v) || !is.atomic(v)) next
     if (is.factor(v)) v <- as.character(v)
