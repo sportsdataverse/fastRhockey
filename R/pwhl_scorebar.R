@@ -7,17 +7,17 @@
 #'
 #'    |col_name       |types     |description                            |
 #'    |:--------------|:---------|:--------------------------------------|
-#'    |game_id        |numeric   |Unique game identifier.                |
-#'    |season_id      |numeric   |Season identifier.                     |
+#'    |game_id        |integer   |Unique game identifier.                |
+#'    |season_id      |integer   |Season identifier.                     |
 #'    |date           |character |Game date.                             |
 #'    |game_date      |character |Game date.                             |
 #'    |status         |character |Status of the game.                    |
 #'    |home_team      |character |Home team name.                        |
-#'    |home_team_id   |numeric   |Home team identifier.                  |
+#'    |home_team_id   |integer   |Home team identifier.                  |
 #'    |home_team_code |character |Home team abbreviation.                |
 #'    |home_score     |character |Home team score.                       |
 #'    |away_team      |character |Away team name.                        |
-#'    |away_team_id   |numeric   |Away team identifier.                  |
+#'    |away_team_id   |integer   |Away team identifier.                  |
 #'    |away_team_code |character |Away team abbreviation.                |
 #'    |away_score     |character |Away team score.                       |
 #'    |period         |character |Current period for live/completed games.|
@@ -75,7 +75,7 @@ pwhl_scorebar <- function(days_back = 3, days_ahead = 3) {
         return(NULL)
       }
 
-      games <- make_fastRhockey_data(
+      games <- .make_hockeytech_data(
         games,
         type = "PWHL Scorebar",
         timestamp = Sys.time()

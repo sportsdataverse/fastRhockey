@@ -101,7 +101,7 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    penalty_length \tab character \tab Penalty length in minutes. \cr
    game_date \tab character \tab Game date. \cr
    game_season \tab integer \tab Season (concluding year, YYYY). \cr
-   game_season_id \tab character \tab HockeyTech season identifier. \cr
+   game_season_id \tab integer \tab HockeyTech season identifier. \cr
    home_team_id \tab integer \tab Home team identifier. \cr
    home_team \tab character \tab Home team name. \cr
    away_team_id \tab integer \tab Away team identifier. \cr

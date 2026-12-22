@@ -1,6 +1,6 @@
 # OHL thin public wrappers over the league-generic HockeyTech core.
 # Each function delegates to the corresponding .hockeytech_*("ohl", ...) core
-# and applies make_fastRhockey_data() for data-frame returns.
+# and applies .make_hockeytech_data() for data-frame returns.
 
 # ---------------------------------------------------------------------------
 # Overview alias
@@ -33,7 +33,7 @@ ohl_season_id <- function() {
   tryCatch(
     expr = {
       out <- .hockeytech_season_id_df("ohl")
-      out <- make_fastRhockey_data(out, "OHL Season IDs from HockeyTech", Sys.time())
+      out <- .make_hockeytech_data(out, "OHL Season IDs from HockeyTech", Sys.time())
     },
     error = function(e) cli::cli_alert_danger("{Sys.time()}: OHL season IDs unavailable! {e}")
   )
@@ -79,7 +79,7 @@ ohl_schedule <- function(season = NULL, season_id = NULL) {
   tryCatch(
     expr = {
       out <- .hockeytech_schedule("ohl", season = season, season_id = season_id)
-      out <- make_fastRhockey_data(out, "OHL Schedule from HockeyTech", Sys.time())
+      out <- .make_hockeytech_data(out, "OHL Schedule from HockeyTech", Sys.time())
     },
     error = function(e) cli::cli_alert_danger("{Sys.time()}: OHL schedule unavailable! {e}")
   )
@@ -105,7 +105,7 @@ ohl_pbp <- function(game_id) {
   tryCatch(
     expr = {
       out <- .hockeytech_pbp("ohl", game_id = game_id)
-      out <- make_fastRhockey_data(out, "OHL Play-by-Play from HockeyTech", Sys.time())
+      out <- .make_hockeytech_data(out, "OHL Play-by-Play from HockeyTech", Sys.time())
     },
     error = function(e) cli::cli_alert_danger("{Sys.time()}: OHL PBP for game_id {game_id} unavailable! {e}")
   )
@@ -131,7 +131,7 @@ ohl_standings <- function(season = NULL, season_id = NULL) {
   tryCatch(
     expr = {
       out <- .hockeytech_standings("ohl", season = season, season_id = season_id)
-      out <- make_fastRhockey_data(out, "OHL Standings from HockeyTech", Sys.time())
+      out <- .make_hockeytech_data(out, "OHL Standings from HockeyTech", Sys.time())
     },
     error = function(e) cli::cli_alert_danger("{Sys.time()}: OHL standings unavailable! {e}")
   )
@@ -157,7 +157,7 @@ ohl_teams <- function(season = NULL, season_id = NULL) {
   tryCatch(
     expr = {
       out <- .hockeytech_teams("ohl", season = season, season_id = season_id)
-      out <- make_fastRhockey_data(out, "OHL Teams from HockeyTech", Sys.time())
+      out <- .make_hockeytech_data(out, "OHL Teams from HockeyTech", Sys.time())
     },
     error = function(e) cli::cli_alert_danger("{Sys.time()}: OHL teams unavailable! {e}")
   )
@@ -184,7 +184,7 @@ ohl_team_roster <- function(team_id, season = NULL, season_id = NULL) {
   tryCatch(
     expr = {
       out <- .hockeytech_team_roster("ohl", team_id = team_id, season = season, season_id = season_id)
-      out <- make_fastRhockey_data(out, "OHL Team Roster from HockeyTech", Sys.time())
+      out <- .make_hockeytech_data(out, "OHL Team Roster from HockeyTech", Sys.time())
     },
     error = function(e) cli::cli_alert_danger("{Sys.time()}: OHL team roster for team_id {team_id} unavailable! {e}")
   )
@@ -209,7 +209,7 @@ ohl_player_stats <- function(player_id) {
   tryCatch(
     expr = {
       out <- .hockeytech_player_stats("ohl", player_id = player_id)
-      out <- make_fastRhockey_data(out, "OHL Player Stats from HockeyTech", Sys.time())
+      out <- .make_hockeytech_data(out, "OHL Player Stats from HockeyTech", Sys.time())
     },
     error = function(e) cli::cli_alert_danger("{Sys.time()}: OHL player stats for player_id {player_id} unavailable! {e}")
   )
@@ -235,7 +235,7 @@ ohl_leaders <- function(season = NULL, season_id = NULL) {
   tryCatch(
     expr = {
       out <- .hockeytech_leaders("ohl", season = season, season_id = season_id)
-      out <- make_fastRhockey_data(out, "OHL Leaders from HockeyTech", Sys.time())
+      out <- .make_hockeytech_data(out, "OHL Leaders from HockeyTech", Sys.time())
     },
     error = function(e) cli::cli_alert_danger("{Sys.time()}: OHL leaders unavailable! {e}")
   )
@@ -260,7 +260,7 @@ ohl_game_summary <- function(game_id) {
   out <- NULL
   tryCatch(
     expr = {
-      out <- .hockeytech_game_summary("ohl", game_id = game_id)
+      out <- .hockeytech_ids(.hockeytech_game_summary("ohl", game_id = game_id))
     },
     error = function(e) cli::cli_alert_danger("{Sys.time()}: OHL game summary for game_id {game_id} unavailable! {e}")
   )
@@ -285,7 +285,7 @@ ohl_game_shifts <- function(game_id) {
   tryCatch(
     expr = {
       out <- .hockeytech_game_shifts("ohl", game_id = game_id)
-      out <- make_fastRhockey_data(out, "OHL Game Shifts from HockeyTech", Sys.time())
+      out <- .make_hockeytech_data(out, "OHL Game Shifts from HockeyTech", Sys.time())
     },
     error = function(e) cli::cli_alert_danger("{Sys.time()}: OHL game shifts for game_id {game_id} unavailable! {e}")
   )
@@ -310,7 +310,7 @@ ohl_player_toi <- function(game_id) {
   tryCatch(
     expr = {
       out <- .hockeytech_player_toi("ohl", game_id = game_id)
-      out <- make_fastRhockey_data(out, "OHL Player TOI from HockeyTech", Sys.time())
+      out <- .make_hockeytech_data(out, "OHL Player TOI from HockeyTech", Sys.time())
     },
     error = function(e) cli::cli_alert_danger("{Sys.time()}: OHL player TOI for game_id {game_id} unavailable! {e}")
   )
@@ -335,7 +335,7 @@ ohl_game_corsi <- function(game_id) {
   tryCatch(
     expr = {
       out <- .hockeytech_game_corsi("ohl", game_id = game_id)
-      out <- make_fastRhockey_data(out, "OHL Game Corsi from HockeyTech", Sys.time())
+      out <- .make_hockeytech_data(out, "OHL Game Corsi from HockeyTech", Sys.time())
     },
     error = function(e) cli::cli_alert_danger("{Sys.time()}: OHL game Corsi for game_id {game_id} unavailable! {e}")
   )

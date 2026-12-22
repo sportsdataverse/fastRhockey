@@ -4,7 +4,8 @@
 #
 # fixtures/pwhl_jsonp/statviewfeed_old_output.rds is the output of the old
 # wrappers (origin/main 0e7e305b8) on the recorded replies in fixtures/http,
-# with the fastRhockey_timestamp attribute dropped.
+# with the fastRhockey_timestamp attribute dropped. The ids are integer since
+# 1.1.0 (see test-hockeytech_ids.R), so the old ones are read as integers.
 
 drop_timestamp <- function(x) {
   if (is.data.frame(x)) attr(x, "fastRhockey_timestamp") <- NULL
@@ -22,7 +23,12 @@ run_statviewfeed_wrappers <- function() {
 }
 
 old_output <- function() {
-  readRDS(testthat::test_path("fixtures", "pwhl_jsonp", "statviewfeed_old_output.rds"))
+  integer_ids <- function(x) {
+    if (!is.data.frame(x)) return(lapply(x, integer_ids))
+    for (id in names(x)[endsWith(names(x), "_id")]) x[[id]] <- as.integer(x[[id]])
+    x
+  }
+  integer_ids(readRDS(testthat::test_path("fixtures", "pwhl_jsonp", "statviewfeed_old_output.rds")))
 }
 
 test_that("PWHL statviewfeed wrappers give the same output as before on recorded replies", {

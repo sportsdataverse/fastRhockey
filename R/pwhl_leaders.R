@@ -9,7 +9,7 @@
 #'
 #'    |col_name                   |types     |description                                       |
 #'    |:--------------------------|:---------|:-------------------------------------------------|
-#'    |player_id                  |character |Unique player identifier.                         |
+#'    |player_id                  |integer   |Unique player identifier.                         |
 #'    |shortname                  |character |Player short name.                                |
 #'    |first_name                 |character |Player first name.                                |
 #'    |last_name                  |character |Player last name.                                 |
@@ -30,7 +30,7 @@
 #'    |jersey_number              |character |Jersey number.                                    |
 #'    |team_name                  |character |Team name.                                        |
 #'    |team_code                  |character |Team abbreviation.                                |
-#'    |team_id                    |character |Unique team identifier.                           |
+#'    |team_id                    |integer   |Unique team identifier.                           |
 #'    |division                   |character |Team division.                                    |
 #'    |birthdate                  |character |Player birthdate.                                 |
 #'    |birthdate_year             |character |Player birth year.                                |
@@ -87,7 +87,7 @@
 #'    |faceoff_wa                 |character |Faceoff wins-to-attempts metric.                  |
 #'    |shots_on                   |character |Shots on goal count.                              |
 #'    |shootout_percentage        |character |Shootout scoring percentage.                      |
-#'    |latest_team_id             |character |Most recent team identifier.                      |
+#'    |latest_team_id             |integer   |Most recent team identifier.                      |
 #'    |num_teams                  |character |Number of teams the player has played for.        |
 #'    |logo                       |character |URL to the team logo.                             |
 #'    |rank                       |numeric   |Leader rank.                                      |
@@ -164,7 +164,7 @@ pwhl_leaders <- function(position = "skaters", season = most_recent_pwhl_season(
         leaders[[col]] <- suppressWarnings(as.numeric(leaders[[col]]))
       }
 
-      leaders <- make_fastRhockey_data(
+      leaders <- .make_hockeytech_data(
         leaders,
         type = glue::glue("PWHL Leaders - {position}"),
         timestamp = Sys.time()

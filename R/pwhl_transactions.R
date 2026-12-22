@@ -15,14 +15,14 @@
 #'    |transaction_time           |character |Transaction time.                        |
 #'    |formatted_transaction_date |character |Human-readable transaction date.         |
 #'    |timezone                   |character |Time zone of the transaction.            |
-#'    |player_id                  |character |Unique player identifier.                |
+#'    |player_id                  |integer   |Unique player identifier.                |
 #'    |response1                  |character |First response/detail field.             |
 #'    |response2                  |character |Second response/detail field.            |
 #'    |first_name                 |character |Player first name.                       |
 #'    |last_name                  |character |Player last name.                        |
 #'    |player_name                |character |Full player name.                        |
 #'    |position                   |character |Player position.                         |
-#'    |team_id                    |character |Unique team identifier.                  |
+#'    |team_id                    |integer   |Unique team identifier.                  |
 #'    |team_city                  |character |Team city.                               |
 #'    |team_name                  |character |Team name.                               |
 #'    |team_code                  |character |Team abbreviation/code.                  |
@@ -77,7 +77,7 @@ pwhl_transactions <- function(season = most_recent_pwhl_season(), game_type = "r
       transactions <- transactions %>%
         janitor::clean_names()
 
-      transactions <- make_fastRhockey_data(
+      transactions <- .make_hockeytech_data(
         transactions,
         type = "PWHL Transactions",
         timestamp = Sys.time()

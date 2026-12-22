@@ -6,9 +6,9 @@
 #'
 #'    |col_name                   |types     |description                                                        |
 #'    |:--------------------------|:---------|:------------------------------------------------------------------|
-#'    |game_id                    |numeric   |Unique game identifier.                                            |
+#'    |game_id                    |integer   |Unique game identifier.                                            |
 #'    |event                      |character |Event type (faceoff, shot, goal, penalty, blocked_shot, hit, etc.).|
-#'    |team_id                    |numeric   |Unique team identifier for the event.                              |
+#'    |team_id                    |integer   |Unique team identifier for the event.                              |
 #'    |period_of_game             |character |Period number within the game.                                     |
 #'    |time_of_period             |character |Elapsed time within the period (MM:SS).                            |
 #'    |player_id                  |integer   |Primary player's unique identifier.                                |
@@ -22,7 +22,7 @@
 #'    |x_coord                    |numeric   |Transformed x-coordinate of the event (feet scale).               |
 #'    |y_coord                    |numeric   |Transformed y-coordinate of the event (feet scale).               |
 #'    |home_win                   |numeric   |Whether the home player won the faceoff.                           |
-#'    |player_team_id             |numeric   |Unique team identifier of the primary player.                      |
+#'    |player_team_id             |integer   |Unique team identifier of the primary player.                      |
 #'    |event_type                 |character |Detailed event sub-type (shot type, penalty type).                 |
 #'    |shot_quality               |character |Shot quality rating.                                               |
 #'    |goal                       |logical   |Whether the shot resulted in a goal.                               |
@@ -82,7 +82,7 @@
 #'    |minus_player_five_position |character |On-ice minus player five position.                                 |
 #'    |game_date                  |character |Game date.                                                         |
 #'    |game_season                |numeric   |Season (concluding year, YYYY).                                    |
-#'    |game_season_id             |character |Season identifier.                                                 |
+#'    |game_season_id             |integer   |Season identifier.                                                 |
 #'    |home_team_id               |integer   |Home team unique identifier.                                       |
 #'    |home_team                  |character |Home team name.                                                    |
 #'    |away_team_id               |integer   |Away team unique identifier.                                       |
@@ -137,7 +137,7 @@ pwhl_pbp <- function(game_id) {
       df <- hockeytech_enrich_pbp(df, "pwhl", game_id)
 
       # Stamp with fastRhockey metadata class.
-      df <- make_fastRhockey_data(df, "PWHL Play-by-Play data from HockeyTech",
+      df <- .make_hockeytech_data(df, "PWHL Play-by-Play data from HockeyTech",
                                    Sys.time())
     }),
     error = function(e) {

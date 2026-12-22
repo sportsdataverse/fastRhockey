@@ -124,6 +124,6 @@ pwhl_standings <- function(season = most_recent_pwhl_season(), regular = TRUE) {
     finally = {
     }
   )
-  return(lg_standings)
+  return(.hockeytech_ids(lg_standings))
 
 }

@@ -106,7 +106,9 @@ NULL
   if (is_installed("progressr")) p <- progressr::progressor(along = seasons)
 
   out <- lapply(urls, progressively(loader, p))
-  out <- rbindlist_with_attrs(out)
+  # the files keep some ids as text (`team_id` in the play-by-play, `player_id` in
+  # the player boxes): one type, so the releases join each other and pwhl_*()
+  out <- .hockeytech_ids(rbindlist_with_attrs(out))
   if (in_db) {
     DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE)
     out <- NULL
@@ -213,7 +215,7 @@ NULL
 #'    |penalty_length              |character |Penalty length in minutes.                   |
 #'    |game_date                   |character |Game date.                                   |
 #'    |game_season                 |integer   |Season (concluding year, YYYY).              |
-#'    |game_season_id              |character |HockeyTech season identifier.                |
+#'    |game_season_id              |integer   |HockeyTech season identifier.                |
 #'    |home_team_id                |integer   |Home team identifier.                        |
 #'    |home_team                   |character |Home team name.                              |
 #'    |away_team_id                |integer   |Away team identifier.                        |
@@ -266,7 +268,7 @@ NULL
 #'
 #'    |col_name         |types     |description                              |
 #'    |:----------------|:---------|:----------------------------------------|
-#'    |player_id        |character |Unique player identifier.                |
+#'    |player_id        |integer   |Unique player identifier.                |
 #'    |first_name       |character |Player first name.                       |
 #'    |last_name        |character |Player last name.                        |
 #'    |position         |character |Player position.                         |
@@ -439,7 +441,7 @@ NULL
 #'
 #'    |col_name         |types     |description                              |
 #'    |:----------------|:---------|:----------------------------------------|
-#'    |player_id        |character |Unique player identifier.                |
+#'    |player_id        |integer   |Unique player identifier.                |
 #'    |first_name       |character |Player first name.                       |
 #'    |last_name        |character |Player last name.                        |
 #'    |position         |character |Player position.                         |
@@ -498,7 +500,7 @@ NULL
 #'
 #'    |col_name         |types     |description                              |
 #'    |:----------------|:---------|:----------------------------------------|
-#'    |player_id        |character |Unique player identifier.                |
+#'    |player_id        |integer   |Unique player identifier.                |
 #'    |first_name       |character |Goalie first name.                       |
 #'    |last_name        |character |Goalie last name.                        |
 #'    |position         |character |Player position.                         |

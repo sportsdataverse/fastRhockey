@@ -9,9 +9,20 @@ Code that upgrades from 1.0.0 may need to change.
   character, as documented. A fully played season used to return them as
   double (#84).
 * `ahl_schedule()`, `ohl_schedule()`, `whl_schedule()` and `qmjhl_schedule()`
-  now return every column as character, and `game_status` carries the
-  schedule view's strings (`Final OT` where 1.0.0 returned `Final 1st OT`)
+  now return every column but the ids as character, and `game_status` carries
+  the schedule view's strings (`Final OT` where 1.0.0 returned `Final 1st OT`)
   (#74).
+* The `pwhl_*()`, `ahl_*()`, `ohl_*()`, `whl_*()` and `qmjhl_*()` functions
+  return every id column (`player_id`, `team_id`, `game_id`, `season_id`, ...)
+  as integer. The type used to follow the feed's view: `player_id` was
+  character from `pwhl_leaders()`, double from `pwhl_player_info()` and integer
+  from `pwhl_pbp()`, so joining two results stopped with an error. The
+  `load_pwhl_*()` loaders do the same (`team_id` in `load_pwhl_pbp()` and
+  `player_id` in `load_pwhl_player_box()` were character), so releases and live
+  results join too, and the ids match sportsdataverse-py's. Drop any
+  `as.character()` around these ids before a join. A database table built by an
+  earlier version keeps its text ids: rebuild it once with
+  `update_pwhl_db(force_rebuild = TRUE)`.
 * `load_pwhl_schedule()` / `load_pwhl_schedules()`: `game_id`, `home_team_id`
   and `away_team_id` are now integer (were character) and `game_json_url` is
   character (was glue), for every season. The release data changed, so every
@@ -369,7 +380,7 @@ Code that upgrades from 1.0.0 may need to change.
   games, OHL 682, WHL 782, QMJHL 578), and drop any row from another season.
   With neither `season` nor `season_id` they return the newest regular season.
   `game_status` now carries the schedule view's strings (`Final OT` where the
-  scorebar said `Final 1st OT`), and every column is character (#74).
+  scorebar said `Final 1st OT`), and every column but the ids is character (#74).
 * The AHL, OHL, WHL and QMJHL functions that take `season =` (schedule,
   standings, teams, rosters, leaders, ...) could resolve it to the wrong
   HockeyTech season. `ahl_schedule(season = 2026)` resolved to the

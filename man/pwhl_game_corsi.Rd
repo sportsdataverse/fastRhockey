@@ -12,7 +12,7 @@ pwhl_game_corsi(game_id)
 \value{
 A \code{fastRhockey_data} data frame with one row per on-ice player:\tabular{lll}{
    col_name \tab types \tab description \cr
-   player_id \tab character \tab Player unique identifier. \cr
+   player_id \tab integer \tab Player unique identifier. \cr
    corsi_for \tab integer \tab On-ice shot attempts for (shot + blocked_shot + goal). \cr
    corsi_against \tab integer \tab On-ice shot attempts against. \cr
    corsi_for_pct \tab numeric \tab Corsi for percentage (NA when total = 0). \cr

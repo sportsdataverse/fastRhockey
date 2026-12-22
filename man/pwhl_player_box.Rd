@@ -14,7 +14,7 @@ A named list of data frames: \code{skaters}, \code{goalies}.
 
 \strong{skaters}\tabular{lll}{
    col_name \tab types \tab description \cr
-   player_id \tab character \tab Unique player identifier. \cr
+   player_id \tab integer \tab Unique player identifier. \cr
    first_name \tab character \tab Player first name. \cr
    last_name \tab character \tab Player last name. \cr
    position \tab character \tab Player position. \cr
@@ -41,7 +41,7 @@ A named list of data frames: \code{skaters}, \code{goalies}.
 
 \strong{goalies}\tabular{lll}{
    col_name \tab types \tab description \cr
-   player_id \tab character \tab Unique player identifier. \cr
+   player_id \tab integer \tab Unique player identifier. \cr
    first_name \tab character \tab Player first name. \cr
    last_name \tab character \tab Player last name. \cr
    position \tab character \tab Player position. \cr

@@ -13,7 +13,7 @@ Defaults to \code{most_recent_pwhl_season()}.}
 \value{
 A data frame with playoff bracket / series data, or NULL if unavailable.
 \itemize{
-\item \code{series_id} - Series identifier.
+\item \code{series_letter} - Series letter.
 \item \code{round} - Playoff round number.
 \item \code{series_name} - Series name or label.
 \item \code{team_1_id} - First team ID.

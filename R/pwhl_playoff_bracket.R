@@ -5,7 +5,7 @@
 #'   Defaults to `most_recent_pwhl_season()`.
 #' @return A data frame with playoff bracket / series data, or NULL if unavailable.
 #'
-#'   * `series_id` - Series identifier.
+#'   * `series_letter` - Series letter.
 #'   * `round` - Playoff round number.
 #'   * `series_name` - Series name or label.
 #'   * `team_1_id` - First team ID.
@@ -104,7 +104,7 @@ pwhl_playoff_bracket <- function(season = most_recent_pwhl_season()) {
         return(NULL)
       }
 
-      bracket_df <- make_fastRhockey_data(
+      bracket_df <- .make_hockeytech_data(
         bracket_df,
         type = "PWHL Playoff Bracket",
         timestamp = Sys.time()

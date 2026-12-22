@@ -6,7 +6,7 @@
 #'    |col_name      |types     |description                          |
 #'    |:-------------|:---------|:------------------------------------|
 #'    |team_name     |character |Full team name.                      |
-#'    |team_id       |character |Unique team identifier.              |
+#'    |team_id       |integer   |Unique team identifier.              |
 #'    |team_code     |character |Team abbreviation/code.              |
 #'    |team_nickname |character |Team nickname.                       |
 #'    |team_label    |character |Short city label.                    |
@@ -78,6 +78,6 @@ pwhl_teams <- function() {
     }
   )
 
-  return(teams)
+  return(.hockeytech_ids(teams))
 
 }

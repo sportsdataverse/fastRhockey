@@ -14,7 +14,7 @@ pwhl_season_id(season = NULL, game_type = "regular")
 \value{
 A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    col_name \tab types \tab description \cr
-   season_id \tab numeric \tab Season identifier used by the HockeyTech API. \cr
+   season_id \tab integer \tab Season identifier used by the HockeyTech API. \cr
    season_name \tab character \tab Full season name (e.g., "2024-25 Regular Season"). \cr
    season_short \tab character \tab Short season name. \cr
    career \tab character \tab Whether this is a career-stats season. \cr

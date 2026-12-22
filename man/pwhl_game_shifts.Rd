@@ -12,8 +12,8 @@ pwhl_game_shifts(game_id)
 \value{
 A \code{fastRhockey_data} data frame with one row per shift stint:\tabular{lll}{
    col_name \tab types \tab description \cr
-   game_id \tab numeric \tab Game identifier (echoed from argument). \cr
-   player_id \tab numeric \tab Player unique identifier. \cr
+   game_id \tab integer \tab Game identifier (echoed from argument). \cr
+   player_id \tab integer \tab Player unique identifier. \cr
    first_name \tab character \tab Player first name. \cr
    last_name \tab character \tab Player last name. \cr
    jersey_number \tab character \tab Player jersey number. \cr

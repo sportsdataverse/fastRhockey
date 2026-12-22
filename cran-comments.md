@@ -8,14 +8,14 @@ ESPN's), `nhl_pbp_game_story()` and `pwhl_game_story()` (how the winner won
 a game, from the released play-by-play and box scores; `arrow` and `bit64`
 join Suggests), `nhl_goalie_gsax()` (goals saved above expected, a port of
 sportsdataverse-py's), nine loaders for the NHL and PWHL analytics releases,
-a `season` argument for the ESPN injury functions, and several fixes; five
+a `season` argument for the ESPN injury functions, and several fixes; six
 changes to returned output are listed under "Breaking changes" in NEWS.md.
 
 ## Test environments
 
 The package files (R code, help pages, tests) are as at f9e146990
-(2026-12-11). The submitted commit differs from it only in this file and
-one spelling fix in NEWS.md ("center-origin").
+(2026-12-11), before the HockeyTech functions' ids became integers. Repeat
+the checks below on the commit to be submitted and update this section.
 
 * Local Windows 10 x64, R 4.6.0 (ucrt), at f9e146990: `R CMD check
   --as-cran --timings --run-donttest` on the tarball built from a clean

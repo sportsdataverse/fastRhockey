@@ -10,7 +10,7 @@
 #'
 #'    |col_name           |types     |description                            |
 #'    |:------------------|:---------|:--------------------------------------|
-#'    |player_id          |character |Unique player identifier.              |
+#'    |player_id          |integer   |Unique player identifier.              |
 #'    |player_name        |character |Player name.                           |
 #'    |team               |character |Team name.                             |
 #'    |games_played       |character |Games played.                          |
@@ -157,5 +157,5 @@ pwhl_stats <- function(position = "goalie", team = "all", season = 2024, regular
     return(NULL)
   }
 
-  return(players)
+  return(.hockeytech_ids(players))
 }

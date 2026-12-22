@@ -12,12 +12,12 @@ pwhl_player_search(search_term)
 \value{
 A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    col_name \tab types \tab description \cr
-   player_id \tab numeric \tab Unique player identifier. \cr
+   player_id \tab integer \tab Unique player identifier. \cr
    first_name \tab character \tab Player first name. \cr
    last_name \tab character \tab Player last name. \cr
    position \tab character \tab Player position. \cr
-   team_id \tab numeric \tab Unique team identifier. \cr
-   person_id \tab numeric \tab Unique person identifier. \cr
+   team_id \tab integer \tab Unique team identifier. \cr
+   person_id \tab integer \tab Unique person identifier. \cr
    team_name \tab character \tab Most recent team name. \cr
    team_code \tab character \tab Most recent team abbreviation. \cr
    jersey_number \tab character \tab Jersey number. \cr

@@ -10,8 +10,8 @@
 #'
 #'    |col_name             |types     |description                          |
 #'    |:--------------------|:---------|:------------------------------------|
-#'    |id                   |character |Unique streak identifier.            |
-#'    |player_id            |character |Unique player identifier.            |
+#'    |id                   |integer   |Unique streak identifier.            |
+#'    |player_id            |integer   |Unique player identifier.            |
 #'    |rookie               |character |Whether the player is a rookie.      |
 #'    |first_game_date      |character |Date of the streak's first game.     |
 #'    |last_game_date       |character |Date of the streak's last game.      |
@@ -25,8 +25,8 @@
 #'    |games_played         |character |Games played during the streak.      |
 #'    |ongoing              |character |Whether the streak is ongoing.       |
 #'    |points               |character |Total points during the streak.      |
-#'    |streak_start_team_id |character |Team identifier at streak start.     |
-#'    |streak_end_team_id   |character |Team identifier at streak end.       |
+#'    |streak_start_team_id |integer   |Team identifier at streak start.     |
+#'    |streak_end_team_id   |integer   |Team identifier at streak end.       |
 #'    |num_teams            |character |Number of teams during the streak.   |
 #'    |division_short_name  |character |Short division name.                 |
 #'    |division_long_name   |character |Full division name.                  |
@@ -70,7 +70,7 @@ pwhl_streaks <- function(season = most_recent_pwhl_season(), game_type = "both")
     return(NULL)
   }
 
-  streaks <- make_fastRhockey_data(
+  streaks <- .make_hockeytech_data(
     streaks,
     type = "PWHL Player Streaks",
     timestamp = Sys.time()

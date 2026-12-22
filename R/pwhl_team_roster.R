@@ -8,8 +8,8 @@
 #'
 #'    |col_name        |types     |description                                  |
 #'    |:---------------|:---------|:--------------------------------------------|
-#'    |player_id       |numeric   |Unique player identifier.                    |
-#'    |team_id         |numeric   |Unique team identifier.                      |
+#'    |player_id       |integer   |Unique player identifier.                    |
+#'    |team_id         |integer   |Unique team identifier.                      |
 #'    |season          |numeric   |Season (concluding year, YYYY).              |
 #'    |player_name     |character |Full player name.                            |
 #'    |first_name      |character |Player first name.                           |
@@ -138,6 +138,6 @@ pwhl_team_roster <- function(team, season, regular = TRUE) {
     }
   )
 
-  return(roster_data)
+  return(.hockeytech_ids(roster_data))
 
 }

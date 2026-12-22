@@ -16,8 +16,8 @@ pwhl_team_roster(team, season, regular = TRUE)
 \value{
 A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    col_name \tab types \tab description \cr
-   player_id \tab numeric \tab Unique player identifier. \cr
-   team_id \tab numeric \tab Unique team identifier. \cr
+   player_id \tab integer \tab Unique player identifier. \cr
+   team_id \tab integer \tab Unique team identifier. \cr
    season \tab numeric \tab Season (concluding year, YYYY). \cr
    player_name \tab character \tab Full player name. \cr
    first_name \tab character \tab Player first name. \cr

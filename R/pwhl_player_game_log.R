@@ -14,7 +14,7 @@
 #'    |col_name                  |types     |description                                       |
 #'    |:-------------------------|:---------|:-------------------------------------------------|
 #'    |g_month                   |character |Month the game was played.                        |
-#'    |id                        |numeric   |Unique game identifier.                           |
+#'    |id                        |integer   |Unique game identifier.                           |
 #'    |home_team                 |character |Home team identifier.                             |
 #'    |visiting_team             |character |Visiting team identifier.                         |
 #'    |date_played               |character |Date the game was played.                         |
@@ -50,7 +50,7 @@
 #'    |penalty_minutes           |numeric   |Penalty minutes.                                  |
 #'    |minutes                   |character |Minutes played.                                   |
 #'    |player_team               |character |The player's team.                                |
-#'    |player_id                 |numeric   |Unique player identifier.                         |
+#'    |player_id                 |integer   |Unique player identifier.                         |
 #'    |game_type                 |character |Game type the row belongs to ("regular"/"playoffs").|
 #' @import jsonlite
 #' @import dplyr
@@ -90,7 +90,7 @@ pwhl_player_game_log <- function(player_id, season = most_recent_pwhl_season(), 
     return(NULL)
   }
 
-  game_log <- make_fastRhockey_data(
+  game_log <- .make_hockeytech_data(
     game_log,
     type = "PWHL Player Game Log",
     timestamp = Sys.time()

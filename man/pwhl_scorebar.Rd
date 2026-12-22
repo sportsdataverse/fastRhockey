@@ -14,17 +14,17 @@ pwhl_scorebar(days_back = 3, days_ahead = 3)
 \value{
 A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    col_name \tab types \tab description \cr
-   game_id \tab numeric \tab Unique game identifier. \cr
-   season_id \tab numeric \tab Season identifier. \cr
+   game_id \tab integer \tab Unique game identifier. \cr
+   season_id \tab integer \tab Season identifier. \cr
    date \tab character \tab Game date. \cr
    game_date \tab character \tab Game date. \cr
    status \tab character \tab Status of the game. \cr
    home_team \tab character \tab Home team name. \cr
-   home_team_id \tab numeric \tab Home team identifier. \cr
+   home_team_id \tab integer \tab Home team identifier. \cr
    home_team_code \tab character \tab Home team abbreviation. \cr
    home_score \tab character \tab Home team score. \cr
    away_team \tab character \tab Away team name. \cr
-   away_team_id \tab numeric \tab Away team identifier. \cr
+   away_team_id \tab integer \tab Away team identifier. \cr
    away_team_code \tab character \tab Away team abbreviation. \cr
    away_score \tab character \tab Away team score. \cr
    period \tab character \tab Current period for live/completed games. \cr

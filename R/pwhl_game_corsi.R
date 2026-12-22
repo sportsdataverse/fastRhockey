@@ -14,7 +14,7 @@ NULL
 #'
 #'    |col_name              |types     |description                                                  |
 #'    |:---------------------|:---------|:------------------------------------------------------------|
-#'    |player_id             |character |Player unique identifier.                                    |
+#'    |player_id             |integer   |Player unique identifier.                                    |
 #'    |corsi_for             |integer   |On-ice shot attempts for (shot + blocked_shot + goal).       |
 #'    |corsi_against         |integer   |On-ice shot attempts against.                                |
 #'    |corsi_for_pct         |numeric   |Corsi for percentage (NA when total = 0).                    |
@@ -75,7 +75,7 @@ pwhl_game_corsi <- function(game_id) {
         NA_real_
       )
 
-      corsi_df <- make_fastRhockey_data(
+      corsi_df <- .make_hockeytech_data(
         corsi,
         "PWHL Game Corsi from HockeyTech",
         Sys.time()

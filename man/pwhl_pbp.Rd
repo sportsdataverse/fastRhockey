@@ -12,9 +12,9 @@ pwhl_pbp(game_id)
 \value{
 A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    col_name \tab types \tab description \cr
-   game_id \tab numeric \tab Unique game identifier. \cr
+   game_id \tab integer \tab Unique game identifier. \cr
    event \tab character \tab Event type (faceoff, shot, goal, penalty, blocked_shot, hit, etc.). \cr
-   team_id \tab numeric \tab Unique team identifier for the event. \cr
+   team_id \tab integer \tab Unique team identifier for the event. \cr
    period_of_game \tab character \tab Period number within the game. \cr
    time_of_period \tab character \tab Elapsed time within the period (MM:SS). \cr
    player_id \tab integer \tab Primary player's unique identifier. \cr
@@ -28,7 +28,7 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    x_coord \tab numeric \tab Transformed x-coordinate of the event (feet scale). \cr
    y_coord \tab numeric \tab Transformed y-coordinate of the event (feet scale). \cr
    home_win \tab numeric \tab Whether the home player won the faceoff. \cr
-   player_team_id \tab numeric \tab Unique team identifier of the primary player. \cr
+   player_team_id \tab integer \tab Unique team identifier of the primary player. \cr
    event_type \tab character \tab Detailed event sub-type (shot type, penalty type). \cr
    shot_quality \tab character \tab Shot quality rating. \cr
    goal \tab logical \tab Whether the shot resulted in a goal. \cr
@@ -88,7 +88,7 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    minus_player_five_position \tab character \tab On-ice minus player five position. \cr
    game_date \tab character \tab Game date. \cr
    game_season \tab numeric \tab Season (concluding year, YYYY). \cr
-   game_season_id \tab character \tab Season identifier. \cr
+   game_season_id \tab integer \tab Season identifier. \cr
    home_team_id \tab integer \tab Home team unique identifier. \cr
    home_team \tab character \tab Home team name. \cr
    away_team_id \tab integer \tab Away team unique identifier. \cr
