@@ -7,7 +7,7 @@
 #'
 #'    |col_name        |types     |description                                |
 #'    |:---------------|:---------|:------------------------------------------|
-#'    |season_id       |numeric   |Season identifier used by the HockeyTech API.|
+#'    |season_id       |integer   |Season identifier used by the HockeyTech API.|
 #'    |season_name     |character |Full season name (e.g., "2024-25 Regular Season").|
 #'    |season_short    |character |Short season name.                         |
 #'    |career          |character |Whether this is a career-stats season.     |
@@ -79,7 +79,7 @@ pwhl_season_id <- function(season = NULL, game_type = "regular") {
           )
         )
 
-      return(season_df)
+      return(.hockeytech_ids(season_df))
     },
     error = function(e) {
       message(glue::glue("{Sys.time()}: Could not retrieve PWHL season data from API. Falling back to hardcoded seasons. Error: {e$message}"))
@@ -108,7 +108,7 @@ pwhl_season_id <- function(season = NULL, game_type = "regular") {
         stringsAsFactors = FALSE
       )
 
-      return(season_df)
+      return(.hockeytech_ids(season_df))
     }
   )
 }

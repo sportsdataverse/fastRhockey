@@ -104,7 +104,7 @@ pwhl_playoff_bracket <- function(season = most_recent_pwhl_season()) {
         return(NULL)
       }
 
-      bracket_df <- make_fastRhockey_data(
+      bracket_df <- .make_hockeytech_data(
         bracket_df,
         type = "PWHL Playoff Bracket",
         timestamp = Sys.time()

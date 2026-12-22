@@ -6,7 +6,7 @@
 #'
 #'    |col_name               |types     |description                                  |
 #'    |:----------------------|:---------|:--------------------------------------------|
-#'    |season_id              |numeric   |Season identifier.                           |
+#'    |season_id              |integer   |Season identifier.                           |
 #'    |season_name            |character |Season name.                                 |
 #'    |shortname              |character |Short season name.                           |
 #'    |playoff                |character |Whether the row is playoff statistics.       |
@@ -42,11 +42,11 @@
 #'    |team_code              |character |Team abbreviation.                           |
 #'    |team_city              |character |Team city.                                   |
 #'    |team_nickname          |character |Team nickname.                               |
-#'    |team_id                |character |Unique team identifier.                      |
+#'    |team_id                |integer   |Unique team identifier.                      |
 #'    |division               |character |Team division.                               |
 #'    |shotspct               |character |Shooting percentage.                         |
 #'    |gaa                    |character |Goals against average (goalie).              |
-#'    |player_id              |numeric   |Unique player identifier.                    |
+#'    |player_id              |integer   |Unique player identifier.                    |
 #'    |stat_type              |character |Statistic type ("regular"/"playoff").        |
 #' @import jsonlite
 #' @import dplyr
@@ -112,7 +112,7 @@ pwhl_player_stats <- function(player_id) {
         stats[[col]] <- suppressWarnings(as.numeric(stats[[col]]))
       }
 
-      stats <- make_fastRhockey_data(
+      stats <- .make_hockeytech_data(
         stats,
         type = "PWHL Player Season Stats",
         timestamp = Sys.time()

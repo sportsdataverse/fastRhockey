@@ -51,3 +51,44 @@
   res <- sub("\\)\\s*$", "", res)
   jsonlite::parse_json(res)
 }
+
+
+# ---------------------------------------------------------------------------
+# Ids
+# ---------------------------------------------------------------------------
+
+#' The HockeyTech ids of a result as integers.
+#'
+#' The feeds send one id as a string on one view and a number on the next, so
+#' `player_id` from `pwhl_leaders()` (character) could not join `pwhl_pbp()`
+#' (integer). Every `id` / `*_id` column becomes integer, as sportsdataverse-py
+#' and the `load_pwhl_*()` releases have them. A column holding a value that is
+#' not a whole number within integer range is left alone.
+#'
+#' @param x A data frame, a list of them, or `NULL`.
+#' @return `x` with its attributes, the ids integer.
+#' @noRd
+#' @keywords internal
+.hockeytech_ids <- function(x) {
+  if (!is.data.frame(x)) {
+    if (is.list(x)) x[] <- lapply(x, .hockeytech_ids)
+    return(x)
+  }
+  for (col in grep("(^|_)id$", names(x), value = TRUE)) {
+    v <- x[[col]]
+    if (is.integer(v) || !is.atomic(v)) next
+    if (is.factor(v)) v <- as.character(v)
+    if (is.character(v)) v[!nzchar(trimws(v))] <- NA
+    int <- suppressWarnings(as.integer(v))
+    whole <- is.na(v) | (!is.na(int) & suppressWarnings(as.numeric(v)) == int)
+    if (all(whole)) x[[col]] <- int
+  }
+  x
+}
+
+#' `make_fastRhockey_data()` for a HockeyTech result: its ids as integers.
+#' @noRd
+#' @keywords internal
+.make_hockeytech_data <- function(df, type, timestamp) {
+  make_fastRhockey_data(.hockeytech_ids(df), type, timestamp)
+}

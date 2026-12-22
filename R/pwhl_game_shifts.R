@@ -12,8 +12,8 @@ NULL
 #'
 #'    |col_name          |types     |description                                       |
 #'    |:-----------------|:---------|:-------------------------------------------------|
-#'    |game_id           |numeric   |Game identifier (echoed from argument).           |
-#'    |player_id         |numeric   |Player unique identifier.                         |
+#'    |game_id           |integer   |Game identifier (echoed from argument).           |
+#'    |player_id         |integer   |Player unique identifier.                         |
 #'    |first_name        |character |Player first name.                                |
 #'    |last_name         |character |Player last name.                                 |
 #'    |jersey_number     |character |Player jersey number.                             |
@@ -43,7 +43,7 @@ pwhl_game_shifts <- function(game_id) {
         .hockeytech_url("pwhl", "modulekit", "gameshifts", list(game_id = game_id))
       )
       shifts_df <- .parse_hockeytech_shifts(payload, game_id = game_id)
-      shifts_df <- make_fastRhockey_data(
+      shifts_df <- .make_hockeytech_data(
         shifts_df,
         "PWHL Game Shifts data from HockeyTech",
         Sys.time()

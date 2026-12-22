@@ -23,7 +23,7 @@ pwhl_leaders(
 \value{
 A data frame (\code{fastRhockey_data}) with the following columns, or NULL if unavailable:\tabular{lll}{
    col_name \tab types \tab description \cr
-   player_id \tab character \tab Unique player identifier. \cr
+   player_id \tab integer \tab Unique player identifier. \cr
    shortname \tab character \tab Player short name. \cr
    first_name \tab character \tab Player first name. \cr
    last_name \tab character \tab Player last name. \cr
@@ -44,7 +44,7 @@ A data frame (\code{fastRhockey_data}) with the following columns, or NULL if un
    jersey_number \tab character \tab Jersey number. \cr
    team_name \tab character \tab Team name. \cr
    team_code \tab character \tab Team abbreviation. \cr
-   team_id \tab character \tab Unique team identifier. \cr
+   team_id \tab integer \tab Unique team identifier. \cr
    division \tab character \tab Team division. \cr
    birthdate \tab character \tab Player birthdate. \cr
    birthdate_year \tab character \tab Player birth year. \cr
@@ -101,7 +101,7 @@ A data frame (\code{fastRhockey_data}) with the following columns, or NULL if un
    faceoff_wa \tab character \tab Faceoff wins-to-attempts metric. \cr
    shots_on \tab character \tab Shots on goal count. \cr
    shootout_percentage \tab character \tab Shootout scoring percentage. \cr
-   latest_team_id \tab character \tab Most recent team identifier. \cr
+   latest_team_id \tab integer \tab Most recent team identifier. \cr
    num_teams \tab character \tab Number of teams the player has played for. \cr
    logo \tab character \tab URL to the team logo. \cr
    rank \tab numeric \tab Leader rank. \cr

@@ -14,16 +14,16 @@ A named list of data frames: \code{details}, \code{scoring}, \code{penalties}, \
 
 \strong{details}\tabular{lll}{
    col_name \tab types \tab description \cr
-   game_id \tab numeric \tab Unique game identifier. \cr
+   game_id \tab integer \tab Unique game identifier. \cr
    date \tab character \tab Game date. \cr
    status \tab character \tab Game status. \cr
    venue \tab character \tab Venue where the game was played. \cr
    attendance \tab character \tab Reported attendance. \cr
    home_team \tab character \tab Home team name. \cr
-   home_team_id \tab numeric \tab Home team identifier. \cr
+   home_team_id \tab integer \tab Home team identifier. \cr
    home_score \tab numeric \tab Home team final score. \cr
    away_team \tab character \tab Away team name. \cr
-   away_team_id \tab numeric \tab Away team identifier. \cr
+   away_team_id \tab integer \tab Away team identifier. \cr
    away_score \tab numeric \tab Away team final score. \cr
 }
 
@@ -33,9 +33,9 @@ A named list of data frames: \code{details}, \code{scoring}, \code{penalties}, \
    period \tab character \tab Period in which the goal was scored. \cr
    time \tab character \tab Time of the goal. \cr
    team \tab character \tab Team that scored. \cr
-   team_id \tab numeric \tab Identifier of the scoring team. \cr
+   team_id \tab integer \tab Identifier of the scoring team. \cr
    scorer \tab character \tab Name of the goal scorer. \cr
-   scorer_id \tab numeric \tab Identifier of the goal scorer. \cr
+   scorer_id \tab integer \tab Identifier of the goal scorer. \cr
    assist_1 \tab character \tab Name of the primary assister. \cr
    assist_2 \tab character \tab Name of the secondary assister. \cr
    goal_type \tab character \tab Type of goal. \cr
@@ -47,9 +47,9 @@ A named list of data frames: \code{details}, \code{scoring}, \code{penalties}, \
    period \tab character \tab Period in which the penalty occurred. \cr
    time \tab character \tab Time of the penalty. \cr
    team \tab character \tab Penalized team. \cr
-   team_id \tab numeric \tab Identifier of the penalized team. \cr
+   team_id \tab integer \tab Identifier of the penalized team. \cr
    player \tab character \tab Penalized player name. \cr
-   player_id \tab numeric \tab Identifier of the penalized player. \cr
+   player_id \tab integer \tab Identifier of the penalized player. \cr
    infraction \tab character \tab Penalty infraction description. \cr
    minutes \tab numeric \tab Penalty minutes. \cr
 }
@@ -66,10 +66,10 @@ A named list of data frames: \code{details}, \code{scoring}, \code{penalties}, \
 \strong{three_stars}\tabular{lll}{
    col_name \tab types \tab description \cr
    star \tab numeric \tab Star ranking (1 to 3). \cr
-   player_id \tab numeric \tab Identifier of the selected player. \cr
+   player_id \tab integer \tab Identifier of the selected player. \cr
    first_name \tab character \tab Player first name. \cr
    last_name \tab character \tab Player last name. \cr
-   team_id \tab numeric \tab Identifier of the player's team. \cr
+   team_id \tab integer \tab Identifier of the player's team. \cr
 }
 }
 \description{

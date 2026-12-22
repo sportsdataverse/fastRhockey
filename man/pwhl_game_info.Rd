@@ -26,7 +26,7 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    game_venue \tab character \tab Venue where the game was played. \cr
    game_report \tab character \tab URL to the game report. \cr
    game_boxscore \tab character \tab URL to the text box score. \cr
-   game_season_id \tab character \tab Season identifier used by the PWHL feed. \cr
+   game_season_id \tab integer \tab Season identifier used by the PWHL feed. \cr
 }
 }
 \description{

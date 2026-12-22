@@ -12,7 +12,7 @@ NULL
 #'
 #'    |col_name    |types     |description                                |
 #'    |:-----------|:---------|:------------------------------------------|
-#'    |player_id   |numeric   |Player unique identifier.                  |
+#'    |player_id   |integer   |Player unique identifier.                  |
 #'    |first_name  |character |Player first name.                         |
 #'    |last_name   |character |Player last name.                          |
 #'    |toi_seconds |integer   |Total time on ice in seconds.              |
@@ -31,7 +31,7 @@ pwhl_player_toi <- function(game_id) {
   tryCatch(
     expr = {
       toi_df <- hockeytech_player_toi(.fastRhockey_lookup(pwhl_game_shifts(game_id = game_id), "PWHL shifts", allow_empty = TRUE))
-      toi_df <- make_fastRhockey_data(
+      toi_df <- .make_hockeytech_data(
         toi_df,
         "PWHL Player TOI from HockeyTech",
         Sys.time()

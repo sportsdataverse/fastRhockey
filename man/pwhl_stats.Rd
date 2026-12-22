@@ -19,7 +19,7 @@ pwhl_stats(position = "goalie", team = "all", season = 2024, regular = TRUE)
 A data frame (\code{fastRhockey_data}) with player stats. Columns vary by
 position; the goalie variant returns the following columns:\tabular{lll}{
    col_name \tab types \tab description \cr
-   player_id \tab character \tab Unique player identifier. \cr
+   player_id \tab integer \tab Unique player identifier. \cr
    player_name \tab character \tab Player name. \cr
    team \tab character \tab Team name. \cr
    games_played \tab character \tab Games played. \cr

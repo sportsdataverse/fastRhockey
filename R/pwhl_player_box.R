@@ -8,7 +8,7 @@
 #'
 #'    |col_name         |types     |description                                  |
 #'    |:----------------|:---------|:--------------------------------------------|
-#'    |player_id        |character |Unique player identifier.                    |
+#'    |player_id        |integer   |Unique player identifier.                    |
 #'    |first_name       |character |Player first name.                           |
 #'    |last_name        |character |Player last name.                            |
 #'    |position         |character |Player position.                             |
@@ -35,7 +35,7 @@
 #'
 #'    |col_name         |types     |description                                  |
 #'    |:----------------|:---------|:--------------------------------------------|
-#'    |player_id        |character |Unique player identifier.                    |
+#'    |player_id        |integer   |Unique player identifier.                    |
 #'    |first_name       |character |Player first name.                           |
 #'    |last_name        |character |Player last name.                            |
 #'    |position         |character |Player position.                             |
@@ -161,5 +161,5 @@ pwhl_player_box <- function(game_id) {
     }
   )
 
-  return(player_box)
+  return(.hockeytech_ids(player_box))
 }

@@ -17,8 +17,8 @@ data for the season are omitted rather than erroring.}
 \value{
 A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    col_name \tab types \tab description \cr
-   id \tab character \tab Unique streak identifier. \cr
-   player_id \tab character \tab Unique player identifier. \cr
+   id \tab integer \tab Unique streak identifier. \cr
+   player_id \tab integer \tab Unique player identifier. \cr
    rookie \tab character \tab Whether the player is a rookie. \cr
    first_game_date \tab character \tab Date of the streak's first game. \cr
    last_game_date \tab character \tab Date of the streak's last game. \cr
@@ -32,8 +32,8 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    games_played \tab character \tab Games played during the streak. \cr
    ongoing \tab character \tab Whether the streak is ongoing. \cr
    points \tab character \tab Total points during the streak. \cr
-   streak_start_team_id \tab character \tab Team identifier at streak start. \cr
-   streak_end_team_id \tab character \tab Team identifier at streak end. \cr
+   streak_start_team_id \tab integer \tab Team identifier at streak start. \cr
+   streak_end_team_id \tab integer \tab Team identifier at streak end. \cr
    num_teams \tab character \tab Number of teams during the streak. \cr
    division_short_name \tab character \tab Short division name. \cr
    division_long_name \tab character \tab Full division name. \cr

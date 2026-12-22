@@ -13,7 +13,7 @@ pwhl_player_toi(game_id)
 A \code{fastRhockey_data} data frame with one row per player, sorted
 descending by \code{toi_seconds}:\tabular{lll}{
    col_name \tab types \tab description \cr
-   player_id \tab numeric \tab Player unique identifier. \cr
+   player_id \tab integer \tab Player unique identifier. \cr
    first_name \tab character \tab Player first name. \cr
    last_name \tab character \tab Player last name. \cr
    toi_seconds \tab integer \tab Total time on ice in seconds. \cr

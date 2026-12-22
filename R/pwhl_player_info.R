@@ -6,7 +6,7 @@
 #'
 #'    |col_name      |types     |description                                |
 #'    |:-------------|:---------|:------------------------------------------|
-#'    |player_id     |numeric   |Unique player identifier.                  |
+#'    |player_id     |integer   |Unique player identifier.                  |
 #'    |first_name    |character |Player first name.                         |
 #'    |last_name     |character |Player last name.                          |
 #'    |name          |character |Player full name.                          |
@@ -21,7 +21,7 @@
 #'    |birthprov     |character |Province/state of birth.                   |
 #'    |birthcntry    |character |Country of birth.                          |
 #'    |nationality   |character |Player nationality.                        |
-#'    |team_id       |numeric   |Current team unique identifier.            |
+#'    |team_id       |integer   |Current team unique identifier.            |
 #'    |team_name     |character |Current team name.                         |
 #'    |team_code     |character |Current team abbreviation.                 |
 #'    |image_url     |character |Player headshot URL.                       |
@@ -73,7 +73,7 @@ pwhl_player_info <- function(player_id) {
         stringsAsFactors = FALSE
       )
 
-      player_df <- make_fastRhockey_data(
+      player_df <- .make_hockeytech_data(
         player_df,
         type = "PWHL Player Info",
         timestamp = Sys.time()

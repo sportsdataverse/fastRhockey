@@ -6,12 +6,12 @@
 #'
 #'    |col_name      |types     |description                                |
 #'    |:-------------|:---------|:------------------------------------------|
-#'    |player_id     |numeric   |Unique player identifier.                  |
+#'    |player_id     |integer   |Unique player identifier.                  |
 #'    |first_name    |character |Player first name.                         |
 #'    |last_name     |character |Player last name.                          |
 #'    |position      |character |Player position.                           |
-#'    |team_id       |numeric   |Unique team identifier.                    |
-#'    |person_id     |numeric   |Unique person identifier.                  |
+#'    |team_id       |integer   |Unique team identifier.                    |
+#'    |person_id     |integer   |Unique person identifier.                  |
 #'    |team_name     |character |Most recent team name.                     |
 #'    |team_code     |character |Most recent team abbreviation.             |
 #'    |jersey_number |character |Jersey number.                             |
@@ -73,7 +73,7 @@ pwhl_player_search <- function(search_term) {
         return(NULL)
       }
 
-      players <- make_fastRhockey_data(
+      players <- .make_hockeytech_data(
         players,
         type = "PWHL Player Search",
         timestamp = Sys.time()

@@ -25,7 +25,7 @@ the season data into a database.}
 \value{
 A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    col_name \tab types \tab description \cr
-   player_id \tab character \tab Unique player identifier. \cr
+   player_id \tab integer \tab Unique player identifier. \cr
    first_name \tab character \tab Player first name. \cr
    last_name \tab character \tab Player last name. \cr
    position \tab character \tab Player position. \cr

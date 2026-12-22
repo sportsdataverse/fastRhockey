@@ -12,7 +12,7 @@ pwhl_player_info(player_id)
 \value{
 A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    col_name \tab types \tab description \cr
-   player_id \tab numeric \tab Unique player identifier. \cr
+   player_id \tab integer \tab Unique player identifier. \cr
    first_name \tab character \tab Player first name. \cr
    last_name \tab character \tab Player last name. \cr
    name \tab character \tab Player full name. \cr
@@ -27,7 +27,7 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    birthprov \tab character \tab Province/state of birth. \cr
    birthcntry \tab character \tab Country of birth. \cr
    nationality \tab character \tab Player nationality. \cr
-   team_id \tab numeric \tab Current team unique identifier. \cr
+   team_id \tab integer \tab Current team unique identifier. \cr
    team_name \tab character \tab Current team name. \cr
    team_code \tab character \tab Current team abbreviation. \cr
    image_url \tab character \tab Player headshot URL. \cr

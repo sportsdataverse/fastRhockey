@@ -26,7 +26,7 @@ omitted rather than erroring.}
 A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    col_name \tab types \tab description \cr
    g_month \tab character \tab Month the game was played. \cr
-   id \tab numeric \tab Unique game identifier. \cr
+   id \tab integer \tab Unique game identifier. \cr
    home_team \tab character \tab Home team identifier. \cr
    visiting_team \tab character \tab Visiting team identifier. \cr
    date_played \tab character \tab Date the game was played. \cr
@@ -62,7 +62,7 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    penalty_minutes \tab numeric \tab Penalty minutes. \cr
    minutes \tab character \tab Minutes played. \cr
    player_team \tab character \tab The player's team. \cr
-   player_id \tab numeric \tab Unique player identifier. \cr
+   player_id \tab integer \tab Unique player identifier. \cr
    game_type \tab character \tab Game type the row belongs to ("regular"/"playoffs"). \cr
 }
 }

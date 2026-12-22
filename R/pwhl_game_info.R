@@ -20,7 +20,7 @@
 #'    |game_venue      |character |Venue where the game was played.             |
 #'    |game_report     |character |URL to the game report.                      |
 #'    |game_boxscore   |character |URL to the text box score.                   |
-#'    |game_season_id  |character |Season identifier used by the PWHL feed.     |
+#'    |game_season_id  |integer   |Season identifier used by the PWHL feed.     |
 #' @import jsonlite
 #' @import dplyr
 #' @importFrom glue glue
@@ -54,6 +54,6 @@ pwhl_game_info <- function(game_id) {
     "game_season_id" = c(r$details$seasonId)
   )
 
-  return(game_details)
+  return(.hockeytech_ids(game_details))
 
 }

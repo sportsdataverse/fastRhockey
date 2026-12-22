@@ -12,7 +12,7 @@ pwhl_player_stats(player_id)
 \value{
 A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    col_name \tab types \tab description \cr
-   season_id \tab numeric \tab Season identifier. \cr
+   season_id \tab integer \tab Season identifier. \cr
    season_name \tab character \tab Season name. \cr
    shortname \tab character \tab Short season name. \cr
    playoff \tab character \tab Whether the row is playoff statistics. \cr
@@ -48,11 +48,11 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    team_code \tab character \tab Team abbreviation. \cr
    team_city \tab character \tab Team city. \cr
    team_nickname \tab character \tab Team nickname. \cr
-   team_id \tab character \tab Unique team identifier. \cr
+   team_id \tab integer \tab Unique team identifier. \cr
    division \tab character \tab Team division. \cr
    shotspct \tab character \tab Shooting percentage. \cr
    gaa \tab character \tab Goals against average (goalie). \cr
-   player_id \tab numeric \tab Unique player identifier. \cr
+   player_id \tab integer \tab Unique player identifier. \cr
    stat_type \tab character \tab Statistic type ("regular"/"playoff"). \cr
 }
 }
