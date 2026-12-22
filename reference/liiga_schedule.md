@@ -88,8 +88,8 @@ lists every function in this family.
 # \donttest{
   try(liiga_schedule(season = 2026, tournament = "runkosarja"))
 #> ── Liiga schedule Information from liiga.fi ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:30:44 UTC
-#> # A tibble: 480 × 35
+#> ℹ Data updated: 2026-12-22 03:45:20 UTC
+#> # A tibble: 480 × 36
 #>    game_id serie_id season home_team_name away_team_name home_team_id
 #>      <int>    <int>  <int> <chr>          <chr>                 <int>
 #>  1       1     1188   2026 HPK            TPS                55786244
@@ -103,7 +103,7 @@ lists every function in this family.
 #>  9       9     1188   2026 JYP            Jukurit           219244634
 #> 10      10     1188   2026 Kärpät         Ilves             495643563
 #> # ℹ 470 more rows
-#> # ℹ 29 more variables: home_team_slug <chr>, away_team_id <int>,
+#> # ℹ 30 more variables: home_team_slug <chr>, away_team_id <int>,
 #> #   away_team_slug <chr>, home_team_placeholder <chr>,
 #> #   away_team_placeholder <chr>, home_team_goals <int>, away_team_goals <int>,
 #> #   expected_home_team_goals <dbl>, expected_away_team_goals <dbl>,

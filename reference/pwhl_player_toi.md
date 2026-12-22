@@ -25,7 +25,7 @@ descending by `toi_seconds`:
 |             |           |                                    |
 |-------------|-----------|------------------------------------|
 | col_name    | types     | description                        |
-| player_id   | numeric   | Player unique identifier.          |
+| player_id   | integer   | Player unique identifier.          |
 | first_name  | character | Player first name.                 |
 | last_name   | character | Player last name.                  |
 | toi_seconds | integer   | Total time on ice in seconds.      |
@@ -48,7 +48,7 @@ Saiem Gilani
 # \donttest{
   try(pwhl_player_toi(game_id = 42))
 #> ── PWHL Player TOI from HockeyTech ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:34:48 UTC
+#> ℹ Data updated: 2026-12-22 03:49:03 UTC
 #> # A tibble: 39 × 6
 #>    player_id first_name last_name toi_seconds num_shifts avg_shift_s
 #>        <int> <chr>      <chr>           <int>      <int>       <dbl>

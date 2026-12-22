@@ -69,7 +69,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_records_draft(cayenne_exp = "draftYear=2020", limit = 5))
 #> ── NHL Records Draft ────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:33:45 UTC
+#> ℹ Data updated: 2026-12-22 03:48:04 UTC
 #> # A tibble: 5 × 27
 #>      id age_in_days age_in_days_for_year age_in_years amateur_club_name
 #>   <int>       <int>                <int>        <int> <chr>            

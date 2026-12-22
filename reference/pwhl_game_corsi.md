@@ -27,7 +27,7 @@ A `fastRhockey_data` data frame with one row per on-ice player:
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| player_id | character | Player unique identifier. |
+| player_id | integer | Player unique identifier. |
 | corsi_for | integer | On-ice shot attempts for (shot + blocked_shot + goal). |
 | corsi_against | integer | On-ice shot attempts against. |
 | corsi_for_pct | numeric | Corsi for percentage (NA when total = 0). |
@@ -54,20 +54,20 @@ Saiem Gilani
 # \donttest{
   try(pwhl_game_corsi(game_id = 42))
 #> ── PWHL Game Corsi from HockeyTech ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:34:42 UTC
+#> ℹ Data updated: 2026-12-22 03:48:58 UTC
 #> # A tibble: 39 × 10
 #>    player_id corsi_for corsi_against corsi_for_pct fenwick_for fenwick_against
-#>    <chr>         <int>         <int>         <dbl>       <int>           <int>
-#>  1 30               13            13         0.5            10               9
-#>  2 84               14            17         0.452          11              14
-#>  3 85               47            46         0.505          37              32
-#>  4 157              22            10         0.688          18               9
-#>  5 161              17             8         0.68           13               6
-#>  6 163              10            19         0.345           8              15
-#>  7 2                14            22         0.389          11              18
-#>  8 6                31            32         0.492          23              25
-#>  9 8                12            10         0.545           8               8
-#> 10 16                9             8         0.529           5               5
+#>        <int>     <int>         <int>         <dbl>       <int>           <int>
+#>  1        30        13            13         0.5            10               9
+#>  2        84        14            17         0.452          11              14
+#>  3        85        47            46         0.505          37              32
+#>  4       157        22            10         0.688          18               9
+#>  5       161        17             8         0.68           13               6
+#>  6       163        10            19         0.345           8              15
+#>  7         2        14            22         0.389          11              18
+#>  8         6        31            32         0.492          23              25
+#>  9         8        12            10         0.545           8               8
+#> 10        16         9             8         0.529           5               5
 #> # ℹ 29 more rows
 #> # ℹ 4 more variables: fenwick_for_pct <dbl>, corsi_includes_missed <lgl>,
 #> #   toi_seconds <int>, corsi_for_per60 <dbl>

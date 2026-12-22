@@ -21,7 +21,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 |                        |           |                                        |
 |------------------------|-----------|----------------------------------------|
 | col_name               | types     | description                            |
-| season_id              | numeric   | Season identifier.                     |
+| season_id              | integer   | Season identifier.                     |
 | season_name            | character | Season name.                           |
 | shortname              | character | Short season name.                     |
 | playoff                | character | Whether the row is playoff statistics. |
@@ -57,11 +57,11 @@ A data frame (`fastRhockey_data`) with the following columns:
 | team_code              | character | Team abbreviation.                     |
 | team_city              | character | Team city.                             |
 | team_nickname          | character | Team nickname.                         |
-| team_id                | character | Unique team identifier.                |
+| team_id                | integer   | Unique team identifier.                |
 | division               | character | Team division.                         |
 | shotspct               | character | Shooting percentage.                   |
 | gaa                    | character | Goals against average (goalie).        |
-| player_id              | numeric   | Unique player identifier.              |
+| player_id              | integer   | Unique player identifier.              |
 | stat_type              | character | Statistic type ("regular"/"playoff").  |
 
 ## Examples
@@ -70,10 +70,10 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(pwhl_player_stats(player_id = 28))
 #> ── PWHL Player Season Stats ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:34:47 UTC
+#> ℹ Data updated: 2026-12-22 03:49:03 UTC
 #> # A tibble: 9 × 42
 #>   season_id season_name   shortname playoff career max_start_date veteran_status
-#>       <dbl> <chr>         <chr>     <chr>   <chr>  <chr>          <chr>         
+#>       <int> <chr>         <chr>     <chr>   <chr>  <chr>          <chr>         
 #> 1        11 2026-27 Regu… 2026-27 … 0       1      2026-12-04     2             
 #> 2         8 2025-26 Regu… 2025-26 … 0       1      2025-11-21     2             
 #> 3         5 2024-25 Regu… 2024-25 … 0       1      2024-11-25     2             

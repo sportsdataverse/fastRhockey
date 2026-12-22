@@ -6,8 +6,8 @@ the
 releases either into memory or writes it into a database.
 
 Source release tag: `pwhl_shootout`. File naming convention:
-`shootout_summary_{end_year}.rds`. Note that some seasons (notably the
-2024 inaugural season) do not contain any shootout games.
+`shootout_summary_{end_year}.rds`. Not every season has a file: 2026 is
+the first one published.
 
 ## Usage
 
@@ -25,7 +25,7 @@ load_pwhl_shootout(
 - seasons:
 
   A vector of 4-digit years associated with given PWHL seasons. (Min:
-  2024)
+  2026)
 
 - ...:
 
@@ -63,17 +63,13 @@ the following columns:
 
 ``` r
 # \donttest{
-  try(load_pwhl_shootout(2024))
-#> Warning: Failed to read
-#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/pwhl_shootout/shootout_summary_2024.rds>
-#> after 1 attempt.
-#> ! The result is incomplete: it is missing this file.
-#> ✖ cannot open the connection to
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/pwhl_shootout/shootout_summary_2024.rds';
-#>   cannot open URL
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/pwhl_shootout/shootout_summary_2024.rds':
-#>   HTTP status was '404 Not Found'
-#> ─────────────────────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> # A tibble: 0 × 0
+  try(load_pwhl_shootout(2026))
+#> ── PWHL shootout summary ────────────────────────────────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-10-08 13:22:04 UTC
+#> # A tibble: 1 × 10
+#>   game_id round team_side shooter_id shooter_first shooter_last goalie_id
+#>     <int> <int> <chr>          <int> <chr>         <chr>            <int>
+#> 1     269     1 home             243 Ella          Huber              228
+#> # ℹ 3 more variables: goalie_first <chr>, goalie_last <chr>, is_goal <int>
 # }
 ```

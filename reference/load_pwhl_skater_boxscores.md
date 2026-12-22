@@ -47,17 +47,17 @@ Other PWHL Loader Functions:
 #> ℹ Data updated: 2026-10-08 13:12:29 UTC
 #> # A tibble: 3,205 × 22
 #>    player_id first_name last_name position team_id game_id league toi  
-#>    <chr>     <chr>      <chr>     <chr>      <int>   <int> <chr>  <chr>
-#>  1 71        Jocelyne   Larocque  LD             6       2 pwhl   26:41
-#>  2 133       Lauriane   Rougeau   LD             6       2 pwhl   12:03
-#>  3 68        Kali       Flanagan  RD             6       2 pwhl   21:39
-#>  4 131       Olivia     Knowles   RD             6       2 pwhl   9:41 
-#>  5 101       Alexa      Vasko     C              6       2 pwhl   10:30
-#>  6 74        Allie      Munroe    LD             6       2 pwhl   12:31
-#>  7 67        Renata     Fast      RD             6       2 pwhl   24:49
-#>  8 126       Samantha   Cogan     RW             6       2 pwhl   14:21
-#>  9 65        Jesse      Compher   C              6       2 pwhl   14:55
-#> 10 72        Rebecca    Leslie    RW             6       2 pwhl   10:48
+#>        <int> <chr>      <chr>     <chr>      <int>   <int> <chr>  <chr>
+#>  1        71 Jocelyne   Larocque  LD             6       2 pwhl   26:41
+#>  2       133 Lauriane   Rougeau   LD             6       2 pwhl   12:03
+#>  3        68 Kali       Flanagan  RD             6       2 pwhl   21:39
+#>  4       131 Olivia     Knowles   RD             6       2 pwhl   9:41 
+#>  5       101 Alexa      Vasko     C              6       2 pwhl   10:30
+#>  6        74 Allie      Munroe    LD             6       2 pwhl   12:31
+#>  7        67 Renata     Fast      RD             6       2 pwhl   24:49
+#>  8       126 Samantha   Cogan     RW             6       2 pwhl   14:21
+#>  9        65 Jesse      Compher   C              6       2 pwhl   14:55
+#> 10        72 Rebecca    Leslie    RW             6       2 pwhl   10:48
 #> # ℹ 3,195 more rows
 #> # ℹ 14 more variables: time_on_ice <dbl>, goals <int>, assists <int>,
 #> #   points <int>, shots <int>, hits <int>, blocked_shots <int>,

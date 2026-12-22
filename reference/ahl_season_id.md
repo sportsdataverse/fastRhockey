@@ -37,10 +37,10 @@ Other AHL Functions:
 ``` r
  try(ahl_season_id()) 
 #> ── AHL Season IDs from HockeyTech ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:24:32 UTC
+#> ℹ Data updated: 2026-12-22 03:39:31 UTC
 #> # A tibble: 76 × 9
 #>    season_id season_name         season_short career playoff start_date end_date
-#>        <dbl> <chr>               <chr>        <chr>  <chr>   <chr>      <chr>   
+#>        <int> <chr>               <chr>        <chr>  <chr>   <chr>      <chr>   
 #>  1        94 2026-27 Regular Se… 2026-27      1      0       2026-10-01 2027-04…
 #>  2        92 2026 Calder Cup Pl… 26 Playoffs  1      1       2026-04-20 2026-06…
 #>  3        91 2026 All-Star Chal… 26 All-Star  0      0       2026-02-10 2026-02…

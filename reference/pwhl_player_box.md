@@ -23,7 +23,7 @@ A named list of data frames: `skaters`, `goalies`.
 |                  |           |                                      |
 |------------------|-----------|--------------------------------------|
 | col_name         | types     | description                          |
-| player_id        | character | Unique player identifier.            |
+| player_id        | integer   | Unique player identifier.            |
 | first_name       | character | Player first name.                   |
 | last_name        | character | Player last name.                    |
 | position         | character | Player position.                     |
@@ -51,7 +51,7 @@ A named list of data frames: `skaters`, `goalies`.
 |                  |           |                                      |
 |------------------|-----------|--------------------------------------|
 | col_name         | types     | description                          |
-| player_id        | character | Unique player identifier.            |
+| player_id        | integer   | Unique player identifier.            |
 | first_name       | character | Player first name.                   |
 | last_name        | character | Player last name.                    |
 | position         | character | Player position.                     |

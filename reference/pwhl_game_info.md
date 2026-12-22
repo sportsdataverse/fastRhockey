@@ -35,7 +35,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 | game_venue     | character | Venue where the game was played.         |
 | game_report    | character | URL to the game report.                  |
 | game_boxscore  | character | URL to the text box score.               |
-| game_season_id | character | Season identifier used by the PWHL feed. |
+| game_season_id | integer   | Season identifier used by the PWHL feed. |
 
 ## Examples
 

@@ -21,7 +21,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 |               |           |                                 |
 |---------------|-----------|---------------------------------|
 | col_name      | types     | description                     |
-| player_id     | numeric   | Unique player identifier.       |
+| player_id     | integer   | Unique player identifier.       |
 | first_name    | character | Player first name.              |
 | last_name     | character | Player last name.               |
 | name          | character | Player full name.               |
@@ -36,7 +36,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 | birthprov     | character | Province/state of birth.        |
 | birthcntry    | character | Country of birth.               |
 | nationality   | character | Player nationality.             |
-| team_id       | numeric   | Current team unique identifier. |
+| team_id       | integer   | Current team unique identifier. |
 | team_name     | character | Current team name.              |
 | team_code     | character | Current team abbreviation.      |
 | image_url     | character | Player headshot URL.            |
@@ -48,14 +48,14 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(pwhl_player_info(player_id = 28))
 #> ── PWHL Player Info ─────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:34:47 UTC
+#> ℹ Data updated: 2026-12-22 03:49:02 UTC
 #> # A tibble: 1 × 20
 #>   player_id first_name last_name name      jersey_number position shoots catches
-#>       <dbl> <chr>      <chr>     <chr>     <chr>         <chr>    <chr>  <chr>  
+#>       <int> <chr>      <chr>     <chr>     <chr>         <chr>    <chr>  <chr>  
 #> 1        28 Ann-Renée  Desbiens  Ann-René… 35            G        L      L      
 #> # ℹ 12 more variables: birthdate <chr>, height <chr>, weight <chr>,
 #> #   birthtown <chr>, birthprov <chr>, birthcntry <chr>, nationality <chr>,
-#> #   team_id <dbl>, team_name <chr>, team_code <chr>, image_url <chr>,
+#> #   team_id <int>, team_name <chr>, team_code <chr>, image_url <chr>,
 #> #   draft_info <chr>
 # }
 ```

@@ -21,12 +21,12 @@ A data frame (`fastRhockey_data`) with the following columns:
 |               |           |                                |
 |---------------|-----------|--------------------------------|
 | col_name      | types     | description                    |
-| player_id     | numeric   | Unique player identifier.      |
+| player_id     | integer   | Unique player identifier.      |
 | first_name    | character | Player first name.             |
 | last_name     | character | Player last name.              |
 | position      | character | Player position.               |
-| team_id       | numeric   | Unique team identifier.        |
-| person_id     | numeric   | Unique person identifier.      |
+| team_id       | integer   | Unique team identifier.        |
+| person_id     | integer   | Unique person identifier.      |
 | team_name     | character | Most recent team name.         |
 | team_code     | character | Most recent team abbreviation. |
 | jersey_number | character | Jersey number.                 |
@@ -43,10 +43,10 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(pwhl_player_search(search_term = "Poulin"))
 #> ── PWHL Player Search ───────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:34:47 UTC
+#> ℹ Data updated: 2026-12-22 03:49:03 UTC
 #> # A tibble: 2 × 15
 #>   player_id first_name  last_name position team_id person_id team_name team_code
-#>       <dbl> <chr>       <chr>     <chr>      <dbl>     <dbl> <chr>     <chr>    
+#>       <int> <chr>       <chr>     <chr>      <int>     <int> <chr>     <chr>    
 #> 1       165 Maude       Poulin-L… D              2       200 Minnesot… MIN      
 #> 2        31 Marie-Phil… Poulin    C              3        33 Montréal… MTL      
 #> # ℹ 7 more variables: jersey_number <chr>, shoots <chr>, catches <chr>,

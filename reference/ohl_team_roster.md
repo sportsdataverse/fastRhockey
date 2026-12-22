@@ -48,25 +48,25 @@ Other OHL Functions:
 ``` r
  try(ohl_team_roster(team_id = 1)) 
 #> ── OHL Team Roster from HockeyTech ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:34:37 UTC
+#> ℹ Data updated: 2026-12-22 03:48:55 UTC
 #> # A tibble: 25 × 46
-#>    id    person_id active first_name last_name phonetic_name display_name shoots
-#>    <chr> <chr>     <chr>  <chr>      <chr>     <chr>         <chr>        <chr> 
-#>  1 9509  9270      1      George     Komadoski "JORJ koh-mu… ""           R     
-#>  2 9777  9569      1      Nathan     Hauad     "NAY-thun ha… ""           R     
-#>  3 9397  9139      1      Sam        Roberts   "sam RAH-bur… ""           R     
-#>  4 9773  9565      1      Jason      Musa      "JAY-sun MYO… ""           L     
-#>  5 9778  9570      1      Abe        Barnett   "AYB bar-NET" ""           L     
-#>  6 9767  9559      1      Finn       Ellery    ""            ""           L     
-#>  7 9552  9313      1      Kaden      McGregor  "KAY-dun muk… ""           R     
-#>  8 9765  9557      1      Xavier     Lieb      "X-ZAY-vee-e… ""           R     
-#>  9 10038 9858      1      Ethan      Chen      ""            ""           R     
-#> 10 9579  9340      1      Aleksandr  Sementsov "ah-lik-SAHN… ""           L     
+#>       id person_id active first_name last_name phonetic_name display_name shoots
+#>    <int>     <int> <chr>  <chr>      <chr>     <chr>         <chr>        <chr> 
+#>  1  9509      9270 1      George     Komadoski "JORJ koh-mu… ""           R     
+#>  2  9777      9569 1      Nathan     Hauad     "NAY-thun ha… ""           R     
+#>  3  9397      9139 1      Sam        Roberts   "sam RAH-bur… ""           R     
+#>  4  9773      9565 1      Jason      Musa      "JAY-sun MYO… ""           L     
+#>  5  9778      9570 1      Abe        Barnett   "AYB bar-NET" ""           L     
+#>  6  9767      9559 1      Finn       Ellery    ""            ""           L     
+#>  7  9552      9313 1      Kaden      McGregor  "KAY-dun muk… ""           R     
+#>  8  9765      9557 1      Xavier     Lieb      "X-ZAY-vee-e… ""           R     
+#>  9 10038      9858 1      Ethan      Chen      ""            ""           R     
+#> 10  9579      9340 1      Aleksandr  Sementsov "ah-lik-SAHN… ""           L     
 #> # ℹ 15 more rows
 #> # ℹ 38 more variables: hometown <chr>, homeprov <chr>, homecntry <chr>,
 #> #   homeplace <chr>, birthtown <chr>, birthprov <chr>, birthcntry <chr>,
 #> #   birthplace <chr>, height <chr>, weight <chr>, height_hyphenated <chr>,
-#> #   hidden <chr>, current_team <chr>, grad_year <chr>, player_id <chr>,
+#> #   hidden <chr>, current_team <chr>, grad_year <chr>, player_id <int>,
 #> #   status <chr>, birthdate <chr>, birthdate_year <chr>, rawbirthdate <chr>,
-#> #   latest_team_id <chr>, veteran_status <chr>, veteran_description <chr>, …
+#> #   latest_team_id <int>, veteran_status <chr>, veteran_description <chr>, …
 ```

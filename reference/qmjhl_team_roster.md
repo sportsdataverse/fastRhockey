@@ -48,25 +48,25 @@ Other QMJHL Functions:
 ``` r
  try(qmjhl_team_roster(team_id = 1)) 
 #> ── QMJHL Team Roster from HockeyTech ────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:34:57 UTC
+#> ℹ Data updated: 2026-12-22 03:49:13 UTC
 #> # A tibble: 25 × 46
-#>    id    person_id active first_name last_name phonetic_name display_name shoots
-#>    <chr> <chr>     <chr>  <chr>      <chr>     <chr>         <chr>        <chr> 
-#>  1 24551 25541     1      Tommy      Coccaro   ""            ""           L     
-#>  2 23957 26017     1      Myles      Brosnan   ""            ""           R     
-#>  3 24550 31136     1      Christoph… Baird-Ga… ""            ""           L     
-#>  4 21315 26820     1      Jackson    Batchild… ""            ""           R     
-#>  5 20194 25748     1      Liam       Kilfoil   ""            ""           L     
-#>  6 23945 27134     1      William    Manchuso  ""            ""           L     
-#>  7 24589 31165     1      Jiko       Laitinen  ""            ""           L     
-#>  8 23415 27123     1      Noah       Survilas  ""            ""           R     
-#>  9 21351 26824     1      Charlie    Benigno   ""            ""           R     
-#> 10 23970 30194     1      Ethan      Dean      ""            ""           L     
+#>       id person_id active first_name last_name phonetic_name display_name shoots
+#>    <int>     <int> <chr>  <chr>      <chr>     <chr>         <chr>        <chr> 
+#>  1 24551     25541 1      Tommy      Coccaro   ""            ""           L     
+#>  2 23957     26017 1      Myles      Brosnan   ""            ""           R     
+#>  3 24550     31136 1      Christoph… Baird-Ga… ""            ""           L     
+#>  4 21315     26820 1      Jackson    Batchild… ""            ""           R     
+#>  5 20194     25748 1      Liam       Kilfoil   ""            ""           L     
+#>  6 23945     27134 1      William    Manchuso  ""            ""           L     
+#>  7 24589     31165 1      Jiko       Laitinen  ""            ""           L     
+#>  8 23415     27123 1      Noah       Survilas  ""            ""           R     
+#>  9 21351     26824 1      Charlie    Benigno   ""            ""           R     
+#> 10 23970     30194 1      Ethan      Dean      ""            ""           L     
 #> # ℹ 15 more rows
 #> # ℹ 38 more variables: hometown <chr>, homeprov <chr>, homecntry <chr>,
 #> #   homeplace <chr>, birthtown <chr>, birthprov <chr>, birthcntry <chr>,
 #> #   birthplace <chr>, height <chr>, weight <chr>, height_hyphenated <chr>,
-#> #   hidden <chr>, current_team <chr>, grad_year <chr>, player_id <chr>,
+#> #   hidden <chr>, current_team <chr>, grad_year <chr>, player_id <int>,
 #> #   status <chr>, birthdate <chr>, birthdate_year <chr>, rawbirthdate <chr>,
-#> #   latest_team_id <chr>, veteran_status <chr>, veteran_description <chr>, …
+#> #   latest_team_id <int>, veteran_status <chr>, veteran_description <chr>, …
 ```

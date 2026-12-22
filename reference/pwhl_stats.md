@@ -36,7 +36,7 @@ position; the goalie variant returns the following columns:
 |                    |           |                                   |
 |--------------------|-----------|-----------------------------------|
 | col_name           | types     | description                       |
-| player_id          | character | Unique player identifier.         |
+| player_id          | integer   | Unique player identifier.         |
 | player_name        | character | Player name.                      |
 | team               | character | Team name.                        |
 | games_played       | character | Games played.                     |

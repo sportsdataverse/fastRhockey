@@ -30,14 +30,14 @@ A data frame (`fastRhockey_data`) with the following columns:
 |              |           |                                  |
 |--------------|-----------|----------------------------------|
 | col_name     | types     | description                      |
-| game_id      | character | Unique game identifier.          |
+| game_id      | integer   | Unique game identifier.          |
 | season       | numeric   | Season (concluding year, YYYY).  |
 | game_date    | character | Game date.                       |
 | game_status  | character | Status of the game.              |
 | home_team    | character | Home team name.                  |
-| home_team_id | character | Home team identifier.            |
+| home_team_id | integer   | Home team identifier.            |
 | away_team    | character | Away team name.                  |
-| away_team_id | character | Away team identifier.            |
+| away_team_id | integer   | Away team identifier.            |
 | home_score   | character | Home team score.                 |
 | away_score   | character | Away team score.                 |
 | winner       | character | Winning team.                    |

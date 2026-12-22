@@ -26,16 +26,16 @@ A named list of data frames: `details`, `scoring`, `penalties`,
 |              |           |                                  |
 |--------------|-----------|----------------------------------|
 | col_name     | types     | description                      |
-| game_id      | numeric   | Unique game identifier.          |
+| game_id      | integer   | Unique game identifier.          |
 | date         | character | Game date.                       |
 | status       | character | Game status.                     |
 | venue        | character | Venue where the game was played. |
 | attendance   | character | Reported attendance.             |
 | home_team    | character | Home team name.                  |
-| home_team_id | numeric   | Home team identifier.            |
+| home_team_id | integer   | Home team identifier.            |
 | home_score   | numeric   | Home team final score.           |
 | away_team    | character | Away team name.                  |
-| away_team_id | numeric   | Away team identifier.            |
+| away_team_id | integer   | Away team identifier.            |
 | away_score   | numeric   | Away team final score.           |
 
 **scoring**
@@ -46,9 +46,9 @@ A named list of data frames: `details`, `scoring`, `penalties`,
 | period    | character | Period in which the goal was scored. |
 | time      | character | Time of the goal.                    |
 | team      | character | Team that scored.                    |
-| team_id   | numeric   | Identifier of the scoring team.      |
+| team_id   | integer   | Identifier of the scoring team.      |
 | scorer    | character | Name of the goal scorer.             |
-| scorer_id | numeric   | Identifier of the goal scorer.       |
+| scorer_id | integer   | Identifier of the goal scorer.       |
 | assist_1  | character | Name of the primary assister.        |
 | assist_2  | character | Name of the secondary assister.      |
 | goal_type | character | Type of goal.                        |
@@ -61,9 +61,9 @@ A named list of data frames: `details`, `scoring`, `penalties`,
 | period     | character | Period in which the penalty occurred. |
 | time       | character | Time of the penalty.                  |
 | team       | character | Penalized team.                       |
-| team_id    | numeric   | Identifier of the penalized team.     |
+| team_id    | integer   | Identifier of the penalized team.     |
 | player     | character | Penalized player name.                |
-| player_id  | numeric   | Identifier of the penalized player.   |
+| player_id  | integer   | Identifier of the penalized player.   |
 | infraction | character | Penalty infraction description.       |
 | minutes    | numeric   | Penalty minutes.                      |
 
@@ -82,10 +82,10 @@ A named list of data frames: `details`, `scoring`, `penalties`,
 |------------|-----------|------------------------------------|
 | col_name   | types     | description                        |
 | star       | numeric   | Star ranking (1 to 3).             |
-| player_id  | numeric   | Identifier of the selected player. |
+| player_id  | integer   | Identifier of the selected player. |
 | first_name | character | Player first name.                 |
 | last_name  | character | Player last name.                  |
-| team_id    | numeric   | Identifier of the player's team.   |
+| team_id    | integer   | Identifier of the player's team.   |
 
 ## Examples
 

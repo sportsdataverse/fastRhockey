@@ -37,10 +37,10 @@ Other QMJHL Functions:
 ``` r
  try(qmjhl_season_id()) 
 #> ── QMJHL Season IDs from HockeyTech ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:34:56 UTC
+#> ℹ Data updated: 2026-12-22 03:49:11 UTC
 #> # A tibble: 131 × 9
 #>    season_id season_name         season_short career playoff start_date end_date
-#>        <dbl> <chr>               <chr>        <chr>  <chr>   <chr>      <chr>   
+#>        <int> <chr>               <chr>        <chr>  <chr>   <chr>      <chr>   
 #>  1       214 2026-27 | Regular … 2026-27      1      0       2026-09-15 2027-03…
 #>  2       213 Pre-Season 2026     Pre-Sea 2026 0      0       2026-05-22 2026-09…
 #>  3       212 2026 | Playoffs     2026 Plfs    1      1       2026-03-24 2026-05…

@@ -41,24 +41,24 @@ Other QMJHL Functions:
 ``` r
  try(qmjhl_pbp(game_id = 27225)) 
 #> ── QMJHL Play-by-Play from HockeyTech ───────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:34:54 UTC
+#> ℹ Data updated: 2026-12-22 03:49:10 UTC
 #> # A tibble: 193 × 104
 #>    game_id event team_id period_of_game time_of_period x_coord y_coord player_id
-#>      <dbl> <chr> <chr>   <chr>          <chr>            <dbl>   <dbl>     <int>
-#>  1   27225 goal… 14      1              0:00              NA      NA          NA
-#>  2   27225 goal… 60      1              0:00              NA      NA          NA
-#>  3   27225 face… NA      1              0:00               0       0       14809
-#>  4   27225 shot  60      1              0:09              32.7   -23.0     16995
-#>  5   27225 face… NA      1              0:09              52.3    28.6     14809
-#>  6   27225 shot  60      1              0:20              55.7   -16.2     16496
-#>  7   27225 face… NA      1              0:20              52.3   -15.9     14696
-#>  8   27225 hit   60      1              0:29             -41      40.0     16515
-#>  9   27225 face… NA      1              0:29              52.3   -15.9     14696
-#> 10   27225 shot  14      1              1:40             -66.7   -12.8     17001
+#>      <int> <chr>   <int> <chr>          <chr>            <dbl>   <dbl>     <int>
+#>  1   27225 goal…      14 1              0:00              NA      NA          NA
+#>  2   27225 goal…      60 1              0:00              NA      NA          NA
+#>  3   27225 face…      NA 1              0:00               0       0       14809
+#>  4   27225 shot       60 1              0:09              32.7   -23.0     16995
+#>  5   27225 face…      NA 1              0:09              52.3    28.6     14809
+#>  6   27225 shot       60 1              0:20              55.7   -16.2     16496
+#>  7   27225 face…      NA 1              0:20              52.3   -15.9     14696
+#>  8   27225 hit        60 1              0:29             -41      40.0     16515
+#>  9   27225 face…      NA 1              0:29              52.3   -15.9     14696
+#> 10   27225 shot       14 1              1:40             -66.7   -12.8     17001
 #> # ℹ 183 more rows
 #> # ℹ 96 more variables: player_name_first <chr>, player_name_last <chr>,
 #> #   player_position <chr>, goal <lgl>, goalie_id <int>, goalie_first <chr>,
-#> #   goalie_last <chr>, home_win <chr>, player_team_id <chr>, event_type <chr>,
+#> #   goalie_last <chr>, home_win <chr>, player_team_id <int>, event_type <chr>,
 #> #   shot_quality <chr>, player_two_id <int>, player_two_name_first <chr>,
 #> #   player_two_name_last <chr>, player_two_position <chr>,
 #> #   penalty_length <chr>, power_play <chr>, empty_net <chr>, …

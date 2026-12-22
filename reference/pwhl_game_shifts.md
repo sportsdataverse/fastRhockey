@@ -24,8 +24,8 @@ A `fastRhockey_data` data frame with one row per shift stint:
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| game_id | numeric | Game identifier (echoed from argument). |
-| player_id | numeric | Player unique identifier. |
+| game_id | integer | Game identifier (echoed from argument). |
+| player_id | integer | Player unique identifier. |
 | first_name | character | Player first name. |
 | last_name | character | Player last name. |
 | jersey_number | character | Player jersey number. |
@@ -55,10 +55,10 @@ Saiem Gilani
 # \donttest{
   try(pwhl_game_shifts(game_id = 42))
 #> ── PWHL Game Shifts data from HockeyTech ────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:34:43 UTC
+#> ℹ Data updated: 2026-12-22 03:48:59 UTC
 #> # A tibble: 730 × 14
 #>    game_id player_id first_name last_name jersey_number  home period start_time
-#>      <dbl>     <int> <chr>      <chr>     <chr>         <int>  <int> <chr>     
+#>      <int>     <int> <chr>      <chr>     <chr>         <int>  <int> <chr>     
 #>  1      42        27 Jillian    Dempsey   14                1      1 03:16     
 #>  2      42        27 Jillian    Dempsey   14                1      1 08:49     
 #>  3      42        27 Jillian    Dempsey   14                1      1 12:46     

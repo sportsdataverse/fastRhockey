@@ -43,7 +43,7 @@ Other AHL Functions:
 #> $game
 #> # A tibble: 1 × 6
 #>      game_id date  status venue home_team away_team
-#>        <dbl> <chr> <chr>  <chr> <chr>     <chr>    
+#>        <int> <chr> <chr>  <chr> <chr>     <chr>    
 #> 1 1000093924 NA    NA     NA    NA        NA       
 #> 
 #> $goals

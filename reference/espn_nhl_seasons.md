@@ -45,7 +45,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_seasons(limit = 10))
 #> ── NHL Seasons List data from ESPN core-v2 ──────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:26:48 UTC
+#> ℹ Data updated: 2026-12-22 03:41:33 UTC
 #> # A tibble: 10 × 4
 #>    ref                                                   season count page_count
 #>    <chr>                                                  <int> <int>      <int>

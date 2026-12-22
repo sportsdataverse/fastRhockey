@@ -25,7 +25,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| season_id | numeric | Season identifier used by the HockeyTech API. |
+| season_id | integer | Season identifier used by the HockeyTech API. |
 | season_name | character | Full season name (e.g., "2024-25 Regular Season"). |
 | season_short | character | Short season name. |
 | career | character | Whether this is a career-stats season. |

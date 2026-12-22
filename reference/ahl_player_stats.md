@@ -40,12 +40,12 @@ Other AHL Functions:
 ``` r
  try(ahl_player_stats(player_id = 10781)) 
 #> ── AHL Player Stats from HockeyTech ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:24:30 UTC
+#> ℹ Data updated: 2026-12-22 03:39:30 UTC
 #> # A tibble: 2 × 50
 #>   season_id season_name            shortname playoff career sopt_track_faceoffs
-#>   <chr>     <chr>                  <chr>     <chr>   <chr>  <chr>              
-#> 1 90        2025-26 Regular Season 2025-26   0       1      0                  
-#> 2 90        Total                  Total     0       1      NA                 
+#>       <int> <chr>                  <chr>     <chr>   <chr>  <chr>              
+#> 1        90 2025-26 Regular Season 2025-26   0       1      0                  
+#> 2        90 Total                  Total     0       1      NA                 
 #> # ℹ 44 more variables: max_start_date <chr>, veteran_status <chr>,
 #> #   veteran <chr>, jersey_number <chr>, goals <chr>, games_played <chr>,
 #> #   assists <chr>, points <chr>, plus_minus <chr>, penalty_minutes <chr>,

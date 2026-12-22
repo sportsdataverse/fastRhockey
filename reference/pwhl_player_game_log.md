@@ -40,7 +40,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 |----|----|----|
 | col_name | types | description |
 | g_month | character | Month the game was played. |
-| id | numeric | Unique game identifier. |
+| id | integer | Unique game identifier. |
 | home_team | character | Home team identifier. |
 | visiting_team | character | Visiting team identifier. |
 | date_played | character | Date the game was played. |
@@ -76,7 +76,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 | penalty_minutes | numeric | Penalty minutes. |
 | minutes | character | Minutes played. |
 | player_team | character | The player's team. |
-| player_id | numeric | Unique player identifier. |
+| player_id | integer | Unique player identifier. |
 | game_type | character | Game type the row belongs to ("regular"/"playoffs"). |
 
 ## Examples
@@ -85,10 +85,10 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(pwhl_player_game_log(player_id = 28, season = 2025))
 #> ── PWHL Player Game Log ─────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:34:46 UTC
+#> ℹ Data updated: 2026-12-22 03:49:02 UTC
 #> # A tibble: 25 × 39
 #>    g_month    id home_team visiting_team date_played  home goalie home_team_code
-#>    <chr>   <dbl> <chr>     <chr>         <chr>       <dbl>  <dbl> <chr>         
+#>    <chr>   <int> <chr>     <chr>         <chr>       <dbl>  <dbl> <chr>         
 #>  1 Novemb…   106 3         5             2024-11-30      1      1 MTL           
 #>  2 Decemb…   110 3         4             2024-12-04      1      1 MTL           
 #>  3 Decemb…   119 2         3             2024-12-28      0      1 MIN           

@@ -21,9 +21,9 @@ A data frame (`fastRhockey_data`) with the following columns:
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| game_id | numeric | Unique game identifier. |
+| game_id | integer | Unique game identifier. |
 | event | character | Event type (faceoff, shot, goal, penalty, blocked_shot, hit, etc.). |
-| team_id | numeric | Unique team identifier for the event. |
+| team_id | integer | Unique team identifier for the event. |
 | period_of_game | character | Period number within the game. |
 | time_of_period | character | Elapsed time within the period (MM:SS). |
 | player_id | integer | Primary player's unique identifier. |
@@ -37,7 +37,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 | x_coord | numeric | Transformed x-coordinate of the event (feet scale). |
 | y_coord | numeric | Transformed y-coordinate of the event (feet scale). |
 | home_win | numeric | Whether the home player won the faceoff. |
-| player_team_id | numeric | Unique team identifier of the primary player. |
+| player_team_id | integer | Unique team identifier of the primary player. |
 | event_type | character | Detailed event sub-type (shot type, penalty type). |
 | shot_quality | character | Shot quality rating. |
 | goal | logical | Whether the shot resulted in a goal. |
@@ -97,7 +97,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 | minus_player_five_position | character | On-ice minus player five position. |
 | game_date | character | Game date. |
 | game_season | numeric | Season (concluding year, YYYY). |
-| game_season_id | character | Season identifier. |
+| game_season_id | integer | Season identifier. |
 | home_team_id | integer | Home team unique identifier. |
 | home_team | character | Home team name. |
 | away_team_id | integer | Away team unique identifier. |
@@ -128,24 +128,24 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
 try(pwhl_pbp(game_id = 27))
 #> ── PWHL Play-by-Play data from HockeyTech ───────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:34:45 UTC
+#> ℹ Data updated: 2026-12-22 03:49:01 UTC
 #> # A tibble: 114 × 104
 #>    game_id event team_id period_of_game time_of_period x_coord y_coord player_id
-#>      <dbl> <chr> <chr>   <chr>          <chr>            <dbl>   <dbl>     <int>
-#>  1      27 goal… 1       1              0:00              NA     NA           NA
-#>  2      27 goal… 3       1              0:00              NA     NA           NA
-#>  3      27 face… NA      1              0:00               0      0           15
-#>  4      27 face… NA      1              0:31              52.3   28.6         15
-#>  5      27 shot  3       1              1:14              60     17           84
-#>  6      27 face… NA      1              1:22             -66.7  -15.9        109
-#>  7      27 face… NA      1              1:58             -32.3  -21.8          4
-#>  8      27 shot  1       1              3:49             -58.7  -12.8        167
-#>  9      27 shot  3       1              4:27              65.3   11.0         84
-#> 10      27 shot  3       1              4:41              51      1.42        32
+#>      <int> <chr>   <int> <chr>          <chr>            <dbl>   <dbl>     <int>
+#>  1      27 goal…       1 1              0:00              NA     NA           NA
+#>  2      27 goal…       3 1              0:00              NA     NA           NA
+#>  3      27 face…      NA 1              0:00               0      0           15
+#>  4      27 face…      NA 1              0:31              52.3   28.6         15
+#>  5      27 shot        3 1              1:14              60     17           84
+#>  6      27 face…      NA 1              1:22             -66.7  -15.9        109
+#>  7      27 face…      NA 1              1:58             -32.3  -21.8          4
+#>  8      27 shot        1 1              3:49             -58.7  -12.8        167
+#>  9      27 shot        3 1              4:27              65.3   11.0         84
+#> 10      27 shot        3 1              4:41              51      1.42        32
 #> # ℹ 104 more rows
 #> # ℹ 96 more variables: player_name_first <chr>, player_name_last <chr>,
 #> #   player_position <chr>, goal <lgl>, goalie_id <int>, goalie_first <chr>,
-#> #   goalie_last <chr>, home_win <chr>, player_team_id <chr>, event_type <chr>,
+#> #   goalie_last <chr>, home_win <chr>, player_team_id <int>, event_type <chr>,
 #> #   shot_quality <chr>, player_two_id <int>, player_two_name_first <chr>,
 #> #   player_two_name_last <chr>, player_two_position <chr>,
 #> #   penalty_length <chr>, power_play <chr>, empty_net <chr>, …

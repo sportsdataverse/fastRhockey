@@ -34,14 +34,14 @@ A data frame (`fastRhockey_data`) with the following columns:
 | transaction_time           | character | Transaction time.                |
 | formatted_transaction_date | character | Human-readable transaction date. |
 | timezone                   | character | Time zone of the transaction.    |
-| player_id                  | character | Unique player identifier.        |
+| player_id                  | integer   | Unique player identifier.        |
 | response1                  | character | First response/detail field.     |
 | response2                  | character | Second response/detail field.    |
 | first_name                 | character | Player first name.               |
 | last_name                  | character | Player last name.                |
 | player_name                | character | Full player name.                |
 | position                   | character | Player position.                 |
-| team_id                    | character | Unique team identifier.          |
+| team_id                    | integer   | Unique team identifier.          |
 | team_city                  | character | Team city.                       |
 | team_name                  | character | Team name.                       |
 | team_code                  | character | Team abbreviation/code.          |
@@ -55,7 +55,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(pwhl_transactions(season = 2025))
 #> ── PWHL Transactions ────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:34:52 UTC
+#> ℹ Data updated: 2026-12-22 03:49:07 UTC
 #> # A tibble: 20 × 22
 #>    transaction_type title     ttype ttype_text transaction_date transaction_time
 #>    <chr>            <chr>     <chr> <chr>      <chr>            <chr>           
@@ -80,8 +80,8 @@ A data frame (`fastRhockey_data`) with the following columns:
 #> 19 3                Traded to 1     ADD        2024-12-30       ""              
 #> 20 4                Traded f… 0     DEL        2024-12-30       ""              
 #> # ℹ 16 more variables: formatted_transaction_date <chr>, timezone <chr>,
-#> #   player_id <chr>, response1 <chr>, response2 <chr>, first_name <chr>,
-#> #   last_name <chr>, player_name <chr>, position <chr>, team_id <chr>,
+#> #   player_id <int>, response1 <chr>, response2 <chr>, first_name <chr>,
+#> #   last_name <chr>, player_name <chr>, position <chr>, team_id <int>,
 #> #   team_city <chr>, team_name <chr>, team_code <chr>, division <chr>,
 #> #   team_logo <chr>, detail <chr>
 # }

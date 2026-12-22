@@ -17,10 +17,31 @@ returned. Code that upgrades from 1.0.0 may need to change.
   [`whl_schedule()`](https://fastRhockey.sportsdataverse.org/reference/whl_schedule.md)
   and
   [`qmjhl_schedule()`](https://fastRhockey.sportsdataverse.org/reference/qmjhl_schedule.md)
-  now return every column as character, and `game_status` carries the
-  schedule view’s strings (`Final OT` where 1.0.0 returned
+  now return every column but the ids as character, and `game_status`
+  carries the schedule view’s strings (`Final OT` where 1.0.0 returned
   `Final 1st OT`)
   ([\#74](https://github.com/sportsdataverse/fastRhockey/issues/74)).
+
+- The `pwhl_*()`, `ahl_*()`, `ohl_*()`, `whl_*()` and `qmjhl_*()`
+  functions return every id column (`player_id`, `team_id`, `game_id`,
+  `season_id`, …) as integer. The type used to follow the feed’s view:
+  `player_id` was character from
+  [`pwhl_leaders()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_leaders.md),
+  double from
+  [`pwhl_player_info()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_info.md)
+  and integer from
+  [`pwhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_pbp.md),
+  so joining two results stopped with an error. The `load_pwhl_*()`
+  loaders do the same (`team_id` in
+  [`load_pwhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_pbp.md)
+  and `player_id` in
+  [`load_pwhl_player_box()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_player_box.md)
+  were character), so releases and live results join too, and the ids
+  match sportsdataverse-py’s. Drop any
+  [`as.character()`](https://rdrr.io/r/base/character.html) around these
+  ids before a join. A database table built by an earlier version keeps
+  its text ids: rebuild it once with
+  `update_pwhl_db(force_rebuild = TRUE)`.
 
 - [`load_pwhl_schedule()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_schedule.md)
   /
@@ -249,6 +270,15 @@ returned. Code that upgrades from 1.0.0 may need to change.
   ([\#88](https://github.com/sportsdataverse/fastRhockey/issues/88)).
 
 #### Bug fixes
+
+- [`update_nhl_db()`](https://fastRhockey.sportsdataverse.org/reference/update_nhl_db.md)
+  now includes the 2009-10 season, as its documentation said: it started
+  at 2010-11 although 2010 play-by-play is published. An existing
+  database downloads that season on its next update.
+
+- [`load_pwhl_shootout()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_shootout.md):
+  the documentation and example now name 2026, the first season with a
+  published shootout file, instead of 2024.
 
 - [`update_pwhl_db()`](https://fastRhockey.sportsdataverse.org/reference/update_pwhl_db.md)
   /
@@ -594,7 +624,7 @@ returned. Code that upgrades from 1.0.0 may need to change.
   neither `season` nor `season_id` they return the newest regular
   season. `game_status` now carries the schedule view’s strings
   (`Final OT` where the scorebar said `Final 1st OT`), and every column
-  is character
+  but the ids is character
   ([\#74](https://github.com/sportsdataverse/fastRhockey/issues/74)).
 
 - The AHL, OHL, WHL and QMJHL functions that take `season =` (schedule,

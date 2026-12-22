@@ -54,7 +54,7 @@ Saiem Gilani
     espn_nhl_position(position_id = pos$position_id[1])
   })
 #> ── NHL Position data from ESPN core-v2 ──────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:26:39 UTC
+#> ℹ Data updated: 2026-12-22 03:41:25 UTC
 #> # A tibble: 1 × 8
 #>   position_id id    name   display_name abbreviation leaf  parent_ref           
 #>   <chr>       <chr> <chr>  <chr>        <chr>        <lgl> <chr>                

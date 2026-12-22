@@ -37,10 +37,10 @@ Other WHL Functions:
 ``` r
  try(whl_season_id()) 
 #> ── WHL Season IDs from HockeyTech ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:36:38 UTC
+#> ℹ Data updated: 2026-12-22 03:50:50 UTC
 #> # A tibble: 80 × 9
 #>    season_id season_name         season_short career playoff start_date end_date
-#>        <dbl> <chr>               <chr>        <chr>  <chr>   <chr>      <chr>   
+#>        <int> <chr>               <chr>        <chr>  <chr>   <chr>      <chr>   
 #>  1       295 2026 - 27 Regular … 26 - 27 Reg  1      0       2026-09-18 2027-03…
 #>  2       294 2026 - 27 Pre-Seas… 26 - 27 Pre  0      0       2026-08-30 2026-09…
 #>  3       293 2026 WHL Playoffs   '26 Playoffs 1      1       2026-03-27 2026-05…

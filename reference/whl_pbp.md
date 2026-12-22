@@ -41,20 +41,20 @@ Other WHL Functions:
 ``` r
  try(whl_pbp(game_id = 27225)) 
 #> ── WHL Play-by-Play from HockeyTech ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:36:36 UTC
+#> ℹ Data updated: 2026-12-22 03:50:49 UTC
 #> # A tibble: 29 × 101
 #>    game_id event team_id period_of_game time_of_period x_coord y_coord player_id
-#>      <dbl> <chr> <chr>   <chr>          <chr>            <dbl>   <dbl>     <int>
-#>  1   27225 goal… 201     1              0:00                NA      NA        NA
-#>  2   27225 goal… 204     1              0:00                NA      NA        NA
-#>  3   27225 goal  204     1              1:21                NA      NA     21582
-#>  4   27225 pena… 201     1              6:35                NA      NA     22064
-#>  5   27225 pena… 204     1              14:05               NA      NA     22199
-#>  6   27225 pena… 201     1              14:53               NA      NA     22336
-#>  7   27225 pena… 201     1              15:25               NA      NA     21964
-#>  8   27225 pena… 204     1              17:35               NA      NA     23496
-#>  9   27225 pena… 204     1              18:59               NA      NA     23492
-#> 10   27225 pena… 201     1              18:59               NA      NA     22345
+#>      <int> <chr>   <int> <chr>          <chr>            <dbl>   <dbl>     <int>
+#>  1   27225 goal…     201 1              0:00                NA      NA        NA
+#>  2   27225 goal…     204 1              0:00                NA      NA        NA
+#>  3   27225 goal      204 1              1:21                NA      NA     21582
+#>  4   27225 pena…     201 1              6:35                NA      NA     22064
+#>  5   27225 pena…     204 1              14:05               NA      NA     22199
+#>  6   27225 pena…     201 1              14:53               NA      NA     22336
+#>  7   27225 pena…     201 1              15:25               NA      NA     21964
+#>  8   27225 pena…     204 1              17:35               NA      NA     23496
+#>  9   27225 pena…     204 1              18:59               NA      NA     23492
+#> 10   27225 pena…     201 1              18:59               NA      NA     22345
 #> # ℹ 19 more rows
 #> # ℹ 93 more variables: player_name_first <chr>, player_name_last <chr>,
 #> #   player_position <chr>, goal <lgl>, goalie_id <int>, goalie_first <chr>,

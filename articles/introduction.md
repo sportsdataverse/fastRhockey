@@ -262,15 +262,15 @@ pwhl_pbp %>%
   tidyr::pivot_wider(names_from = event, values_from = n)
 #> # A tibble: 8 × 3
 #>   team_id  goal  shot
-#>   <chr>   <int> <int>
-#> 1 1          78   959
-#> 2 2         101   999
-#> 3 3          95  1135
-#> 4 4          62   885
-#> 5 5          84   982
-#> 6 6          51   848
-#> 7 8          63   837
-#> 8 9          68   793
+#>     <int> <int> <int>
+#> 1       1    78   959
+#> 2       2   101   999
+#> 3       3    95  1135
+#> 4       4    62   885
+#> 5       5    84   982
+#> 6       6    51   848
+#> 7       8    63   837
+#> 8       9    68   793
 ```
 
 The [PWHL and college hockey

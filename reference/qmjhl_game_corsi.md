@@ -40,9 +40,9 @@ Other QMJHL Functions:
 ``` r
  try(qmjhl_game_corsi(game_id = 27225)) 
 #> ── QMJHL Game Corsi from HockeyTech ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:34:53 UTC
+#> ℹ Data updated: 2026-12-22 03:49:08 UTC
 #> # A tibble: 0 × 10
-#> # ℹ 10 variables: player_id <chr>, corsi_for <int>, corsi_against <int>,
+#> # ℹ 10 variables: player_id <int>, corsi_for <int>, corsi_against <int>,
 #> #   corsi_for_pct <dbl>, fenwick_for <int>, fenwick_against <int>,
 #> #   fenwick_for_pct <dbl>, corsi_includes_missed <lgl>, toi_seconds <dbl>,
 #> #   corsi_for_per60 <dbl>

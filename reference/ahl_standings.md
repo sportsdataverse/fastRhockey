@@ -44,7 +44,7 @@ Other AHL Functions:
 ``` r
  try(ahl_standings()) 
 #> ── AHL Standings from HockeyTech ────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:24:33 UTC
+#> ℹ Data updated: 2026-12-22 03:39:32 UTC
 #> # A tibble: 32 × 19
 #>    team_code wins  losses ot_losses shootout_losses regulation_wins row   points
 #>    <chr>     <chr>  <dbl> <chr>     <chr>                     <dbl> <chr>  <dbl>
@@ -55,9 +55,9 @@ Other AHL Functions:
 #>  5 CLT       16        15 1         0                            13 15        33
 #>  6 SPR       12        10 2         4                             8 11        30
 #>  7 LV        9         16 3         1                             6 9         22
-#>  8 ROC       19         9 0         1                            16 18        39
+#>  8 ROC       20         9 0         1                            17 19        41
 #>  9 LAV       17        10 3         1                            16 17        38
-#> 10 UTC       17         8 1         0                            14 15        35
+#> 10 UTC       17         9 1         0                            14 15        35
 #> # ℹ 22 more rows
 #> # ℹ 11 more variables: penalty_minutes <chr>, streak <chr>, goals_for <chr>,
 #> #   goals_against <chr>, games_remaining <chr>, percentage <chr>,

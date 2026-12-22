@@ -142,17 +142,17 @@ skaters %>%
   head(10)
 #> # A tibble: 10 × 8
 #>    player_id first_name   last_name    games goals assists points shots
-#>    <chr>     <chr>        <chr>        <int> <int>   <int>  <int> <int>
-#>  1 23        Kelly        Pannek          35    17      20     37    72
-#>  2 21        Taylor       Heise           35    13      19     32   107
-#>  3 189       Britta       Curl-Salemme    34    11      20     31    64
-#>  4 42        Abby         Roque           38    12      18     30    84
-#>  5 72        Rebecca      Leslie          38    18      11     29   120
-#>  6 32        Laura        Stacey          39    10      19     29   141
-#>  7 58        Brianne      Jenner          38    12      15     27    98
-#>  8 36        Jessie       Eldridge        34    14      12     26    95
-#>  9 31        Marie-Philip Poulin          28    11      15     26    86
-#> 10 25        Grace        Zumwinkle       34    14      11     25    99
+#>        <int> <chr>        <chr>        <int> <int>   <int>  <int> <int>
+#>  1        23 Kelly        Pannek          35    17      20     37    72
+#>  2        21 Taylor       Heise           35    13      19     32   107
+#>  3       189 Britta       Curl-Salemme    34    11      20     31    64
+#>  4        42 Abby         Roque           38    12      18     30    84
+#>  5        72 Rebecca      Leslie          38    18      11     29   120
+#>  6        32 Laura        Stacey          39    10      19     29   141
+#>  7        58 Brianne      Jenner          38    12      15     27    98
+#>  8        36 Jessie       Eldridge        34    14      12     26    95
+#>  9        31 Marie-Philip Poulin          28    11      15     26    86
+#> 10        25 Grace        Zumwinkle       34    14      11     25    99
 ```
 
 These totals include playoff games; filter `game_id` against the

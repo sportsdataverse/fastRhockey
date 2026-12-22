@@ -1,7 +1,7 @@
 # **Update or create a fastRhockey NHL play-by-play database**
 
 update_nhl_db() updates or creates a database with `fastRhockey` play by
-play data of all completed and available games since 2011.
+play data of all completed and available games since the 2009-10 season.
 
 ## Usage
 
@@ -50,11 +50,12 @@ Logical TRUE/FALSE
 This function creates and updates a data table with the name `tblname`
 within a SQLite database (other drivers via `db_connection`) located in
 `dbdir` and named `dbname`. The data table combines all play by play
-data for every available game back to the 2010 season and adds the most
-recent completed games as soon as they are available for `fastRhockey`.
-Play-by-play loads a season at a time, so each season with a missing
-game is replaced once it has been read (a failed read keeps the rows you
-had), and games the release still lacks raise a warning.
+data for every available game back to the 2010 season (2009-10) and adds
+the most recent completed games as soon as they are available for
+`fastRhockey`. Play-by-play loads a season at a time, so each season
+with a missing game is replaced once it has been read (a failed read
+keeps the rows you had), and games the release still lacks raise a
+warning.
 
 The argument `force_rebuild` is of hybrid type. It can rebuild the play
 by play data table either for the whole fastRhockey era (with

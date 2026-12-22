@@ -25,17 +25,17 @@ A data frame (`fastRhockey_data`) with the following columns:
 |                |           |                                          |
 |----------------|-----------|------------------------------------------|
 | col_name       | types     | description                              |
-| game_id        | numeric   | Unique game identifier.                  |
-| season_id      | numeric   | Season identifier.                       |
+| game_id        | integer   | Unique game identifier.                  |
+| season_id      | integer   | Season identifier.                       |
 | date           | character | Game date.                               |
 | game_date      | character | Game date.                               |
 | status         | character | Status of the game.                      |
 | home_team      | character | Home team name.                          |
-| home_team_id   | numeric   | Home team identifier.                    |
+| home_team_id   | integer   | Home team identifier.                    |
 | home_team_code | character | Home team abbreviation.                  |
 | home_score     | character | Home team score.                         |
 | away_team      | character | Away team name.                          |
-| away_team_id   | numeric   | Away team identifier.                    |
+| away_team_id   | integer   | Away team identifier.                    |
 | away_team_code | character | Away team abbreviation.                  |
 | away_score     | character | Away team score.                         |
 | period         | character | Current period for live/completed games. |
@@ -47,10 +47,10 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(pwhl_scorebar(days_back = 7, days_ahead = 7))
 #> ── PWHL Scorebar ────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 02:34:49 UTC
+#> ℹ Data updated: 2026-12-22 03:49:05 UTC
 #> # A tibble: 28 × 15
 #>    game_id season_id date       game_date   status home_team        home_team_id
-#>      <dbl>     <dbl> <chr>      <chr>       <chr>  <chr>                   <dbl>
+#>      <int>     <int> <chr>      <chr>       <chr>  <chr>                   <int>
 #>  1     373        11 2026-12-12 Sat, Dec 12 4      Detroit Clutch             10
 #>  2     379        11 2026-12-12 Sat, Dec 12 4      Montréal Victoi…            3
 #>  3     380        11 2026-12-12 Sat, Dec 12 4      Toronto Sceptres            6
@@ -63,7 +63,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 #> 10     385        11 2026-12-17 Thu, Dec 17 4      Minnesota Frost             2
 #> # ℹ 18 more rows
 #> # ℹ 8 more variables: home_team_code <chr>, home_score <chr>, away_team <chr>,
-#> #   away_team_id <dbl>, away_team_code <chr>, away_score <chr>, period <chr>,
+#> #   away_team_id <int>, away_team_code <chr>, away_score <chr>, period <chr>,
 #> #   clock <chr>
 # }
 ```
