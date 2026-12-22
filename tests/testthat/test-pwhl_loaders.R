@@ -144,6 +144,7 @@ test_that("PWHL - Load PWHL Shootout", {
     # 2026 is the first season with a published shootout file.
     x <- load_pwhl_shootout(2026)
 
+    expect_s3_class(x, "data.frame")
     expect_s3_class(x, "fastRhockey_data")
     expect_gt(nrow(x), 0)
     expect_true(all(c("game_id", "shooter_id", "goalie_id", "is_goal") %in% names(x)))
