@@ -122,6 +122,15 @@ test_that("update_nhl_db() reloads the season the missing games belong to", {
   expect_catch_up(update_nhl_db, "load_nhl_games", "load_nhl_pbp", games, have = games$game_id[1:180], league = "nhl")
 })
 
+test_that("update_nhl_db() starts at 2010, the first published season", {
+  skip_if_not_installed("DBI")
+  skip_if_not_installed("RSQLite")
+  # From scratch, and as a top-up of a table built when the floor was 2011.
+  expect_db_update(update_nhl_db, "load_nhl_games", "load_nhl_pbp", c(2010, 2011), league = "nhl")
+  games <- data.frame(season = rep(c(2010L, 2011L), each = 2), game_id = c(2009020001:2009020002, 2010020001:2010020002))
+  expect_catch_up(update_nhl_db, "load_nhl_games", "load_nhl_pbp", games, have = games$game_id[3:4], league = "nhl")
+})
+
 test_that("update_pwhl_db() warns about games the release still lacks", {
   skip_if_not_installed("DBI")
   skip_if_not_installed("RSQLite")

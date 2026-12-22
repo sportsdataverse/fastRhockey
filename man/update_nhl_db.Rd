@@ -33,14 +33,14 @@ Logical TRUE/FALSE
 }
 \description{
 update_nhl_db() updates or creates a database with \code{fastRhockey}
-play by play data of all completed and available games since 2011.
+play by play data of all completed and available games since the 2009-10 season.
 }
 \details{
 This function creates and updates a data table with the name \code{tblname}
 within a SQLite database (other drivers via \code{db_connection}) located in
 \code{dbdir} and named \code{dbname}.
 The data table combines all play by play data for every available game back
-to the 2010 season and adds the most recent completed games as soon as they
+to the 2010 season (2009-10) and adds the most recent completed games as soon as they
 are available for \code{fastRhockey}. Play-by-play loads a season at a time, so
 each season with a missing game is replaced once it has been read (a failed
 read keeps the rows you had), and games the release still lacks raise a warning.

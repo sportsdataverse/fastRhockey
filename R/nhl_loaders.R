@@ -1353,13 +1353,13 @@ load_nhl_games <- function() {
 #' @title
 #' **Update or create a fastRhockey NHL play-by-play database**
 #' @description update_nhl_db() updates or creates a database with `fastRhockey`
-#' play by play data of all completed and available games since 2011.
+#' play by play data of all completed and available games since the 2009-10 season.
 #'
 #' @details This function creates and updates a data table with the name `tblname`
 #' within a SQLite database (other drivers via `db_connection`) located in
 #' `dbdir` and named `dbname`.
 #' The data table combines all play by play data for every available game back
-#' to the 2010 season and adds the most recent completed games as soon as they
+#' to the 2010 season (2009-10) and adds the most recent completed games as soon as they
 #' are available for `fastRhockey`. Play-by-play loads a season at a time, so
 #' each season with a missing game is replaced once it has been read (a failed
 #' read keeps the rows you had), and games the release still lacks raise a warning.
@@ -1435,8 +1435,8 @@ update_nhl_db <- function(dbdir = ".",
   # get completed games
   user_message("Checking for missing completed games...", "todo")
   games <- .db_games_index(load_nhl_games(), .nhl_games_url, tblname) %>%
-    # completed games since 2010-11 (end year >= 2011)
-    dplyr::filter(.data$season >= 2011)
+    # completed games since 2009-10 (end year >= 2010)
+    dplyr::filter(.data$season >= 2010)
   completed_games <- games$game_id
 
   # function below
@@ -1464,7 +1464,7 @@ build_nhl_db <- function(tblname = "fastRhockey_nhl_pbp", db_conn, rebuild = FAL
   on.exit(options(old))
   purge <- FALSE
   valid_seasons <- .db_games_index(load_nhl_games(), .nhl_games_url, tblname) %>%
-    dplyr::filter(.data$season >= 2011) %>%
+    dplyr::filter(.data$season >= 2010) %>%
     dplyr::group_by(.data$season) %>%
     dplyr::summarise() %>%
     dplyr::ungroup()

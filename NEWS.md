@@ -165,6 +165,11 @@ Code that upgrades from 1.0.0 may need to change.
 
 ### Bug fixes
 
+* `update_nhl_db()` now includes the 2009-10 season, as its documentation said:
+  it started at 2010-11 although 2010 play-by-play is published. An existing
+  database downloads that season on its next update.
+* `load_pwhl_shootout()`: the documentation and example now name 2026, the
+  first season with a published shootout file, instead of 2024.
 * `update_pwhl_db()` / `update_nhl_db()`: the games index is read only from
   the release. The fallback to a copy on the data repo's main branch could run
   only in edge cases such as `options(warn = 2)` (the reader warns and returns
