@@ -46,8 +46,8 @@ jobs:
 
       - name: Check URLs
         run: |
-          # The vignette has no VignetteEngine, so urlchecker would skip it; add it by path.
-          paths <- normalizePath(c(".", list.files("vignettes", pattern = "[.]Rmd$", full.names = TRUE)), winslash = "/")
+          # urlchecker skips the vignette (no VignetteEngine) and vignettes/articles (not package vignettes); add them by path.
+          paths <- normalizePath(c(".", list.files("vignettes", pattern = "[.]Rmd$", full.names = TRUE, recursive = TRUE)), winslash = "/")
           db <- urlchecker:::build_url_db(paths)
           blocked <- "^https?://([a-z0-9-]+[.])*(stats[.]nba[.]com|stats[.]wnba[.]com|stats[.]ncaa[.]org|sports-reference[.]com|hockey-reference[.]com|basketball-reference[.]com|eliteleague[.]co[.]uk)([:/?#]|$)"
           skip <- grepl(blocked, db$URL, ignore.case = TRUE)
