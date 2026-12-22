@@ -1,6 +1,6 @@
 # Checks every URL in the package docs (DESCRIPTION, man/, vignettes, README, NEWS)
 # with urlchecker, the same check CRAN runs. Monthly and on demand; it also runs on a
-# PR that edits this file. URLs on stats.nba.com, stats.wnba.com, stats.ncaa.org and
+# PR that edits this file or a vignette. URLs on stats.nba.com, stats.wnba.com, stats.ncaa.org and
 # the sports-reference family (incl. hockey-reference.com) are dropped before
 # checking: those hosts block or stall datacenter IPs, and SDV never calls them from
 # cloud runners. eliteleague.co.uk is dropped too (200 from a residential IP, but it
@@ -16,6 +16,7 @@ on:
       - master
     paths:
       - .github/workflows/urlchecker.yaml
+      - vignettes/**
 
 name: urlchecker
 
@@ -45,8 +46,8 @@ jobs:
 
       - name: Check URLs
         run: |
-          # The vignette has no VignetteEngine, so urlchecker would skip it; add it by path.
-          paths <- normalizePath(c(".", list.files("vignettes", pattern = "[.]Rmd$", full.names = TRUE)), winslash = "/")
+          # urlchecker skips the vignette (no VignetteEngine) and vignettes/articles (not package vignettes); add them by path.
+          paths <- normalizePath(c(".", list.files("vignettes", pattern = "[.]Rmd$", full.names = TRUE, recursive = TRUE)), winslash = "/")
           db <- urlchecker:::build_url_db(paths)
           blocked <- "^https?://([a-z0-9-]+[.])*(stats[.]nba[.]com|stats[.]wnba[.]com|stats[.]ncaa[.]org|sports-reference[.]com|hockey-reference[.]com|basketball-reference[.]com|eliteleague[.]co[.]uk)([:/?#]|$)"
           skip <- grepl(blocked, db$URL, ignore.case = TRUE)
