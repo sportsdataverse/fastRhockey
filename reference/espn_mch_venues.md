@@ -58,7 +58,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_venues())
 #> ── MENS-COLLEGE-HOCKEY Venues data from ESPN core-v2 ────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:28:27 UTC
+#> ℹ Data updated: 2026-12-22 02:26:05 UTC
 #> # A tibble: 133 × 4
 #>    ref                                                 venue_id count page_count
 #>    <chr>                                               <chr>    <int>      <int>
@@ -77,20 +77,20 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_venues())
 #> ── WOMENS-COLLEGE-HOCKEY Venues data from ESPN core-v2 ──── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:28:28 UTC
-#> # A tibble: 57 × 4
+#> ℹ Data updated: 2026-12-22 02:26:05 UTC
+#> # A tibble: 58 × 4
 #>    ref                                                 venue_id count page_count
 #>    <chr>                                               <chr>    <int>      <int>
-#>  1 http://sports.core.api.espn.com/v2/sports/hockey/l… 14          57          1
-#>  2 http://sports.core.api.espn.com/v2/sports/hockey/l… 20          57          1
-#>  3 http://sports.core.api.espn.com/v2/sports/hockey/l… 135         57          1
-#>  4 http://sports.core.api.espn.com/v2/sports/hockey/l… 137         57          1
-#>  5 http://sports.core.api.espn.com/v2/sports/hockey/l… 759         57          1
-#>  6 http://sports.core.api.espn.com/v2/sports/hockey/l… 1204        57          1
-#>  7 http://sports.core.api.espn.com/v2/sports/hockey/l… 1205        57          1
-#>  8 http://sports.core.api.espn.com/v2/sports/hockey/l… 1207        57          1
-#>  9 http://sports.core.api.espn.com/v2/sports/hockey/l… 1208        57          1
-#> 10 http://sports.core.api.espn.com/v2/sports/hockey/l… 1209        57          1
-#> # ℹ 47 more rows
+#>  1 http://sports.core.api.espn.com/v2/sports/hockey/l… 14          58          1
+#>  2 http://sports.core.api.espn.com/v2/sports/hockey/l… 20          58          1
+#>  3 http://sports.core.api.espn.com/v2/sports/hockey/l… 135         58          1
+#>  4 http://sports.core.api.espn.com/v2/sports/hockey/l… 137         58          1
+#>  5 http://sports.core.api.espn.com/v2/sports/hockey/l… 759         58          1
+#>  6 http://sports.core.api.espn.com/v2/sports/hockey/l… 990         58          1
+#>  7 http://sports.core.api.espn.com/v2/sports/hockey/l… 1204        58          1
+#>  8 http://sports.core.api.espn.com/v2/sports/hockey/l… 1205        58          1
+#>  9 http://sports.core.api.espn.com/v2/sports/hockey/l… 1207        58          1
+#> 10 http://sports.core.api.espn.com/v2/sports/hockey/l… 1208        58          1
+#> # ℹ 48 more rows
 # }
 ```

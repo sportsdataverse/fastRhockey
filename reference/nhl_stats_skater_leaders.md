@@ -58,24 +58,7 @@ failure. When ranking by `"assists"` the columns are:
 ``` r
 # \donttest{
   try(nhl_stats_skater_leaders(attribute = "assists"))
-#> ── NHL Stats Skater Leaders ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:33:39 UTC
-#> # A tibble: 10 × 15
-#>    assists player_id player_current_team_id player_first_name player_full_name
-#>      <int>     <int> <lgl>                  <chr>             <chr>           
-#>  1     163   8447400 NA                     Wayne             Wayne Gretzky   
-#>  2     135   8447400 NA                     Wayne             Wayne Gretzky   
-#>  3     125   8447400 NA                     Wayne             Wayne Gretzky   
-#>  4     122   8447400 NA                     Wayne             Wayne Gretzky   
-#>  5     121   8447400 NA                     Wayne             Wayne Gretzky   
-#>  6     120   8447400 NA                     Wayne             Wayne Gretzky   
-#>  7     118   8447400 NA                     Wayne             Wayne Gretzky   
-#>  8     114   8448782 NA                     Mario             Mario Lemieux   
-#>  9     114   8447400 NA                     Wayne             Wayne Gretzky   
-#> 10     109   8447400 NA                     Wayne             Wayne Gretzky   
-#> # ℹ 10 more variables: player_last_name <chr>, player_position_code <chr>,
-#> #   player_sweater_number <int>, team_id <int>, team_franchise_id <int>,
-#> #   team_full_name <chr>, team_league_id <int>, team_logos <list>,
-#> #   team_raw_tricode <chr>, team_tri_code <chr>
+#> 2026-12-22 02:34:06.833712: Error fetching skater leaders: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/leaders/skaters/assists: Leaders need a single season, e.g. season=<id>
+#> NULL
 # }
 ```

@@ -89,21 +89,21 @@ Other Metal Ligaen eSports functions:
 # \donttest{
   try(metal_top_scorers(season = 2027, league_id = 1))
 #> ── Metal Ligaen top_scorers from the eSports hokejovyzapis bucket ──────────────
-#> ℹ Data updated: 2026-12-12 04:32:29 UTC
-#> # A tibble: 256 × 11
+#> ℹ Data updated: 2026-12-22 02:32:31 UTC
+#> # A tibble: 258 × 11
 #>    player_id name       surname  birthdate team_id team_name team_shortcut goals
 #>        <int> <chr>      <chr>    <chr>       <int> <chr>     <chr>         <int>
-#>  1       398 "Kevin"    O'Neil   1998-02-…       6 Herning … HER              13
-#>  2        46 "Morten"   Poulsen  1988-09-…       6 Herning … HER              14
-#>  3       428 "Troy"     Lajeune… 1997-05-…       5 Esbjerg … ESB              16
+#>  1        46 "Morten"   Poulsen  1988-09-…       6 Herning … HER              18
+#>  2       398 "Kevin"    O'Neil   1998-02-…       6 Herning … HER              13
+#>  3       428 "Troy"     Lajeune… 1997-05-…       5 Esbjerg … ESB              20
 #>  4       210 "Oliver"   Kjær     2000-07-…       5 Esbjerg … ESB              11
-#>  5       429 "Zane "    Franklin 1999-05-…       5 Esbjerg … ESB               8
-#>  6         7 "Terrance" Amorosa  1994-11-…       6 Herning … HER               8
-#>  7        97 "Radim"    Piroutek 1999-12-…       9 Odense B… ODE              12
+#>  5       429 "Zane "    Franklin 1999-05-…       5 Esbjerg … ESB               9
+#>  6         7 "Terrance" Amorosa  1994-11-…       6 Herning … HER               9
+#>  7        42 "Hjalte"   Kruse T… 2005-10-…       6 Herning … HER              10
 #>  8       499 "Jarid"    Lukosev… 1995-02-…       2 Sønderjy… SON              10
-#>  9        42 "Hjalte"   Kruse T… 2005-10-…       6 Herning … HER               9
-#> 10       373 "Gustav"   Olhaver  1997-07-…       1 Rungsted… RUN               8
-#> # ℹ 246 more rows
+#>  9       373 "Gustav"   Olhaver  1997-07-…       1 Rungsted… RUN               8
+#> 10        97 "Radim"    Piroutek 1999-12-…       9 Odense B… ODE              12
+#> # ℹ 248 more rows
 #> # ℹ 3 more variables: assists <int>, points <int>, shots <int>
 # }
 ```

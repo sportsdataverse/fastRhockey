@@ -74,21 +74,21 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_records_goalie_career_stats(limit = 5))
 #> ── NHL Records Goalie Career Stats ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:33:26 UTC
+#> ℹ Data updated: 2026-12-22 02:33:49 UTC
 #> # A tibble: 5 × 37
 #>      id active_player first_name first_season_for_game_type franchise_id
-#>   <int> <lgl>         <chr>                           <int>        <int>
-#> 1   151 FALSE         Hardy                        19771978           NA
-#> 2  1421 FALSE         Hardy                        19771978           10
-#> 3  2108 FALSE         Hardy                        19791980           23
-#> 4   155 FALSE         Steve                        19791980           NA
-#> 5  1443 FALSE         Steve                        19791980           10
-#> # ℹ 32 more variables: game_seven_games_played <lgl>, game_seven_losses <lgl>,
-#> #   game_seven_wins <lgl>, game_type_id <int>, games_played <int>,
+#>   <int> <lgl>         <chr>                           <int> <lgl>       
+#> 1     1 FALSE         Gilles                       19491950 NA          
+#> 2     2 FALSE         Steve                        19901991 NA          
+#> 3     3 FALSE         Kelly                        19841985 NA          
+#> 4     4 FALSE         Donald                       19791980 NA          
+#> 5     5 FALSE         Doug                         19791980 NA          
+#> # ℹ 32 more variables: game_seven_games_played <int>, game_seven_losses <int>,
+#> #   game_seven_wins <int>, game_type_id <int>, games_played <int>,
 #> #   goals_against <int>, goals_against_average <dbl>, last_name <chr>,
 #> #   last_season_for_game_type <int>, losses <int>, overtime_games_played <int>,
 #> #   overtime_goals_against <int>, overtime_goals_against_average <lgl>,
-#> #   overtime_losses <lgl>, overtime_save_pctg <dbl>,
+#> #   overtime_losses <int>, overtime_save_pctg <dbl>,
 #> #   overtime_shots_against <int>, overtime_ties <int>, …
 # }
 ```

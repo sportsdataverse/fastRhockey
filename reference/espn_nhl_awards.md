@@ -46,7 +46,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_awards())
 #> ── NHL Awards data from ESPN core-v2 ────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:28:28 UTC
+#> ℹ Data updated: 2026-12-22 02:26:06 UTC
 #> # A tibble: 34 × 4
 #>    ref                                                 award_id count page_count
 #>    <chr>                                               <chr>    <int>      <int>

@@ -69,8 +69,8 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_records_draft(cayenne_exp = "draftYear=2020", limit = 5))
 #> ── NHL Records Draft ────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:33:15 UTC
-#> # A tibble: 5 × 31
+#> ℹ Data updated: 2026-12-22 02:33:45 UTC
+#> # A tibble: 5 × 27
 #>      id age_in_days age_in_days_for_year age_in_years amateur_club_name
 #>   <int>       <int>                <int>        <int> <chr>            
 #> 1 18392        6935                  361           18 Rimouski         
@@ -78,12 +78,12 @@ A data frame (`fastRhockey_data`) with the following columns:
 #> 3 18394        6839                  265           18 Mannheim         
 #> 4 18395        6767                  192           18 Frolunda         
 #> 5 18396        6665                   90           18 USA U-18         
-#> # ℹ 26 more variables: amateur_league <chr>, birth_date <chr>,
-#> #   birth_place <chr>, country_code <chr>, cs_player_id <int>,
-#> #   draft_date <chr>, draft_master_id <int>, draft_year <int>,
+#> # ℹ 22 more variables: amateur_league <chr>, birth_date <chr>,
+#> #   birth_place <chr>, country_code <chr>, draft_date <chr>, draft_year <int>,
 #> #   drafted_by_team_id <int>, first_name <chr>, height <int>, last_name <chr>,
 #> #   notes <lgl>, overall_pick_number <int>, pick_in_round <int>,
-#> #   player_id <int>, player_name <chr>, position <chr>, removed_outright <chr>,
-#> #   removed_outright_why <lgl>, round_number <int>, shoots_catches <chr>, …
+#> #   player_id <int>, player_name <chr>, position <chr>, round_number <int>,
+#> #   shoots_catches <chr>, supplemental_draft <chr>, team_pick_history <chr>,
+#> #   tri_code <chr>, weight <int>
 # }
 ```

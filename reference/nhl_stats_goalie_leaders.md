@@ -57,24 +57,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 ``` r
 # \donttest{
   try(nhl_stats_goalie_leaders(attribute = "savePctg"))
-#> ── NHL Stats Goalie Leaders ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:33:38 UTC
-#> # A tibble: 10 × 15
-#>    save_pctg player_id player_current_team_id player_first_name player_full_name
-#>        <dbl>     <int> <lgl>                  <chr>             <chr>           
-#>  1         1   8445249 NA                     Murray            Murray Bannerman
-#>  2         1   8445457 NA                     Marc              Marc Behrend    
-#>  3         1   8446087 NA                     Chris             Chris Clifford  
-#>  4         1   8446306 NA                     Marc              Marc D'amour    
-#>  5         1   8446368 NA                     Matt              Matt Delguidice 
-#>  6         1   8446488 NA                     Dave              Dave Dryden     
-#>  7         1   8446602 NA                     Gary              Gary Edwards    
-#>  8         1   8446723 NA                     Randy             Randy Exelby    
-#>  9         1   8446991 NA                     Grant             Grant Fuhr      
-#> 10         1   8447066 NA                     John              John Garrett    
-#> # ℹ 10 more variables: player_last_name <chr>, player_position_code <chr>,
-#> #   player_sweater_number <int>, team_id <int>, team_franchise_id <int>,
-#> #   team_full_name <chr>, team_league_id <int>, team_logos <list>,
-#> #   team_raw_tricode <chr>, team_tri_code <chr>
+#> 2026-12-22 02:34:04.578508: Error fetching goalie leaders: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/leaders/goalies/savePctg: Leaders need a single season, e.g. season=<id>
+#> NULL
 # }
 ```

@@ -67,20 +67,20 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_edge_skater_shot_speed_detail(player_id = 8478402))
 #> ── NHL Edge Skater Shot Speed Detail ────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:32:42 UTC
+#> ℹ Data updated: 2026-12-22 02:32:50 UTC
 #> # A tibble: 10 × 24
 #>    game_center_link       game_date game_type player_on_home_team time_in_period
 #>    <chr>                  <chr>         <int> <lgl>               <chr>         
-#>  1 /gamecenter/edm-vs-ph… 2026-11-…         2 FALSE               04:13         
-#>  2 /gamecenter/nyr-vs-ed… 2026-11-…         2 TRUE                02:28         
-#>  3 /gamecenter/nyr-vs-ed… 2026-11-…         2 TRUE                17:13         
-#>  4 /gamecenter/edm-vs-st… 2026-11-…         2 FALSE               19:33         
-#>  5 /gamecenter/cgy-vs-ed… 2026-10-…         2 TRUE                19:57         
-#>  6 /gamecenter/edm-vs-sj… 2026-10-…         2 FALSE               18:50         
-#>  7 /gamecenter/sea-vs-ed… 2026-11-…         2 TRUE                09:43         
-#>  8 /gamecenter/edm-vs-la… 2026-10-…         2 FALSE               05:26         
-#>  9 /gamecenter/edm-vs-mi… 2026-12-…         2 FALSE               05:46         
-#> 10 /gamecenter/car-vs-ed… 2026-10-…         2 TRUE                00:26         
+#>  1 /gamecenter/dal-vs-ed… 2026-12-…         2 TRUE                19:59         
+#>  2 /gamecenter/edm-vs-ph… 2026-11-…         2 FALSE               04:13         
+#>  3 /gamecenter/nyr-vs-ed… 2026-11-…         2 TRUE                02:28         
+#>  4 /gamecenter/nyr-vs-ed… 2026-11-…         2 TRUE                17:13         
+#>  5 /gamecenter/edm-vs-st… 2026-11-…         2 FALSE               19:33         
+#>  6 /gamecenter/cgy-vs-ed… 2026-10-…         2 TRUE                19:57         
+#>  7 /gamecenter/edm-vs-sj… 2026-10-…         2 FALSE               18:50         
+#>  8 /gamecenter/sea-vs-ed… 2026-11-…         2 TRUE                09:43         
+#>  9 /gamecenter/edm-vs-la… 2026-10-…         2 FALSE               05:26         
+#> 10 /gamecenter/edm-vs-mi… 2026-12-…         2 FALSE               05:46         
 #> # ℹ 19 more variables: shot_speed_imperial <dbl>, shot_speed_metric <dbl>,
 #> #   period_descriptor_number <int>, period_descriptor_period_type <chr>,
 #> #   period_descriptor_max_regulation_periods <int>, home_team_abbrev <chr>,

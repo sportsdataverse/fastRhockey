@@ -106,8 +106,8 @@ Other HA Functions:
 # \donttest{
   try(ha_players(team = "AIK"))
 #> ── HA Players Information from hockeyallsvenskan.se ─────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:29:34 UTC
-#> # A tibble: 32 × 26
+#> ℹ Data updated: 2026-12-22 02:28:14 UTC
+#> # A tibble: 33 × 26
 #>    family_name first_name  player_cms_id player_document_id      headshots_large
 #>    <chr>       <chr>               <int> <chr>                   <chr>          
 #>  1 Bengtsson   Christopher          2690 xk3ojogy15d4kcx4htv30z… https://ha-med…
@@ -115,12 +115,12 @@ Other HA Functions:
 #>  3 Boije       Sid                  2368 vom6f8tbmwfffw44no38p8… NA             
 #>  4 Brattström  Victor               2683 dawjoxbwz5xzrjaa5578ob… https://ha-med…
 #>  5 Contreras   Leon                 2082 i6q1jra32l6tvt0givzw8a… NA             
-#>  6 Enroth      Jhonas               2685 l8adior0jcfjisdz9r15aa… https://ha-med…
-#>  7 Eriksson    Max                  1810 nei92n4kb77qrjtzv1guwr… NA             
-#>  8 Grönlund    Anders               2700 hqg7rjrije0l5ku3dcrh1q… https://ha-med…
-#>  9 Hellgren    Ludwig               2750 x4wyyhq9avlg3a2ege8tro… NA             
-#> 10 Isén        Edvin                2701 u866bnxgqrns6wk5zkiplf… https://ha-med…
-#> # ℹ 22 more rows
+#>  6 Diaco       George               3005 xzjpqbg9hfo419has5w929… NA             
+#>  7 Enroth      Jhonas               2685 l8adior0jcfjisdz9r15aa… https://ha-med…
+#>  8 Eriksson    Max                  1810 nei92n4kb77qrjtzv1guwr… NA             
+#>  9 Grönlund    Anders               2700 hqg7rjrije0l5ku3dcrh1q… https://ha-med…
+#> 10 Hellgren    Ludwig               2750 x4wyyhq9avlg3a2ege8tro… NA             
+#> # ℹ 23 more rows
 #> # ℹ 21 more variables: headshots_small <chr>, headshots_thumb <chr>,
 #> #   headshots_medium <chr>, position_code <chr>, jersey_number <int>,
 #> #   birth_date <chr>, country <chr>, height <int>, weight <int>, shoots <chr>,

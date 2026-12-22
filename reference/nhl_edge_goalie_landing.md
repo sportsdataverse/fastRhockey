@@ -42,7 +42,7 @@ Returns `NULL` on failure / empty response.
 # \donttest{
   try(nhl_edge_goalie_landing())
 #> ── NHL Edge Goalie Landing ──────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:32:40 UTC
+#> ℹ Data updated: 2026-12-22 02:32:46 UTC
 #> # A tibble: 6 × 2
 #>         id game_types
 #>      <int> <list>    

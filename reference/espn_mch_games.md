@@ -63,30 +63,20 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_games(limit = 10))
 #> ── MENS-COLLEGE-HOCKEY Games data from ESPN core-v2 ─────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:28:09 UTC
-#> # A tibble: 10 × 4
-#>    ref                                                 event_id count page_count
-#>    <chr>                                               <chr>    <int>      <int>
-#>  1 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019136…    17          2
-#>  2 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019047…    17          2
-#>  3 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019047…    17          2
-#>  4 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019047…    17          2
-#>  5 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019048…    17          2
-#>  6 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019231…    17          2
-#>  7 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019045…    17          2
-#>  8 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019045…    17          2
-#>  9 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019046…    17          2
-#> 10 http://sports.core.api.espn.com/v2/sports/hockey/l… 4019048…    17          2
+#> ℹ Data updated: 2026-12-22 02:25:31 UTC
+#> # A tibble: 2 × 4
+#>   ref                                                  event_id count page_count
+#>   <chr>                                                <chr>    <int>      <int>
+#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019124…     2          1
+#> 2 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019143…     2          1
 # }
 # \donttest{
   try(espn_wch_games(limit = 10))
 #> ── WOMENS-COLLEGE-HOCKEY Games data from ESPN core-v2 ───── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:28:09 UTC
-#> # A tibble: 3 × 4
+#> ℹ Data updated: 2026-12-22 02:25:31 UTC
+#> # A tibble: 1 × 4
 #>   ref                                                  event_id count page_count
 #>   <chr>                                                <chr>    <int>      <int>
-#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019037…     3          1
-#> 2 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019038…     3          1
-#> 3 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019042…     3          1
+#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019038…     1          1
 # }
 ```

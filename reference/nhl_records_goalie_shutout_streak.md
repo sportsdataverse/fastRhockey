@@ -58,17 +58,17 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_records_goalie_shutout_streak(limit = 5))
 #> ── NHL Records Goalie Shutout Streak ────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:33:26 UTC
+#> ℹ Data updated: 2026-12-22 02:33:49 UTC
 #> # A tibble: 5 × 17
 #>      id active_player active_streak duration_min_sec duration_seconds end_date  
 #>   <int> <lgl>         <lgl>         <chr>                       <int> <chr>     
-#> 1 13481 FALSE         FALSE         75:00                        4500 1996-02-17
-#> 2 13447 FALSE         FALSE         75:00                        4500 1980-10-14
-#> 3 13402 FALSE         FALSE         75:00                        4500 1942-12-17
-#> 4 13438 FALSE         FALSE         75:00                        4500 1969-10-18
-#> 5 13362 FALSE         FALSE         75:00                        4500 1926-12-30
-#> # ℹ 11 more variables: first_name <chr>, franchise_id <int>,
-#> #   game_type_id <int>, last_name <chr>, player_id <int>, saves <lgl>,
+#> 1     1 TRUE          FALSE         170:56                      10256 2015-11-12
+#> 2     2 FALSE         FALSE         150:33                       9033 1972-03-08
+#> 3     3 FALSE         FALSE         212:12                      12732 2007-12-02
+#> 4     4 FALSE         FALSE         187:40                      11260 2001-04-16
+#> 5     5 FALSE         FALSE         162:04                       9724 1963-11-16
+#> # ℹ 11 more variables: first_name <chr>, franchise_id <lgl>,
+#> #   game_type_id <int>, last_name <chr>, player_id <int>, saves <int>,
 #> #   season_id <int>, start_date <chr>, team_abbrev <chr>, team_id <int>,
 #> #   team_name <chr>
 # }

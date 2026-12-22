@@ -24,20 +24,20 @@ standings columns, `entity_id`).
 ``` r
  try(fox_nhl_standings("1")) 
 #> ── Fox Sports NHL standings ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:29:10 UTC
+#> ℹ Data updated: 2026-12-22 02:27:26 UTC
 #> # A tibble: 128 × 24
 #>    team_id section    eastern_conference v2      w_l_otl pts   gp    row   sow  
 #>    <chr>   <chr>      <chr>              <chr>   <chr>   <chr> <chr> <chr> <chr>
-#>  1 1       CONFERENCE 1                  Hurric… 24-4-3  51    31    24    0    
-#>  2 1       CONFERENCE 2                  Devils  24-8-0  48    32    22    2    
-#>  3 1       CONFERENCE 3                  Senato… 22-9-3  47    34    20    2    
-#>  4 1       CONFERENCE 4                  Panthe… 19-10-3 41    32    19    0    
-#>  5 1       CONFERENCE 5                  Lightn… 17-10-3 37    30    17    0    
-#>  6 1       CONFERENCE 6                  Bruins  18-11-1 37    30    17    1    
-#>  7 1       CONFERENCE 7                  Canadi… 15-12-6 36    33    13    2    
-#>  8 1       CONFERENCE 8                  Island… 14-11-7 35    32    12    2    
-#>  9 1       CONFERENCE 9                  Capita… 16-13-0 32    29    16    0    
-#> 10 1       CONFERENCE 10                 Rangers 16-14-2 34    32    16    0    
+#>  1 1       CONFERENCE 1                  Hurric… 27-5-3  57    35    27    0    
+#>  2 1       CONFERENCE 2                  Devils  27-10-0 54    37    25    2    
+#>  3 1       CONFERENCE 3                  Senato… 23-10-5 51    38    21    2    
+#>  4 1       CONFERENCE 4                  Panthe… 21-10-5 47    36    20    1    
+#>  5 1       CONFERENCE 5                  Lightn… 20-12-4 44    36    20    0    
+#>  6 1       CONFERENCE 6                  Canadi… 18-12-7 43    37    16    2    
+#>  7 1       CONFERENCE 7                  Sabres  18-13-5 41    36    18    0    
+#>  8 1       CONFERENCE 8                  Island… 17-12-7 41    36    15    2    
+#>  9 1       CONFERENCE 9                  Bruins  19-16-1 39    36    18    1    
+#> 10 1       CONFERENCE 10                 Rangers 18-16-3 39    37    18    0    
 #> # ℹ 118 more rows
 #> # ℹ 15 more variables: sol <chr>, gf <chr>, ga <chr>, gd <chr>, home <chr>,
 #> #   away <chr>, l10 <chr>, strk <chr>, entity_id <chr>,

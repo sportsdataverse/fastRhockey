@@ -71,21 +71,21 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_records_goalie_season_stats(limit = 5))
 #> ── NHL Records Goalie Season Stats ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:33:26 UTC
+#> ℹ Data updated: 2026-12-22 02:33:49 UTC
 #> # A tibble: 5 × 34
 #>      id active_player first_name franchise_id game_seven_games_played
-#>   <int> <lgl>         <chr>             <int> <lgl>                  
-#> 1  1485 FALSE         Hardy                NA NA                     
-#> 2  7213 FALSE         Hardy                10 NA                     
-#> 3  1884 FALSE         Hardy                NA NA                     
-#> 4 10187 FALSE         Hardy                23 NA                     
-#> 5  1816 FALSE         Hardy                NA NA                     
+#>   <int> <lgl>         <chr>      <lgl>        <lgl>                  
+#> 1     1 FALSE         Mike       NA           NA                     
+#> 2     2 FALSE         Jake       NA           NA                     
+#> 3     3 FALSE         Clint      NA           NA                     
+#> 4     4 FALSE         Dave       NA           NA                     
+#> 5     5 FALSE         Ivan       NA           NA                     
 #> # ℹ 29 more variables: game_seven_losses <lgl>, game_seven_wins <lgl>,
 #> #   game_type <int>, games_played <int>, games_started <int>,
 #> #   goals_against <int>, goals_against_average <dbl>, last_name <chr>,
 #> #   losses <int>, number_of_games_in_season <int>, overtime_games_played <int>,
 #> #   overtime_goals_against <int>, overtime_losses <lgl>, overtime_ties <int>,
 #> #   overtime_wins <int>, player_id <int>, position_code <chr>,
-#> #   rookie_flag <lgl>, save_pctg <dbl>, saves <int>, season_id <int>, …
+#> #   rookie_flag <lgl>, save_pctg <lgl>, saves <lgl>, season_id <int>, …
 # }
 ```

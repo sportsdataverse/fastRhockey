@@ -71,22 +71,15 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(khl_webcaster_stages())
-#> ── KHL Webcaster Stages from khl.api.webcaster.pro ──────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:30:48 UTC
-#> # A tibble: 39 × 8
-#>    season type    tournament_id stage_id season_label title   display_rule
-#>     <int> <chr>           <int>    <int> <chr>        <chr>   <chr>       
-#>  1   2027 regular          1436      407 2026/2027    Regular default     
-#>  2   2026 playoff          1370      395 2025/2026    Playoff playoff_2024
-#>  3   2026 regular          1369      370 2025/2026    Regular default     
-#>  4   2025 playoff          1289      359 2024/2025    Playoff playoff_2024
-#>  5   2025 regular          1288      323 2024/2025    Regular default     
-#>  6   2024 playoff          1218      299 2023/2024    Playoff playoff_2024
-#>  7   2024 regular          1217      275 2023/2024    Regular default     
-#>  8   2023 playoff          1155      259 2022/2023    Playoff default     
-#>  9   2023 regular          1154      235 2022/2023    Regular default     
-#> 10   2022 playoff          1098      225 2021/2022    Playoff default     
-#> # ℹ 29 more rows
-#> # ℹ 1 more variable: percent_points_scored <lgl>
+#> Error in .polite_perform(req) : 
+#>   khl.api.webcaster.pro/api/khl_mobile/data.json: fetch failed after 3
+#> attempts: Failed to perform HTTP request. Caused by error in
+#> `curl::curl_fetch_memory()`: ! Could not resolve hostname
+#> [khl.api.webcaster.pro]: Could not resolve host: khl.api.webcaster.pro
+#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
+#> ! Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Could not resolve hostname [khl.api.webcaster.pro]:
+#> Could not resolve host: khl.api.webcaster.pro
 # }
 ```

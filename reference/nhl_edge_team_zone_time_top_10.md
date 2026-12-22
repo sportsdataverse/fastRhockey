@@ -60,20 +60,20 @@ A data frame (`fastRhockey_data`) with the following columns:
     sort_by = "offensive"
   ))
 #> ── NHL Edge Team Zone Time Top 10 ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:32:45 UTC
+#> ℹ Data updated: 2026-12-22 02:32:58 UTC
 #> # A tibble: 10 × 11
 #>    offensive_zone_time neutral_zone_time defensive_zone_time team_abbrev
 #>                  <dbl>             <dbl>               <dbl> <chr>      
 #>  1               0.459             0.179               0.362 CAR        
-#>  2               0.429             0.177               0.394 FLA        
-#>  3               0.429             0.176               0.395 OTT        
-#>  4               0.424             0.181               0.396 COL        
-#>  5               0.419             0.181               0.401 VGK        
-#>  6               0.418             0.174               0.408 EDM        
-#>  7               0.418             0.180               0.402 TBL        
-#>  8               0.417             0.179               0.404 PIT        
-#>  9               0.417             0.174               0.409 MIN        
-#> 10               0.415             0.177               0.407 UTA        
+#>  2               0.429             0.177               0.395 FLA        
+#>  3               0.427             0.176               0.396 OTT        
+#>  4               0.423             0.181               0.396 COL        
+#>  5               0.421             0.181               0.398 VGK        
+#>  6               0.421             0.175               0.405 MIN        
+#>  7               0.420             0.173               0.407 EDM        
+#>  8               0.417             0.180               0.403 TBL        
+#>  9               0.416             0.175               0.410 DAL        
+#> 10               0.414             0.173               0.413 NYR        
 #> # ℹ 7 more variables: team_slug <chr>, team_common_name_default <chr>,
 #> #   team_common_name_fr <chr>, team_place_name_with_preposition_default <chr>,
 #> #   team_place_name_with_preposition_fr <chr>, team_team_logo_light <chr>,

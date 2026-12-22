@@ -83,22 +83,22 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_teams_stats(team_abbr = "TBL"))
 #> ── NHL Teams Stats Information from NHL.com ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:33:41 UTC
-#> # A tibble: 31 × 44
+#> ℹ Data updated: 2026-12-22 02:34:10 UTC
+#> # A tibble: 32 × 45
 #>    player_id headshot position_code games_played goals assists points plus_minus
 #>        <int> <chr>    <chr>                <int> <int>   <int>  <int>      <int>
-#>  1   8474151 https:/… D                       30     2       4      6          7
-#>  2   8474590 https:/… D                       30     7      15     22         -4
-#>  3   8475167 https:/… D                       25     4       2      6          3
-#>  4   8476453 https:/… R                       26    10      23     33          8
-#>  5   8476826 https:/… C                       13     2       1      3         -5
-#>  6   8476878 https:/… C                       25     1       4      5          1
-#>  7   8477149 https:/… R                       14     1       2      3          3
-#>  8   8477404 https:/… C                       30    15      19     34         10
-#>  9   8478010 https:/… C                       27     5      15     20          1
-#> 10   8478416 https:/… D                       21     0       9      9          9
-#> # ℹ 21 more rows
-#> # ℹ 36 more variables: penalty_minutes <int>, power_play_goals <int>,
+#>  1   8474151 https:/… D                       36     3       5      8         11
+#>  2   8474590 https:/… D                       36     8      19     27         -9
+#>  3   8475167 https:/… D                       31     6       2      8          5
+#>  4   8476453 https:/… R                       29    13      25     38          7
+#>  5   8476826 https:/… C                       17     2       2      4         -5
+#>  6   8476878 https:/… C                       31     2       6      8          3
+#>  7   8477149 https:/… R                       20     1       2      3          3
+#>  8   8477404 https:/… C                       36    18      20     38         10
+#>  9   8478010 https:/… C                       33     7      19     26          2
+#> 10   8478416 https:/… D                       27     0      12     12         16
+#> # ℹ 22 more rows
+#> # ℹ 37 more variables: penalty_minutes <int>, power_play_goals <int>,
 #> #   shorthanded_goals <int>, game_winning_goals <int>, overtime_goals <int>,
 #> #   shots <int>, shooting_pctg <dbl>, avg_time_on_ice_per_game <dbl>,
 #> #   avg_shifts_per_game <dbl>, faceoff_win_pctg <dbl>,

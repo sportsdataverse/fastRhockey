@@ -36,20 +36,20 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_player_spotlight())
 #> ── NHL Player Spotlight ─────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:33:13 UTC
-#> # A tibble: 9 × 13
-#>   player_id player_slug   position sweater_number team_id headshot team_tri_code
-#>       <int> <chr>         <chr>             <int>   <int> <chr>    <chr>        
-#> 1   8483445 cutter-gauth… L                    61      24 https:/… ANA          
-#> 2   8480002 nico-hischie… C                    13       1 https:/… NJD          
-#> 3   8483457 lane-hutson-… D                    48       8 https:/… MTL          
-#> 4   8478864 kirill-kapri… L                    97      30 https:/… MIN          
-#> 5   8480069 cale-makar-8… D                     8      21 https:/… COL          
-#> 6   8471215 evgeni-malki… C                    71       5 https:/… PIT          
-#> 7   8478402 connor-mcdav… C                    97      22 https:/… EDM          
-#> 8   8479979 jake-oetting… G                    29      25 https:/… DAL          
-#> 9   8485366 matthew-scha… D                    48       2 https:/… NYI          
-#> # ℹ 6 more variables: team_logo <chr>, sort_id <int>, name_default <chr>,
-#> #   name_cs <chr>, name_fi <chr>, name_sk <chr>
+#> ℹ Data updated: 2026-12-22 02:33:41 UTC
+#> # A tibble: 10 × 10
+#>    player_id player_slug  position sweater_number team_id headshot team_tri_code
+#>        <int> <chr>        <chr>             <int>   <int> <chr>    <chr>        
+#>  1   8482665 matty-benie… C                    10      55 https:/… SEA          
+#>  2   8484801 macklin-cel… C                    71      28 https:/… SJS          
+#>  3   8480839 rasmus-dahl… D                    26       7 https:/… BUF          
+#>  4   8483445 cutter-gaut… L                    61      24 https:/… ANA          
+#>  5   8483457 lane-hutson… D                    48       8 https:/… MTL          
+#>  6   8477492 nathan-mack… C                    29      21 https:/… COL          
+#>  7   8478402 connor-mcda… C                    97      22 https:/… EDM          
+#>  8   8485545 michal-post… G                    35      17 https:/… DET          
+#>  9   8485366 matthew-sch… D                    48       2 https:/… NYI          
+#> 10   8482116 tim-stützle… C                    18       9 https:/… OTT          
+#> # ℹ 3 more variables: team_logo <chr>, sort_id <int>, name_default <chr>
 # }
 ```

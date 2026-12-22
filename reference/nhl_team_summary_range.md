@@ -74,27 +74,9 @@ A data frame (`fastRhockey_data`) with the following columns:
 ``` r
 # \donttest{
   try(nhl_team_summary_range(start_season = 2023, end_season = 2024))
-#> ── NHL Team Summary Range ───────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:33:40 UTC
-#> # A tibble: 64 × 26
-#>    faceoff_win_pct games_played goals_against goals_against_per_game goals_for
-#>              <dbl>        <int>         <int>                  <dbl>     <int>
-#>  1           0.545           82           174                   2.12       301
-#>  2           0.529           82           210                   2.56       262
-#>  3           0.513           82           222                   2.71       289
-#>  4           0.531           82           220                   2.68       278
-#>  5           0.523           82           225                   2.74       267
-#>  6           0.467           82           223                   2.72       274
-#>  7           0.508           82           256                   3.12       325
-#>  8           0.548           82           215                   2.62       281
-#>  9           0.491           82           216                   2.63       273
-#> 10           0.533           82           254                   3.10       274
-#> # ℹ 54 more rows
-#> # ℹ 21 more variables: goals_for_per_game <dbl>, losses <int>, ot_losses <int>,
-#> #   penalty_kill_net_pct <dbl>, penalty_kill_pct <dbl>, point_pct <dbl>,
-#> #   points <int>, power_play_net_pct <dbl>, power_play_pct <dbl>,
-#> #   regulation_and_ot_wins <int>, season_id <int>,
-#> #   shots_against_per_game <dbl>, shots_for_per_game <dbl>,
-#> #   team_full_name <chr>, team_id <int>, team_shutouts <int>, ties <lgl>, …
+#> 2026-12-22 02:34:08.962203: Error fetching team summary for 20222023: No NHL team summary for 20222023 came back. 2026-12-22 02:34:08.96164: Error fetching team stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/team/summary: Unsupported request (SORT)
+#> 2026-12-22 02:34:09.016182: Error fetching team summary for 20232024: No NHL team summary for 20232024 came back. 2026-12-22 02:34:09.015612: Error fetching team stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/team/summary: Unsupported request (SORT)
+#> 2026-12-22 02:34:09.016835: No team summary data aggregated for 2023-2024
+#> NULL
 # }
 ```

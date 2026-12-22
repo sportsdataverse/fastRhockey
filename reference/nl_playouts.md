@@ -114,14 +114,14 @@ lists every function in this family.
 # \donttest{
   try(nl_playouts(season = 2026))
 #> ── National League Playouts Information from nationalleague.ch ─────────────────
-#> ℹ Data updated: 2026-12-12 04:34:04 UTC
+#> ℹ Data updated: 2026-12-22 02:34:23 UTC
 #> # A tibble: 4 × 39
 #>   series_group series_home_team_sho…¹ series_away_team_sho…² series_home_team_id
 #>          <int> <chr>                  <chr>                                <dbl>
-#> 1            1 HCAP                   HCA                                 101152
-#> 2            1 HCAP                   HCA                                 101152
-#> 3            1 HCAP                   HCA                                 101152
-#> 4            1 HCAP                   HCA                                 101152
+#> 1            0 HCAP                   HCA                                 101152
+#> 2            0 HCAP                   HCA                                 101152
+#> 3            0 HCAP                   HCA                                 101152
+#> 4            0 HCAP                   HCA                                 101152
 #> # ℹ abbreviated names: ¹​series_home_team_short_name,
 #> #   ²​series_away_team_short_name
 #> # ℹ 35 more variables: series_away_team_id <dbl>,

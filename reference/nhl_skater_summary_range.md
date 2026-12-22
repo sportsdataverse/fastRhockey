@@ -77,27 +77,9 @@ Returns `NULL` on outer failure.
 ``` r
 # \donttest{
   try(nhl_skater_summary_range(start_season = 2023, end_season = 2024))
-#> ── NHL Skater Summary Range ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:33:36 UTC
-#> # A tibble: 100 × 27
-#>    assists ev_goals ev_points faceoff_win_pct game_winning_goals games_played
-#>      <int>    <int>     <int>           <dbl>              <int>        <int>
-#>  1      89       39        75           0.519                 11           82
-#>  2      76       19        64           0.549                 11           80
-#>  3      52       43        76           0.421                 13           82
-#>  4      83       22        63           1                      4           82
-#>  5      69       30        77           0.444                  9           71
-#>  6      69       26        72           0.448                  6           79
-#>  7      63       33        68           0                      7           82
-#>  8      50       42        68           0.490                  9           82
-#>  9      67       21        47           0.452                  3           82
-#> 10      63       28        68           0.443                  6           80
-#> # ℹ 90 more rows
-#> # ℹ 21 more variables: goals <int>, last_name <chr>, ot_goals <int>,
-#> #   penalty_minutes <int>, player_id <int>, plus_minus <int>, points <int>,
-#> #   points_per_game <dbl>, position_code <chr>, pp_goals <int>,
-#> #   pp_points <int>, season_id <int>, sh_goals <int>, sh_points <int>,
-#> #   shooting_pct <dbl>, shoots_catches <chr>, shots <int>,
-#> #   skater_full_name <chr>, team_abbrevs <chr>, time_on_ice_per_game <dbl>, …
+#> 2026-12-22 02:34:01.200942: Error fetching skater summary for 20222023: No NHL skater summary for 20222023 came back. 2026-12-22 02:34:01.200399: Error fetching skater stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/skater/summary: Unsupported request (SORT)
+#> 2026-12-22 02:34:01.26855: Error fetching skater summary for 20232024: No NHL skater summary for 20232024 came back. 2026-12-22 02:34:01.267971: Error fetching skater stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/skater/summary: Unsupported request (SORT)
+#> 2026-12-22 02:34:01.26922: No skater summary data aggregated for 2023-2024
+#> NULL
 # }
 ```

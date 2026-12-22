@@ -66,17 +66,17 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_records_skater_real_time_stats_career(limit = 5))
 #> ── NHL Records Skater Real-Time Stats Career ────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:33:28 UTC
+#> ℹ Data updated: 2026-12-22 02:33:51 UTC
 #> # A tibble: 5 × 24
 #>      id active_player blocked_shots faceoff_win_pctg faceoffs_lost
 #>   <int> <lgl>                 <int> <lgl>                    <int>
 #> 1  4032 FALSE                    34 NA                           0
-#> 2 11259 FALSE                    34 NA                           0
-#> 3  4033 FALSE                     2 NA                           0
-#> 4 15997 FALSE                     2 NA                           0
-#> 5  4034 FALSE                    30 NA                         216
+#> 2  4033 FALSE                     2 NA                           0
+#> 3  4034 FALSE                    30 NA                         216
+#> 4  4035 FALSE                   673 NA                           8
+#> 5  4036 FALSE                    83 NA                           0
 #> # ℹ 19 more variables: faceoffs_taken <int>, faceoffs_won <int>,
-#> #   first_name <chr>, first_season_for_game_type <int>, franchise_id <int>,
+#> #   first_name <chr>, first_season_for_game_type <int>, franchise_id <lgl>,
 #> #   game_type_id <int>, games_played <int>, giveaways <int>, hits <int>,
 #> #   last_name <chr>, last_season_for_game_type <int>, missed_shots <int>,
 #> #   player_id <int>, position_code <chr>, seasons_played <int>, shifts <int>,

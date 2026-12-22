@@ -67,7 +67,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_edge_skater_skating_speed_detail(player_id = 8478402))
 #> ── NHL Edge Skater Skating Speed Detail ─────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:32:42 UTC
+#> ℹ Data updated: 2026-12-22 02:32:51 UTC
 #> # A tibble: 10 × 24
 #>    game_center_link       game_date game_type player_on_home_team time_in_period
 #>    <chr>                  <chr>         <int> <lgl>               <chr>         
@@ -75,12 +75,12 @@ A data frame (`fastRhockey_data`) with the following columns:
 #>  2 /gamecenter/edm-vs-an… 2026-10-…         2 FALSE               07:02         
 #>  3 /gamecenter/edm-vs-ca… 2026-11-…         2 FALSE               18:33         
 #>  4 /gamecenter/car-vs-ed… 2026-10-…         2 TRUE                11:07         
-#>  5 /gamecenter/edm-vs-va… 2026-10-…         2 FALSE               13:45         
-#>  6 /gamecenter/cgy-vs-ed… 2026-10-…         2 TRUE                16:25         
-#>  7 /gamecenter/buf-vs-ed… 2026-12-…         2 TRUE                04:30         
-#>  8 /gamecenter/edm-vs-ny… 2026-11-…         2 FALSE               14:22         
-#>  9 /gamecenter/edm-vs-mi… 2026-12-…         2 FALSE               14:53         
-#> 10 /gamecenter/wsh-vs-ed… 2026-12-…         2 TRUE                04:00         
+#>  5 /gamecenter/dal-vs-ed… 2026-12-…         2 TRUE                03:10         
+#>  6 /gamecenter/edm-vs-va… 2026-10-…         2 FALSE               13:45         
+#>  7 /gamecenter/cgy-vs-ed… 2026-10-…         2 TRUE                16:25         
+#>  8 /gamecenter/buf-vs-ed… 2026-12-…         2 TRUE                04:30         
+#>  9 /gamecenter/edm-vs-ny… 2026-11-…         2 FALSE               14:22         
+#> 10 /gamecenter/edm-vs-mi… 2026-12-…         2 FALSE               14:53         
 #> # ℹ 19 more variables: skating_speed_imperial <dbl>,
 #> #   skating_speed_metric <dbl>, period_descriptor_number <int>,
 #> #   period_descriptor_period_type <chr>,

@@ -105,21 +105,21 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_records_player_byteam(team_id = 10))
 #> ── NHL Records Player by Team ───────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:33:27 UTC
-#> # A tibble: 80 × 16
-#>         id birth_city   birth_country birth_date birth_state_province
-#>      <int> <chr>        <chr>         <chr>      <chr>               
-#>  1 8475690 Toronto      CAN           1989-12-20 ON                  
-#>  2 8477425 Buffalo      USA           1995-09-13 NY                  
-#>  3 8483546 Beaconsfield CAN           1998-03-16 QC                  
-#>  4 8477503 Winnipeg     CAN           1995-03-02 MB                  
-#>  5 8478007 Riga         LVA           1994-04-13 NA                  
-#>  6 8479026 Moncton      CAN           1997-01-25 NB                  
-#>  7 8479528 Lipetsk      RUS           1997-04-18 NA                  
-#>  8 8479543 Toronto      CAN           1998-03-13 ON                  
-#>  9 8479599 Moscow       RUS           1997-08-01 NA                  
-#> 10 8479968 Excelsior    USA           1995-02-06 MN                  
-#> # ℹ 70 more rows
+#> ℹ Data updated: 2026-12-22 02:33:51 UTC
+#> # A tibble: 79 × 16
+#>         id birth_city      birth_country birth_date birth_state_province
+#>      <int> <chr>           <chr>         <chr>      <chr>               
+#>  1 8475166 Mississauga     CAN           1990-09-20 ON                  
+#>  2 8475171 Karlskrona      SWE           1991-07-17 NA                  
+#>  3 8475683 Novokuznetsk    RUS           1988-09-20 NA                  
+#>  4 8475690 Toronto         CAN           1989-12-20 ON                  
+#>  5 8476853 Vancouver       CAN           1994-03-09 BC                  
+#>  6 8476925 North Vancouver CAN           1993-11-05 BC                  
+#>  7 8476927 Riga            LVA           1994-08-15 NA                  
+#>  8 8476931 Eau Claire      USA           1993-10-12 WI                  
+#>  9 8476932 Edison          USA           1994-01-20 NJ                  
+#> 10 8477425 Buffalo         USA           1995-09-13 NY                  
+#> # ℹ 69 more rows
 #> # ℹ 11 more variables: current_team_id <int>, first_name <chr>,
 #> #   full_name <chr>, height <int>, in_top100alltime <lgl>, last_name <chr>,
 #> #   on_roster <chr>, position <chr>, sweater_number <int>, weight <int>,

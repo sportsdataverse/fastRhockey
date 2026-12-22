@@ -64,21 +64,21 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_stats_goalie_milestones())
 #> ── NHL Stats Goalie Milestones ──────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:33:38 UTC
-#> # A tibble: 50 × 17
+#> ℹ Data updated: 2026-12-22 02:34:04 UTC
+#> # A tibble: 53 × 17
 #>       id current_team_id first_name game_type_id games_played last_name 
 #>    <int>           <int> <chr>             <int>        <int> <chr>     
-#>  1   535              18 Juuse                 2          491 Saros     
+#>  1   535              18 Juuse                 2          494 Saros     
 #>  2   549               3 Igor                  3           44 Shesterkin
 #>  3   595              55 Philipp               3           47 Grubauer  
-#>  4   607              26 Darcy                 2          507 Kuemper   
+#>  4   607              26 Darcy                 2          510 Kuemper   
 #>  5   627              26 Darcy                 3           40 Kuemper   
-#>  6   636               1 Jake                  2          510 Allen     
+#>  6   636               1 Jake                  2          511 Allen     
 #>  7   640              15 Charlie               2          178 Lindgren  
 #>  8   655              21 Mackenzie             2          311 Blackwood 
-#>  9   664               2 Ilya                  2          330 Sorokin   
-#> 10   668              17 John                  2          581 Gibson    
-#> # ℹ 40 more rows
+#>  9   664               2 Ilya                  2          334 Sorokin   
+#> 10   668              17 John                  2          582 Gibson    
+#> # ℹ 43 more rows
 #> # ℹ 11 more variables: milestone <chr>, milestone_amount <int>,
 #> #   player_full_name <chr>, player_id <int>, so <int>, team_abbrev <chr>,
 #> #   team_common_name <chr>, team_full_name <chr>, team_place_name <chr>,

@@ -37,7 +37,7 @@ Other QMJHL Functions:
 ``` r
  try(qmjhl_season_id()) 
 #> ── QMJHL Season IDs from HockeyTech ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:34:33 UTC
+#> ℹ Data updated: 2026-12-22 02:34:56 UTC
 #> # A tibble: 131 × 9
 #>    season_id season_name         season_short career playoff start_date end_date
 #>        <dbl> <chr>               <chr>        <chr>  <chr>   <chr>      <chr>   

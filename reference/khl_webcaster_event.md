@@ -229,18 +229,15 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(khl_webcaster_event(event_id = 2786714))
-#> ── KHL Webcaster Event from khl.api.webcaster.pro ───────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:30:44 UTC
-#> # A tibble: 1 × 159
-#>   game_state_key period hd         id season    stage_id type_id commentator
-#>   <chr>           <int> <lgl>   <int> <chr>        <int>   <int> <lgl>      
-#> 1 finished           -1 TRUE  2786714 2025/2026      370      18 TRUE       
-#> # ℹ 151 more variables: likes_enabled <lgl>, is_vertical_video <lgl>,
-#> #   khl_id <int>, arena_id <int>, arena_capacity <int>, arena_phone <chr>,
-#> #   arena_website <chr>, arena_name <chr>, arena_address <chr>,
-#> #   arena_city <chr>, arena_image <chr>, arena_geo_lat <dbl>,
-#> #   arena_geo_long <dbl>, team_a_id <int>, team_a_khl_id <int>,
-#> #   team_a_image <chr>, team_a_name <chr>, team_a_location <chr>,
-#> #   team_a_shots <int>, team_a_gf <int>, team_a_ppg <int>, team_a_shg <int>, …
+#> Error in .polite_perform(req) : 
+#>   khl.api.webcaster.pro/api/khl_mobile/event_v2.json: fetch failed after 3
+#> attempts: Failed to perform HTTP request. Caused by error in
+#> `curl::curl_fetch_memory()`: ! Could not resolve hostname
+#> [khl.api.webcaster.pro]: Could not resolve host: khl.api.webcaster.pro
+#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
+#> ! Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Could not resolve hostname [khl.api.webcaster.pro]:
+#> Could not resolve host: khl.api.webcaster.pro
 # }
 ```

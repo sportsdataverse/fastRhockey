@@ -94,25 +94,15 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(khl_webcaster_tables())
-#> ── KHL Webcaster Tables from khl.api.webcaster.pro ──────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:30:50 UTC
-#> # A tibble: 468 × 29
-#>    season season_label  rank    gp     w   otw   sow   sol   otl otl_en     l
-#>     <dbl> <chr>        <int> <int> <int> <int> <int> <int> <int>  <int> <int>
-#>  1   2026 2025/2026        1    68    37     8     4     3     4      0    12
-#>  2   2026 2025/2026        2    68    36     6     5     1     4      0    16
-#>  3   2026 2025/2026        3    68    34     6     6     2     4      0    16
-#>  4   2026 2025/2026        4    68    38     2     3     6     2      0    17
-#>  5   2026 2025/2026        5    68    33     2     4     5     5      0    19
-#>  6   2026 2025/2026        6    68    29     9     2     4     2      0    22
-#>  7   2026 2025/2026        7    68    33     3     2     7     1      0    22
-#>  8   2026 2025/2026        8    68    32     4     4     0     4      0    24
-#>  9   2026 2025/2026        9    68    28     7     2     4     3      0    24
-#> 10   2026 2025/2026       10    68    27     6     4     2     5      0    24
-#> # ℹ 458 more rows
-#> # ℹ 18 more variables: pts <int>, pts_pct <dbl>, soa <int>, so <int>, gf <int>,
-#> #   ga <int>, pim <int>, pima <int>, id <int>, khl_id <int>, image <chr>,
-#> #   tv_image <chr>, name <chr>, location <chr>, division <chr>,
-#> #   division_key <chr>, conference <chr>, conference_key <chr>
+#> Error in .polite_perform(req) : 
+#>   khl.api.webcaster.pro/api/khl_mobile/tables_v2.json: fetch failed after
+#> 3 attempts: Failed to perform HTTP request. Caused by error in
+#> `curl::curl_fetch_memory()`: ! Could not resolve hostname
+#> [khl.api.webcaster.pro]: Could not resolve host: khl.api.webcaster.pro
+#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
+#> ! Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Could not resolve hostname [khl.api.webcaster.pro]:
+#> Could not resolve host: khl.api.webcaster.pro
 # }
 ```

@@ -315,6 +315,7 @@ A parsed list of configuration values, or `NULL` on failure.
 #> [34] "shootingPctSlap"        "shootingPctBackhand"    "shootingPctTipIn"      
 #> [37] "shootingPctDeflected"   "shootingPctWrapAround"  "shootingPctPoke"       
 #> [40] "shootingPctCradle"      "shootingPctBetweenLegs" "shootingPctBat"        
+#> [43] "shots"                 
 #> 
 #> $playerReportData$shottype$game$resultFilters
 #>  [1] "gamesPlayed"            "goals"                  "goalsWrist"            
@@ -329,9 +330,10 @@ A parsed list of configuration values, or `NULL` on failure.
 #> [28] "shootingPctSlap"        "shootingPctBackhand"    "shootingPctTipIn"      
 #> [31] "shootingPctDeflected"   "shootingPctWrapAround"  "shootingPctPoke"       
 #> [34] "shootingPctCradle"      "shootingPctBetweenLegs" "shootingPctBat"        
+#> [37] "shots"                 
 #> 
 #> $playerReportData$shottype$game$sortKeys
-#> [1] "shootingPct"    "shootingPctBat"
+#> [1] "shots"       "shootingPct"
 #> 
 #> 
 #> $playerReportData$shottype$season
@@ -349,7 +351,7 @@ A parsed list of configuration values, or `NULL` on failure.
 #> [31] "shootingPctSnap"        "shootingPctSlap"        "shootingPctBackhand"   
 #> [34] "shootingPctTipIn"       "shootingPctDeflected"   "shootingPctWrapAround" 
 #> [37] "shootingPctPoke"        "shootingPctCradle"      "shootingPctBetweenLegs"
-#> [40] "shootingPctBat"        
+#> [40] "shootingPctBat"         "shots"                 
 #> 
 #> $playerReportData$shottype$season$resultFilters
 #>  [1] "gamesPlayed"            "goals"                  "goalsWrist"            
@@ -364,9 +366,10 @@ A parsed list of configuration values, or `NULL` on failure.
 #> [28] "shootingPctSlap"        "shootingPctBackhand"    "shootingPctTipIn"      
 #> [31] "shootingPctDeflected"   "shootingPctWrapAround"  "shootingPctPoke"       
 #> [34] "shootingPctCradle"      "shootingPctBetweenLegs" "shootingPctBat"        
+#> [37] "shots"                 
 #> 
 #> $playerReportData$shottype$season$sortKeys
-#> [1] "shootingPct"    "shootingPctBat"
+#> [1] "shots"       "shootingPct"
 #> 
 #> 
 #> 
@@ -2867,7 +2870,7 @@ A parsed list of configuration values, or `NULL` on failure.
 #>  [1] "gameId"             "teamAbbrev"         "currentTeamAbbrev" 
 #>  [4] "seasonId"           "gameDate"           "opponentTeamAbbrev"
 #>  [7] "teamAbbrevs"        "teamId"             "teamFullName"      
-#> [10] "homeRoad"           "currentTeamName"   
+#> [10] "homeRoad"          
 #> 
 #> $individualColumns
 #> [1] "franchiseId"   "franchiseName"

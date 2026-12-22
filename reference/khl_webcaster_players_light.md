@@ -75,22 +75,15 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(khl_webcaster_players_light())
-#> ── KHL Webcaster Players (Light) from khl.api.webcaster.pro ────────────────────
-#> ℹ Data updated: 2026-12-12 04:30:48 UTC
-#> # A tibble: 804 × 10
-#>       id shirt_number khl_id image           name  team_id team_khl_id team_name
-#>    <int>        <int>  <int> <chr>           <chr>   <int>       <int> <chr>    
-#>  1 50788            7  42870 https://www.kh… Abdr…     113         451 HC Sochi 
-#>  2 33797           11  23248 https://www.kh… Abra…      12          54 Amur     
-#>  3 43535           97  30941 https://www.kh… Abra…      24          29 Sibir    
-#>  4 35165           17  30629 https://www.kh… Abro…      42          56 Severstal
-#>  5 47215           33  43281 https://www.kh… Agaf…      22          26 Torpedo  
-#>  6 47627           95  40373 https://www.kh… Agla…      NA          NA NA       
-#>  7  4993           77  18961 https://www.kh… Adam…      10          34 Avangard 
-#>  8 28477           53  35353 https://www.kh… Aimu…      44          24 SKA      
-#>  9 38403           19  33710 https://www.kh… Akma…      12          54 Amur     
-#> 10  7699           90  15620 https://www.kh… Akol…      NA          NA NA       
-#> # ℹ 794 more rows
-#> # ℹ 2 more variables: team_location <chr>, team <chr>
+#> Error in .polite_perform(req) : 
+#>   khl.api.webcaster.pro/api/khl_mobile/players_v2_light.json: fetch failed
+#> after 3 attempts: Failed to perform HTTP request. Caused by error in
+#> `curl::curl_fetch_memory()`: ! Could not resolve hostname
+#> [khl.api.webcaster.pro]: Could not resolve host: khl.api.webcaster.pro
+#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
+#> ! Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Could not resolve hostname [khl.api.webcaster.pro]:
+#> Could not resolve host: khl.api.webcaster.pro
 # }
 ```

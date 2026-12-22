@@ -428,6 +428,7 @@ in a <code>fastRhockey_data</code> tibble.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [34] "shootingPctSlap"        "shootingPctBackhand"    "shootingPctTipIn"      </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [37] "shootingPctDeflected"   "shootingPctWrapAround"  "shootingPctPoke"       </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [40] "shootingPctCradle"      "shootingPctBetweenLegs" "shootingPctBat"        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [43] "shots"                 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $playerReportData$shottype$game$resultFilters</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "gamesPlayed"            "goals"                  "goalsWrist"            </span>
@@ -442,9 +443,10 @@ in a <code>fastRhockey_data</code> tibble.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [28] "shootingPctSlap"        "shootingPctBackhand"    "shootingPctTipIn"      </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [31] "shootingPctDeflected"   "shootingPctWrapAround"  "shootingPctPoke"       </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [34] "shootingPctCradle"      "shootingPctBetweenLegs" "shootingPctBat"        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [37] "shots"                 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $playerReportData$shottype$game$sortKeys</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "shootingPct"    "shootingPctBat"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "shots"       "shootingPct"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $playerReportData$shottype$season</span>
@@ -462,7 +464,7 @@ in a <code>fastRhockey_data</code> tibble.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [31] "shootingPctSnap"        "shootingPctSlap"        "shootingPctBackhand"   </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [34] "shootingPctTipIn"       "shootingPctDeflected"   "shootingPctWrapAround" </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [37] "shootingPctPoke"        "shootingPctCradle"      "shootingPctBetweenLegs"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [40] "shootingPctBat"        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [40] "shootingPctBat"         "shots"                 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $playerReportData$shottype$season$resultFilters</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "gamesPlayed"            "goals"                  "goalsWrist"            </span>
@@ -477,9 +479,10 @@ in a <code>fastRhockey_data</code> tibble.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [28] "shootingPctSlap"        "shootingPctBackhand"    "shootingPctTipIn"      </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [31] "shootingPctDeflected"   "shootingPctWrapAround"  "shootingPctPoke"       </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [34] "shootingPctCradle"      "shootingPctBetweenLegs" "shootingPctBat"        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [37] "shots"                 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $playerReportData$shottype$season$sortKeys</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "shootingPct"    "shootingPctBat"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "shots"       "shootingPct"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -2980,7 +2983,7 @@ in a <code>fastRhockey_data</code> tibble.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "gameId"             "teamAbbrev"         "currentTeamAbbrev" </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [4] "seasonId"           "gameDate"           "opponentTeamAbbrev"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [7] "teamAbbrevs"        "teamId"             "teamFullName"      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [10] "homeRoad"           "currentTeamName"   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [10] "homeRoad"          </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $individualColumns</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "franchiseId"   "franchiseName"</span>

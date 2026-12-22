@@ -66,27 +66,7 @@ Returns a data frame with skater statistics.
 ``` r
 # \donttest{
   try(nhl_stats_skaters())
-#> ── NHL Stats Skaters ────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:33:39 UTC
-#> # A tibble: 50 × 26
-#>    assists ev_goals ev_points faceoff_win_pct game_winning_goals games_played
-#>      <int>    <int>     <int>           <dbl>              <int>        <int>
-#>  1      52       16        42           0.493                  2           34
-#>  2      30       16        38           0.560                  5           34
-#>  3      31       13        37           0.2                    5           34
-#>  4      37       10        32          NA                      4           34
-#>  5      31       13        33           0.370                  6           32
-#>  6      30       10        26           0.477                  1           33
-#>  7      26        9        24           0.535                  5           31
-#>  8      18       17        33           0                      3           34
-#>  9      28        9        19           0.476                  3           33
-#> 10      32        6        21           0                      1           32
-#> # ℹ 40 more rows
-#> # ℹ 20 more variables: goals <int>, last_name <chr>, ot_goals <int>,
-#> #   penalty_minutes <int>, player_id <int>, plus_minus <int>, points <int>,
-#> #   points_per_game <dbl>, position_code <chr>, pp_goals <int>,
-#> #   pp_points <int>, season_id <int>, sh_goals <int>, sh_points <int>,
-#> #   shooting_pct <dbl>, shoots_catches <chr>, shots <int>,
-#> #   skater_full_name <chr>, team_abbrevs <chr>, time_on_ice_per_game <dbl>
+#> 2026-12-22 02:34:07.441459: Error fetching skater stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/skater/summary: Unsupported request (SORT)
+#> NULL
 # }
 ```

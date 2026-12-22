@@ -78,21 +78,21 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_rankings())
 #> ── MENS-COLLEGE-HOCKEY Rankings data from ESPN.com ──────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:28:15 UTC
-#> # A tibble: 29 × 25
+#> ℹ Data updated: 2026-12-22 02:25:42 UTC
+#> # A tibble: 27 × 25
 #>    poll_id poll_name        poll_short_name  poll_type  season season_type  week
 #>      <int> <chr>            <chr>            <chr>       <int>       <int> <int>
-#>  1   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    11
-#>  2   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    11
-#>  3   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    11
-#>  4   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    11
-#>  5   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    11
-#>  6   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    11
-#>  7   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    11
-#>  8   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    11
-#>  9   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    11
-#> 10   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    11
-#> # ℹ 19 more rows
+#>  1   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    12
+#>  2   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    12
+#>  3   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    12
+#>  4   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    12
+#>  5   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    12
+#>  6   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    12
+#>  7   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    12
+#>  8   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    12
+#>  9   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    12
+#> 10   10624 USCHO Men's Poll USCHO Men's Poll USCHOMENS…   2027           2    12
+#> # ℹ 17 more rows
 #> # ℹ 18 more variables: week_display <chr>, poll_date <chr>, ranked <lgl>,
 #> #   team_id <chr>, rank <int>, previous_rank <int>, points <dbl>,
 #> #   first_place_votes <int>, trend <chr>, record_summary <chr>, team_uid <chr>,
@@ -103,30 +103,30 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_rankings())
 #> ── WOMENS-COLLEGE-HOCKEY Rankings data from ESPN.com ────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:28:16 UTC
+#> ℹ Data updated: 2026-12-22 02:25:42 UTC
 #> # A tibble: 20 × 25
 #>    poll_id poll_name          poll_short_name poll_type season season_type  week
 #>      <int> <chr>              <chr>           <chr>      <int>       <int> <int>
-#>  1   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#>  2   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#>  3   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#>  4   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#>  5   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#>  6   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#>  7   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#>  8   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#>  9   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#> 10   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#> 11   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#> 12   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#> 13   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#> 14   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#> 15   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#> 16   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#> 17   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#> 18   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#> 19   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
-#> 20   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    12
+#>  1   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#>  2   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#>  3   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#>  4   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#>  5   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#>  6   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#>  7   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#>  8   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#>  9   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#> 10   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#> 11   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#> 12   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#> 13   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#> 14   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#> 15   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#> 16   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#> 17   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#> 18   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#> 19   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
+#> 20   10604 USCHO Women's Poll USCHO Women's … USCHOWOM…   2027           2    13
 #> # ℹ 18 more variables: week_display <chr>, poll_date <chr>, ranked <lgl>,
 #> #   team_id <chr>, rank <int>, previous_rank <int>, points <dbl>,
 #> #   first_place_votes <int>, trend <chr>, record_summary <chr>, team_uid <chr>,

@@ -95,21 +95,21 @@ Other DEL eSports functions:
 # \donttest{
   try(del_top_scorers(season = 2027, league_id = 1))
 #> ── DEL top_scorers from the eSports hokejovyzapis bucket ── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:27:37 UTC
-#> # A tibble: 384 × 13
+#> ℹ Data updated: 2026-12-22 02:24:46 UTC
+#> # A tibble: 385 × 13
 #>    player_id name   surname team_id team_name team_shortcut goals assists points
 #>        <int> <chr>  <chr>     <int> <chr>     <chr>         <int>   <int>  <int>
-#>  1      3410 Liam   Kirk          3 Eisbären… EBB              15      18     33
-#>  2      3950 Mathew Santos        5 Krefeld … KEV              16      15     31
-#>  3      1553 Alexa… Blank        13 Augsburg… AEV              11      20     31
-#>  4      2411 Nicol… Mattin…       2 Adler Ma… MAN              12      17     29
-#>  5      2209 Ty     Ronning       3 Eisbären… EBB              14      14     28
-#>  6        80 Yasin  Ehliz        12 EHC Red … RBM               9      18     27
-#>  7       648 Louis… Aubry        11 Kölner H… KEC              12      13     25
-#>  8      2935 Max    Newton        5 Krefeld … KEV               7      18     25
-#>  9      3442 Samuel Dove-M…      14 Nürnberg… NIT              13      11     24
-#> 10      4260 Markus Ljungh       11 Kölner H… KEC              10      14     24
-#> # ℹ 374 more rows
+#>  1      3410 Liam   Kirk          3 Eisbären… EBB              19      19     38
+#>  2      1553 Alexa… Blank        13 Augsburg… AEV              12      21     33
+#>  3      2411 Nicol… Mattin…       2 Adler Ma… MAN              12      21     33
+#>  4      3950 Mathew Santos        5 Krefeld … KEV              16      15     31
+#>  5      2209 Ty     Ronning       3 Eisbären… EBB              14      15     29
+#>  6        80 Yasin  Ehliz        12 EHC Red … RBM              11      18     29
+#>  7      3442 Samuel Dove-M…      14 Nürnberg… NIT              15      11     26
+#>  8       442 Daniel Schmölz       1 ERC Ingo… ING              13      13     26
+#>  9      2935 Max    Newton        5 Krefeld … KEV               7      19     26
+#> 10      3704 Peter  Abband…       1 ERC Ingo… ING               7      19     26
+#> # ℹ 375 more rows
 #> # ℹ 4 more variables: shots <int>, games <int>, penalty_minutes <int>,
 #> #   time_on_ice <int>
 # }

@@ -40,8 +40,8 @@ built, so it stays current.
 [CRAN](https://cloud.r-project.org/) and run the installer.
 
 **2. Install RStudio (optional but recommended).** [RStudio
-Desktop](https://posit.co/download/rstudio-desktop/) is a free editor
-for R. Positron or VS Code also work.
+Desktop](https://docs.posit.co/ide/user/#rstudio-ide-oss-downloads) is a
+free editor for R. Positron or VS Code also work.
 
 **3. Install `fastRhockey`.** Open R or RStudio and run one of these.
 

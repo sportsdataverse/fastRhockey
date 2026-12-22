@@ -95,21 +95,21 @@ Other ICE Hockey League eSports functions:
 # \donttest{
   try(icehl_top_scorers(season = 2027, league_id = 1))
 #> ── ICE Hockey League top_scorers from the eSports hokejovyzapis bucket ─────────
-#> ℹ Data updated: 2026-12-12 04:30:15 UTC
-#> # A tibble: 447 × 13
+#> ℹ Data updated: 2026-12-22 02:28:34 UTC
+#> # A tibble: 449 × 13
 #>    player_id name  surname photo birthdate team_id team_name team_shortcut goals
 #>        <int> <chr> <chr>   <chr> <chr>       <int> <chr>     <chr>         <int>
-#>  1      4700 Cart… Savoie  http… 2002-01-…       4 FTC-Tele… FTC              17
-#>  2      4701 David Silye   http… 1999-03-…       4 FTC-Tele… FTC              17
-#>  3      4795 Josh… Lawren… http… 2002-01-…      10 Olimpija… OLL              19
-#>  4      4024 Nick  Swaney  http… 1997-09-…       9 Moser Me… G99              17
-#>  5      3499 Cole  Schnei… http… 1990-08-…       7 HCB Südt… HCB               6
-#>  6      2861 Nico… Meyer   http… 1993-07-…      10 Olimpija… OLL              15
-#>  7      2979 Grah… Knott   http… 1997-01-…      13 Steinbac… BWL              11
-#>  8      2999 Brad  McClure http… 1993-08-…       7 HCB Südt… HCB              22
-#>  9      4716 Brady Shaw    http… 1992-10-…      13 Steinbac… BWL              15
-#> 10      4108 Topi  Rönni   http… 2004-05-…       4 FTC-Tele… FTC              13
-#> # ℹ 437 more rows
+#>  1      4700 Cart… Savoie  http… 2002-01-…       4 FTC-Tele… FTC              18
+#>  2      4024 Nick  Swaney  http… 1997-09-…       9 Moser Me… G99              20
+#>  3      4795 Josh… Lawren… http… 2002-01-…      10 Olimpija… OLL              21
+#>  4      2999 Brad  McClure http… 1993-08-…       7 HCB Südt… HCB              27
+#>  5      4701 David Silye   http… 1999-03-…       4 FTC-Tele… FTC              17
+#>  6      3499 Cole  Schnei… http… 1990-08-…       7 HCB Südt… HCB               8
+#>  7      4716 Brady Shaw    http… 1992-10-…      13 Steinbac… BWL              19
+#>  8      2861 Nico… Meyer   http… 1993-07-…      10 Olimpija… OLL              16
+#>  9      2979 Grah… Knott   http… 1997-01-…      13 Steinbac… BWL              11
+#> 10      4759 Blake Murray  http… 2001-07-…      11 Pioneers… PIV              14
+#> # ℹ 439 more rows
 #> # ℹ 4 more variables: assists <int>, points <int>, shots <int>,
 #> #   penalty_minutes <int>
 # }

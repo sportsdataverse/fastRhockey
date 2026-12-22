@@ -74,8 +74,8 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_records_franchise_season_results())
 #> ── NHL Records Franchise Season Results ─────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:33:25 UTC
-#> # A tibble: 2,865 × 38
+#> ℹ Data updated: 2026-12-22 02:33:48 UTC
+#> # A tibble: 1,000 × 38
 #>       id conference_abbrev conference_name conference_sequence decision
 #>    <int> <chr>             <chr>                         <int> <chr>   
 #>  1  2476 NA                NA                                0 L       
@@ -88,12 +88,12 @@ A data frame (`fastRhockey_data`) with the following columns:
 #>  8  2483 NA                NA                                0 L       
 #>  9  2484 NA                NA                                0 NA      
 #> 10  2485 NA                NA                                0 W       
-#> # ℹ 2,855 more rows
+#> # ℹ 990 more rows
 #> # ℹ 33 more variables: division_abbrev <chr>, division_name <chr>,
 #> #   division_sequence <int>, final_playoff_round <int>, franchise_id <int>,
 #> #   game_type_id <int>, games_played <int>, goals <int>, goals_against <int>,
-#> #   home_losses <int>, home_overtime_losses <int>, home_ties <int>,
+#> #   home_losses <int>, home_overtime_losses <lgl>, home_ties <int>,
 #> #   home_wins <int>, in_playoffs <lgl>, league_sequence <int>, losses <int>,
-#> #   overtime_losses <int>, penalty_minutes <int>, playoff_round <int>, …
+#> #   overtime_losses <lgl>, penalty_minutes <int>, playoff_round <int>, …
 # }
 ```

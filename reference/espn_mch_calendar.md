@@ -54,8 +54,8 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_calendar())
 #> ── MENS-COLLEGE-HOCKEY Calendar data from ESPN.com ──────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:27:55 UTC
-#> # A tibble: 92 × 5
+#> ℹ Data updated: 2026-12-22 02:25:08 UTC
+#> # A tibble: 100 × 5
 #>    date              calendar_type calendar_start_date calendar_end_date
 #>    <chr>             <chr>         <chr>               <chr>            
 #>  1 2026-10-02T07:00Z day           2026-09-01T07:00Z   2027-05-01T06:59Z
@@ -68,14 +68,14 @@ Saiem Gilani
 #>  8 2026-10-15T07:00Z day           2026-09-01T07:00Z   2027-05-01T06:59Z
 #>  9 2026-10-16T07:00Z day           2026-09-01T07:00Z   2027-05-01T06:59Z
 #> 10 2026-10-17T07:00Z day           2026-09-01T07:00Z   2027-05-01T06:59Z
-#> # ℹ 82 more rows
+#> # ℹ 90 more rows
 #> # ℹ 1 more variable: calendar_is_whitelist <lgl>
 # }
 # \donttest{
   try(espn_wch_calendar())
 #> ── WOMENS-COLLEGE-HOCKEY Calendar data from ESPN.com ────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:27:55 UTC
-#> # A tibble: 84 × 5
+#> ℹ Data updated: 2026-12-22 02:25:08 UTC
+#> # A tibble: 92 × 5
 #>    date              calendar_type calendar_start_date calendar_end_date
 #>    <chr>             <chr>         <chr>               <chr>            
 #>  1 2026-09-18T07:00Z day           2026-09-01T07:00Z   2027-04-05T06:59Z
@@ -88,7 +88,7 @@ Saiem Gilani
 #>  8 2026-10-03T07:00Z day           2026-09-01T07:00Z   2027-04-05T06:59Z
 #>  9 2026-10-04T07:00Z day           2026-09-01T07:00Z   2027-04-05T06:59Z
 #> 10 2026-10-06T07:00Z day           2026-09-01T07:00Z   2027-04-05T06:59Z
-#> # ℹ 74 more rows
+#> # ℹ 82 more rows
 #> # ℹ 1 more variable: calendar_is_whitelist <lgl>
 # }
 ```

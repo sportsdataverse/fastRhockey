@@ -177,24 +177,16 @@ milliseconds) is returned as a whole-number double.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">khl_webcaster_leaders</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> ── KHL Webcaster Leaders from khl.api.webcaster.pro ─────── <span style="font-style: italic;">fastRhockey 1.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-12 04:30:45 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 140 × 14</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    category  rank    id khl_id name          image shirt_number role_key team_id</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> Points       1 <span style="text-decoration: underline;">39</span>739  <span style="text-decoration: underline;">43</span>033 Anas Sam      http…            7 forward       38</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> Points       2  <span style="text-decoration: underline;">3</span>449  <span style="text-decoration: underline;">18</span>770 Okulov Konst… http…           17 forward       10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> Points       3 <span style="text-decoration: underline;">47</span>255  <span style="text-decoration: underline;">45</span>401 Limoges Alex  http…           12 forward       38</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> Points       4  <span style="text-decoration: underline;">3</span>285  <span style="text-decoration: underline;">19</span>014 Tkachyov Vla… http…           19 forward       30</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> Points       5 <span style="text-decoration: underline;">18</span>905  <span style="text-decoration: underline;">19</span>242 Sharipzyanov… http…           44 defense…      10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> Points       6 <span style="text-decoration: underline;">31</span>517  <span style="text-decoration: underline;">34</span>820 Pinchuk Vita… http…           81 forward       38</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> Points       7 <span style="text-decoration: underline;">46</span>567  <span style="text-decoration: underline;">45</span>426 Poturalski A… http…           22 forward       10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> Points       8 <span style="text-decoration: underline;">41</span>311  <span style="text-decoration: underline;">43</span>403 Leivo Joshua  http…           90 forward       28</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> Points       9 <span style="text-decoration: underline;">46</span>995  <span style="text-decoration: underline;">45</span>421 Sprong Daniel http…           11 forward       56</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> Points      10 <span style="text-decoration: underline;">38</span>775  <span style="text-decoration: underline;">39</span>443 Kantserov Ro… http…            8 forward       30</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 130 more rows</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 5 more variables: team_khl_id &lt;int&gt;, team_name &lt;chr&gt;, team_location &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   pos &lt;chr&gt;, stats &lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Error in .polite_perform(req) : </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   khl.api.webcaster.pro/api/khl_mobile/data.json: fetch failed after 3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attempts: Failed to perform HTTP request. <span style="font-weight: bold;">Caused by error in</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">`curl::curl_fetch_memory()`:</span> <span style="color: #BBBB00;">!</span> Could not resolve hostname</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [khl.api.webcaster.pro]: Could not resolve host: khl.api.webcaster.pro</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Failed to perform HTTP request.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `curl::curl_fetch_memory()`:</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Could not resolve hostname [khl.api.webcaster.pro]:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Could not resolve host: khl.api.webcaster.pro</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

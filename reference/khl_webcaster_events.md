@@ -163,33 +163,15 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(khl_webcaster_events(season = 2026))
-#> ── KHL Webcaster Events from khl.api.webcaster.pro ──────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-12 04:30:45 UTC
-#> # A tibble: 16 × 54
-#>    game_state_key period hd        id stage_id type_id commentator likes_enabled
-#>    <chr>           <int> <lgl>  <int>    <int>   <int> <lgl>       <lgl>        
-#>  1 finished           -1 TRUE  2.79e6      370      18 TRUE        FALSE        
-#>  2 finished           -1 TRUE  2.79e6      370      18 TRUE        NA           
-#>  3 finished           -1 TRUE  2.79e6      370      18 TRUE        NA           
-#>  4 finished           -1 TRUE  2.78e6      370      18 TRUE        NA           
-#>  5 finished           -1 TRUE  2.79e6      370      18 TRUE        FALSE        
-#>  6 finished           -1 TRUE  2.79e6      370      18 TRUE        NA           
-#>  7 finished           -1 TRUE  2.79e6      370      18 TRUE        NA           
-#>  8 finished           -1 TRUE  2.79e6      370      18 TRUE        NA           
-#>  9 finished           -1 TRUE  2.79e6      370      18 TRUE        NA           
-#> 10 finished           -1 TRUE  2.79e6      370      18 TRUE        NA           
-#> 11 finished           -1 TRUE  2.79e6      370      18 TRUE        NA           
-#> 12 finished           -1 TRUE  2.79e6      370      18 TRUE        NA           
-#> 13 finished           -1 TRUE  2.79e6      370      18 TRUE        NA           
-#> 14 finished           -1 TRUE  2.79e6      370      18 TRUE        NA           
-#> 15 finished           -1 TRUE  2.79e6      370      18 TRUE        NA           
-#> 16 finished           -1 TRUE  2.79e6      370      18 TRUE        NA           
-#> # ℹ 46 more variables: is_vertical_video <lgl>, khl_id <int>, team_a_id <int>,
-#> #   team_a_khl_id <int>, team_a_image <chr>, team_a_name <chr>,
-#> #   team_a_location <chr>, team_b_id <int>, team_b_khl_id <int>,
-#> #   team_b_image <chr>, team_b_name <chr>, team_b_location <chr>, name <chr>,
-#> #   tickets <chr>, location <chr>, start_at_day <int>, start_at <dbl>,
-#> #   event_start_at <dbl>, end_at <dbl>, not_regular <lgl>, score <chr>,
-#> #   scores_first_period <chr>, scores_second_period <chr>, …
+#> Error in .polite_perform(req) : 
+#>   khl.api.webcaster.pro/api/khl_mobile/data.json: fetch failed after 3
+#> attempts: Failed to perform HTTP request. Caused by error in
+#> `curl::curl_fetch_memory()`: ! Could not resolve hostname
+#> [khl.api.webcaster.pro]: Could not resolve host: khl.api.webcaster.pro
+#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
+#> ! Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Could not resolve hostname [khl.api.webcaster.pro]:
+#> Could not resolve host: khl.api.webcaster.pro
 # }
 ```
