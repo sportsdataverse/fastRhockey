@@ -931,11 +931,11 @@ NULL
 #'   releases either into memory or writes it into a database.
 #'
 #'   Source release tag: `pwhl_shootout`. File naming convention:
-#'   `shootout_summary_{end_year}.rds`. Note that some seasons (notably the
-#'   2024 inaugural season) do not contain any shootout games.
+#'   `shootout_summary_{end_year}.rds`. Not every season has a file: 2026 is
+#'   the first one published.
 #'
 #' @param seasons A vector of 4-digit years associated with given PWHL seasons.
-#'   (Min: 2024)
+#'   (Min: 2026)
 #' @param ... Additional arguments (currently unused; kept for API symmetry).
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the shootout data table within the database
@@ -957,7 +957,7 @@ NULL
 #' @export
 #' @examples
 #' \donttest{
-#'   try(load_pwhl_shootout(2024))
+#'   try(load_pwhl_shootout(2026))
 #' }
 load_pwhl_shootout <- function(seasons = most_recent_pwhl_season(), ...,
                                dbConnection = NULL, tablename = NULL) {

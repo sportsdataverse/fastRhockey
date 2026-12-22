@@ -13,7 +13,7 @@ load_pwhl_shootout(
 }
 \arguments{
 \item{seasons}{A vector of 4-digit years associated with given PWHL seasons.
-(Min: 2024)}
+(Min: 2026)}
 
 \item{...}{Additional arguments (currently unused; kept for API symmetry).}
 
@@ -44,11 +44,11 @@ data from the
 releases either into memory or writes it into a database.
 
 Source release tag: \code{pwhl_shootout}. File naming convention:
-\verb{shootout_summary_\{end_year\}.rds}. Note that some seasons (notably the
-2024 inaugural season) do not contain any shootout games.
+\verb{shootout_summary_\{end_year\}.rds}. Not every season has a file: 2026 is
+the first one published.
 }
 \examples{
 \donttest{
-  try(load_pwhl_shootout(2024))
+  try(load_pwhl_shootout(2026))
 }
 }

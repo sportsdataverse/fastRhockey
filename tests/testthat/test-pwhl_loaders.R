@@ -138,19 +138,15 @@ test_that("PWHL - Load PWHL Shots By Period", {
     }
 })
 
-test_that("PWHL - Load PWHL Shootout (may be empty)", {
+test_that("PWHL - Load PWHL Shootout", {
     skip_on_cran()
     skip_pwhl_test()
-    # The 2024 PWHL season had no shootouts so the release file may not exist;
-    # the loader should either return a populated frame or fail cleanly.
-    x <- suppressWarnings(tryCatch(load_pwhl_shootout(2024), error = function(e) NULL))
+    # 2026 is the first season with a published shootout file.
+    x <- load_pwhl_shootout(2026)
 
-    if (!is.null(x) && nrow(x) > 0) {
-        expect_s3_class(x, "data.frame")
-        expect_true("game_id" %in% names(x))
-    } else {
-        succeed("shootout loader returned empty/NULL as expected for 2024")
-    }
+    expect_s3_class(x, "fastRhockey_data")
+    expect_gt(nrow(x), 0)
+    expect_true(all(c("game_id", "shooter_id", "goalie_id", "is_goal") %in% names(x)))
 })
 
 test_that("PWHL - Load PWHL Game Rosters", {
