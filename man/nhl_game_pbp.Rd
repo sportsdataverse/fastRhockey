@@ -91,7 +91,7 @@ following columns (or the raw API response list when \code{raw = TRUE}):\tabular
    pptReplayUrl \tab character \tab URL to the play replay, if available. \cr
    away_goalie_in \tab integer \tab Whether the away goalie is on the ice (1/0). \cr
    home_goalie_in \tab integer \tab Whether the home goalie is on the ice (1/0). \cr
-   reason \tab character \tab Reason for a stoppage. \cr
+   reason \tab character \tab Reason for a stoppage, where a missed shot went, or who blocked a shot (\code{blocked}, \code{teammate-blocked}). \cr
    secondaryReason \tab character \tab Secondary reason for a stoppage. \cr
    ids_on \tab character \tab Player IDs coming on for a change. \cr
    ids_off \tab character \tab Player IDs going off for a change. \cr

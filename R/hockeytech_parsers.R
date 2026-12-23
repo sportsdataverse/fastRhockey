@@ -145,7 +145,8 @@
 .ht_player <- function(d) {
   d <- d %||% list()
   list(
-    id    = d$id    %||% NA,
+    # the feed writes id 0 for nobody: a bench minor's taker, an empty net's goalie
+    id    = if (is.null(d$id) || d$id %in% c(0, "0")) NA else d$id,
     first = as.character(d$firstName %||% NA_character_),
     last  = as.character(d$lastName  %||% NA_character_),
     pos   = as.character(d$position  %||% NA_character_)
@@ -244,7 +245,10 @@
       goal              = NA,
       goalie_id         = NA,
       goalie_first      = NA_character_,
-      goalie_last       = NA_character_
+      goalie_last       = NA_character_,
+      goalie_out_id     = NA_integer_,
+      goalie_out_first  = NA_character_,
+      goalie_out_last   = NA_character_
     )
 
     # -- per-event-type overrides ----------------------------------------
@@ -265,8 +269,7 @@
 
       if (ev == "blocked_shot") {
         bl <- .ht_player(d[["blocker"]])
-        # the feed writes id 0 for a block it names nobody for
-        base$player_two_id         <- if (bl$id %in% c(0, "0")) NA else bl$id
+        base$player_two_id         <- bl$id
         base$player_two_name_first <- bl$first
         base$player_two_name_last  <- bl$last
         base$player_two_position   <- bl$pos
@@ -326,6 +329,11 @@
       base$player_name_last  <- hp$last
       base$player_position   <- hp$pos
       base$home_win          <- d[["homeWin"]] %||% NA
+      vp <- .ht_player(d[["visitingPlayer"]])
+      base$player_two_id         <- vp$id
+      base$player_two_name_first <- vp$first
+      base$player_two_name_last  <- vp$last
+      base$player_two_position   <- vp$pos
 
     } else if (!is.null(ev) && ev == "hit") {
       pl_info <- .ht_player(d[["player"]])
@@ -334,6 +342,11 @@
       base$player_name_last  <- pl_info$last
       base$player_position   <- pl_info$pos
       base$team_id           <- .ht_str_or_na(d[["teamId"]]) %||% team_id
+      on <- .ht_player(d[["onPlayer"]])
+      base$player_two_id         <- on$id
+      base$player_two_name_first <- on$first
+      base$player_two_name_last  <- on$last
+      base$player_two_position   <- on$pos
 
     } else if (!is.null(ev) && ev == "penalty") {
       # servedBy -> primary player (player_id), takenBy -> player_two_*
@@ -362,6 +375,10 @@
       base$goalie_id    <- gc$id
       base$goalie_first <- gc$first
       base$goalie_last  <- gc$last
+      go <- .ht_player(d[["goalieGoingOut"]])
+      base$goalie_out_id    <- go$id
+      base$goalie_out_first <- go$first
+      base$goalie_out_last  <- go$last
     }
     # default branch: identity — just emit base row for unrecognised event types
 

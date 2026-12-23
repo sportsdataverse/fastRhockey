@@ -99,7 +99,7 @@
 #'    |pptReplayUrl             |character |URL to the play replay, if available.               |
 #'    |away_goalie_in           |integer   |Whether the away goalie is on the ice (1/0).        |
 #'    |home_goalie_in           |integer   |Whether the home goalie is on the ice (1/0).        |
-#'    |reason                   |character |Reason for a stoppage.                              |
+#'    |reason                   |character |Reason for a stoppage, where a missed shot went, or who blocked a shot (`blocked`, `teammate-blocked`). |
 #'    |secondaryReason          |character |Secondary reason for a stoppage.                    |
 #'    |ids_on                   |character |Player IDs coming on for a change.                  |
 #'    |ids_off                  |character |Player IDs going off for a change.                  |
@@ -477,6 +477,8 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
                 .data$event_type == "CHANGE" ~ "Change",
                 .data$event_type == "DELAYED_PENALTY" ~ "Delayed Penalty",
                 .data$event_type == "GAME_SCHEDULED" ~ "Game Scheduled",
+                .data$event_type == "SHOOTOUT_COMPLETE" ~ "Shootout Complete",
+                .data$event_type == "FAILED_SHOT_ATTEMPT" ~ "Failed Shot Attempt",
                 TRUE ~ .data$event_type
             )
         )
@@ -641,6 +643,9 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
     # Coalesce player IDs
     pbp$event_player_1_id <- .coalesce_int(pbp, p1_cols)
     pbp$event_player_2_id <- .coalesce_int(pbp, p2_cols)
+    # player 2 of a goal is the first assist; the goalie beaten is player 4
+    unassisted <- pbp$event_type %in% "GOAL" & is.na(pbp$`details.assist1PlayerId`)
+    pbp$event_player_2_id[unassisted] <- NA_integer_
     pbp$event_player_3_id <- .coalesce_int(pbp, p3_cols)
 
     # Player 4 (second assist for goals) — same as assist2 when goalie is P4
@@ -664,7 +669,7 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
                 TRUE ~ NA_character_
             ),
             event_player_2_type = dplyr::case_when(
-                .data$event_type == "GOAL" ~ "Assist",
+                .data$event_type == "GOAL" & !is.na(.data$event_player_2_id) ~ "Assist",
                 .data$event_type %in% c("SHOT", "MISSED_SHOT") ~ "Goalie",
                 .data$event_type == "HIT" ~ "Hittee",
                 .data$event_type == "FACEOFF" ~ "Loser",
@@ -743,7 +748,8 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
                 .data$typeCode == "MAJ" ~ "Major",
                 .data$typeCode == "MIS" ~ "Misconduct",
                 .data$typeCode == "MAT" ~ "Match",
-                .data$typeCode == "GM" ~ "Game Misconduct",
+                .data$typeCode == "GAM" ~ "Game Misconduct",
+                .data$typeCode == "PS" ~ "Penalty Shot",
                 TRUE ~ NA_character_
             )
         )
@@ -1252,6 +1258,29 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
 }
 
 
+#' Where a missed shot went, from the feed's reason code ("" when it gives none)
+#' @noRd
+.miss_text <- function(reason) {
+    text <- c(
+        "wide-of-net" = "wide of net",
+        "wide-left" = "wide left",
+        "wide-right" = "wide right",
+        "high-and-wide-left" = "high and wide left",
+        "high-and-wide-right" = "high and wide right",
+        "over-net" = "over net",
+        "above-crossbar" = "above crossbar",
+        "goalpost" = "off the goalpost",
+        "hit-crossbar" = "off the crossbar",
+        "hit-left-post" = "off the left post",
+        "hit-right-post" = "off the right post",
+        "short" = "short of net",
+        "failed-bank-attempt" = "on a failed bank attempt"
+    )[as.character(reason)]
+    text <- ifelse(is.na(text), gsub("-", " ", reason), text)
+    ifelse(is.na(text), "", paste0(" ", text))
+}
+
+
 #' Add event descriptions
 #' @noRd
 .add_descriptions <- function(pbp, home_abbr, away_abbr) {
@@ -1263,6 +1292,12 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
         dplyr::mutate(
             event_idx = dplyr::row_number() - 1L,
             event_id = .data$event_idx,
+            # a few goals carry no shot type
+            scored = dplyr::if_else(
+                is.na(.data$secondary_type),
+                as.character(.data$event_player_1_name),
+                paste(.data$event_player_1_name, .data$secondary_type)
+            ),
             description = dplyr::case_when(
                 .data$event_type == "PERIOD_START" ~ glue::glue(
                     "Start of Period {.data$period}"
@@ -1290,10 +1325,23 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
                     "{.data$event_player_1_name} hit {.data$event_player_2_name}"
                 ),
                 .data$event_type == "MISSED_SHOT" ~ glue::glue(
-                    "{.data$event_player_1_name} shot missed wide of net"
+                    "{.data$event_player_1_name} shot missed{.miss_text(.data$reason)}"
+                ),
+                .data$event_type == "FAILED_SHOT_ATTEMPT" ~ glue::glue(
+                    "{.data$event_player_1_name} failed shot attempt"
+                ),
+                .data$event_type == "DELAYED_PENALTY" ~ glue::glue(
+                    "Delayed penalty on {.data$event_team_abbr}"
+                ),
+                .data$event_type == "SHOOTOUT_COMPLETE" ~ "Shootout complete",
+                .data$event_type == "PENALTY" & is.na(.data$event_player_1_name) ~ glue::glue(
+                    "{.data$event_team_abbr} {.data$secondary_type}"
                 ),
                 .data$event_type == "PENALTY" ~ glue::glue(
                     "{.data$event_player_1_name} {.data$secondary_type}"
+                ),
+                .data$event_type == "SHOT" & is.na(.data$event_goalie_name) ~ glue::glue(
+                    "{.data$event_player_1_name} shot on goal"
                 ),
                 .data$event_type == "SHOT" ~ glue::glue(
                     "{.data$event_player_1_name} shot on goal saved by {.data$event_goalie_name}"
@@ -1303,19 +1351,20 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
                 ),
                 .data$event_type == "STOP" ~ "Stoppage in play",
                 .data$event_type == "GOAL" & !is.na(.data$event_player_3_id) ~ glue::glue(
-                    "{.data$event_player_1_name} {.data$secondary_type}, assists: {.data$event_player_2_name}, {.data$event_player_3_name}"
+                    "{.data$scored}, assists: {.data$event_player_2_name}, {.data$event_player_3_name}"
                 ),
                 .data$event_type == "GOAL" &
                     !is.na(.data$event_player_2_id) &
                     .data$event_player_2_type == "Assist" ~ glue::glue(
-                    "{.data$event_player_1_name} {.data$secondary_type}, assists: {.data$event_player_2_name}"
+                    "{.data$scored}, assists: {.data$event_player_2_name}"
                 ),
                 .data$event_type == "GOAL" ~ glue::glue(
-                    "{.data$event_player_1_name} {.data$secondary_type}, unassisted"
+                    "{.data$scored}, unassisted"
                 ),
                 TRUE ~ NA_character_
             )
-        )
+        ) %>%
+        dplyr::select(-"scored")
 
     return(pbp)
 }

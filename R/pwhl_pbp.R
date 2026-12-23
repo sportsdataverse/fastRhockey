@@ -3,7 +3,11 @@
 #'
 #' @param game_id Game ID that you want play-by-play for
 #' @details `player_*` is the shooter on a shot, blocked shot, penalty shot and
-#'   shootout row, and `player_two_*` the blocker on a blocked shot. To count
+#'   shootout row, the home taker on a faceoff (`home_win` says who won), the
+#'   hitter on a hit and the player who served a penalty. `player_two_*` is the
+#'   blocker on a blocked shot, the visiting taker on a faceoff, the player who
+#'   was hit, the player who took a penalty (`NA` for a bench minor) and the first
+#'   assist on a goal, so filter on `event` before counting either. To count
 #'   goals, count the rows whose `event` is "goal", not the rows where `goal` is
 #'   TRUE: a scored shot or penalty shot is there twice (its own row and a `goal`
 #'   row), and a scored shootout attempt has no `goal` row.
@@ -34,6 +38,9 @@
 #'    |goalie_id                  |integer   |Goalie's unique identifier.                                        |
 #'    |goalie_first               |character |Goalie first name.                                                 |
 #'    |goalie_last                |character |Goalie last name.                                                  |
+#'    |goalie_out_id              |integer   |Identifier of the goalie going out on a `goalie_change`.           |
+#'    |goalie_out_first           |character |First name of the goalie going out.                                |
+#'    |goalie_out_last            |character |Last name of the goalie going out.                                 |
 #'    |penalty_length             |character |Penalty length in minutes.                                         |
 #'    |power_play                 |numeric   |Whether the event occurred on a power play.                        |
 #'    |player_three_id            |integer   |Third player's unique identifier.                                  |
