@@ -245,7 +245,10 @@
       goal              = NA,
       goalie_id         = NA,
       goalie_first      = NA_character_,
-      goalie_last       = NA_character_
+      goalie_last       = NA_character_,
+      goalie_out_id     = NA_integer_,
+      goalie_out_first  = NA_character_,
+      goalie_out_last   = NA_character_
     )
 
     # -- per-event-type overrides ----------------------------------------

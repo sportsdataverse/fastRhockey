@@ -108,6 +108,12 @@ test_that("PWHL plays name the second player", {
     if (k != "goalie_out") expect_equal(got("position"), text("position"), info = k)
   }
   expect_true(all(is.na(df$goalie_id[kind == "goalie_out"])))
+  # a game without a goalie change still has the columns, with the same types
+  none <- fastRhockey:::.parse_hockeytech_pbp(events[kind == "hit"], game_id = 1)
+  for (column in c("goalie_out_id", "goalie_out_first", "goalie_out_last")) {
+    expect_true(all(is.na(none[[column]])), info = column)
+    expect_equal(typeof(none[[column]]), typeof(df[[column]]), info = column)
+  }
   # nobody took a bench minor: the feed writes id 0
   expect_true(all(is.na(df$player_two_id[kind == "bench"])))
 })
