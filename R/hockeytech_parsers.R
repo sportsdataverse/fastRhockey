@@ -221,7 +221,11 @@
     }
 
     # -- team_id ---------------------------------------------------------
-    raw_team <- d[["team_id"]] %||% d[["shooterTeamId"]] %||% d[["teamId"]]
+    # A penalty shot names its team in "shooter_team" and a shootout attempt in
+    # "shooterTeam", both as objects.
+    shooter_team <- d[["shooter_team"]] %||% d[["shooterTeam"]] %||% list()
+    raw_team <- d[["team_id"]] %||% d[["shooterTeamId"]] %||% d[["teamId"]] %||%
+      shooter_team[["id"]]
     team_id  <- .ht_str_or_na(raw_team)
 
     # -- base row (defaults; overridden per event type below) ------------
@@ -244,24 +248,29 @@
     )
 
     # -- per-event-type overrides ----------------------------------------
-    if (!is.null(ev) && ev %in% c("shot", "blocked_shot")) {
+    if (!is.null(ev) && ev %in% c("shot", "blocked_shot", "penaltyshot", "shootout")) {
       sh <- .ht_player(d[["shooter"]])
       gl <- .ht_player(d[["goalie"]])
       base$player_id         <- sh$id
       base$player_name_first <- sh$first
       base$player_name_last  <- sh$last
       base$player_position   <- sh$pos
-      base$player_team_id    <- .ht_str_or_na(d[["shooterTeamId"]])
+      base$player_team_id    <- .ht_str_or_na(d[["shooterTeamId"]] %||% shooter_team[["id"]])
       base$event_type        <- as.character(d[["shotType"]]    %||% NA_character_)
       base$shot_quality      <- as.character(d[["shotQuality"]] %||% NA_character_)
-      base$goal              <- if (!is.null(ev) && ev == "shot") {
-        isTRUE(as.logical(d[["isGoal"]]))
-      } else {
-        FALSE
-      }
+      base$goal              <- ev != "blocked_shot" && isTRUE(as.logical(d[["isGoal"]]))
       base$goalie_id   <- gl$id
       base$goalie_first <- gl$first
       base$goalie_last  <- gl$last
+
+      if (ev == "blocked_shot") {
+        bl <- .ht_player(d[["blocker"]])
+        # the feed writes id 0 for a block it names nobody for
+        base$player_two_id         <- if (bl$id %in% c(0, "0")) NA else bl$id
+        base$player_two_name_first <- bl$first
+        base$player_two_name_last  <- bl$last
+        base$player_two_position   <- bl$pos
+      }
 
     } else if (!is.null(ev) && ev == "goal") {
       sc      <- .ht_player(d[["scoredBy"]])

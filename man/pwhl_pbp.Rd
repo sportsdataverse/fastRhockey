@@ -117,6 +117,13 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
 \description{
 PWHL Play-by-play
 }
+\details{
+\verb{player_*} is the shooter on a shot, blocked shot, penalty shot and
+shootout row, and \verb{player_two_*} the blocker on a blocked shot. To count
+goals, count the rows whose \code{event} is "goal", not the rows where \code{goal} is
+TRUE: a scored shot or penalty shot is there twice (its own row and a \code{goal}
+row), and a scored shootout attempt has no \code{goal} row.
+}
 \examples{
 \donttest{
 try(pwhl_pbp(game_id = 27))

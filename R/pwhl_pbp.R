@@ -2,6 +2,11 @@
 #' @description PWHL Play-by-play
 #'
 #' @param game_id Game ID that you want play-by-play for
+#' @details `player_*` is the shooter on a shot, blocked shot, penalty shot and
+#'   shootout row, and `player_two_*` the blocker on a blocked shot. To count
+#'   goals, count the rows whose `event` is "goal", not the rows where `goal` is
+#'   TRUE: a scored shot or penalty shot is there twice (its own row and a `goal`
+#'   row), and a scored shootout attempt has no `goal` row.
 #' @return A data frame (`fastRhockey_data`) with the following columns:
 #'
 #'    |col_name                   |types     |description                                                        |
