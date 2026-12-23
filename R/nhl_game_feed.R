@@ -99,7 +99,7 @@
 #'    |pptReplayUrl             |character |URL to the play replay, if available.               |
 #'    |away_goalie_in           |integer   |Whether the away goalie is on the ice (1/0).        |
 #'    |home_goalie_in           |integer   |Whether the home goalie is on the ice (1/0).        |
-#'    |reason                   |character |Reason for a stoppage, or where a missed shot went. |
+#'    |reason                   |character |Reason for a stoppage, where a missed shot went, or who blocked a shot (`blocked`, `teammate-blocked`). |
 #'    |secondaryReason          |character |Secondary reason for a stoppage.                    |
 #'    |ids_on                   |character |Player IDs coming on for a change.                  |
 #'    |ids_off                  |character |Player IDs going off for a change.                  |
