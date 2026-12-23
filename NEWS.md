@@ -165,6 +165,11 @@ Code that upgrades from 1.0.0 may need to change.
 
 ### Bug fixes
 
+* `phf_pbp()` and `phf_game_all()`: parsing a game failed with stringr 1.6.0
+  ("`pattern` can not contain NAs") and works again. Player names keep their
+  letters ("Babstock" came back as "Babsck"), and no longer end in "ie" from a
+  tied score or carry words such as "Starting Goalie" or "missed". The team
+  "New York RivetersNYR" is "New York Riveters".
 * `update_nhl_db()` now includes the 2009-10 season, as its documentation said:
   it started at 2010-11 although 2010 play-by-play is published. An existing
   database downloads that season on its next update.
