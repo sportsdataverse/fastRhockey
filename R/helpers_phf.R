@@ -50,6 +50,21 @@ helper_phf_pbp_normalize_columns <- function(df){
 }
 
 
+#' @title helper_phf_drop_text
+#' @description Remove the first match of a row's own pattern (such as a jersey number). A row without a pattern gives
+#'   NA; stringr 1.6 raises on a missing pattern where older versions returned NA.
+#' @param x character vector
+#' @param pattern character vector, one pattern per element of x
+#' @param replacement text put in its place
+#' @noRd
+helper_phf_drop_text <- function(x, pattern, replacement = "") {
+  out <- rep(NA_character_, length(x))
+  ok <- !is.na(pattern)
+  out[ok] <- stringr::str_replace(x[ok], pattern[ok], replacement)
+  out
+}
+
+
 #' @title phf_pbp_data
 #' @description phf_pbp_data: returns all of the play-by-play data for a game into on big data frame using the process_phf_period/shootout functions. Contains functionality to account for regulation games, overtime games, and shootouts
 #'
@@ -62,8 +77,9 @@ helper_phf_pbp_normalize_columns <- function(df){
 #' @noRd
 helper_phf_pbp_data <- function(data) {
   away <- "[:digit:] GvA|[:digit:] TkA|[:digit:] Blk"
-  fill <- "from| by|against|to| and|giveaway|Game|Behind|of |Served|served|Bench|bench"
-  goalie <- "Starting goalie|Pulled goalie|Returned goalie"
+  # whole words only: a bare "to" also cut the letters out of players' names
+  fill <- "\\b(?:from|by|against|to|and|[Gg]iveaway|[Tt]akeaway|Game|Behind|of|[Ss]erved|[Bb]ench)\\b"
+  goalie <- "(?:Starting|Pulled|Returned) [Gg]oalie|replaced"
   fo <- "faceoff won"
   ice <- "Even Strength|Empty Net|Power Play|Extra Attacker|Short Handed"
   shots <- "Snap shot|Wrist shot|Penalty Shot"
@@ -71,9 +87,11 @@ helper_phf_pbp_data <- function(data) {
   pen <- "Holding the Stick|Holding|Tripping|Roughing|Hooking|Interference|Diving|Delay|Cross-Checking|Head Contact|Body Checking|Slashing|Check from Behind Misconduct|Checking from Behind|Checking|Ejection|Too Many Men|Delay of Game|Misconduct|Check|High-Sticking|Game Misconduct"
   type <- "Minor|Major"
   score_string <- "[:digit:] - [:digit:] [A-Z]+|[:digit:] - [:digit:]"
-  shoot <- "missed attempt against|scores against|Shootout|failed attempt"
+  # all of "2 - 2 Tie", which score_string reads as "2 - 2 T", leaving "ie" on the last name
+  score_text <- "[:digit:] - [:digit:](?: Tie| [A-Z]+)?"
+  shoot <- "missed(?: attempt)?|scores|Shootout|failed attempt"
   lgh <- "[:digit:] mins|[0-9]+ mins"
-  abbreviations <- "TOR|MIN|BOS|CTW|MET|BUF|MON"
+  abbreviations <- "(?:TOR|MIN|BOS|CTW|MET|BUF|MON|NYR)$"
   ne <- "On Ice"
 
 
@@ -160,39 +178,39 @@ helper_phf_pbp_data <- function(data) {
       offensive_player_jersey_1 = stringr::str_trim(stringr::str_extract(.data$offensive_player_name_1, "\\d+")),
       offensive_player_name_1 = stringr::str_trim(stringr::str_replace(.data$offensive_player_name_1, "#\\d+", "")),
       offensive_player_jersey_2 = stringr::str_trim(stringr::str_extract(.data$offensive_player_name_2, "\\d+")),
-      offensive_player_name_2 = stringr::str_trim(stringr::str_replace(.data$offensive_player_name_2, .data$offensive_player_jersey_2, "")),
+      offensive_player_name_2 = stringr::str_trim(helper_phf_drop_text(.data$offensive_player_name_2, .data$offensive_player_jersey_2)),
       offensive_player_jersey_3 = stringr::str_trim(stringr::str_extract(.data$offensive_player_name_3, "\\d+")),
-      offensive_player_name_3 = stringr::str_trim(stringr::str_replace(.data$offensive_player_name_3, .data$offensive_player_jersey_3, "")),
+      offensive_player_name_3 = stringr::str_trim(helper_phf_drop_text(.data$offensive_player_name_3, .data$offensive_player_jersey_3)),
       offensive_player_jersey_4 = stringr::str_trim(stringr::str_extract(.data$offensive_player_name_4, "\\d+")),
-      offensive_player_name_4 = stringr::str_trim(stringr::str_replace(.data$offensive_player_name_4, .data$offensive_player_jersey_4, "")),
+      offensive_player_name_4 = stringr::str_trim(helper_phf_drop_text(.data$offensive_player_name_4, .data$offensive_player_jersey_4)),
       offensive_player_jersey_5 = stringr::str_trim(stringr::str_extract(.data$offensive_player_name_5, "\\d+")),
-      offensive_player_name_5 = stringr::str_trim(stringr::str_replace(.data$offensive_player_name_5, .data$offensive_player_jersey_5, "")),
+      offensive_player_name_5 = stringr::str_trim(helper_phf_drop_text(.data$offensive_player_name_5, .data$offensive_player_jersey_5)),
       # there are instances where a team pulls its goalie and has 6 skaters so this is designed to search for that case
       offensive_player_jersey_6 = stringr::str_trim(stringr::str_extract(.data$offensive_player_name_6, "\\d+")),
       # in the instance where there is NOT a 6th skater, doing a raw str_replace creates a NA and removes the player names
       # so this ifelse statement looks to see if there was a 6th player jersey and is so, then replace that jersey with a comma
       # otherwise it just pastes the description there without touching it
       offensive_player_name_6 = ifelse(! is.na(.data$offensive_player_jersey_6),
-                                    stringr::str_trim(stringr::str_replace(.data$offensive_player_name_6, .data$offensive_player_jersey_6, "")), .data$offensive_player_name_6))
+                                    stringr::str_trim(helper_phf_drop_text(.data$offensive_player_name_6, .data$offensive_player_jersey_6)), .data$offensive_player_name_6))
   pbp <- pbp %>%
     dplyr::mutate(
       defensive_player_jersey_1 = stringr::str_trim(stringr::str_extract(.data$defensive_player_name_1, "\\d+")),
       defensive_player_name_1 = stringr::str_trim(stringr::str_replace(.data$defensive_player_name_1, "#\\d+", "")),
       defensive_player_jersey_2 = stringr::str_trim(stringr::str_extract(.data$defensive_player_name_2, "\\d+")),
-      defensive_player_name_2 = stringr::str_trim(stringr::str_replace(.data$defensive_player_name_2, .data$defensive_player_jersey_2, "")),
+      defensive_player_name_2 = stringr::str_trim(helper_phf_drop_text(.data$defensive_player_name_2, .data$defensive_player_jersey_2)),
       defensive_player_jersey_3 = stringr::str_trim(stringr::str_extract(.data$defensive_player_name_3, "\\d+")),
-      defensive_player_name_3 = stringr::str_trim(stringr::str_replace(.data$defensive_player_name_3, .data$defensive_player_jersey_3, "")),
+      defensive_player_name_3 = stringr::str_trim(helper_phf_drop_text(.data$defensive_player_name_3, .data$defensive_player_jersey_3)),
       defensive_player_jersey_4 = stringr::str_trim(stringr::str_extract(.data$defensive_player_name_4, "\\d+")),
-      defensive_player_name_4 = stringr::str_trim(stringr::str_replace(.data$defensive_player_name_4, .data$defensive_player_jersey_4, "")),
+      defensive_player_name_4 = stringr::str_trim(helper_phf_drop_text(.data$defensive_player_name_4, .data$defensive_player_jersey_4)),
       defensive_player_jersey_5 = stringr::str_trim(stringr::str_extract(.data$defensive_player_name_5, "\\d+")),
-      defensive_player_name_5 = stringr::str_trim(stringr::str_replace(.data$defensive_player_name_5, .data$defensive_player_jersey_5, "")),
+      defensive_player_name_5 = stringr::str_trim(helper_phf_drop_text(.data$defensive_player_name_5, .data$defensive_player_jersey_5)),
       # there are instances where a team pulls its goalie and has 6 skaters so this is designed to search for that case
       defensive_player_jersey_6 = stringr::str_trim(stringr::str_extract(.data$defensive_player_name_6, "\\d+")),
       # in the instance where there is NOT a 6th skater, doing a raw str_replace creates a NA and removes the player names
       # so this ifelse statement looks to see if there was a 6th player jersey and is so, then replace that jersey with a comma
       # otherwise it just pastes the description there without touching it
       defensive_player_name_6 = ifelse(! is.na(.data$defensive_player_jersey_6),
-                                    stringr::str_trim(stringr::str_replace(.data$defensive_player_name_6, .data$defensive_player_jersey_6, "")), .data$defensive_player_name_6))
+                                    stringr::str_trim(helper_phf_drop_text(.data$defensive_player_name_6, .data$defensive_player_jersey_6)), .data$defensive_player_name_6))
   pbp <- pbp %>%
     dplyr::mutate(
       leader = stringr::str_extract(.data$score, "[A-Z]+"),
@@ -258,19 +276,19 @@ helper_phf_pbp_data <- function(data) {
       desc2 = stringr::str_replace_all(.data$desc2, pen, ""),
       desc2 = stringr::str_replace_all(.data$desc2, type, ""),
       desc2 = stringr::str_replace_all(.data$desc2, shoot, ""),
-      desc2 = stringr::str_replace_all(.data$desc2, score_string, ""),
+      desc2 = stringr::str_replace_all(.data$desc2, score_text, ""),
       desc2 = stringr::str_replace_all(.data$desc2, lgh, ""),
       player_jersey_1 = stringr::str_extract(.data$desc2, "#[0-9]+"),
-      desc2 = stringr::str_replace(.data$desc2, .data$player_jersey_1, ""),
+      desc2 = helper_phf_drop_text(.data$desc2, .data$player_jersey_1),
       # don't replace first number with a comma because there is no name in front of the first number
       player_jersey_2 = stringr::str_extract(.data$desc2, "#[0-9]+"),
       # since there isn't always a second or third player involved in a play, using an ifelse statement
       # to figure out if there was a player, then replacing them if so
       desc2 = ifelse(!is.na(.data$player_jersey_2),
-                     stringr::str_replace(.data$desc2, .data$player_jersey_2, ","), .data$desc2),
+                     helper_phf_drop_text(.data$desc2, .data$player_jersey_2, ","), .data$desc2),
       player_jersey_3 = stringr::str_trim(stringr::str_extract(.data$desc2, "#[0-9]+")),
       desc2 = ifelse(!is.na(.data$player_jersey_3),
-                     stringr::str_replace(.data$desc2, .data$player_jersey_3, ","), .data$desc2),
+                     helper_phf_drop_text(.data$desc2, .data$player_jersey_3, ","), .data$desc2),
       player_jersey_1 = stringr::str_trim(stringr::str_replace_all(.data$player_jersey_1, "#", "")),
       player_jersey_2 = stringr::str_trim(stringr::str_replace_all(.data$player_jersey_2, "#", "")),
       player_jersey_3 = stringr::str_trim(stringr::str_replace_all(.data$player_jersey_3, "#", "")))
