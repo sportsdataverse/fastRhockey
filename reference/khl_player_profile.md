@@ -101,7 +101,7 @@ lists every function in this family.
 # \donttest{
   try(khl_player_profile(player_id = 41928))
 #> ── KHL Player Profile from khl.ru ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 05:34:56 UTC
+#> ℹ Data updated: 2026-12-23 06:10:52 UTC
 #> # A tibble: 1 × 32
 #>   player_id firstname lastname photo    position position_code biography is_hero
 #>       <int> <chr>     <chr>    <chr>    <chr>    <chr>         <chr>     <lgl>  

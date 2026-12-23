@@ -63,7 +63,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(load_pwhl_rosters(2024))
 #> ── PWHL rosters ─────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 01:15:45 UTC
+#> ℹ Data updated: 2026-12-23 05:36:11 UTC
 #> # A tibble: 604 × 12
 #>    team_id team   team_abbr team_side player_type player_id first_name last_name
 #>      <int> <chr>  <chr>     <chr>     <chr>           <int> <chr>      <chr>    

@@ -122,13 +122,21 @@ A data frame (`fastRhockey_data`) with the following columns:
 | on_ice_home | character | Comma-joined sorted player_ids on ice for the home team. |
 | on_ice_away | character | Comma-joined sorted player_ids on ice for the away team. |
 
+## Details
+
+`player_*` is the shooter on a shot, blocked shot, penalty shot and
+shootout row, and `player_two_*` the blocker on a blocked shot. To count
+goals, count the rows whose `event` is "goal", not the rows where `goal`
+is TRUE: a scored shot or penalty shot is there twice (its own row and a
+`goal` row), and a scored shootout attempt has no `goal` row.
+
 ## Examples
 
 ``` r
 # \donttest{
 try(pwhl_pbp(game_id = 27))
 #> ── PWHL Play-by-Play data from HockeyTech ───────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 05:38:47 UTC
+#> ℹ Data updated: 2026-12-23 06:15:26 UTC
 #> # A tibble: 114 × 104
 #>    game_id event team_id period_of_game time_of_period x_coord y_coord player_id
 #>      <int> <chr>   <int> <chr>          <chr>            <dbl>   <dbl>     <int>

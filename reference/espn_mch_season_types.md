@@ -58,7 +58,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_season_types(season = 2026))
 #> ── MENS-COLLEGE-HOCKEY Season Types data from ESPN core-v2 ─────────────────────
-#> ℹ Data updated: 2026-12-23 05:32:37 UTC
+#> ℹ Data updated: 2026-12-23 06:08:52 UTC
 #> # A tibble: 2 × 3
 #>   ref                                                      season_type_id season
 #>   <chr>                                                             <int>  <int>
@@ -68,7 +68,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_season_types(season = 2026))
 #> ── WOMENS-COLLEGE-HOCKEY Season Types data from ESPN core-v2 ───────────────────
-#> ℹ Data updated: 2026-12-23 05:32:37 UTC
+#> ℹ Data updated: 2026-12-23 06:08:52 UTC
 #> # A tibble: 2 × 3
 #>   ref                                                      season_type_id season
 #>   <chr>                                                             <int>  <int>

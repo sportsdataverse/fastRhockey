@@ -80,7 +80,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(load_pwhl_schedule(2024))
 #> ── PWHL schedule ────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-11 01:16:36 UTC
+#> ℹ Data updated: 2026-12-23 05:36:23 UTC
 #> # A tibble: 85 × 29
 #>    game_id season game_date   game_status home_team home_team_id away_team
 #>      <int>  <int> <chr>       <chr>       <chr>            <int> <chr>    

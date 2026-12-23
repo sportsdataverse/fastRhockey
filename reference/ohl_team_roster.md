@@ -48,7 +48,7 @@ Other OHL Functions:
 ``` r
  try(ohl_team_roster(team_id = 1)) 
 #> ── OHL Team Roster from HockeyTech ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 05:38:42 UTC
+#> ℹ Data updated: 2026-12-23 06:15:19 UTC
 #> # A tibble: 25 × 46
 #>       id person_id active first_name last_name phonetic_name display_name shoots
 #>    <int>     <int> <chr>  <chr>      <chr>     <chr>         <chr>        <chr> 

@@ -130,7 +130,7 @@ Other DEL eSports functions:
 # \donttest{
   try(del_pbp(match_id = 4444))
 #> ── DEL pbp from the eSports hokejovyzapis bucket ────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 05:31:39 UTC
+#> ℹ Data updated: 2026-12-23 06:07:45 UTC
 #> # A tibble: 27 × 53
 #>    event_index period period_number  time event_type       event_id team_side
 #>          <int> <chr>          <int> <int> <chr>               <int> <chr>    

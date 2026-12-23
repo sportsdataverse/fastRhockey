@@ -46,7 +46,7 @@ Saiem Gilani
     sb <- espn_nhl_scoreboard(dates = "20250110")
     espn_nhl_game_powerindex(event_id = sb$game_id[1])
   })
-#> ✖ 2026-12-23 05:32:54.295804: Invalid arguments or no ESPN nhl game power index for event 401688263 available!
+#> ✖ 2026-12-23 06:09:14.138831: Invalid arguments or no ESPN nhl game power index for event 401688263 available!
 #> ✖ Args: league = "nhl", event_id = "401688263", cid = "401688263"
 #> ✖ Error: HTTP 400 Bad Request from https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events/401688263/competitions/401688263/powerindex
 #> data frame with 0 columns and 0 rows

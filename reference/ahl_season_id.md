@@ -37,7 +37,7 @@ Other AHL Functions:
 ``` r
  try(ahl_season_id()) 
 #> ── AHL Season IDs from HockeyTech ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 05:31:33 UTC
+#> ℹ Data updated: 2026-12-23 06:07:39 UTC
 #> # A tibble: 76 × 9
 #>    season_id season_name         season_short career playoff start_date end_date
 #>        <int> <chr>               <chr>        <chr>  <chr>   <chr>      <chr>   

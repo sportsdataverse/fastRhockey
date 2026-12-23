@@ -271,6 +271,13 @@ returned. Code that upgrades from 1.0.0 may need to change.
 
 #### Bug fixes
 
+- [`pwhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_pbp.md)
+  and the other HockeyTech `*_pbp()` functions name the blocker of a
+  blocked shot (`player_two_*`) and the shooter, goalie and team of a
+  penalty shot or shootout attempt. Those fields were empty. `goal` is
+  now TRUE or FALSE on those two rows instead of `NA`: count goals with
+  `event == "goal"`.
+
 - Internal PHF play-by-play parser: it reads the saved games again (it
   failed with stringr 1.6.0, “`pattern` can not contain NAs”) and keeps
   player names whole (“Babstock” came back as “Babsck”).

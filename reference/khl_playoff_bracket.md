@@ -92,7 +92,7 @@ lists every function in this family.
 # \donttest{
   try(khl_playoff_bracket(season = 2026))
 #> ── KHL Playoff Bracket from khl.ru ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 05:35:00 UTC
+#> ℹ Data updated: 2026-12-23 06:10:56 UTC
 #> # A tibble: 30 × 9
 #>    round wins_to_advance  pair conference  seed club_id name         series_wins
 #>    <int>           <int> <int> <chr>      <int>   <int> <chr>              <int>
