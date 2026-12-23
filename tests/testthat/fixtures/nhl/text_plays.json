@@ -47,7 +47,9 @@
 "discreteClip": null,
 "blockingPlayerId": null,
 "secondaryReason": null
-}
+},
+"home_id": 26,
+"away_id": 55
 },
 {
 "game_id": 2022020349,
@@ -96,7 +98,9 @@
 "awayScore": null,
 "homeScore": null,
 "discreteClip": null
-}
+},
+"home_id": 29,
+"away_id": 54
 },
 {
 "game_id": 2009020020,
@@ -143,7 +147,9 @@
 "committedByPlayerId": null,
 "drawnByPlayerId": null,
 "blockingPlayerId": null
-}
+},
+"home_id": 19,
+"away_id": 17
 },
 {
 "game_id": 2016020020,
@@ -190,7 +196,9 @@
 "secondaryReason": null,
 "assist2PlayerId": null,
 "assist2PlayerTotal": null
-}
+},
+"home_id": 13,
+"away_id": 17
 },
 {
 "game_id": 2022020020,
@@ -240,7 +248,9 @@
 "discreteClip": 6335817082112,
 "blockingPlayerId": null,
 "secondaryReason": null
-}
+},
+"home_id": 26,
+"away_id": 55
 },
 {
 "game_id": 2023020020,
@@ -292,7 +302,9 @@
 "secondaryReason": null,
 "servedByPlayerId": null
 },
-"pptReplayUrl": "https://wsr.nhle.com/sprites/20232024/2023020020/ev152.json"
+"pptReplayUrl": "https://wsr.nhle.com/sprites/20232024/2023020020/ev152.json",
+"home_id": 52,
+"away_id": 13
 },
 {
 "game_id": 2025020020,
@@ -347,7 +359,9 @@
 "committedByPlayerId": null,
 "drawnByPlayerId": null
 },
-"pptReplayUrl": "https://wsr.nhle.com/sprites/20252026/2025020020/ev173.json"
+"pptReplayUrl": "https://wsr.nhle.com/sprites/20252026/2025020020/ev173.json",
+"home_id": 28,
+"away_id": 54
 },
 {
 "game_id": 2009020055,
@@ -395,7 +409,9 @@
 "assist2PlayerTotal": null,
 "awayScore": 2,
 "homeScore": 5
-}
+},
+"home_id": 14,
+"away_id": 12
 },
 {
 "game_id": 2016020020,
@@ -442,7 +458,9 @@
 "secondaryReason": null,
 "assist2PlayerId": null,
 "assist2PlayerTotal": null
-}
+},
+"home_id": 13,
+"away_id": 17
 },
 {
 "game_id": 2022020020,
@@ -492,7 +510,9 @@
 "discreteClip": 6335817481112,
 "blockingPlayerId": null,
 "secondaryReason": null
-}
+},
+"home_id": 26,
+"away_id": 55
 },
 {
 "game_id": 2023020041,
@@ -546,7 +566,9 @@
 "assist2PlayerTotal": null,
 "servedByPlayerId": null
 },
-"pptReplayUrl": "https://wsr.nhle.com/sprites/20232024/2023020041/ev159.json"
+"pptReplayUrl": "https://wsr.nhle.com/sprites/20232024/2023020041/ev159.json",
+"home_id": 8,
+"away_id": 30
 },
 {
 "game_id": 2025020034,
@@ -601,7 +623,9 @@
 "discreteClip": 6382638820112,
 "discreteClipFr": 6382640865112
 },
-"pptReplayUrl": "https://wsr.nhle.com/sprites/20252026/2025020034/ev356.json"
+"pptReplayUrl": "https://wsr.nhle.com/sprites/20252026/2025020034/ev356.json",
+"home_id": 21,
+"away_id": 25
 },
 {
 "game_id": 2009020272,
@@ -648,7 +672,9 @@
 "duration": null,
 "committedByPlayerId": null,
 "drawnByPlayerId": null
-}
+},
+"home_id": 13,
+"away_id": 2
 },
 {
 "game_id": 2023020027,
@@ -700,7 +726,9 @@
 "assist2PlayerTotal": null,
 "servedByPlayerId": null
 },
-"pptReplayUrl": null
+"pptReplayUrl": null,
+"home_id": 2,
+"away_id": 7
 },
 {
 "game_id": 2025020076,
@@ -757,7 +785,9 @@
 "servedByPlayerId": null,
 "goalInGame": null
 },
-"pptReplayUrl": null
+"pptReplayUrl": null,
+"home_id": 7,
+"away_id": 13
 },
 {
 "game_id": 2009020020,
@@ -804,7 +834,9 @@
 "committedByPlayerId": null,
 "drawnByPlayerId": null,
 "blockingPlayerId": null
-}
+},
+"home_id": 19,
+"away_id": 17
 },
 {
 "game_id": 2023020020,
@@ -856,7 +888,9 @@
 "secondaryReason": null,
 "servedByPlayerId": null
 },
-"pptReplayUrl": null
+"pptReplayUrl": null,
+"home_id": 52,
+"away_id": 13
 },
 {
 "game_id": 2023020020,
@@ -908,7 +942,9 @@
 "secondaryReason": null,
 "servedByPlayerId": null
 },
-"pptReplayUrl": null
+"pptReplayUrl": null,
+"home_id": 52,
+"away_id": 13
 },
 {
 "game_id": 2009020062,
@@ -955,7 +991,9 @@
 "assist2PlayerTotal": null,
 "awayScore": null,
 "homeScore": null
-}
+},
+"home_id": 3,
+"away_id": 24
 },
 {
 "game_id": 2023020027,
@@ -1007,7 +1045,9 @@
 "assist2PlayerTotal": null,
 "servedByPlayerId": null
 },
-"pptReplayUrl": null
+"pptReplayUrl": null,
+"home_id": 2,
+"away_id": 7
 },
 {
 "game_id": 2023020020,
@@ -1059,7 +1099,9 @@
 "secondaryReason": null,
 "servedByPlayerId": null
 },
-"pptReplayUrl": null
+"pptReplayUrl": null,
+"home_id": 52,
+"away_id": 13
 },
 {
 "game_id": 2009020020,
@@ -1106,7 +1148,9 @@
 "committedByPlayerId": null,
 "drawnByPlayerId": null,
 "blockingPlayerId": null
-}
+},
+"home_id": 19,
+"away_id": 17
 },
 {
 "game_id": 2023020041,
@@ -1160,7 +1204,9 @@
 "assist2PlayerTotal": null,
 "servedByPlayerId": null
 },
-"pptReplayUrl": null
+"pptReplayUrl": null,
+"home_id": 8,
+"away_id": 30
 },
 {
 "game_id": 2023020020,
@@ -1212,7 +1258,9 @@
 "secondaryReason": null,
 "servedByPlayerId": null
 },
-"pptReplayUrl": null
+"pptReplayUrl": null,
+"home_id": 52,
+"away_id": 13
 },
 {
 "game_id": 2009020020,
@@ -1259,7 +1307,9 @@
 "committedByPlayerId": null,
 "drawnByPlayerId": null,
 "blockingPlayerId": null
-}
+},
+"home_id": 19,
+"away_id": 17
 },
 {
 "game_id": 2023020020,
@@ -1311,7 +1361,9 @@
 "secondaryReason": null,
 "servedByPlayerId": null
 },
-"pptReplayUrl": null
+"pptReplayUrl": null,
+"home_id": 52,
+"away_id": 13
 },
 {
 "game_id": 2009020034,
@@ -1359,7 +1411,9 @@
 "committedByPlayerId": null,
 "drawnByPlayerId": null,
 "servedByPlayerId": 8471851
-}
+},
+"home_id": 23,
+"away_id": 8
 },
 {
 "game_id": 2009020146,
@@ -1407,7 +1461,9 @@
 "homeScore": null,
 "secondaryReason": null,
 "servedByPlayerId": null
-}
+},
+"home_id": 26,
+"away_id": 29
 },
 {
 "game_id": 2009020027,
@@ -1454,7 +1510,9 @@
 "assist2PlayerTotal": null,
 "awayScore": null,
 "homeScore": null
-}
+},
+"home_id": 4,
+"away_id": 15
 },
 {
 "game_id": 2009020020,
@@ -1501,7 +1559,9 @@
 "committedByPlayerId": 8471309,
 "drawnByPlayerId": 8467890,
 "blockingPlayerId": null
-}
+},
+"home_id": 19,
+"away_id": 17
 },
 {
 "game_id": 2009020083,
@@ -1549,7 +1609,9 @@
 "servedByPlayerId": null,
 "assist2PlayerId": null,
 "assist2PlayerTotal": null
-}
+},
+"home_id": 9,
+"away_id": 14
 },
 {
 "game_id": 2016020335,
@@ -1596,7 +1658,9 @@
 "assist2PlayerTotal": null,
 "awayScore": null,
 "homeScore": null
-}
+},
+"home_id": 52,
+"away_id": 1
 },
 {
 "game_id": 2009020209,
@@ -1643,6 +1707,325 @@
 "duration": null,
 "committedByPlayerId": null,
 "drawnByPlayerId": null
-}
+},
+"home_id": 6,
+"away_id": 8
+},
+{
+"game_id": 2022020905,
+"eventId": 269,
+"periodDescriptor": {
+"number": 2,
+"periodType": "REG",
+"maxRegulationPeriods": 3
+},
+"timeInPeriod": "10:45",
+"timeRemaining": "09:15",
+"situationCode": "1551",
+"homeTeamDefendingSide": "right",
+"typeCode": 505,
+"typeDescKey": "goal",
+"sortOrder": 433,
+"details": {
+"eventOwnerTeamId": 28,
+"losingPlayerId": null,
+"winningPlayerId": null,
+"xCoord": -68,
+"yCoord": -21,
+"zoneCode": "O",
+"shotType": null,
+"shootingPlayerId": null,
+"goalieInNetId": 8474889,
+"awaySOG": null,
+"homeSOG": null,
+"reason": null,
+"playerId": null,
+"hittingPlayerId": null,
+"hitteePlayerId": null,
+"blockingPlayerId": null,
+"secondaryReason": null,
+"typeCode": null,
+"descKey": null,
+"duration": null,
+"committedByPlayerId": null,
+"drawnByPlayerId": null,
+"scoringPlayerId": 8474053,
+"scoringPlayerTotal": 20,
+"awayScore": 0,
+"homeScore": 1,
+"discreteClip": 6335773490112,
+"assist1PlayerId": null,
+"assist1PlayerTotal": null,
+"assist2PlayerId": null,
+"assist2PlayerTotal": null
+},
+"home_id": 28,
+"away_id": 55
+},
+{
+"game_id": 2009020391,
+"eventId": 808,
+"periodDescriptor": {
+"number": 5,
+"periodType": "SO",
+"maxRegulationPeriods": 3
+},
+"timeInPeriod": "00:00",
+"timeRemaining": "05:00",
+"typeCode": 506,
+"typeDescKey": "shot-on-goal",
+"sortOrder": 684,
+"situationCode": "1010",
+"details": {
+"eventOwnerTeamId": 16,
+"losingPlayerId": null,
+"winningPlayerId": null,
+"xCoord": -77,
+"yCoord": 2,
+"zoneCode": "O",
+"shotType": "backhand",
+"shootingPlayerId": 8474141,
+"goalieInNetId": null,
+"awaySOG": 22,
+"homeSOG": 24,
+"reason": null,
+"hittingPlayerId": null,
+"hitteePlayerId": null,
+"playerId": null,
+"blockingPlayerId": null,
+"typeCode": null,
+"descKey": null,
+"duration": null,
+"committedByPlayerId": null,
+"secondaryReason": null,
+"drawnByPlayerId": null,
+"scoringPlayerId": null,
+"scoringPlayerTotal": null,
+"assist1PlayerId": null,
+"assist1PlayerTotal": null,
+"awayScore": null,
+"homeScore": null,
+"assist2PlayerId": null,
+"assist2PlayerTotal": null
+},
+"home_id": 16,
+"away_id": 29
+},
+{
+"game_id": 2023020020,
+"eventId": 24,
+"periodDescriptor": {
+"number": 1,
+"periodType": "REG",
+"maxRegulationPeriods": 3
+},
+"timeInPeriod": "02:47",
+"timeRemaining": "17:13",
+"situationCode": "1551",
+"homeTeamDefendingSide": "right",
+"typeCode": 535,
+"typeDescKey": "delayed-penalty",
+"sortOrder": 63,
+"details": {
+"eventOwnerTeamId": 13,
+"losingPlayerId": null,
+"winningPlayerId": null,
+"xCoord": null,
+"yCoord": null,
+"zoneCode": null,
+"playerId": null,
+"hittingPlayerId": null,
+"hitteePlayerId": null,
+"reason": null,
+"shotType": null,
+"shootingPlayerId": null,
+"goalieInNetId": null,
+"awaySOG": null,
+"homeSOG": null,
+"blockingPlayerId": null,
+"typeCode": null,
+"descKey": null,
+"duration": null,
+"committedByPlayerId": null,
+"drawnByPlayerId": null,
+"scoringPlayerId": null,
+"scoringPlayerTotal": null,
+"assist1PlayerId": null,
+"assist1PlayerTotal": null,
+"assist2PlayerId": null,
+"assist2PlayerTotal": null,
+"awayScore": null,
+"homeScore": null,
+"highlightClipSharingUrl": null,
+"highlightClip": null,
+"secondaryReason": null,
+"servedByPlayerId": null
+},
+"pptReplayUrl": null,
+"home_id": 52,
+"away_id": 13
+},
+{
+"game_id": 2023020020,
+"eventId": 268,
+"periodDescriptor": {
+"number": 2,
+"periodType": "REG",
+"maxRegulationPeriods": 3
+},
+"timeInPeriod": "02:38",
+"timeRemaining": "17:22",
+"situationCode": "1551",
+"homeTeamDefendingSide": "left",
+"typeCode": 535,
+"typeDescKey": "delayed-penalty",
+"sortOrder": 327,
+"details": {
+"eventOwnerTeamId": 52,
+"losingPlayerId": null,
+"winningPlayerId": null,
+"xCoord": null,
+"yCoord": null,
+"zoneCode": null,
+"playerId": null,
+"hittingPlayerId": null,
+"hitteePlayerId": null,
+"reason": null,
+"shotType": null,
+"shootingPlayerId": null,
+"goalieInNetId": null,
+"awaySOG": null,
+"homeSOG": null,
+"blockingPlayerId": null,
+"typeCode": null,
+"descKey": null,
+"duration": null,
+"committedByPlayerId": null,
+"drawnByPlayerId": null,
+"scoringPlayerId": null,
+"scoringPlayerTotal": null,
+"assist1PlayerId": null,
+"assist1PlayerTotal": null,
+"assist2PlayerId": null,
+"assist2PlayerTotal": null,
+"awayScore": null,
+"homeScore": null,
+"highlightClipSharingUrl": null,
+"highlightClip": null,
+"secondaryReason": null,
+"servedByPlayerId": null
+},
+"pptReplayUrl": null,
+"home_id": 52,
+"away_id": 13
+},
+{
+"game_id": 2023020027,
+"eventId": 678,
+"periodDescriptor": {
+"number": 3,
+"periodType": "REG",
+"maxRegulationPeriods": 3
+},
+"timeInPeriod": "13:40",
+"timeRemaining": "06:20",
+"situationCode": "1551",
+"homeTeamDefendingSide": "left",
+"typeCode": 509,
+"typeDescKey": "penalty",
+"sortOrder": 749,
+"details": {
+"eventOwnerTeamId": 7,
+"losingPlayerId": null,
+"winningPlayerId": null,
+"xCoord": -1,
+"yCoord": -41,
+"zoneCode": "N",
+"hittingPlayerId": null,
+"hitteePlayerId": null,
+"reason": null,
+"shotType": null,
+"shootingPlayerId": null,
+"goalieInNetId": null,
+"playerId": null,
+"awaySOG": null,
+"homeSOG": null,
+"typeCode": "BEN",
+"descKey": "delaying-game-unsuccessful-challenge",
+"duration": 2,
+"committedByPlayerId": null,
+"drawnByPlayerId": null,
+"blockingPlayerId": null,
+"scoringPlayerId": null,
+"scoringPlayerTotal": null,
+"assist1PlayerId": null,
+"assist1PlayerTotal": null,
+"awayScore": null,
+"homeScore": null,
+"highlightClipSharingUrl": null,
+"highlightClip": null,
+"secondaryReason": null,
+"assist2PlayerId": null,
+"assist2PlayerTotal": null,
+"servedByPlayerId": 8482175
+},
+"pptReplayUrl": null,
+"home_id": 2,
+"away_id": 7
+},
+{
+"game_id": 2024020030,
+"eventId": 611,
+"periodDescriptor": {
+"number": 2,
+"periodType": "REG",
+"maxRegulationPeriods": 3
+},
+"timeInPeriod": "04:54",
+"timeRemaining": "15:06",
+"situationCode": "1551",
+"homeTeamDefendingSide": "left",
+"typeCode": 509,
+"typeDescKey": "penalty",
+"sortOrder": 345,
+"details": {
+"eventOwnerTeamId": 3,
+"losingPlayerId": null,
+"winningPlayerId": null,
+"xCoord": 20,
+"yCoord": 41,
+"zoneCode": "N",
+"reason": null,
+"shotType": null,
+"shootingPlayerId": null,
+"goalieInNetId": null,
+"awaySOG": null,
+"homeSOG": null,
+"playerId": null,
+"hittingPlayerId": null,
+"hitteePlayerId": null,
+"blockingPlayerId": null,
+"scoringPlayerId": null,
+"scoringPlayerTotal": null,
+"assist1PlayerId": null,
+"assist1PlayerTotal": null,
+"assist2PlayerId": null,
+"assist2PlayerTotal": null,
+"awayScore": null,
+"homeScore": null,
+"highlightClipSharingUrl": null,
+"highlightClip": null,
+"discreteClip": null,
+"secondaryReason": null,
+"typeCode": "BEN",
+"descKey": "delaying-game-unsuccessful-challenge",
+"duration": 2,
+"committedByPlayerId": null,
+"drawnByPlayerId": null,
+"servedByPlayerId": 8482460
+},
+"pptReplayUrl": null,
+"home_id": 3,
+"away_id": 59
 }
 ]

@@ -2,16 +2,14 @@
 
 nhl_plays <- function() {
   raw <- jsonlite::fromJSON(test_path("fixtures", "nhl", "text_plays.json"), flatten = TRUE)
-  raw$event_type <- toupper(gsub("-", "_", raw$typeDescKey))
-  raw$secondary_type <- ifelse(raw$event_type == "GOAL", raw$details.shotType, raw$details.descKey)
-  raw$period <- raw$periodDescriptor.number
-  raw$event_team_abbr <- "HOM"
-  pbp <- fastRhockey:::.extract_event_players(raw)
-  for (i in 1:3) pbp[[paste0("event_player_", i, "_name")]] <- as.character(pbp[[paste0("event_player_", i, "_id")]])
-  pbp$event_goalie_name <- as.character(pbp$details.goalieInNetId)
-  pbp$reason <- pbp$details.reason
-  pbp <- fastRhockey:::.extract_penalty_info(pbp)
-  fastRhockey:::.add_descriptions(pbp, "HOM", "AWY")
+  games <- lapply(split(raw, raw$game_id), function(x) {
+    pbp <- fastRhockey:::.parse_plays(x, "HOM", "AWY", x$home_id[1], x$away_id[1], x$game_id[1], "20252026", "R")
+    pbp$owner <- ifelse(x$details.eventOwnerTeamId == x$home_id, "HOM", "AWY")
+    for (i in 1:3) pbp[[paste0("event_player_", i, "_name")]] <- as.character(pbp[[paste0("event_player_", i, "_id")]])
+    pbp$event_goalie_name <- as.character(x$details.goalieInNetId)
+    fastRhockey:::.add_descriptions(pbp, "HOM", "AWY")
+  })
+  dplyr::bind_rows(games)
 }
 
 test_that("an unassisted goal does not credit the goalie with the assist", {
@@ -43,7 +41,27 @@ test_that("every penalty code has a severity and every play a text", {
   expect_equal(severity[["PS"]], "Penalty Shot")
   expect_false(anyNA(severity))
   expect_false(anyNA(pbp$description))
-  expect_false(any(grepl("^NA ", pbp$description)))
+  expect_false(any(grepl("\\bNA\\b", pbp$description)))
+  expect_false(any(pbp$event == pbp$event_type))
+})
+
+test_that("a delayed penalty and a bench minor name the penalized team", {
+  pbp <- nhl_plays()
+  delayed <- dplyr::filter(pbp, .data$event_type == "DELAYED_PENALTY")
+  expect_setequal(delayed$owner, c("HOM", "AWY"))
+  expect_equal(delayed$description, paste("Delayed penalty on", delayed$owner))
+  bench <- dplyr::filter(pbp, .data$event_type == "PENALTY", is.na(.data$event_player_1_id))
+  expect_setequal(bench$owner, c("HOM", "AWY"))
+  expect_equal(bench$description, paste(bench$owner, bench$secondary_type))
+})
+
+test_that("a goal without a shot type and a shot without a goalie read cleanly", {
+  pbp <- nhl_plays()
+  bare <- dplyr::filter(pbp, .data$event_type == "GOAL", is.na(.data$secondary_type))
+  expect_equal(bare$description, paste0(bare$event_player_1_name, ", unassisted"))
+  open <- dplyr::filter(pbp, .data$event_type == "SHOT", is.na(.data$event_goalie_name))
+  expect_equal(open$description, paste(open$event_player_1_name, "shot on goal"))
+  expect_gt(min(nrow(bare), nrow(open)), 0)
 })
 
 test_that("PWHL plays name the second player", {

@@ -122,7 +122,11 @@ PWHL Play-by-play
 }
 \details{
 \verb{player_*} is the shooter on a shot, blocked shot, penalty shot and
-shootout row, and \verb{player_two_*} the blocker on a blocked shot. To count
+shootout row, the home taker on a faceoff (\code{home_win} says who won), the
+hitter on a hit and the player who served a penalty. \verb{player_two_*} is the
+blocker on a blocked shot, the visiting taker on a faceoff, the player who
+was hit, the player who took a penalty (\code{NA} for a bench minor) and the first
+assist on a goal, so filter on \code{event} before counting either. To count
 goals, count the rows whose \code{event} is "goal", not the rows where \code{goal} is
 TRUE: a scored shot or penalty shot is there twice (its own row and a \code{goal}
 row), and a scored shootout attempt has no \code{goal} row.

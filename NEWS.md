@@ -177,7 +177,9 @@ Code that upgrades from 1.0.0 may need to change.
   the beaten goalie with the first assist, the description of a missed shot says
   where it went (every miss read "wide of net"), game misconducts and penalty
   shots have a `penalty_severity`, and delayed penalties, bench penalties,
-  failed shot attempts and the end of a shootout have a description.
+  failed shot attempts and the end of a shootout have a description. A goal with
+  no shot type and a shot with no goalie no longer read "NA". The files behind
+  `load_nhl_pbp()` keep the old values until they are rebuilt.
 * Internal PHF play-by-play parser: it reads the saved games again (it failed
   with stringr 1.6.0, "`pattern` can not contain NAs") and keeps player names
   whole ("Babstock" came back as "Babsck"). `phf_pbp()` and `phf_game_all()`

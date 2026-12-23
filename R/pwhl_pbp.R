@@ -3,7 +3,11 @@
 #'
 #' @param game_id Game ID that you want play-by-play for
 #' @details `player_*` is the shooter on a shot, blocked shot, penalty shot and
-#'   shootout row, and `player_two_*` the blocker on a blocked shot. To count
+#'   shootout row, the home taker on a faceoff (`home_win` says who won), the
+#'   hitter on a hit and the player who served a penalty. `player_two_*` is the
+#'   blocker on a blocked shot, the visiting taker on a faceoff, the player who
+#'   was hit, the player who took a penalty (`NA` for a bench minor) and the first
+#'   assist on a goal, so filter on `event` before counting either. To count
 #'   goals, count the rows whose `event` is "goal", not the rows where `goal` is
 #'   TRUE: a scored shot or penalty shot is there twice (its own row and a `goal`
 #'   row), and a scored shootout attempt has no `goal` row.

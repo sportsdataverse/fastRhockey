@@ -58,3 +58,7 @@ response, captured 2026-12-04 (one day-to-day record, pretty-printed, otherwise 
 `test-espn_nhl_athletes_core.R` mocks the request with it. The list carries only the
 athlete's latest report: fetched again the same evening it listed a newer one (602302, Out)
 instead of 601978.
+
+`text_plays.json`: one real play of each goal, miss, penalty and rare event kind, 2009-10 to 2025-26, from
+`nhl/json/raw/<game_id>.json` in `sportsdataverse/fastRhockey-nhl-raw`, with the game's `home_id` and `away_id` added.
+`test-play_text.R` reads it.
