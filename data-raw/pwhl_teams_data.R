@@ -21,4 +21,4 @@ pwhl_team_logos <- utils::read.csv(
     encoding = "UTF-8"
 )
 
-usethis::use_data(pwhl_team_logos, overwrite = TRUE)
+usethis::use_data(pwhl_team_logos, overwrite = TRUE, version = 2)
