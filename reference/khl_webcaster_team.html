@@ -182,16 +182,19 @@ milliseconds) is returned as a whole-number double.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">khl_webcaster_team</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2026</span>, team_id <span class="op">=</span> <span class="fl">18</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Error in .polite_perform(req) : </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   khl.api.webcaster.pro/api/khl_mobile/data.json: fetch failed after 3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> attempts: Failed to perform HTTP request. <span style="font-weight: bold;">Caused by error in</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">`curl::curl_fetch_memory()`:</span> <span style="color: #BBBB00;">!</span> Could not resolve hostname</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [khl.api.webcaster.pro]: Could not resolve host: khl.api.webcaster.pro</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Failed to perform HTTP request.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `curl::curl_fetch_memory()`:</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Could not resolve hostname [khl.api.webcaster.pro]:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Could not resolve host: khl.api.webcaster.pro</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── KHL Webcaster Team from khl.api.webcaster.pro ────────── <span style="font-style: italic;">fastRhockey 1.1.0</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-23 05:35:16 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 44</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      id stage   khl_id name    location feed_items       arena_id arena_capacity</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>    18 regular      7 Spartak Moscow   <span style="color: #949494;">"</span>[{\"type\": \"…      469          <span style="text-decoration: underline;">12</span>396</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 36 more variables: arena_phone &lt;chr&gt;, arena_website &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   arena_name &lt;chr&gt;, arena_address &lt;chr&gt;, arena_city &lt;chr&gt;, arena_image &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   arena_geo_lat &lt;dbl&gt;, arena_geo_long &lt;dbl&gt;, arenas &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   calendar_events &lt;chr&gt;, recent_events &lt;chr&gt;, website &lt;chr&gt;, mail &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   foundation_year &lt;chr&gt;, photo &lt;chr&gt;, phone &lt;chr&gt;, head_coach_photo &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   head_coach_name &lt;chr&gt;, social_networks_tw &lt;chr&gt;, social_networks_vk &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   social_networks_ok &lt;chr&gt;, social_networks_fb &lt;chr&gt;, …</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

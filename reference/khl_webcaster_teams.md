@@ -96,15 +96,22 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(khl_webcaster_teams(season = 2026))
-#> Error in .polite_perform(req) : 
-#>   khl.api.webcaster.pro/api/khl_mobile/data.json: fetch failed after 3
-#> attempts: Failed to perform HTTP request. Caused by error in
-#> `curl::curl_fetch_memory()`: ! Could not resolve hostname
-#> [khl.api.webcaster.pro]: Could not resolve host: khl.api.webcaster.pro
-#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
-#> ! Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Could not resolve hostname [khl.api.webcaster.pro]:
-#> Could not resolve host: khl.api.webcaster.pro
+#> ── KHL Webcaster Teams from khl.api.webcaster.pro ───────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-12-23 05:35:17 UTC
+#> # A tibble: 22 × 9
+#>       id khl_id name         location     image division division_key conference
+#>    <int>  <int> <chr>        <chr>        <chr> <chr>    <chr>        <chr>     
+#>  1    30     37 Metallurg Mg Magnitogorsk http… Kharlam… kharlamov    East      
+#>  2    10     34 Avangard     Omsk Region  http… Chernys… chernyshev   East      
+#>  3    26      1 Lokomotiv    Yaroslavl    http… Tarasov… tarasov      West      
+#>  4    40     53 Ak Bars      Kazan        http… Kharlam… kharlamov    East      
+#>  5    38    207 Dinamo Mn    Minsk        http… Tarasov… tarasov      West      
+#>  6    42     56 Severstal    Cherepovets  http… Tarasov… tarasov      West      
+#>  7    56    190 Avtomobilist Ekaterinburg http… Kharlam… kharlamov    East      
+#>  8    16      2 CSKA         Moscow       http… Tarasov… tarasov      West      
+#>  9     8    719 Dynamo Msk   Moscow       http… Tarasov… tarasov      West      
+#> 10    44     24 SKA          Saint Peter… http… Bobrov … bobrov       West      
+#> # ℹ 12 more rows
+#> # ℹ 1 more variable: conference_key <chr>
 # }
 ```

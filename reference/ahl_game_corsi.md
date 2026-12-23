@@ -40,7 +40,7 @@ Other AHL Functions:
 ``` r
  try(ahl_game_corsi(game_id = 1000093924)) 
 #> ── AHL Game Corsi from HockeyTech ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 03:39:28 UTC
+#> ℹ Data updated: 2026-12-23 05:31:31 UTC
 #> # A tibble: 0 × 10
 #> # ℹ 10 variables: player_id <int>, corsi_for <int>, corsi_against <int>,
 #> #   corsi_for_pct <dbl>, fenwick_for <int>, fenwick_against <int>,

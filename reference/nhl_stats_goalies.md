@@ -63,7 +63,7 @@ Returns a data frame with goalie statistics.
 ``` r
 # \donttest{
   try(nhl_stats_goalies())
-#> 2026-12-22 03:48:24.138535: Error fetching goalie stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/goalie/summary: Unsupported request (SORT)
+#> 2026-12-23 05:38:14.159104: Error fetching goalie stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/goalie/summary: Unsupported request (SORT)
 #> NULL
 # }
 ```

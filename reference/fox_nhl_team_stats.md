@@ -24,25 +24,25 @@ A `fastRhockey_data` tibble (`team_id`, `category`, `stat`,
 ``` r
  try(fox_nhl_team_stats("1")) 
 #> ── Fox Sports NHL team_stats ────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 03:42:03 UTC
+#> ℹ Data updated: 2026-12-23 05:33:37 UTC
 #> # A tibble: 17 × 6
 #>    team_id category     stat                      stat_abbreviation player value
 #>    <chr>   <chr>        <chr>                     <chr>             <chr>  <chr>
 #>  1 1       PLAYER STATS Goals                     G                 Morga… 12   
-#>  2 1       PLAYER STATS Points                    P                 David… 35   
+#>  2 1       PLAYER STATS Points                    P                 David… 36   
 #>  3 1       PLAYER STATS Plus/Minus                +/-               Willi… 17   
-#>  4 1       PLAYER STATS Shots On Goal             S                 David… 99   
+#>  4 1       PLAYER STATS Shots On Goal             S                 David… 100  
 #>  5 1       PLAYER STATS Takeaways                 TA                Hampu… 13   
 #>  6 1       PLAYER STATS Goals Against Average     GAA               Micha… 2.37 
 #>  7 1       PLAYER STATS Shutouts                  SO                Micha… 1    
-#>  8 1       PLAYER STATS Time On Ice Per Game      TOI/G             Charl… 24:30
+#>  8 1       PLAYER STATS Time On Ice Per Game      TOI/G             Charl… 24:32
 #>  9 1       PLAYER STATS Faceoff Wins              W                 Elias… 301  
 #> 10 1       PLAYER STATS Penalty Minutes           PIM               Nikit… 84   
-#> 11 1       TEAM STATS   Goal Differential         DIFF              NA     6    
-#> 12 1       TEAM STATS   Power Play Percentage     PCT               NA     22.5 
-#> 13 1       TEAM STATS   Power Play Kill Percenta… KPCT              NA     79.7 
+#> 11 1       TEAM STATS   Goal Differential         DIFF              NA     3    
+#> 12 1       TEAM STATS   Power Play Percentage     PCT               NA     23.0 
+#> 13 1       TEAM STATS   Power Play Kill Percenta… KPCT              NA     78.4 
 #> 14 1       TEAM STATS   Shorthanded Percentage    PCT               NA     0.0  
 #> 15 1       TEAM STATS   Penalty Minute Different… DIFF              NA     35.0 
 #> 16 1       TEAM STATS   Takeaway / Giveaway       TA/GA             NA     0.22 
-#> 17 1       TEAM STATS   Faceoff Win Percentage    FPWPCT            NA     53.9 
+#> 17 1       TEAM STATS   Faceoff Win Percentage    FPWPCT            NA     53.7 
 ```

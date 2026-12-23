@@ -123,15 +123,15 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(khl_webcaster_players(player_ids = "[33405, 1144]", season = 2026))
-#> Error in .polite_perform(req) : 
-#>   khl.api.webcaster.pro/api/khl_mobile/data.json: fetch failed after 3
-#> attempts: Failed to perform HTTP request. Caused by error in
-#> `curl::curl_fetch_memory()`: ! Could not resolve hostname
-#> [khl.api.webcaster.pro]: Could not resolve host: khl.api.webcaster.pro
-#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
-#> ! Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Could not resolve hostname [khl.api.webcaster.pro]:
-#> Could not resolve host: khl.api.webcaster.pro
+#> ── KHL Webcaster Players from khl.api.webcaster.pro ─────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-12-23 05:35:12 UTC
+#> # A tibble: 0 × 29
+#> # ℹ 29 variables: id <int>, height <int>, weight <int>, age <int>,
+#> #   shirt_number <int>, khl_id <int>, role <chr>, role_key <chr>,
+#> #   country <chr>, image <chr>, flag_image_url <chr>, name <chr>,
+#> #   birthday <int>, stick <chr>, team_id <int>, team_khl_id <int>,
+#> #   team_name <chr>, team_location <chr>, team_image <chr>,
+#> #   team_division <chr>, team_division_key <chr>, team_conference <chr>,
+#> #   team_conference_key <chr>, stats <chr>, teams <chr>, quotes <chr>, …
 # }
 ```

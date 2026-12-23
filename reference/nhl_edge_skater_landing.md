@@ -40,7 +40,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_edge_skater_landing())
 #> ── NHL Edge Skater Landing ──────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 03:47:14 UTC
+#> ℹ Data updated: 2026-12-23 05:37:15 UTC
 #> # A tibble: 6 × 2
 #>         id game_types
 #>      <int> <list>    

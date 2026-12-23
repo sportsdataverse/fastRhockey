@@ -95,15 +95,21 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(khl_stat_filters(season = 2026))
-#> Error in .polite_perform(req) : 
-#>   khl.api.webcaster.pro/api/khl_mobile/data.json: fetch failed after 3
-#> attempts: Failed to perform HTTP request. Caused by error in
-#> `curl::curl_fetch_memory()`: ! Could not resolve hostname
-#> [khl.api.webcaster.pro]: Could not resolve host: khl.api.webcaster.pro
-#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
-#> ! Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Could not resolve hostname [khl.api.webcaster.pro]:
-#> Could not resolve host: khl.api.webcaster.pro
+#> ── KHL Stat Filters from khl.ru ─────────────────────────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-12-23 05:35:09 UTC
+#> # A tibble: 51 × 6
+#>    filter filter_name value name         def active
+#>    <chr>  <chr>       <chr> <chr>      <int>  <int>
+#>  1 season Сезон       all   Все сезоны    NA     NA
+#>  2 season Сезон       s19   2026-2027   1436     NA
+#>  3 season Сезон       s18   2025-2026   1370      1
+#>  4 season Сезон       s17   2024-2025   1289     NA
+#>  5 season Сезон       s16   2023-2024   1218     NA
+#>  6 season Сезон       s15   2022-2023   1155     NA
+#>  7 season Сезон       s13   2021-2022   1098     NA
+#>  8 season Сезон       s12   2020-2021   1046     NA
+#>  9 season Сезон       s11   2019-2020    854     NA
+#> 10 season Сезон       s10   2018-2019    674     NA
+#> # ℹ 41 more rows
 # }
 ```

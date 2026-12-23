@@ -102,7 +102,7 @@ lists every function in this family.
 # \donttest{
   try(shl_game_header(game_uuid = "bdhvuc5tex"))
 #> ── SHL Game Header Information from www.shl.se ──────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 03:49:22 UTC
+#> ℹ Data updated: 2026-12-23 05:39:04 UTC
 #> # A tibble: 1 × 48
 #>   instance_context_site_team_is_…¹ instance_context_sit…² instance_context_sit…³
 #>   <lgl>                            <lgl>                  <lgl>                 

@@ -97,20 +97,20 @@ A data frame (`fastRhockey_data`) with the following columns:
     sort_by = "total"
   ))
 #> ── NHL Edge Team Skating Distance Top 10 ────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 03:47:20 UTC
+#> ℹ Data updated: 2026-12-23 05:37:20 UTC
 #> # A tibble: 10 × 36
 #>    team_abbrev team_slug           team_common_name_def…¹ team_place_name_with…²
 #>    <chr>       <chr>               <chr>                  <chr>                 
 #>  1 SJS         san-jose-sharks-28  Sharks                 San Jose              
-#>  2 EDM         edmonton-oilers-22  Oilers                 Edmonton              
-#>  3 UTA         utah-mammoth-68     Mammoth                Utah                  
+#>  2 UTA         utah-mammoth-68     Mammoth                Utah                  
+#>  3 EDM         edmonton-oilers-22  Oilers                 Edmonton              
 #>  4 PHI         philadelphia-flyer… Flyers                 Philadelphia          
-#>  5 WPG         winnipeg-jets-52    Jets                   Winnipeg              
-#>  6 NJD         new-jersey-devils-1 Devils                 New Jersey            
-#>  7 ANA         anaheim-ducks-24    Ducks                  Anaheim               
-#>  8 MIN         minnesota-wild-30   Wild                   Minnesota             
-#>  9 VAN         vancouver-canucks-… Canucks                Vancouver             
-#> 10 OTT         ottawa-senators-9   Senators               Ottawa                
+#>  5 VAN         vancouver-canucks-… Canucks                Vancouver             
+#>  6 WPG         winnipeg-jets-52    Jets                   Winnipeg              
+#>  7 NJD         new-jersey-devils-1 Devils                 New Jersey            
+#>  8 ANA         anaheim-ducks-24    Ducks                  Anaheim               
+#>  9 VGK         vegas-golden-knigh… Golden Knights         Vegas                 
+#> 10 MIN         minnesota-wild-30   Wild                   Minnesota             
 #> # ℹ abbreviated names: ¹​team_common_name_default,
 #> #   ²​team_place_name_with_preposition_default
 #> # ℹ 32 more variables: team_team_logo_light <chr>, team_team_logo_dark <chr>,

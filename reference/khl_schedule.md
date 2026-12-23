@@ -105,15 +105,24 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(khl_schedule(season = 2026))
-#> Error in .polite_perform(req) : 
-#>   khl.api.webcaster.pro/api/khl_mobile/data.json: fetch failed after 3
-#> attempts: Failed to perform HTTP request. Caused by error in
-#> `curl::curl_fetch_memory()`: ! Could not resolve hostname
-#> [khl.api.webcaster.pro]: Could not resolve host: khl.api.webcaster.pro
-#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
-#> ! Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Could not resolve hostname [khl.api.webcaster.pro]:
-#> Could not resolve host: khl.api.webcaster.pro
+#> ── KHL Schedule from khl.ru ─────────────────────────────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-12-23 05:35:04 UTC
+#> # A tibble: 748 × 16
+#>    game_id tournament_id date       time  home_club_id home_name    away_club_id
+#>      <int>         <int> <chr>      <chr>        <int> <chr>               <int>
+#>  1  897491          1369 2025-09-05 19:30            1 Локомотив              25
+#>  2  897492          1369 2025-09-06 14:30           37 Металлург Мг           53
+#>  3  897494          1369 2025-09-06 16:00            2 ЦСКА                  719
+#>  4  897493          1369 2025-09-06 17:00           26 Торпедо                38
+#>  5  897495          1369 2025-09-06 17:00          568 Драконы                24
+#>  6  897499          1369 2025-09-07 13:30           29 Сибирь                 54
+#>  7  897496          1369 2025-09-07 14:30          198 Барыс                  25
+#>  8  897497          1369 2025-09-07 17:00            7 Спартак               451
+#>  9  897498          1369 2025-09-07 17:00           71 Нефтехимик             56
+#> 10  897501          1369 2025-09-08 16:30           34 Авангард               53
+#> # ℹ 738 more rows
+#> # ℹ 9 more variables: away_name <chr>, home_score <int>, away_score <int>,
+#> #   decision <chr>, period_scores <chr>, winner_club_id <int>, approved <int>,
+#> #   arena_id <int>, arena_name <chr>
 # }
 ```

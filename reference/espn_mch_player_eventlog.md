@@ -63,14 +63,14 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_mch_player_eventlog(athlete_id = "5136656"))
-#> ✖ 2026-12-22 03:40:31.035783: Invalid arguments or no ESPN mens-college-hockey player eventlog for athlete 5136656 available!
+#> ✖ 2026-12-23 05:32:27.169611: Invalid arguments or no ESPN mens-college-hockey player eventlog for athlete 5136656 available!
 #> ✖ Args: league = "mens-college-hockey", athlete_id = "5136656"
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/athletes/5136656/eventlog
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(espn_wch_player_eventlog(athlete_id = "5263060"))
-#> ✖ 2026-12-22 03:40:31.090449: Invalid arguments or no ESPN womens-college-hockey player eventlog for athlete 5263060 available!
+#> ✖ 2026-12-23 05:32:27.207873: Invalid arguments or no ESPN womens-college-hockey player eventlog for athlete 5263060 available!
 #> ✖ Args: league = "womens-college-hockey", athlete_id = "5263060"
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/athletes/5263060/eventlog
 #> data frame with 0 columns and 0 rows

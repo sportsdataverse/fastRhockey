@@ -41,7 +41,7 @@ Other AHL Functions:
 ``` r
  try(ahl_pbp(game_id = 1000093924)) 
 #> ── AHL Play-by-Play from HockeyTech ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 03:39:29 UTC
+#> ℹ Data updated: 2026-12-23 05:31:32 UTC
 #> # A tibble: 0 × 32
 #> # ℹ 32 variables: game_date <chr>, game_season <int>, game_season_id <int>,
 #> #   home_team <chr>, home_team_id <int>, away_team <chr>, away_team_id <int>,

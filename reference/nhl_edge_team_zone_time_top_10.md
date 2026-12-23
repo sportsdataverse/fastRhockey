@@ -60,17 +60,17 @@ A data frame (`fastRhockey_data`) with the following columns:
     sort_by = "offensive"
   ))
 #> ── NHL Edge Team Zone Time Top 10 ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 03:47:22 UTC
+#> ℹ Data updated: 2026-12-23 05:37:22 UTC
 #> # A tibble: 10 × 11
 #>    offensive_zone_time neutral_zone_time defensive_zone_time team_abbrev
 #>                  <dbl>             <dbl>               <dbl> <chr>      
-#>  1               0.459             0.179               0.362 CAR        
-#>  2               0.429             0.177               0.395 FLA        
+#>  1               0.459             0.180               0.362 CAR        
+#>  2               0.430             0.176               0.394 FLA        
 #>  3               0.427             0.176               0.396 OTT        
 #>  4               0.423             0.181               0.396 COL        
-#>  5               0.421             0.181               0.398 VGK        
-#>  6               0.421             0.175               0.405 MIN        
-#>  7               0.420             0.173               0.407 EDM        
+#>  5               0.421             0.175               0.405 MIN        
+#>  6               0.420             0.173               0.407 EDM        
+#>  7               0.419             0.181               0.400 VGK        
 #>  8               0.417             0.180               0.403 TBL        
 #>  9               0.416             0.175               0.410 DAL        
 #> 10               0.414             0.173               0.413 NYR        

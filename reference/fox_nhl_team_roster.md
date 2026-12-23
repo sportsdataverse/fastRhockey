@@ -24,8 +24,8 @@ A `fastRhockey_data` tibble, one row per player (`team_id`,
 ``` r
  try(fox_nhl_team_roster("1")) 
 #> ── Fox Sports NHL roster ────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 03:42:03 UTC
-#> # A tibble: 22 × 9
+#> ℹ Data updated: 2026-12-23 05:33:37 UTC
+#> # A tibble: 23 × 9
 #>    team_id position_group player      pos   age   ht    wt    college athlete_id
 #>    <chr>   <chr>          <chr>       <chr> <chr> <chr> <chr> <chr>   <chr>     
 #>  1 1       CENTER         Morgan Gee… C     28    "6'3… 212 … -       5576      
@@ -38,5 +38,5 @@ A `fastRhockey_data` tibble, one row per player (`team_id`,
 #>  8 1       CENTER         Casey Mitt… C     28    "6'1… 202 … Minnes… 5796      
 #>  9 1       CENTER         Matthew Po… C     22    "6'0… 189 … -       7193      
 #> 10 1       CENTER         Pavel Zacha C     29    "6'4… 212 … -       4746      
-#> # ℹ 12 more rows
+#> # ℹ 13 more rows
 ```

@@ -271,6 +271,14 @@ returned. Code that upgrades from 1.0.0 may need to change.
 
 #### Bug fixes
 
+- Internal PHF play-by-play parser: it reads the saved games again (it
+  failed with stringr 1.6.0, “`pattern` can not contain NAs”) and keeps
+  player names whole (“Babstock” came back as “Babsck”).
+  [`phf_pbp()`](https://fastRhockey.sportsdataverse.org/reference/phf_pbp.md)
+  and
+  [`phf_game_all()`](https://fastRhockey.sportsdataverse.org/reference/phf_game_all.md)
+  are still retired and stop with an error.
+
 - [`update_nhl_db()`](https://fastRhockey.sportsdataverse.org/reference/update_nhl_db.md)
   now includes the 2009-10 season, as its documentation said: it started
   at 2010-11 although 2010 play-by-play is published. An existing

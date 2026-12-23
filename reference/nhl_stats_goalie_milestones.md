@@ -64,11 +64,11 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_stats_goalie_milestones())
 #> ── NHL Stats Goalie Milestones ──────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 03:48:23 UTC
+#> ℹ Data updated: 2026-12-23 05:38:13 UTC
 #> # A tibble: 52 × 17
 #>       id current_team_id first_name game_type_id games_played last_name 
 #>    <int>           <int> <chr>             <int>        <int> <chr>     
-#>  1   535              18 Juuse                 2          494 Saros     
+#>  1   535              18 Juuse                 2          495 Saros     
 #>  2   549               3 Igor                  3           44 Shesterkin
 #>  3   595              55 Philipp               3           47 Grubauer  
 #>  4   607              26 Darcy                 2          510 Kuemper   

@@ -95,20 +95,20 @@ Other ICE Hockey League eSports functions:
 # \donttest{
   try(icehl_top_scorers(season = 2027, league_id = 1))
 #> ── ICE Hockey League top_scorers from the eSports hokejovyzapis bucket ─────────
-#> ℹ Data updated: 2026-12-22 03:43:10 UTC
+#> ℹ Data updated: 2026-12-23 05:34:41 UTC
 #> # A tibble: 449 × 13
 #>    player_id name  surname photo birthdate team_id team_name team_shortcut goals
 #>        <int> <chr> <chr>   <chr> <chr>       <int> <chr>     <chr>         <int>
-#>  1      4700 Cart… Savoie  http… 2002-01-…       4 FTC-Tele… FTC              18
-#>  2      4024 Nick  Swaney  http… 1997-09-…       9 Moser Me… G99              20
+#>  1      4024 Nick  Swaney  http… 1997-09-…       9 Moser Me… G99              21
+#>  2      4700 Cart… Savoie  http… 2002-01-…       4 FTC-Tele… FTC              18
 #>  3      4795 Josh… Lawren… http… 2002-01-…      10 Olimpija… OLL              21
-#>  4      2999 Brad  McClure http… 1993-08-…       7 HCB Südt… HCB              27
-#>  5      4701 David Silye   http… 1999-03-…       4 FTC-Tele… FTC              17
-#>  6      3499 Cole  Schnei… http… 1990-08-…       7 HCB Südt… HCB               8
-#>  7      4716 Brady Shaw    http… 1992-10-…      13 Steinbac… BWL              19
-#>  8      2861 Nico… Meyer   http… 1993-07-…      10 Olimpija… OLL              16
+#>  4      2861 Nico… Meyer   http… 1993-07-…      10 Olimpija… OLL              17
+#>  5      2999 Brad  McClure http… 1993-08-…       7 HCB Südt… HCB              27
+#>  6      4716 Brady Shaw    http… 1992-10-…      13 Steinbac… BWL              19
+#>  7      4701 David Silye   http… 1999-03-…       4 FTC-Tele… FTC              17
+#>  8      3499 Cole  Schnei… http… 1990-08-…       7 HCB Südt… HCB               8
 #>  9      2979 Grah… Knott   http… 1997-01-…      13 Steinbac… BWL              11
-#> 10      4759 Blake Murray  http… 2001-07-…      11 Pioneers… PIV              14
+#> 10      3016 Guus  van Nes http… 1997-02-…      11 Pioneers… PIV              16
 #> # ℹ 439 more rows
 #> # ℹ 4 more variables: assists <int>, points <int>, shots <int>,
 #> #   penalty_minutes <int>

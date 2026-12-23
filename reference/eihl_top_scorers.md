@@ -93,21 +93,21 @@ Other EIHL eSports functions:
 # \donttest{
   try(eihl_top_scorers(season = 2027, league_id = 3))
 #> ── EIHL top_scorers from the eSports hokejovyzapis bucket ──────────────────────
-#> ℹ Data updated: 2026-12-22 03:39:55 UTC
-#> # A tibble: 267 × 16
+#> ℹ Data updated: 2026-12-23 05:31:57 UTC
+#> # A tibble: 269 × 16
 #>    player_id name     surname   jersey birthdate team_id team_name team_shortcut
 #>        <int> <chr>    <chr>      <int> <chr>       <int> <chr>     <chr>        
 #>  1      5105 Kyle     Maksimov…      9 1998-03-…      98 Manchest… MAN          
-#>  2      4973 Brandon  Cutler        29 2000-01-…      98 Manchest… MAN          
-#>  3      4757 Mitchell Balmas        92 1998-03-…     100 Sheffiel… SHE          
-#>  4      4291 David    Goodwin       64 1992-02-…      91 Belfast … BEL          
+#>  2      4291 David    Goodwin       64 1992-02-…      91 Belfast … BEL          
+#>  3      4973 Brandon  Cutler        29 2000-01-…      98 Manchest… MAN          
+#>  4      4757 Mitchell Balmas        92 1998-03-…     100 Sheffiel… SHE          
 #>  5      4373 JJ       Piccinich     12 1996-06-…      91 Belfast … BEL          
-#>  6      4527 Ryan     Tait           8 1996-06-…     100 Sheffiel… SHE          
-#>  7      4843 Josh     MacDonald     92 1994-03-…      92 Cardiff … CAR          
-#>  8      4104 Joshua   Waller        91 1999-06-…      97 Guildfor… GUI          
-#>  9      5171 Olivier  Archamba…     93 1993-02-…     100 Sheffiel… SHE          
-#> 10      4913 Mike     Lee           23 1996-04-…      91 Belfast … BEL          
-#> # ℹ 257 more rows
+#>  6      4913 Mike     Lee           23 1996-04-…      91 Belfast … BEL          
+#>  7      4527 Ryan     Tait           8 1996-06-…     100 Sheffiel… SHE          
+#>  8      4843 Josh     MacDonald     92 1994-03-…      92 Cardiff … CAR          
+#>  9      4104 Joshua   Waller        91 1999-06-…      97 Guildfor… GUI          
+#> 10      5171 Olivier  Archamba…     93 1993-02-…     100 Sheffiel… SHE          
+#> # ℹ 259 more rows
 #> # ℹ 8 more variables: matches <int>, goals <int>, assists <int>, points <int>,
 #> #   shots <int>, positives <int>, negatives <int>, positives_negatives <int>
 # }

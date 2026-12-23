@@ -85,7 +85,7 @@ Other ICE Hockey League eSports functions:
 # \donttest{
   try(icehl_faceoffs(match_id = 8161))
 #> ── ICE Hockey League faceoffs from the eSports hokejovyzapis bucket ────────────
-#> ℹ Data updated: 2026-12-22 03:42:59 UTC
+#> ℹ Data updated: 2026-12-23 05:34:30 UTC
 #> # A tibble: 62 × 9
 #>       id  time realtime         position position_shortcut winner_id winner_name
 #>    <int> <int> <chr>            <chr>    <chr>                 <int> <chr>      

@@ -95,7 +95,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_team_roster(team_id = "4"))
 #> ── NHL Team Roster data from ESPN.com ───────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-22 03:41:55 UTC
+#> ℹ Data updated: 2026-12-23 05:33:31 UTC
 #> # A tibble: 27 × 53
 #>    position_group id      uid    guid  alternate_id alternate_ids_sdr first_name
 #>    <chr>          <chr>   <chr>  <chr> <chr>        <chr>             <chr>     
