@@ -34,6 +34,9 @@
 #'    |goalie_id                  |integer   |Goalie's unique identifier.                                        |
 #'    |goalie_first               |character |Goalie first name.                                                 |
 #'    |goalie_last                |character |Goalie last name.                                                  |
+#'    |goalie_out_id              |integer   |Identifier of the goalie going out on a `goalie_change`.           |
+#'    |goalie_out_first           |character |First name of the goalie going out.                                |
+#'    |goalie_out_last            |character |Last name of the goalie going out.                                 |
 #'    |penalty_length             |character |Penalty length in minutes.                                         |
 #'    |power_play                 |numeric   |Whether the event occurred on a power play.                        |
 #'    |player_three_id            |integer   |Third player's unique identifier.                                  |

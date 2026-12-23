@@ -35,6 +35,9 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    goalie_id \tab integer \tab Goalie's unique identifier. \cr
    goalie_first \tab character \tab Goalie first name. \cr
    goalie_last \tab character \tab Goalie last name. \cr
+   goalie_out_id \tab integer \tab Identifier of the goalie going out on a \code{goalie_change}. \cr
+   goalie_out_first \tab character \tab First name of the goalie going out. \cr
+   goalie_out_last \tab character \tab Last name of the goalie going out. \cr
    penalty_length \tab character \tab Penalty length in minutes. \cr
    power_play \tab numeric \tab Whether the event occurred on a power play. \cr
    player_three_id \tab integer \tab Third player's unique identifier. \cr

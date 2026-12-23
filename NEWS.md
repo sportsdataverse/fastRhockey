@@ -169,6 +169,15 @@ Code that upgrades from 1.0.0 may need to change.
   a blocked shot (`player_two_*`) and the shooter, goalie and team of a penalty
   shot or shootout attempt. Those fields were empty. `goal` is now TRUE or FALSE
   on those two rows instead of `NA`: count goals with `event == "goal"`.
+* `pwhl_pbp()` and the other HockeyTech `*_pbp()` functions keep the visiting
+  faceoff taker and the player who was hit (`player_two_*`), and the goalie who
+  left the ice (new `goalie_out_id`, `goalie_out_first`, `goalie_out_last`). An
+  id of 0, which the feed writes for nobody, is now `NA`.
+* `nhl_game_feed()` and `nhl_game_pbp()`: an unassisted goal no longer credits
+  the beaten goalie with the first assist, the description of a missed shot says
+  where it went (every miss read "wide of net"), game misconducts and penalty
+  shots have a `penalty_severity`, and delayed penalties, bench penalties,
+  failed shot attempts and the end of a shootout have a description.
 * Internal PHF play-by-play parser: it reads the saved games again (it failed
   with stringr 1.6.0, "`pattern` can not contain NAs") and keeps player names
   whole ("Babstock" came back as "Babsck"). `phf_pbp()` and `phf_game_all()`
