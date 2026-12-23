@@ -147,7 +147,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(load_pwhl_pbp(2024))
 #> ── PWHL play-by-play data ───────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 05:33:08 UTC
+#> ℹ Data updated: 2026-12-23 06:15:51 UTC
 #> # A tibble: 14,246 × 104
 #>    game_id event team_id period_of_game time_of_period x_coord y_coord player_id
 #>      <int> <chr>   <int> <chr>          <chr>            <dbl>   <dbl>     <int>

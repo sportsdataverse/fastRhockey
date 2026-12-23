@@ -44,6 +44,9 @@ A data frame (`fastRhockey_data`) with the following columns:
 | goalie_id | integer | Goalie's unique identifier. |
 | goalie_first | character | Goalie first name. |
 | goalie_last | character | Goalie last name. |
+| goalie_out_id | integer | Identifier of the goalie going out on a `goalie_change`. |
+| goalie_out_first | character | First name of the goalie going out. |
+| goalie_out_last | character | Last name of the goalie going out. |
 | penalty_length | character | Penalty length in minutes. |
 | power_play | numeric | Whether the event occurred on a power play. |
 | player_three_id | integer | Third player's unique identifier. |
@@ -125,10 +128,15 @@ A data frame (`fastRhockey_data`) with the following columns:
 ## Details
 
 `player_*` is the shooter on a shot, blocked shot, penalty shot and
-shootout row, and `player_two_*` the blocker on a blocked shot. To count
-goals, count the rows whose `event` is "goal", not the rows where `goal`
-is TRUE: a scored shot or penalty shot is there twice (its own row and a
-`goal` row), and a scored shootout attempt has no `goal` row.
+shootout row, the home taker on a faceoff (`home_win` says who won), the
+hitter on a hit and the player who served a penalty. `player_two_*` is
+the blocker on a blocked shot, the visiting taker on a faceoff, the
+player who was hit, the player who took a penalty (`NA` for a bench
+minor) and the first assist on a goal, so filter on `event` before
+counting either. To count goals, count the rows whose `event` is "goal",
+not the rows where `goal` is TRUE: a scored shot or penalty shot is
+there twice (its own row and a `goal` row), and a scored shootout
+attempt has no `goal` row.
 
 ## Examples
 
@@ -136,8 +144,8 @@ is TRUE: a scored shot or penalty shot is there twice (its own row and a
 # \donttest{
 try(pwhl_pbp(game_id = 27))
 #> ── PWHL Play-by-Play data from HockeyTech ───────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 06:15:26 UTC
-#> # A tibble: 114 × 104
+#> ℹ Data updated: 2026-12-23 23:53:24 UTC
+#> # A tibble: 114 × 107
 #>    game_id event team_id period_of_game time_of_period x_coord y_coord player_id
 #>      <int> <chr>   <int> <chr>          <chr>            <dbl>   <dbl>     <int>
 #>  1      27 goal…       1 1              0:00              NA     NA           NA
@@ -151,11 +159,11 @@ try(pwhl_pbp(game_id = 27))
 #>  9      27 shot        3 1              4:27              65.3   11.0         84
 #> 10      27 shot        3 1              4:41              51      1.42        32
 #> # ℹ 104 more rows
-#> # ℹ 96 more variables: player_name_first <chr>, player_name_last <chr>,
+#> # ℹ 99 more variables: player_name_first <chr>, player_name_last <chr>,
 #> #   player_position <chr>, goal <lgl>, goalie_id <int>, goalie_first <chr>,
-#> #   goalie_last <chr>, home_win <chr>, player_team_id <int>, event_type <chr>,
-#> #   shot_quality <chr>, player_two_id <int>, player_two_name_first <chr>,
-#> #   player_two_name_last <chr>, player_two_position <chr>,
-#> #   penalty_length <chr>, power_play <chr>, empty_net <chr>, …
+#> #   goalie_last <chr>, goalie_out_id <int>, goalie_out_first <chr>,
+#> #   goalie_out_last <chr>, home_win <chr>, player_two_id <int>,
+#> #   player_two_name_first <chr>, player_two_name_last <chr>,
+#> #   player_two_position <chr>, player_team_id <int>, event_type <chr>, …
 # }
 ```

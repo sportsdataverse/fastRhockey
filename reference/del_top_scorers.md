@@ -95,21 +95,21 @@ Other DEL eSports functions:
 # \donttest{
   try(del_top_scorers(season = 2027, league_id = 1))
 #> ── DEL top_scorers from the eSports hokejovyzapis bucket ── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 06:07:53 UTC
-#> # A tibble: 385 × 13
+#> ℹ Data updated: 2026-12-23 23:46:07 UTC
+#> # A tibble: 387 × 13
 #>    player_id name   surname team_id team_name team_shortcut goals assists points
 #>        <int> <chr>  <chr>     <int> <chr>     <chr>         <int>   <int>  <int>
-#>  1      3410 Liam   Kirk          3 Eisbären… EBB              19      19     38
-#>  2      1553 Alexa… Blank        13 Augsburg… AEV              12      21     33
-#>  3      2411 Nicol… Mattin…       2 Adler Ma… MAN              12      21     33
-#>  4      3950 Mathew Santos        5 Krefeld … KEV              16      15     31
-#>  5      2209 Ty     Ronning       3 Eisbären… EBB              14      15     29
-#>  6        80 Yasin  Ehliz        12 EHC Red … RBM              11      18     29
-#>  7      3442 Samuel Dove-M…      14 Nürnberg… NIT              15      11     26
-#>  8       442 Daniel Schmölz       1 ERC Ingo… ING              13      13     26
-#>  9      2935 Max    Newton        5 Krefeld … KEV               7      19     26
-#> 10      3704 Peter  Abband…       1 ERC Ingo… ING               7      19     26
-#> # ℹ 375 more rows
+#>  1      3410 Liam   Kirk          3 Eisbären… EBB              19      21     40
+#>  2      2411 Nicol… Mattin…       2 Adler Ma… MAN              13      23     36
+#>  3      1553 Alexa… Blank        13 Augsburg… AEV              12      22     34
+#>  4      3950 Mathew Santos        5 Krefeld … KEV              17      16     33
+#>  5      2209 Ty     Ronning       3 Eisbären… EBB              15      15     30
+#>  6        80 Yasin  Ehliz        12 EHC Red … RBM              11      19     30
+#>  7      3426 Taro   Hirose       12 EHC Red … RBM               8      21     29
+#>  8      1339 Phill… Bruggi…       9 Pinguins… BHV              17      10     27
+#>  9      3442 Samuel Dove-M…      14 Nürnberg… NIT              15      12     27
+#> 10       442 Daniel Schmölz       1 ERC Ingo… ING              13      13     26
+#> # ℹ 377 more rows
 #> # ℹ 4 more variables: shots <int>, games <int>, penalty_minutes <int>,
 #> #   time_on_ice <int>
 # }

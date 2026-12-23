@@ -79,10 +79,10 @@ glimpse(pwhl_xg)
 #> $ shot_quality   <chr> "Non quality on net", "Non quality on net", "Non qualit…
 #> $ power_play     <int> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, 1, …
 #> $ short_handed   <chr> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "0"…
-#> $ empty_net      <chr> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA,…
-#> $ penalty_shot   <chr> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA,…
+#> $ empty_net      <chr> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "0", NA, NA, NA…
+#> $ penalty_shot   <chr> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "0", NA, NA, NA…
 #> $ goal           <lgl> FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE,…
-#> $ xg             <dbl> 0.04562045, 0.10936556, 0.03351754, 0.16786364, 0.08489…
+#> $ xg             <dbl> 0.04560669, 0.10948755, 0.03355229, 0.16828773, 0.08497…
 #> $ season         <int> 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2…
 ```
 
@@ -187,9 +187,9 @@ pub_eval
 #> # A tibble: 3 × 7
 #>   season shots goals sum_xg goals_per_xg log_loss rank_auc
 #>    <int> <int> <int>  <dbl>        <dbl>    <dbl>    <dbl>
-#> 1   2024  4922   385   406.        0.949    0.258    0.685
+#> 1   2024  4922   385   406.        0.948    0.258    0.685
 #> 2   2025  5671   499   465.        1.07     0.278    0.699
-#> 3   2026  7438   601   615.        0.978    0.257    0.725
+#> 3   2026  7438   601   616.        0.976    0.257    0.724
 ```
 
 Across all 18,031 published shots the in-sample rank AUC is 0.7059.
@@ -267,16 +267,16 @@ pwhl_xg %>%
 #> # A tibble: 10 × 5
 #>    player_id shots goals    xg   gax
 #>        <int> <int> <int> <dbl> <dbl>
-#>  1        72   120    18 11.8   6.19
-#>  2        32   141    10 11.2  -1.21
-#>  3        25    99    14 10.3   3.69
-#>  4        20    84    13  9.31  3.69
-#>  5        15    84     5  9.11 -4.11
-#>  6        53    94     3  9.04 -6.04
-#>  7        36    95    14  9.01  4.99
-#>  8       205   104     9  8.93  0.07
-#>  9        34    89    11  8.5   2.5 
-#> 10        61    80    10  8.29  1.71
+#>  1        72   120    18 11.8   6.15
+#>  2        32   141    10 11.2  -1.19
+#>  3        25    99    14 10.3   3.68
+#>  4        20    84    13  9.32  3.68
+#>  5        15    84     5  9.13 -4.13
+#>  6        53    94     3  9.06 -6.06
+#>  7        36    95    14  9.04  4.96
+#>  8       205   104     9  8.94  0.06
+#>  9        34    89    11  8.52  2.48
+#> 10        61    80    10  8.32  1.68
 ```
 
 Join `player_id` to

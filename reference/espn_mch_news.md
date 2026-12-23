@@ -65,11 +65,11 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_news(limit = 10))
 #> ── MENS-COLLEGE-HOCKEY News data from ESPN.com ──────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 06:08:35 UTC
+#> ℹ Data updated: 2026-12-23 23:46:46 UTC
 #> # A tibble: 10 × 12
 #>    article_id now_id     content_key    type  headline description last_modified
 #>    <chr>      <chr>      <chr>          <chr> <chr>    <chr>       <chr>        
-#>  1 50850586   1-50850586 50850586-1-5-1 Head… Boston … Boston Col… 2026-12-21T2…
+#>  1 50850586   1-50850586 50850586-1-5-1 Head… Boston … Boston Col… 2026-12-23T1…
 #>  2 50832116   1-50832116 50832116-1-29… Media Army We… Army West … 2026-12-19T2…
 #>  3 50831811   1-50831811 50831811-1-29… Media Dartmou… Dartmouth … 2026-12-19T2…
 #>  4 50765849   1-50765849 50765849-1-29… Media Northea… Northeaste… 2026-12-13T0…
@@ -85,7 +85,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_news(limit = 10))
 #> ── WOMENS-COLLEGE-HOCKEY News data from ESPN.com ────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 06:08:35 UTC
+#> ℹ Data updated: 2026-12-23 23:46:46 UTC
 #> # A tibble: 10 × 12
 #>    article_id now_id     content_key    type  headline description last_modified
 #>    <chr>      <chr>      <chr>          <chr> <chr>    <chr>       <chr>        

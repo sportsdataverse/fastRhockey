@@ -113,7 +113,7 @@ Other VHL Functions:
 # \donttest{
   try(vhl_goalie_box(season = 2026, game_id = 899223))
 #> ── VHL Goalie Box Information from vhlru.ru ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 06:16:49 UTC
+#> ℹ Data updated: 2026-12-23 23:54:44 UTC
 #> # A tibble: 3 × 24
 #>   game_id season stage game_number team_side team_page_id team  jersey player_id
 #>     <int>  <int> <chr>       <int> <chr>            <int> <chr>  <int>     <int>

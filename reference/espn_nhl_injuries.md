@@ -53,21 +53,21 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_injuries())
 #> ── NHL Injuries data from ESPN.com ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 06:09:20 UTC
-#> # A tibble: 200 × 16
+#> ℹ Data updated: 2026-12-23 23:47:23 UTC
+#> # A tibble: 228 × 16
 #>    team_id team_display_name player_id player_display_name player_short_name
 #>    <chr>   <chr>             <chr>     <chr>               <chr>            
-#>  1 25      Anaheim Ducks     NA        Jeff Malott         J. Malott        
-#>  2 25      Anaheim Ducks     NA        Jeff Malott         J. Malott        
-#>  3 25      Anaheim Ducks     NA        Troy Terry          T. Terry         
-#>  4 25      Anaheim Ducks     NA        Troy Terry          T. Terry         
+#>  1 25      Anaheim Ducks     NA        Troy Terry          T. Terry         
+#>  2 25      Anaheim Ducks     NA        Troy Terry          T. Terry         
+#>  3 25      Anaheim Ducks     NA        Jeff Malott         J. Malott        
+#>  4 25      Anaheim Ducks     NA        Jeff Malott         J. Malott        
 #>  5 25      Anaheim Ducks     NA        Tim Washe           T. Washe         
 #>  6 25      Anaheim Ducks     NA        Tim Washe           T. Washe         
 #>  7 1       Boston Bruins     NA        Will Borgen         W. Borgen        
 #>  8 1       Boston Bruins     NA        Will Borgen         W. Borgen        
 #>  9 1       Boston Bruins     NA        Hampus Lindholm     H. Lindholm      
 #> 10 1       Boston Bruins     NA        Hampus Lindholm     H. Lindholm      
-#> # ℹ 190 more rows
+#> # ℹ 218 more rows
 #> # ℹ 11 more variables: player_position <chr>, injury_id <chr>,
 #> #   injury_status <chr>, injury_date <chr>, injury_short_comment <chr>,
 #> #   injury_long_comment <chr>, injury_type <chr>, injury_abbreviation <chr>,

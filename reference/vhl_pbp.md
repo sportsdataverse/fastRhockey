@@ -111,7 +111,7 @@ Other VHL Functions:
 # \donttest{
   try(vhl_pbp(game_id = 899223, season = 2026))
 #> ── VHL Play-by-Play Information from vhlru.ru ───────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 06:16:54 UTC
+#> ℹ Data updated: 2026-12-23 23:54:49 UTC
 #> # A tibble: 61 × 16
 #>    game_id season stage   game_number event_index kind     kind_code time  clock
 #>      <int>  <int> <chr>         <int>       <int> <chr>    <chr>     <chr> <chr>

@@ -44,7 +44,7 @@ Other AHL Functions:
 ``` r
  try(ahl_leaders()) 
 #> ── AHL Leaders from HockeyTech ──────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 06:07:37 UTC
+#> ℹ Data updated: 2026-12-23 23:45:52 UTC
 #> # A tibble: 10 × 15
 #>     rank player_id jersey_number name      team_id team_name team_code team_logo
 #>    <int>     <int> <chr>         <chr>       <int> <chr>     <chr>     <chr>    

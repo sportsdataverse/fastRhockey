@@ -73,7 +73,7 @@ Saiem Gilani
     sb <- espn_mch_scoreboard(dates = "20250110")
     espn_mch_game_officials(event_id = sb$game_id[1])
   })
-#> ! 2026-12-23 06:08:21.662421: No officials returned for event 401715296.
+#> ! 2026-12-23 23:46:34.123054: No officials returned for event 401715296.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
@@ -81,7 +81,7 @@ Saiem Gilani
     sb <- espn_wch_scoreboard(dates = "20260110")
     espn_wch_game_officials(event_id = sb$game_id[1])
   })
-#> ! 2026-12-23 06:08:21.85876: No officials returned for event 401814005.
+#> ! 2026-12-23 23:46:34.268258: No officials returned for event 401814005.
 #> data frame with 0 columns and 0 rows
 # }
 ```

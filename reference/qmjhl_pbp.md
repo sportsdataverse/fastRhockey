@@ -41,8 +41,8 @@ Other QMJHL Functions:
 ``` r
  try(qmjhl_pbp(game_id = 27225)) 
 #> ── QMJHL Play-by-Play from HockeyTech ───────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 06:15:36 UTC
-#> # A tibble: 193 × 104
+#> ℹ Data updated: 2026-12-23 23:53:32 UTC
+#> # A tibble: 193 × 107
 #>    game_id event team_id period_of_game time_of_period x_coord y_coord player_id
 #>      <int> <chr>   <int> <chr>          <chr>            <dbl>   <dbl>     <int>
 #>  1   27225 goal…      14 1              0:00              NA      NA          NA
@@ -56,10 +56,10 @@ Other QMJHL Functions:
 #>  9   27225 face…      NA 1              0:29              52.3   -15.9     14696
 #> 10   27225 shot       14 1              1:40             -66.7   -12.8     17001
 #> # ℹ 183 more rows
-#> # ℹ 96 more variables: player_name_first <chr>, player_name_last <chr>,
+#> # ℹ 99 more variables: player_name_first <chr>, player_name_last <chr>,
 #> #   player_position <chr>, goal <lgl>, goalie_id <int>, goalie_first <chr>,
-#> #   goalie_last <chr>, home_win <chr>, player_team_id <int>, event_type <chr>,
-#> #   shot_quality <chr>, player_two_id <int>, player_two_name_first <chr>,
-#> #   player_two_name_last <chr>, player_two_position <chr>,
-#> #   penalty_length <chr>, power_play <chr>, empty_net <chr>, …
+#> #   goalie_last <chr>, goalie_out_id <int>, goalie_out_first <chr>,
+#> #   goalie_out_last <chr>, home_win <chr>, player_two_id <int>,
+#> #   player_two_name_first <chr>, player_two_name_last <chr>,
+#> #   player_two_position <chr>, player_team_id <int>, event_type <chr>, …
 ```

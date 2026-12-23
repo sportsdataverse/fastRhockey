@@ -107,7 +107,7 @@ following columns (or the raw API response list when `raw = TRUE`):
 | pptReplayUrl | character | URL to the play replay, if available. |
 | away_goalie_in | integer | Whether the away goalie is on the ice (1/0). |
 | home_goalie_in | integer | Whether the home goalie is on the ice (1/0). |
-| reason | character | Reason for a stoppage. |
+| reason | character | Reason for a stoppage, where a missed shot went, or who blocked a shot (`blocked`, `teammate-blocked`). |
 | secondaryReason | character | Secondary reason for a stoppage. |
 | ids_on | character | Player IDs coming on for a change. |
 | ids_off | character | Player IDs going off for a change. |
@@ -6474,7 +6474,7 @@ and the attempts from
 # \donttest{
   try(nhl_game_pbp(game_id = 2024020001))
 #> ── NHL Game PBP from NHL.com ────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 06:13:49 UTC
+#> ℹ Data updated: 2026-12-23 23:51:58 UTC
 #> # A tibble: 850 × 93
 #>    event_type   event secondary_type event_team_abbr event_team_type description
 #>    <chr>        <chr> <chr>          <chr>           <chr>           <glue>     
