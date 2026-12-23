@@ -151,3 +151,25 @@ test_that("enrich_pbp (offline injected payloads) adds geometry + on-ice + meta"
   expect_true(nrow(shots) > 0)
   expect_true(grepl(",", shots$on_ice_home[1]))  # multiple on-ice players
 })
+
+test_that("blockers and penalty-shot / shootout shooters are named", {
+  shooter <- list(id = 31, firstName = "Marie-Philip", lastName = "Poulin", position = "C")
+  goalie <- list(id = 59, firstName = "Emerance", lastName = "Maschmeyer", position = "G")
+  blocker <- list(id = 50, firstName = "Ashton", lastName = "Bell", position = "RD")
+  nobody <- list(id = 0, firstName = NULL, lastName = NULL, position = NULL)
+  shot <- list(shooter = shooter, goalie = goalie, period = list(id = "1"), time = "1:00")
+  payload <- list(
+    list(event = "blocked_shot", details = c(shot, list(shooterTeamId = 3, blocker = blocker, isGoal = TRUE))),
+    list(event = "blocked_shot", details = c(shot, list(shooterTeamId = 3, blocker = nobody))),
+    list(event = "penaltyshot", details = c(shot, list(shooter_team = list(id = 3), isGoal = FALSE))),
+    list(event = "shootout", details = c(shot, list(shooterTeam = list(id = 3), isGoal = TRUE)))
+  )
+  out <- fastRhockey:::.parse_hockeytech_pbp(payload, game_id = 1)
+  expect_equal(as.integer(out$player_id), rep(31L, 4))
+  expect_equal(as.integer(out$goalie_id), rep(59L, 4))
+  expect_equal(as.integer(out$team_id), rep(3L, 4))
+  expect_equal(as.integer(out$player_team_id), rep(3L, 4))
+  expect_equal(as.integer(out$player_two_id), c(50L, NA, NA, NA))
+  expect_equal(out$player_two_name_last[1], "Bell")
+  expect_equal(out$goal, c(FALSE, FALSE, FALSE, TRUE))
+})

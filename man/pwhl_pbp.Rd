@@ -117,6 +117,12 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
 \description{
 PWHL Play-by-play
 }
+\details{
+\verb{player_*} is the shooter on a shot, blocked shot, penalty shot and
+shootout row, and \verb{player_two_*} the blocker on a blocked shot. A scored
+shootout attempt has \code{goal} TRUE and no \code{goal} row: filter on \code{event} to
+leave shootouts out of a goal count.
+}
 \examples{
 \donttest{
 try(pwhl_pbp(game_id = 27))
