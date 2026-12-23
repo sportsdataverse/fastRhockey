@@ -162,14 +162,31 @@ test_that("blockers and penalty-shot / shootout shooters are named", {
     list(event = "blocked_shot", details = c(shot, list(shooterTeamId = 3, blocker = blocker, isGoal = TRUE))),
     list(event = "blocked_shot", details = c(shot, list(shooterTeamId = 3, blocker = nobody))),
     list(event = "penaltyshot", details = c(shot, list(shooter_team = list(id = 3), isGoal = FALSE))),
+    list(event = "penaltyshot", details = c(shot, list(shooter_team = list(id = 3), isGoal = TRUE))),
     list(event = "shootout", details = c(shot, list(shooterTeam = list(id = 3), isGoal = TRUE)))
   )
   out <- fastRhockey:::.parse_hockeytech_pbp(payload, game_id = 1)
-  expect_equal(as.integer(out$player_id), rep(31L, 4))
-  expect_equal(as.integer(out$goalie_id), rep(59L, 4))
-  expect_equal(as.integer(out$team_id), rep(3L, 4))
-  expect_equal(as.integer(out$player_team_id), rep(3L, 4))
-  expect_equal(as.integer(out$player_two_id), c(50L, NA, NA, NA))
+  expect_equal(as.integer(out$player_id), rep(31L, 5))
+  expect_equal(as.integer(out$goalie_id), rep(59L, 5))
+  expect_equal(as.integer(out$team_id), rep(3L, 5))
+  expect_equal(as.integer(out$player_team_id), rep(3L, 5))
+  expect_equal(as.integer(out$player_two_id), c(50L, NA, NA, NA, NA))
   expect_equal(out$player_two_name_last[1], "Bell")
-  expect_equal(out$goal, c(FALSE, FALSE, FALSE, TRUE))
+  expect_equal(out$goal, c(FALSE, FALSE, FALSE, TRUE, TRUE))
+})
+
+test_that("real PWHL blocks, penalty shot and shootout attempts name their players", {
+  g42 <- fastRhockey:::.parse_hockeytech_pbp(.load_fx("pwhl_pbp_42"), game_id = 42)
+  blocks <- g42[g42$event == "blocked_shot", ]
+  expect_equal(nrow(blocks), 25)
+  expect_false(anyNA(blocks$player_two_id))
+  expect_equal(as.integer(blocks$player_two_id[1]), 167L)
+  expect_equal(blocks$player_two_name_last[1], "Morin")
+
+  so <- fastRhockey:::.parse_hockeytech_pbp(.load_fx("pwhl_shootout_events"), game_id = 277)
+  expect_equal(so$event, c("penaltyshot", "shootout", "shootout"))
+  expect_equal(so$player_name_last, c("Carpenter", "Miller", "Poulin"))
+  expect_equal(as.integer(so$team_id), c(8L, 6L, 3L))
+  expect_equal(as.integer(so$goalie_id), c(222L, 28L, 64L))
+  expect_equal(so$goal, c(TRUE, TRUE, FALSE))
 })

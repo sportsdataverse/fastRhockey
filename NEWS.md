@@ -167,7 +167,8 @@ Code that upgrades from 1.0.0 may need to change.
 
 * `pwhl_pbp()` and the other HockeyTech `*_pbp()` functions name the blocker of
   a blocked shot (`player_two_*`) and the shooter, goalie and team of a penalty
-  shot or shootout attempt. Those fields were empty.
+  shot or shootout attempt. Those fields were empty. `goal` is now TRUE or FALSE
+  on those two rows instead of `NA`: count goals with `event == "goal"`.
 * `update_nhl_db()` now includes the 2009-10 season, as its documentation said:
   it started at 2010-11 although 2010 play-by-play is published. An existing
   database downloads that season on its next update.

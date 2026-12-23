@@ -1,0 +1,106 @@
+[
+ {
+  "event": "penaltyshot",
+  "details": {
+   "shooter": {
+    "id": 34,
+    "firstName": "Alex",
+    "lastName": "Carpenter",
+    "jerseyNumber": 25,
+    "position": "C",
+    "birthDate": "",
+    "playerImageURL": "https://assets.leaguestat.com/pwhl/120x160/34.jpg"
+   },
+   "goalie": {
+    "id": 222,
+    "firstName": "Gwyneth",
+    "lastName": "Philips",
+    "jerseyNumber": 33,
+    "position": "G",
+    "birthDate": "",
+    "playerImageURL": "https://assets.leaguestat.com/pwhl/120x160/222.jpg"
+   },
+   "shooter_team": {
+    "id": 8,
+    "name": "",
+    "city": "",
+    "nickname": "",
+    "abbreviation": "SEA",
+    "logo": ""
+   },
+   "period": {
+    "id": "3",
+    "shortName": "3",
+    "longName": "3rd"
+   },
+   "time": "10:08",
+   "isGoal": true
+  }
+ },
+ {
+  "event": "shootout",
+  "details": {
+   "shooter": {
+    "id": 89,
+    "firstName": "Hannah",
+    "lastName": "Miller",
+    "jerseyNumber": 34,
+    "position": "LW",
+    "birthDate": "",
+    "playerImageURL": "https://assets.leaguestat.com/pwhl/120x160/89.jpg"
+   },
+   "goalie": {
+    "id": 28,
+    "firstName": "Ann-Renée",
+    "lastName": "Desbiens",
+    "jerseyNumber": 35,
+    "position": "G",
+    "birthDate": "",
+    "playerImageURL": "https://assets.leaguestat.com/pwhl/120x160/28.jpg"
+   },
+   "isGoal": true,
+   "isGameWinningGoal": false,
+   "shooterTeam": {
+    "id": 6,
+    "name": "",
+    "city": "",
+    "nickname": "",
+    "abbreviation": "TOR",
+    "logo": ""
+   }
+  }
+ },
+ {
+  "event": "shootout",
+  "details": {
+   "shooter": {
+    "id": 31,
+    "firstName": "Marie-Philip",
+    "lastName": "Poulin",
+    "jerseyNumber": 29,
+    "position": "C",
+    "birthDate": "",
+    "playerImageURL": "https://assets.leaguestat.com/pwhl/120x160/31.jpg"
+   },
+   "goalie": {
+    "id": 64,
+    "firstName": "Kristen",
+    "lastName": "Campbell",
+    "jerseyNumber": 50,
+    "position": "G",
+    "birthDate": "",
+    "playerImageURL": "https://assets.leaguestat.com/pwhl/120x160/64.jpg"
+   },
+   "isGoal": false,
+   "isGameWinningGoal": false,
+   "shooterTeam": {
+    "id": 3,
+    "name": "",
+    "city": "",
+    "nickname": "",
+    "abbreviation": "MTL",
+    "logo": ""
+   }
+  }
+ }
+]

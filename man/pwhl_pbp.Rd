@@ -119,9 +119,10 @@ PWHL Play-by-play
 }
 \details{
 \verb{player_*} is the shooter on a shot, blocked shot, penalty shot and
-shootout row, and \verb{player_two_*} the blocker on a blocked shot. A scored
-shootout attempt has \code{goal} TRUE and no \code{goal} row: filter on \code{event} to
-leave shootouts out of a goal count.
+shootout row, and \verb{player_two_*} the blocker on a blocked shot. To count
+goals, count the rows whose \code{event} is "goal", not the rows where \code{goal} is
+TRUE: a scored shot or penalty shot is there twice (its own row and a \code{goal}
+row), and a scored shootout attempt has no \code{goal} row.
 }
 \examples{
 \donttest{
