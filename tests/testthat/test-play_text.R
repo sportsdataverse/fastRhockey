@@ -1,4 +1,5 @@
-# Real plays, one of each kind (fixtures/nhl/text_plays.json, fixtures/hockeytech/pwhl_second_players.json).
+# Real plays, one of each kind (fixtures/nhl/text_plays.json, fixtures/nhl/blocked_shots.json,
+# fixtures/hockeytech/pwhl_second_players.json).
 
 nhl_plays <- function() {
   raw <- jsonlite::fromJSON(test_path("fixtures", "nhl", "text_plays.json"), flatten = TRUE)
@@ -116,4 +117,39 @@ test_that("PWHL plays name the second player", {
   }
   # nobody took a bench minor: the feed writes id 0
   expect_true(all(is.na(df$player_two_id[kind == "bench"])))
+})
+
+test_that("a blocked shot belongs to the team of the player who blocked it", {
+  games <- jsonlite::fromJSON(test_path("fixtures", "nhl", "blocked_shots.json"), simplifyVector = FALSE)
+  blocks <- dplyr::bind_rows(lapply(games, function(g) {
+    plays <- jsonlite::fromJSON(jsonlite::toJSON(g$plays, auto_unbox = TRUE, null = "null"), flatten = TRUE)
+    home <- g$homeTeam$abbrev
+    away <- g$awayTeam$abbrev
+    ids <- c(g$homeTeam$id, g$awayTeam$id)
+    pbp <- fastRhockey:::.parse_plays(plays, home, away, ids[1], ids[2], g$id, "20232024", "R")
+    pbp <- fastRhockey:::.fix_coordinates(pbp, list(plays = g$plays), home, away)
+    pbp <- fastRhockey:::.add_shot_metrics(pbp, home)
+    for (i in 1:3) pbp[[paste0("event_player_", i, "_name")]] <- as.character(pbp[[paste0("event_player_", i, "_id")]])
+    pbp$event_goalie_name <- NA_character_
+    pbp <- fastRhockey:::.add_descriptions(pbp, home, away)
+    abbr <- c(home, away)[match(vapply(g$rosterSpots, function(r) r$teamId, 1L), ids)]
+    who <- vapply(g$rosterSpots, function(r) r$playerId, 1L)
+    pbp$home <- home
+    pbp$home_id <- ids[1]
+    pbp$shooter_team <- abbr[match(pbp$event_player_1_id, who)]
+    pbp$blocker_team <- abbr[match(pbp$event_player_2_id, who)]
+    pbp
+  }))
+  expect_equal(c(table(blocks$reason)), c(blocked = 3L, "other-block" = 1L, "teammate-blocked" = 5L))
+  expect_false(".opponent_block" %in% names(blocks))
+  named <- !is.na(blocks$blocker_team)
+  expect_equal(blocks$event_team_abbr[named], blocks$blocker_team[named])
+  expect_equal(blocks$event_team_abbr == blocks$shooter_team, blocks$reason == "teammate-blocked")
+  expect_equal(blocks$event_team_type, ifelse(blocks$event_team_abbr == blocks$home, "home", "away"))
+  expect_equal(blocks$event_owner_team_id == blocks$home_id, blocks$event_team_abbr == blocks$home)
+  by <- ifelse(named, paste0(" by ", blocks$event_player_2_name), "")
+  expect_equal(blocks$description, paste0(blocks$event_player_1_name, " shot blocked", by))
+  # measured to the net the SHOOTER attacks: home at x = +89, away at x = -89
+  net <- ifelse(blocks$shooter_team == blocks$home, 89, -89)
+  expect_equal(blocks$shot_distance, round(sqrt((blocks$x_fixed - net)^2 + blocks$y_fixed^2), 1))
 })

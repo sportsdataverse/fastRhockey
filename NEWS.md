@@ -180,6 +180,10 @@ Code that upgrades from 1.0.0 may need to change.
   failed shot attempts and the end of a shootout have a description. A goal with
   no shot type and a shot with no goalie no longer read "NA". The files behind
   `load_nhl_pbp()` keep the old values until they are rebuilt.
+* `nhl_game_feed()` and `nhl_game_pbp()`: a shot blocked by the shooter's own
+  teammate (named by the feed from 2023-24) stays with the shooter's team. It was
+  given to the opponent; `shot_distance` and `shot_angle` do not change. A block
+  with no named blocker reads "shot blocked", not "shot blocked by NA".
 * Internal PHF play-by-play parser: it reads the saved games again (it failed
   with stringr 1.6.0, "`pattern` can not contain NAs") and keeps player names
   whole ("Babstock" came back as "Babsck"). `phf_pbp()` and `phf_game_all()`

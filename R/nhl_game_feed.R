@@ -544,20 +544,21 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
         )
 
     # ----- Swap blocked shot team (blocker's team, not shooter's) -----
+    # The feed gives the shooter's team. The blocker is on the other team unless
+    # the feed says a teammate blocked it, so only the ordinary block changes teams.
+    if (!"details.reason" %in% names(pbp)) pbp$details.reason <- NA_character_
     pbp <- pbp %>%
         dplyr::mutate(
+            .opponent_block = .data$event_type %in% "BLOCKED_SHOT" &
+                !.data$details.reason %in% "teammate-blocked",
             event_team_abbr = dplyr::case_when(
-                .data$event_type == "BLOCKED_SHOT" &
-                    .data$event_team_abbr == home_abbr ~ away_abbr,
-                .data$event_type == "BLOCKED_SHOT" &
-                    .data$event_team_abbr == away_abbr ~ home_abbr,
+                .data$.opponent_block & .data$event_team_abbr == home_abbr ~ away_abbr,
+                .data$.opponent_block & .data$event_team_abbr == away_abbr ~ home_abbr,
                 TRUE ~ .data$event_team_abbr
             ),
             event_owner_team_id = dplyr::case_when(
-                .data$event_type == "BLOCKED_SHOT" &
-                    .data$event_owner_team_id == home_id ~ away_id,
-                .data$event_type == "BLOCKED_SHOT" &
-                    .data$event_owner_team_id == away_id ~ home_id,
+                .data$.opponent_block & .data$event_owner_team_id == home_id ~ away_id,
+                .data$.opponent_block & .data$event_owner_team_id == away_id ~ home_id,
                 TRUE ~ .data$event_owner_team_id
             ),
             event_team_type = dplyr::case_when(
@@ -565,7 +566,8 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
                 .data$event_team_abbr == away_abbr ~ "away",
                 TRUE ~ NA_character_
             )
-        )
+        ) %>%
+        dplyr::select(-".opponent_block")
 
     # ----- Event players via coalesce -----
     pbp <- .extract_event_players(pbp)
@@ -878,11 +880,13 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
     fenwick_events <- c("SHOT", "MISSED_SHOT", "GOAL", "BLOCKED_SHOT")
 
     # The home team shoots at x = +89, the away team at x = -89. A BLOCKED_SHOT's
-    # event team is the blocker, so it is measured to the other team's net.
+    # event team is the blocker's, so it is measured to the other team's net, or to
+    # the event team's own when a teammate blocked it.
+    if (!"reason" %in% names(pbp)) pbp$reason <- NA_character_
     pbp <- pbp %>%
         dplyr::mutate(
             .shooter_home = dplyr::if_else(
-                .data$event_type == "BLOCKED_SHOT",
+                .data$event_type == "BLOCKED_SHOT" & !.data$reason %in% "teammate-blocked",
                 .data$event_team_abbr != home_abbr,
                 .data$event_team_abbr == home_abbr
             ),
@@ -1308,6 +1312,10 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
                 .data$event_type == "GAME_END" ~ "Game End",
                 .data$event_type == "FACEOFF" ~ glue::glue(
                     "{.data$event_player_1_name} faceoff won against {.data$event_player_2_name}"
+                ),
+                # "other-block": the feed names no blocker
+                .data$event_type == "BLOCKED_SHOT" & is.na(.data$event_player_2_name) ~ glue::glue(
+                    "{.data$event_player_1_name} shot blocked"
                 ),
                 .data$event_type == "BLOCKED_SHOT" ~ glue::glue(
                     "{.data$event_player_1_name} shot blocked by {.data$event_player_2_name}"
