@@ -165,6 +165,14 @@ Code that upgrades from 1.0.0 may need to change.
 
 ### Bug fixes
 
+* `pwhl_pbp()` gives a goal the players who were on the ice for it
+  (`on_ice_home`, `on_ice_away`, `strength_state`), overtime goals included.
+  It read the shift chart at the second of the goal, when the next line is
+  already on. The chart still lacks a skater now and then.
+* `pwhl_pbp()`, `ahl_pbp()`, `ohl_pbp()`, `whl_pbp()` and `qmjhl_pbp()`:
+  `clock` was a minute low on a whole minute (3:00 played read 16:00, now
+  17:00) and -1:00 at a period's end. `sec_from_start` restarted at the third
+  overtime and on the rows of overtime goals.
 * `nhl_game_shifts()` returns the overtime shifts of a regular-season game when
   the league's shiftcharts response is empty and it reads the time-on-ice
   reports instead. The reports label that period `OT`, and every shift in it

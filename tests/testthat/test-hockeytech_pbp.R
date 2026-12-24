@@ -122,6 +122,17 @@ test_that("hockeytech_add_clock_columns: period 2 offset by 1200", {
   }
 })
 
+test_that("the clock on a whole minute, and game seconds in every overtime", {
+  testthat::skip_on_cran()
+  plays <- data.frame(
+    time_of_period = c("0:00", "3:00", "20:00", "1:30", "1:30", "0:05", NA),
+    period_of_game = c("1", "1", "1", "OT1", "4", "6", "2")
+  )
+  out <- fastRhockey:::hockeytech_add_clock_columns(plays)
+  expect_equal(out$clock, c("20:00", "17:00", "0:00", "18:30", "18:30", "19:55", NA))
+  expect_equal(out$sec_from_start, c(0, 180, 1200, 3690, 3690, 6005, NA))
+})
+
 test_that("hockeytech_backfill_power_play adds short_handed column", {
   testthat::skip_on_cran()
   df <- fastRhockey:::.parse_hockeytech_pbp(.load_fx("pwhl_pbp_42"), game_id = 42)

@@ -139,15 +139,20 @@ hockeytech_player_toi <- function(shifts) {
 #' `shifts` must have `player_id`, `home` (1=home, 0=away), `period`,
 #' `start_s`, `end_s`.
 #'
+#' Play stops at a goal and the next line comes on at that second, so a row
+#' whose `event` is "goal" is looked up `goal_epsilon_s` seconds earlier, no
+#' earlier than the period's start (as sportsdataverse-py's build_on_ice()).
+#'
 #' IMPORTANT: the shift `player_id` is renamed to `.shift_pid` before any join
 #' so it never collides with the event-level `player_id` that `pbp` may carry.
 #' Player ids are formatted as integers (no ".0" suffix).
 #'
 #' @param pbp    data.frame with `period_of_game` (integer) and `time_s` (integer).
 #' @param shifts data.frame with shift records.
+#' @param goal_epsilon_s seconds before a goal at which to look it up.
 #' @return pbp with `on_ice_home` and `on_ice_away` character columns added.
 #' @noRd
-hockeytech_build_on_ice <- function(pbp, shifts) {
+hockeytech_build_on_ice <- function(pbp, shifts, goal_epsilon_s = 2L) {
   if (nrow(pbp) == 0 || nrow(shifts) == 0) {
     pbp$on_ice_home <- rep(NA_character_, nrow(pbp))
     pbp$on_ice_away <- rep(NA_character_, nrow(pbp))
@@ -170,8 +175,16 @@ hockeytech_build_on_ice <- function(pbp, shifts) {
 
   # Cross-join events x shifts on matching period, then filter by time interval.
   # We do this via merge (inner join on period).
+  events <- pbp[, c(".eidx", "period_of_game", "time_s"), drop = FALSE]
+  if ("event" %in% names(pbp)) {
+    starts <- tapply(shifts_sel$start_s, shifts_sel$period, max, na.rm = TRUE)
+    start  <- as.numeric(starts[as.character(events$period_of_game)])
+    before <- pmin(events$time_s + goal_epsilon_s, start, na.rm = TRUE)
+    goal   <- !is.na(pbp$event) & pbp$event == "goal" & !is.na(events$time_s)
+    events$time_s[goal] <- before[goal]
+  }
   joined <- merge(
-    pbp[, c(".eidx", "period_of_game", "time_s"), drop = FALSE],
+    events,
     shifts_sel,
     by.x = "period_of_game",
     by.y = "period",
@@ -564,6 +577,16 @@ hockeytech_add_coord_transforms <- function(pbp) {
 # Clock columns
 # ---------------------------------------------------------------------------
 
+#' period_of_game as an integer: the feed writes "4" on an overtime play and
+#' "OT1" on its goal's row.
+#' @noRd
+.hockeytech_period_number <- function(period) {
+  period <- as.character(period)
+  overtime <- !is.na(period) & startsWith(period, "OT")
+  number <- suppressWarnings(as.integer(sub("^OT", "", period)))
+  ifelse(overtime, number + 3L, number)
+}
+
 #' Add period-clock columns derived from time_of_period (elapsed MM:SS).
 #'
 #' Ported from Python sportsdataverse/hockeytech/_analytics.py::add_clock_columns(),
@@ -574,14 +597,10 @@ hockeytech_add_coord_transforms <- function(pbp) {
 #'
 #'   minute_start (integer): elapsed minutes component.
 #'   second_start (integer): elapsed seconds component.
-#'   clock (character): remaining time formatted as "M:SS". Computed as
-#'     (19 - minute_start):(60 - second_start) with R special-cases:
-#'     - When minute_start == 0 AND second_start == 0 (start of period):
-#'       clock = "20:00".
-#'     - When second_start == 0 (but not both zero): second = 0.
-#'   sec_from_start (integer): cumulative game-seconds elapsed since start.
-#'     Within each period: minute_start * 60 + second_start; plus per-period
-#'     offsets: period 1 -> +0, 2 -> +1200, 3 -> +2400, 4 -> +3600, 5 -> +4800.
+#'   clock (character): the 20-minute period's remaining time as "M:SS"
+#'     ("20:00" at its start; in a shorter overtime too).
+#'   sec_from_start (integer): game seconds elapsed, 1200 for each period
+#'     before this one.
 #'
 #' Rows with NA time_of_period receive NA for all four columns.
 #'
@@ -609,36 +628,15 @@ hockeytech_add_clock_columns <- function(pbp) {
     as.integer(vapply(parts, function(p) if (length(p) >= 2) p[[2]] else NA_character_, character(1)))
   )
 
-  # Remaining clock time (mirrors R pwhl_pbp.R lines 502-512)
-  clock_minute <- ifelse(
-    !is.na(minute_start) & !is.na(second_start) &
-    (19L - minute_start == 19L) & (60L - second_start == 60L),
-    20L,
-    19L - minute_start
-  )
-  clock_second <- ifelse(!is.na(second_start) & (60L - second_start == 60L),
-                         0L,
-                         60L - second_start)
-  # Zero-pad seconds
-  clock_second_str <- ifelse(
-    !is.na(clock_second) & clock_second < 10L,
-    paste0("0", clock_second),
-    as.character(clock_second)
-  )
-  clock <- ifelse(is.na(clock_minute) | is.na(clock_second),
-                  NA_character_,
-                  paste0(clock_minute, ":", clock_second_str))
+  elapsed <- minute_start * 60L + second_start
+  left    <- 1200L - elapsed
+  clock   <- ifelse(is.na(left), NA_character_,
+                    sprintf("%d:%02d", left %/% 60L, left %% 60L))
 
-  # sec_from_start = elapsed seconds within period + per-period offset
-  base_sfs <- minute_start * 60L + second_start
-  period_int <- suppressWarnings(as.integer(pbp$period_of_game))
-  sec_from_start <- dplyr::case_when(
-    period_int == 2L ~ base_sfs + 1200L,
-    period_int == 3L ~ base_sfs + 2400L,
-    period_int == 4L ~ base_sfs + 3600L,
-    period_int == 5L ~ base_sfs + 4800L,
-    TRUE             ~ base_sfs
-  )
+  # an overtime after the second (period 6 on) and a goal's own row ("OT1")
+  # count from their period's start too
+  period <- .hockeytech_period_number(pbp$period_of_game)
+  sec_from_start <- ifelse(is.na(period), 0L, (period - 1L) * 1200L) + elapsed
 
   pbp$minute_start   <- minute_start
   pbp$second_start   <- second_start
@@ -903,7 +901,7 @@ hockeytech_enrich_pbp <- function(df, league, game_id,
       if (is.finite(v)) as.integer(v) else 1200L
     })
 
-    period_int <- suppressWarnings(as.integer(df$period_of_game))
+    period_int <- .hockeytech_period_number(df$period_of_game)
     plen <- vapply(period_int, function(p) {
       if (is.na(p)) return(1200L)
       pmap_val <- period_len_map[as.character(p)]
