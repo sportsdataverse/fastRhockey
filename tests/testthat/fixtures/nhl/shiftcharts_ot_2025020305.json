@@ -1,0 +1,100 @@
+[
+ {
+  "lastName": "Coyle",
+  "startTime": "03:11",
+  "endTime": "03:45",
+  "period": 4,
+  "teamAbbrev": "CBJ"
+ },
+ {
+  "lastName": "Monahan",
+  "startTime": "00:00",
+  "endTime": "01:42",
+  "period": 4,
+  "teamAbbrev": "CBJ"
+ },
+ {
+  "lastName": "Werenski",
+  "startTime": "00:00",
+  "endTime": "01:38",
+  "period": 4,
+  "teamAbbrev": "CBJ"
+ },
+ {
+  "lastName": "Werenski",
+  "startTime": "03:11",
+  "endTime": "04:51",
+  "period": 4,
+  "teamAbbrev": "CBJ"
+ },
+ {
+  "lastName": "Provorov",
+  "startTime": "01:38",
+  "endTime": "03:11",
+  "period": 4,
+  "teamAbbrev": "CBJ"
+ },
+ {
+  "lastName": "Lundestr\u00c3\u00b6m",
+  "startTime": "03:45",
+  "endTime": "05:00",
+  "period": 4,
+  "teamAbbrev": "CBJ"
+ },
+ {
+  "lastName": "Marchenko",
+  "startTime": "00:00",
+  "endTime": "01:41",
+  "period": 4,
+  "teamAbbrev": "CBJ"
+ },
+ {
+  "lastName": "Marchenko",
+  "startTime": "04:03",
+  "endTime": "04:46",
+  "period": 4,
+  "teamAbbrev": "CBJ"
+ },
+ {
+  "lastName": "Johnson",
+  "startTime": "01:41",
+  "endTime": "03:05",
+  "period": 4,
+  "teamAbbrev": "CBJ"
+ },
+ {
+  "lastName": "Sillinger",
+  "startTime": "03:05",
+  "endTime": "04:03",
+  "period": 4,
+  "teamAbbrev": "CBJ"
+ },
+ {
+  "lastName": "Greaves",
+  "startTime": "00:00",
+  "endTime": "05:00",
+  "period": 4,
+  "teamAbbrev": "CBJ"
+ },
+ {
+  "lastName": "Mateychuk",
+  "startTime": "04:51",
+  "endTime": "05:00",
+  "period": 4,
+  "teamAbbrev": "CBJ"
+ },
+ {
+  "lastName": "Fantilli",
+  "startTime": "01:42",
+  "endTime": "03:11",
+  "period": 4,
+  "teamAbbrev": "CBJ"
+ },
+ {
+  "lastName": "Fantilli",
+  "startTime": "04:46",
+  "endTime": "05:00",
+  "period": 4,
+  "teamAbbrev": "CBJ"
+ }
+]

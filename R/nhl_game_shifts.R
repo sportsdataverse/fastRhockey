@@ -277,7 +277,9 @@ nhl_game_shifts <- function(game_id, detailed = FALSE){
       cells <- stringr::str_trim(xml2::xml_text(xml2::xml_find_all(n, "./td")))
       if (length(cells) != 6L) next
       if (!grepl("^[0-9]+$", cells[[1]])) next
-      if (!grepl("^[0-9]+$", cells[[2]])) next
+      # the report says "OT" for a regular-season overtime, and numbers playoff ones
+      period <- if (cells[[2]] == "OT") "4" else cells[[2]]
+      if (!grepl("^[0-9]+$", period)) next
       if (!grepl(":", cells[[3]])) next
       if (is.na(cur_sweater)) next
       rows[[i]] <- tibble::tibble(
@@ -285,7 +287,7 @@ nhl_game_shifts <- function(game_id, detailed = FALSE){
         side           = side_letter,
         sweater_number = cur_sweater,
         last_first     = cur_last_first,
-        period         = as.integer(cells[[2]]),
+        period         = as.integer(period),
         start_time     = sub("^([0-9]+:[0-9]+).*", "\\1", cells[[3]]),
         end_time       = sub("^([0-9]+:[0-9]+).*", "\\1", cells[[4]]),
         duration       = cells[[5]]

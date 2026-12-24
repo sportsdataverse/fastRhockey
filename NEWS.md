@@ -165,6 +165,11 @@ Code that upgrades from 1.0.0 may need to change.
 
 ### Bug fixes
 
+* `nhl_game_shifts()` returns the overtime shifts of a regular-season game when
+  the league's shiftcharts response is empty and it reads the time-on-ice
+  reports instead. The reports label that period `OT`, and every shift in it
+  was dropped.
+
 * `pwhl_player_box()` keeps missing goalie time on ice as `NA` and preserves
   the recorded values for shots against, goals against and saves.
 
