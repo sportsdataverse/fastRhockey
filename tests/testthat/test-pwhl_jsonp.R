@@ -28,7 +28,13 @@ old_output <- function() {
     for (id in names(x)[endsWith(names(x), "_id")]) x[[id]] <- as.integer(x[[id]])
     x
   }
-  integer_ids(readRDS(testthat::test_path("fixtures", "pwhl_jsonp", "statviewfeed_old_output.rds")))
+  expected <- integer_ids(readRDS(testthat::test_path("fixtures", "pwhl_jsonp", "statviewfeed_old_output.rds")))
+  # Game 27 (http/0277.gz and 0285.gz) records timeOnIce as JSON null
+  # for goalies 19 and 28. The old parser shifted shotsAgainst into toi.
+  backups <- match(c(19L, 28L), expected$pwhl_player_box$goalies$player_id)
+  stopifnot(identical(expected$pwhl_player_box$goalies$toi[backups], c("0", "0")))
+  expected$pwhl_player_box$goalies$toi[backups] <- NA_character_
+  expected
 }
 
 test_that("PWHL statviewfeed wrappers give the same output as before on recorded replies", {

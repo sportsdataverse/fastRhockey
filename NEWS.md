@@ -165,6 +165,9 @@ Code that upgrades from 1.0.0 may need to change.
 
 ### Bug fixes
 
+* `pwhl_player_box()` keeps missing goalie time on ice as `NA` and preserves
+  the recorded values for shots against, goals against and saves.
+
 * `pwhl_pbp()` and the other HockeyTech `*_pbp()` functions name the blocker of
   a blocked shot (`player_two_*`) and the shooter, goalie and team of a penalty
   shot or shootout attempt. Those fields were empty. `goal` is now TRUE or FALSE

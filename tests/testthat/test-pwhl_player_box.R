@@ -54,3 +54,19 @@ test_that("PWHL - Get PWHL Player Box Scores", {
         expect_true(col %in% names(goalies), info = paste("Missing goalie column:", col))
     }
 })
+
+test_that("PWHL game 164 preserves null backup TOI and the named goalie stats", {
+  # HockeyTech statviewfeed gameSummary, regular season 2025, captured by sportsdataverse-py.
+  raw <- jsonlite::read_json(test_path("fixtures", "hockeytech", "pwhl_svf_gamesummary_164.json"))
+  local_mocked_bindings(.pwhl_api = function(url) raw)
+  box <- pwhl_player_box(164)
+  g <- box$goalies
+  expect_identical(g$player_id, c(211L, 64L, 155L, 228L))
+  expect_identical(g$toi, c(NA_character_, "60:00", "58:59", NA_character_))
+  expect_equal(g$time_on_ice, c(NA_real_, 60, 59, NA_real_))
+  expect_equal(g$shots_against, c(0, 28, 29, 0))
+  expect_equal(g$goals_against, c(0, 1, 2, 0))
+  expect_equal(g$saves, c(0, 27, 27, 0))
+  expect_equal(g$starting, c(0, 1, 1, 0))
+  expect_identical(g$team_id, rep(c(raw$homeTeam$info$id, raw$visitingTeam$info$id), each = 2L))
+})
