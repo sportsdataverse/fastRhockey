@@ -100,6 +100,7 @@ test_that("NHL - helper_nhl_calculate_xg returns NA xg with a warning without xg
         class = "fastRhockey_no_xgboost"
     )
     expect_equal(nrow(out), nrow(games[[1]]))
+    expect_type(out$xg, "double")
     expect_true(all(is.na(out$xg)))
 
     empty <- suppressWarnings(helper_nhl_calculate_xg(games[[1]][0, ]))
@@ -117,6 +118,9 @@ test_that("NHL - an xgboost before 3.1.0 is refused, not scored with", {
     games <- readRDS(test_path("fixtures", "nhl", "xg_two_games.rds"))
     withr::local_options(rlib_warning_verbosity = "verbose")
     expect_warning(out <- helper_nhl_calculate_xg(games[[1]]), class = "fastRhockey_no_xgboost")
+    expect_equal(nrow(out), nrow(games[[1]]))
+    expect_s3_class(out, class(games[[1]]), exact = TRUE)
+    expect_type(out$xg, "double")
     expect_true(all(is.na(out$xg)))
     expect_error(refresh_xg_models(), "3.1.0 or newer")
 
