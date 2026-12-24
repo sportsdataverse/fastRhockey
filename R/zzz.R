@@ -197,6 +197,25 @@
     stop(res)
 }
 
+# xgboost before 3.1.0 drops the `base_score` the released boosters carry, so it scores
+# wrong xG without an error (5v5 shots come out about seven times too high).
+.XGB_MIN <- "3.1.0"
+
+#' The loaded xgboost's version (a seam for tests)
+#'
+#' The loaded namespace, not the installed DESCRIPTION: an update mid-session
+#' leaves the old library scoring until R restarts.
+#' @keywords internal
+#' @noRd
+.xgb_version <- function() package_version(getNamespaceVersion("xgboost"))
+
+#' Is an xgboost that reads the released boosters correctly installed?
+#' @keywords internal
+#' @noRd
+.has_xgboost <- function() {
+    requireNamespace("xgboost", quietly = TRUE) && .xgb_version() >= .XGB_MIN
+}
+
 #' Build a booster from verified bytes (a seam the offline tests replace)
 #' @keywords internal
 #' @noRd
@@ -291,9 +310,10 @@
 #'   refresh_xg_models()
 #' }
 refresh_xg_models <- function() {
-    if (!requireNamespace("xgboost", quietly = TRUE)) {
+    if (!.has_xgboost()) {
         stop(
-            "Package 'xgboost' is required. Install it with: install.packages('xgboost')",
+            "Package 'xgboost' ", .XGB_MIN, " or newer is required. ",
+            "Install it with install.packages('xgboost') and restart R.",
             call. = FALSE
         )
     }

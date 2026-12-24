@@ -106,3 +106,20 @@ test_that("NHL - helper_nhl_calculate_xg returns NA xg with a warning without xg
     expect_equal(nrow(empty), 0L)
     expect_type(empty$xg, "double")
 })
+
+test_that("NHL - an xgboost before 3.1.0 is refused, not scored with", {
+    floor <- utils::packageDescription("fastRhockey")$Suggests
+    expect_match(floor, paste0("xgboost (>= ", .XGB_MIN, ")"), fixed = TRUE)
+    local_mocked_bindings(requireNamespace = function(...) TRUE, .package = "base")
+    local_mocked_bindings(.xgb_version = function() package_version("3.0.5"))
+    expect_false(.has_xgboost())
+
+    games <- readRDS(test_path("fixtures", "nhl", "xg_two_games.rds"))
+    withr::local_options(rlib_warning_verbosity = "verbose")
+    expect_warning(out <- helper_nhl_calculate_xg(games[[1]]), class = "fastRhockey_no_xgboost")
+    expect_true(all(is.na(out$xg)))
+    expect_error(refresh_xg_models(), "3.1.0 or newer")
+
+    local_mocked_bindings(.xgb_version = function() package_version("3.1.0"))
+    expect_true(.has_xgboost())
+})
