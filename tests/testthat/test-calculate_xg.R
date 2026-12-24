@@ -127,3 +127,14 @@ test_that("NHL - an xgboost before 3.1.0 is refused, not scored with", {
     local_mocked_bindings(.xgb_version = function() package_version("3.1.0"))
     expect_true(.has_xgboost())
 })
+
+test_that("NHL - the xgboost version is the loaded one, compared as a version", {
+    local_mocked_bindings(requireNamespace = function(...) TRUE, .package = "base")
+    # Below the floor, at it, and above it, with three and four parts.
+    ok <- c("1.7.11.1" = FALSE, "2.1.4.1" = FALSE, "3.1.0" = TRUE, "3.4.2.1" = TRUE, "3.10.0" = TRUE)
+    for (v in names(ok)) {
+        local_mocked_bindings(getNamespaceVersion = function(ns) c(version = v), .package = "base")
+        expect_equal(.xgb_version(), package_version(v))
+        expect_equal(.has_xgboost(), ok[[v]], info = v)
+    }
+})
