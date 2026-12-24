@@ -1,3 +1,33 @@
+# A backup can have a JSON null for timeOnIce. Unlisting the row drops the
+# field and positional binding then shifts shotsAgainst into the TOI column.
+.pwhl_goalie_rows <- function(team) {
+  field <- function(name, section = NULL) {
+    vapply(team$goalies, function(goalie) {
+      row <- if (is.null(section)) goalie else goalie[[section]]
+      value <- row[[name]]
+      if (is.null(value)) NA_character_ else as.character(value)
+    }, character(1), USE.NAMES = FALSE)
+  }
+  data.frame(
+    player_id = field("id", "info"),
+    first_name = field("firstName", "info"),
+    last_name = field("lastName", "info"),
+    position = field("position", "info"),
+    goals = field("goals", "stats"),
+    assists = field("assists", "stats"),
+    points = field("points", "stats"),
+    penalty_minutes = field("penaltyMinutes", "stats"),
+    faceoff_attempts = field("faceoffAttempts", "stats"),
+    faceoff_wins = field("faceoffWins", "stats"),
+    toi = field("timeOnIce", "stats"),
+    shots_against = field("shotsAgainst", "stats"),
+    goals_against = field("goalsAgainst", "stats"),
+    saves = field("saves", "stats"),
+    starting = field("starting"),
+    team_id = rep(team$info$id, length(team$goalies))
+  )
+}
+
 #' @title  **PWHL Player Game Box Scores**
 #' @description PWHL Player Box Scores
 #'
@@ -76,22 +106,15 @@ pwhl_player_box <- function(game_id) {
       suppressWarnings(
         expr = {
 
-        home_goalie <- data.frame(row.names = NULL, (do.call(rbind, lapply(r$homeTeam$goalies, function(x) unlist(x))))) %>% janitor::clean_names()
-        away_goalie <- data.frame(row.names = NULL, (do.call(rbind, lapply(r$visitingTeam$goalies, function(x) unlist(x))))) %>% janitor::clean_names()
-
         home_skaters <- data.frame(row.names = NULL, (do.call(rbind, lapply(r$homeTeam$skaters, function(x) unlist(x))))) %>% janitor::clean_names()
         away_skaters <- data.frame(row.names = NULL, (do.call(rbind, lapply(r$visitingTeam$skaters, function(x) unlist(x))))) %>% janitor::clean_names()
 
       })
 
-      home_goalie$team_id <- r$homeTeam$info$id
-      away_goalie$team_id <- r$visitingTeam$info$id
       home_skaters$team_id <- r$homeTeam$info$id
       away_skaters$team_id <- r$visitingTeam$info$id
 
-      # home_skatersi
-
-      goalies <- dplyr::bind_rows(home_goalie, away_goalie)
+      goalies <- dplyr::bind_rows(.pwhl_goalie_rows(r$homeTeam), .pwhl_goalie_rows(r$visitingTeam))
       skaters <- dplyr::bind_rows(home_skaters, away_skaters)
       skaters$game_id <- r$details$id
       goalies$game_id <- r$details$id
@@ -101,16 +124,12 @@ pwhl_player_box <- function(game_id) {
         dplyr::mutate(league = "pwhl")
 
       goalies <- goalies %>%
-        dplyr::select(-dplyr::all_of(c("info_birth_date", "info_jersey_number", "info_player_image_url", "status"))) %>%
         dplyr::mutate(starting = ifelse(.data$starting != "1", 0, 1)) %>%
         dplyr::mutate(league = "pwhl")
 
       skater_cols <- c("player_id", "first_name", "last_name", "position", "goals", "assists", "points", "penalty_minutes", "plus_minus", "faceoff_attempts",
                        "faceoff_wins", "shots", "hits", "blocked_shots", "toi", "starting", "team_id", "game_id", "league")
-      goalie_cols <- c("player_id", "first_name", "last_name", "position", "goals", "assists", "points", "penalty_minutes", "plus_mins", "faceoff_attempts",
-                       "faceoff_wins", "toi", "shots_against", "goals_against", "saves", "starting", "team_id", "game_id", "league")
       colnames(skaters) <- skater_cols
-      colnames(goalies) <- goalie_cols
 
       suppressWarnings(
         expr = {
