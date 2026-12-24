@@ -70,3 +70,9 @@ The feed gives all of them the shooter's team. A copy of the same file in `fastR
 `blocked_shots_2010.json`: 2 real blocks (one by each team) from game 2010020001 of the same source, trimmed the same
 way, without the `null` keys the saved copy adds: the feed leaves out a key it has no value for. It gives no reason on a
 blocked shot before 2023-24. `test-play_text.R` reads it.
+
+`toi_home_2025020305.html.gz`, `boxscore_2025020305.json` and `shiftcharts_ot_2025020305.json`: a regular-season overtime
+game (MTL at CBJ, 2025-11-17), captured 2026-12-24. The first is Columbus's time-on-ice report
+(`www.nhl.com/scores/htmlreports/20252026/TH020305.HTM`, gzipped), whose overtime rows say `OT`. The second is the
+`api-web.nhle.com/v1/gamecenter/2025020305/boxscore` response. The third is Columbus's 14 overtime shifts from the
+`shiftcharts` endpoint, five fields each, to check the report against. `test-nhl_shift_overtime.R` reads all three.

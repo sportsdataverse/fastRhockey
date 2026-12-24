@@ -277,6 +277,8 @@ nhl_game_shifts <- function(game_id, detailed = FALSE){
       cells <- stringr::str_trim(xml2::xml_text(xml2::xml_find_all(n, "./td")))
       if (length(cells) != 6L) next
       if (!grepl("^[0-9]+$", cells[[1]])) next
+      # the report says "OT" for a regular-season overtime, and numbers playoff ones
+      if (cells[[2]] == "OT") cells[[2]] <- "4"
       if (!grepl("^[0-9]+$", cells[[2]])) next
       if (!grepl(":", cells[[3]])) next
       if (is.na(cur_sweater)) next
