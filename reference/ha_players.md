@@ -106,7 +106,7 @@ Other HA Functions:
 # \donttest{
   try(ha_players(team = "AIK"))
 #> ── HA Players Information from hockeyallsvenskan.se ─────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 23:48:56 UTC
+#> ℹ Data updated: 2026-12-24 01:01:14 UTC
 #> # A tibble: 33 × 26
 #>    family_name first_name  player_cms_id player_document_id      headshots_large
 #>    <chr>       <chr>               <int> <chr>                   <chr>          

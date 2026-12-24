@@ -48,7 +48,7 @@ Other QMJHL Functions:
 ``` r
  try(qmjhl_team_roster(team_id = 1)) 
 #> ── QMJHL Team Roster from HockeyTech ────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 23:53:34 UTC
+#> ℹ Data updated: 2026-12-24 01:06:54 UTC
 #> # A tibble: 26 × 46
 #>       id person_id active first_name last_name phonetic_name display_name shoots
 #>    <int>     <int> <chr>  <chr>      <chr>     <chr>         <chr>        <chr> 

@@ -147,8 +147,8 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(load_pwhl_pbp(2024))
 #> ── PWHL play-by-play data ───────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 06:15:51 UTC
-#> # A tibble: 14,246 × 104
+#> ℹ Data updated: 2026-12-24 00:06:43 UTC
+#> # A tibble: 14,246 × 107
 #>    game_id event team_id period_of_game time_of_period x_coord y_coord player_id
 #>      <int> <chr>   <int> <chr>          <chr>            <dbl>   <dbl>     <int>
 #>  1       2 goal…       6 1              0:00              NA     NA           NA
@@ -162,7 +162,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 #>  9       2 face…      NA 1              5:18              52.3   28.6         73
 #> 10       2 shot        4 1              6:42              58     12.8         38
 #> # ℹ 14,236 more rows
-#> # ℹ 96 more variables: player_name_first <chr>, player_name_last <chr>,
+#> # ℹ 99 more variables: player_name_first <chr>, player_name_last <chr>,
 #> #   player_position <chr>, goal <lgl>, goalie_id <int>, goalie_first <chr>,
 #> #   goalie_last <chr>, home_win <chr>, player_team_id <int>, event_type <chr>,
 #> #   shot_quality <chr>, empty_net <chr>, game_winner <chr>, penalty_shot <chr>,

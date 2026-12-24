@@ -298,6 +298,14 @@ returned. Code that upgrades from 1.0.0 may need to change.
   [`load_nhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_pbp.md)
   keep the old values until they are rebuilt.
 
+- [`nhl_game_feed()`](https://fastRhockey.sportsdataverse.org/reference/nhl_game_feed.md)
+  and
+  [`nhl_game_pbp()`](https://fastRhockey.sportsdataverse.org/reference/nhl_game_pbp.md):
+  a shot blocked by the shooter’s own teammate (named by the feed from
+  2023-24) stays with the shooter’s team. It was given to the opponent;
+  `shot_distance` and `shot_angle` do not change. A block with no named
+  blocker reads “shot blocked”, not “shot blocked by NA”.
+
 - Internal PHF play-by-play parser: it reads the saved games again (it
   failed with stringr 1.6.0, “`pattern` can not contain NAs”) and keeps
   player names whole (“Babstock” came back as “Babsck”).

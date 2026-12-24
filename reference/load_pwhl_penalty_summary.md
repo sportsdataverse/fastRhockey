@@ -73,7 +73,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(load_pwhl_penalty_summary(2024))
 #> ── PWHL penalty summary ─────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 05:35:00 UTC
+#> ℹ Data updated: 2026-12-24 00:08:47 UTC
 #> # A tibble: 518 × 20
 #>    game_id period_id period time  team_id team         team_abbr game_penalty_id
 #>      <int>     <int> <chr>  <chr>   <int> <chr>        <chr>               <int>

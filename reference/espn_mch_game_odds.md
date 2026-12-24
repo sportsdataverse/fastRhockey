@@ -80,7 +80,7 @@ Saiem Gilani
     sb <- espn_mch_scoreboard(dates = "20250110")
     espn_mch_game_odds(event_id = sb$game_id[1])
   })
-#> ! 2026-12-23 23:46:33.073263: No odds returned for event 401715296.
+#> ! 2026-12-24 00:58:52.547069: No odds returned for event 401715296.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
@@ -88,7 +88,7 @@ Saiem Gilani
     sb <- espn_wch_scoreboard(dates = "20260110")
     espn_wch_game_odds(event_id = sb$game_id[1])
   })
-#> ! 2026-12-23 23:46:33.224702: No odds returned for event 401814005.
+#> ! 2026-12-24 00:58:52.77551: No odds returned for event 401814005.
 #> data frame with 0 columns and 0 rows
 # }
 ```

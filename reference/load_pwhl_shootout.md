@@ -65,7 +65,7 @@ the following columns:
 # \donttest{
   try(load_pwhl_shootout(2026))
 #> ── PWHL shootout summary ────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 05:45:26 UTC
+#> ℹ Data updated: 2026-12-24 00:21:03 UTC
 #> # A tibble: 1 × 10
 #>   game_id round team_side shooter_id shooter_first shooter_last goalie_id
 #>     <int> <int> <chr>          <int> <chr>         <chr>            <int>

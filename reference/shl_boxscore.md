@@ -84,7 +84,7 @@ lists every function in this family.
 # \donttest{
   try(shl_boxscore(game_uuid = "bdhvuc5tex"))
 #> ── SHL Boxscore Information from www.shl.se ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 23:53:41 UTC
+#> ℹ Data updated: 2026-12-24 01:07:00 UTC
 #> # A tibble: 44 × 29
 #>    team_side position_group player_id team_id period full_name        first_name
 #>    <chr>     <chr>              <int> <chr>    <int> <chr>            <chr>     

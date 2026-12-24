@@ -47,7 +47,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(pwhl_scorebar(days_back = 7, days_ahead = 7))
 #> ── PWHL Scorebar ────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 23:53:28 UTC
+#> ℹ Data updated: 2026-12-24 01:06:44 UTC
 #> # A tibble: 26 × 15
 #>    game_id season_id date       game_date   status home_team        home_team_id
 #>      <int>     <int> <chr>      <chr>       <chr>  <chr>                   <int>

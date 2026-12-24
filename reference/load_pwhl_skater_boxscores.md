@@ -44,7 +44,7 @@ Other PWHL Loader Functions:
 # \donttest{
   try(load_pwhl_skater_boxscores(2024))
 #> ── PWHL skater boxscores ────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 05:33:46 UTC
+#> ℹ Data updated: 2026-12-24 00:07:17 UTC
 #> # A tibble: 3,205 × 22
 #>    player_id first_name last_name position team_id game_id league toi  
 #>        <int> <chr>      <chr>     <chr>      <int>   <int> <chr>  <chr>

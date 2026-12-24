@@ -59,7 +59,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(load_pwhl_officials(2024))
 #> ── PWHL on-ice officials ────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-23 05:35:23 UTC
+#> ℹ Data updated: 2026-12-24 00:09:17 UTC
 #> # A tibble: 340 × 6
 #>    game_id role        first_name last_name   jersey_number official_role
 #>      <int> <chr>       <chr>      <chr>               <int> <chr>        
