@@ -100,15 +100,15 @@ Other VHL Functions:
 ``` r
 # \donttest{
   try(vhl_penalties(season = 2026, game_id = 899223))
-#> ── VHL Penalties Information from vhlru.ru ──────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 11:49:44 UTC
-#> # A tibble: 3 × 13
-#>   game_id season stage  game_number team_side team_page_id team  time  player_id
-#>     <int>  <int> <chr>        <int> <chr>            <int> <chr> <chr>     <int>
-#> 1  899223   2026 regul…         984 home               390 Toros 45:16     25292
-#> 2  899223   2026 regul…         984 away            505612 Magn… 39:17     23837
-#> 3  899223   2026 regul…         984 away            505612 Magn… 42:08     41489
-#> # ℹ 4 more variables: player <chr>, player_jersey <int>, minutes <int>,
-#> #   infraction <chr>
+#> Error in .polite_perform(req, max_tries = .VHL_ATTEMPTS, backoff = 2) : 
+#>   www.vhlru.ru/en/calendar/: fetch failed after 3 attempts: Failed to
+#> perform HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Stream
+#> error in the HTTP/2 framing layer [www.vhlru.ru]: HTTP/2 stream 35 was not
+#> closed cleanly: INTERNAL_ERROR (err 2)
+#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
+#> ! Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Stream error in the HTTP/2 framing layer [www.vhlru.ru]:
+#> HTTP/2 stream 35 was not closed cleanly: INTERNAL_ERROR (err 2)
 # }
 ```

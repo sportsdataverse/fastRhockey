@@ -47,7 +47,7 @@ Other AHL Functions:
 ``` r
  try(ahl_schedule()) 
 #> ── AHL Schedule from HockeyTech ─────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 11:39:43 UTC
+#> ℹ Data updated: 2026-12-24 19:00:54 UTC
 #> # A tibble: 1,152 × 12
 #>    game_id game_date     game_status home_team home_team_id home_score away_team
 #>      <int> <chr>         <chr>       <chr>            <int> <chr>      <chr>    

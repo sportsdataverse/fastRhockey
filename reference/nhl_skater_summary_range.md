@@ -77,9 +77,9 @@ Returns `NULL` on outer failure.
 ``` r
 # \donttest{
   try(nhl_skater_summary_range(start_season = 2023, end_season = 2024))
-#> 2026-12-24 11:47:33.832042: Error fetching skater summary for 20222023: No NHL skater summary for 20222023 came back. 2026-12-24 11:47:33.831478: Error fetching skater stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/skater/summary: Unsupported request (SORT)
-#> 2026-12-24 11:47:33.879783: Error fetching skater summary for 20232024: No NHL skater summary for 20232024 came back. 2026-12-24 11:47:33.879276: Error fetching skater stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/skater/summary: Unsupported request (SORT)
-#> 2026-12-24 11:47:33.880503: No skater summary data aggregated for 2023-2024
+#> 2026-12-24 19:08:08.928296: Error fetching skater summary for 20222023: No NHL skater summary for 20222023 came back. 2026-12-24 19:08:08.92792: Error fetching skater stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/skater/summary: Unsupported request (SORT)
+#> 2026-12-24 19:08:08.998631: Error fetching skater summary for 20232024: No NHL skater summary for 20232024 came back. 2026-12-24 19:08:08.998236: Error fetching skater stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/skater/summary: Unsupported request (SORT)
+#> 2026-12-24 19:08:08.999048: No skater summary data aggregated for 2023-2024
 #> NULL
 # }
 ```

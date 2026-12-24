@@ -98,10 +98,10 @@ Saiem Gilani
     espn_wch_season_group_children(season = 2026, season_type = 2,
                                     group_id = grps$group_id[1])
   })
-#> ✖ 2026-12-24 11:40:51.454314: Invalid arguments or no ESPN womens-college-hockey season groups for 2026 type 2 available!
+#> ✖ 2026-12-24 19:02:01.91321: Invalid arguments or no ESPN womens-college-hockey season groups for 2026 type 2 available!
 #> ✖ Args: league = "womens-college-hockey", season = 2026, season_type = 2
 #> ✖ Error: replacement has 1 row, data has 0
-#> ✖ 2026-12-24 11:40:51.479507: Invalid arguments or no ESPN womens-college-hockey season group children for 2026 type 2 group NULL available!
+#> ✖ 2026-12-24 19:02:01.934453: Invalid arguments or no ESPN womens-college-hockey season group children for 2026 type 2 group NULL available!
 #> ✖ Args: league = "womens-college-hockey", season = 2026, season_type = 2, group_id = NULL
 #> ✖ Error: `group_id` must be a single, non-missing ESPN id.
 #> data frame with 0 columns and 0 rows

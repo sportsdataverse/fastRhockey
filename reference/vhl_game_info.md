@@ -120,18 +120,15 @@ Other VHL Functions:
 ``` r
 # \donttest{
   try(vhl_game_info(season = 2026, game_id = 899223))
-#> ── VHL Game Info Information from vhlru.ru ──────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 11:49:36 UTC
-#> # A tibble: 1 × 32
-#>   game_id season stage   game_number    tn date  local_time date_text attendance
-#>     <int>  <int> <chr>         <int> <int> <chr> <chr>      <chr>          <int>
-#> 1  899223   2026 regular         984  1374 2026… 17:00      18 Март …        910
-#> # ℹ 23 more variables: score <chr>, home_score <int>, away_score <int>,
-#> #   decision <chr>, period_scores <list>, home_team_page_id <int>,
-#> #   home_team <chr>, home_short <chr>, home_city <chr>, home_coach <chr>,
-#> #   away_team_page_id <int>, away_team <chr>, away_short <chr>,
-#> #   away_city <chr>, away_coach <chr>, referee1_number <int>, referee1 <chr>,
-#> #   referee2_number <int>, referee2 <chr>, linesman1_number <int>,
-#> #   linesman1 <chr>, linesman2_number <int>, linesman2 <chr>
+#> Error in .polite_perform(req, max_tries = .VHL_ATTEMPTS, backoff = 2) : 
+#>   www.vhlru.ru/en/calendar/: fetch failed after 3 attempts: Failed to
+#> perform HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Stream
+#> error in the HTTP/2 framing layer [www.vhlru.ru]: HTTP/2 stream 5 was not
+#> closed cleanly: INTERNAL_ERROR (err 2)
+#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
+#> ! Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Stream error in the HTTP/2 framing layer [www.vhlru.ru]:
+#> HTTP/2 stream 5 was not closed cleanly: INTERNAL_ERROR (err 2)
 # }
 ```

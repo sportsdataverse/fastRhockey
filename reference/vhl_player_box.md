@@ -121,27 +121,15 @@ Other VHL Functions:
 ``` r
 # \donttest{
   try(vhl_player_box(season = 2026, game_id = 899223))
-#> ── VHL Player Box Information from vhlru.ru ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 11:49:46 UTC
-#> # A tibble: 33 × 33
-#>    game_id season stage  game_number team_side team_page_id team  position_group
-#>      <int>  <int> <chr>        <int> <chr>            <int> <chr> <chr>         
-#>  1  899223   2026 regul…         984 home               390 Toros defense       
-#>  2  899223   2026 regul…         984 home               390 Toros defense       
-#>  3  899223   2026 regul…         984 home               390 Toros defense       
-#>  4  899223   2026 regul…         984 home               390 Toros defense       
-#>  5  899223   2026 regul…         984 home               390 Toros defense       
-#>  6  899223   2026 regul…         984 home               390 Toros defense       
-#>  7  899223   2026 regul…         984 home               390 Toros defense       
-#>  8  899223   2026 regul…         984 home               390 Toros forward       
-#>  9  899223   2026 regul…         984 home               390 Toros forward       
-#> 10  899223   2026 regul…         984 home               390 Toros forward       
-#> # ℹ 23 more rows
-#> # ℹ 25 more variables: jersey <int>, player_id <int>, player <chr>,
-#> #   captaincy <chr>, games_played <int>, goals <int>, assists <int>,
-#> #   points <int>, plus_minus <int>, penalty_minutes <int>,
-#> #   even_strength_goals <int>, power_play_goals <int>, shorthanded_goals <int>,
-#> #   overtime_goals <int>, game_winning_goals <int>,
-#> #   shootout_deciding_goals <int>, shots_on_goal <int>, shot_pct <dbl>, …
+#> Error in .polite_perform(req, max_tries = .VHL_ATTEMPTS, backoff = 2) : 
+#>   www.vhlru.ru/en/calendar/: fetch failed after 3 attempts: Failed to
+#> perform HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Stream
+#> error in the HTTP/2 framing layer [www.vhlru.ru]: HTTP/2 stream 43 was not
+#> closed cleanly: INTERNAL_ERROR (err 2)
+#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
+#> ! Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Stream error in the HTTP/2 framing layer [www.vhlru.ru]:
+#> HTTP/2 stream 43 was not closed cleanly: INTERNAL_ERROR (err 2)
 # }
 ```

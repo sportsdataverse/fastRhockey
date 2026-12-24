@@ -112,17 +112,15 @@ Other VHL Functions:
 ``` r
 # \donttest{
   try(vhl_goalie_box(season = 2026, game_id = 899223))
-#> ── VHL Goalie Box Information from vhlru.ru ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 11:49:37 UTC
-#> # A tibble: 3 × 24
-#>   game_id season stage game_number team_side team_page_id team  jersey player_id
-#>     <int>  <int> <chr>       <int> <chr>            <int> <chr>  <int>     <int>
-#> 1  899223   2026 regu…         984 home               390 Toros     49     26207
-#> 2  899223   2026 regu…         984 home               390 Toros      1     41850
-#> 3  899223   2026 regu…         984 away            505612 Magn…     23     39266
-#> # ℹ 15 more variables: player <chr>, captaincy <chr>, games_played <int>,
-#> #   wins <int>, losses <int>, shootouts_played <int>, shots_against <int>,
-#> #   goals_against <int>, saves <int>, save_pct <dbl>, gaa <dbl>, assists <int>,
-#> #   shutouts <int>, penalty_minutes <int>, toi <chr>
+#> Error in .polite_perform(req, max_tries = .VHL_ATTEMPTS, backoff = 2) : 
+#>   www.vhlru.ru/en/calendar/: fetch failed after 3 attempts: Failed to
+#> perform HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Stream
+#> error in the HTTP/2 framing layer [www.vhlru.ru]: HTTP/2 stream 11 was not
+#> closed cleanly: INTERNAL_ERROR (err 2)
+#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
+#> ! Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Stream error in the HTTP/2 framing layer [www.vhlru.ru]:
+#> HTTP/2 stream 11 was not closed cleanly: INTERNAL_ERROR (err 2)
 # }
 ```

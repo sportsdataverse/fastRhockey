@@ -49,7 +49,7 @@ Saiem Gilani
 # \donttest{
   # NOTE: Returns empty tibble for NHL (ESPN does not populate this endpoint)
   try(espn_nhl_countries())
-#> ! 2026-12-24 11:41:10.033913: No country items returned for nhl (count=0 is normal for NHL).
+#> ! 2026-12-24 19:02:19.957727: No country items returned for nhl (count=0 is normal for NHL).
 #> data frame with 0 columns and 0 rows
 # }
 ```

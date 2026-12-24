@@ -58,7 +58,7 @@ failure. When ranking by `"assists"` the columns are:
 ``` r
 # \donttest{
   try(nhl_stats_skater_leaders(attribute = "assists"))
-#> 2026-12-24 11:47:38.777683: Error fetching skater leaders: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/leaders/skaters/assists: Leaders need a single season, e.g. season=<id>
+#> 2026-12-24 19:08:13.610929: Error fetching skater leaders: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/leaders/skaters/assists: Leaders need a single season, e.g. season=<id>
 #> NULL
 # }
 ```

@@ -74,7 +74,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_records_franchise_season_results())
 #> ── NHL Records Franchise Season Results ─────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:20 UTC
+#> ℹ Data updated: 2026-12-24 19:07:56 UTC
 #> # A tibble: 1,000 × 38
 #>       id conference_abbrev conference_name conference_sequence decision
 #>    <int> <chr>             <chr>                         <int> <chr>   

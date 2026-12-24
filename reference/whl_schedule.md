@@ -47,7 +47,7 @@ Other WHL Functions:
 ``` r
  try(whl_schedule()) 
 #> ── WHL Schedule from HockeyTech ─────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 11:50:05 UTC
+#> ℹ Data updated: 2026-12-24 19:11:33 UTC
 #> # A tibble: 782 × 12
 #>    game_id game_date     game_status home_team home_team_id home_score away_team
 #>      <int> <chr>         <chr>       <chr>            <int> <chr>      <chr>    

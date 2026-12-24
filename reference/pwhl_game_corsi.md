@@ -54,19 +54,19 @@ Saiem Gilani
 # \donttest{
   try(pwhl_game_corsi(game_id = 42))
 #> ── PWHL Game Corsi from HockeyTech ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 11:48:11 UTC
+#> ℹ Data updated: 2026-12-24 19:08:45 UTC
 #> # A tibble: 39 × 10
 #>    player_id corsi_for corsi_against corsi_for_pct fenwick_for fenwick_against
 #>        <int>     <int>         <int>         <dbl>       <int>           <int>
-#>  1        30        13            13         0.5            10               9
-#>  2        84        14            17         0.452          11              14
+#>  1        30        12            13         0.48            9               9
+#>  2        84        15            16         0.484          12              13
 #>  3        85        47            46         0.505          37              32
-#>  4       157        22            10         0.688          18               9
+#>  4       157        20            10         0.667          16               9
 #>  5       161        17             8         0.68           13               6
-#>  6       163        10            19         0.345           8              15
-#>  7         2        14            22         0.389          11              18
+#>  6       163        11            18         0.379           9              14
+#>  7         2        13            19         0.406          10              15
 #>  8         6        31            32         0.492          23              25
-#>  9         8        12            10         0.545           8               8
+#>  9         8        12             9         0.571           8               7
 #> 10        16         9             8         0.529           5               5
 #> # ℹ 29 more rows
 #> # ℹ 4 more variables: fenwick_for_pct <dbl>, corsi_includes_missed <lgl>,

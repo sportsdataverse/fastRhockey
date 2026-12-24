@@ -110,23 +110,15 @@ Other VHL Functions:
 ``` r
 # \donttest{
   try(vhl_pbp(game_id = 899223, season = 2026))
-#> ── VHL Play-by-Play Information from vhlru.ru ───────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 11:49:43 UTC
-#> # A tibble: 61 × 16
-#>    game_id season stage   game_number event_index kind     kind_code time  clock
-#>      <int>  <int> <chr>         <int>       <int> <chr>    <chr>     <chr> <chr>
-#>  1  899223   2026 regular         984           0 game_st… ga        21:20 wall 
-#>  2  899223   2026 regular         984           1 goal     go        65:00 game 
-#>  3  899223   2026 regular         984           2 game_st… ga        21:20 wall 
-#>  4  899223   2026 regular         984           3 shootou… bu        NA    NA   
-#>  5  899223   2026 regular         984           4 shootou… bu        NA    NA   
-#>  6  899223   2026 regular         984           5 shootou… bu        NA    NA   
-#>  7  899223   2026 regular         984           6 shootou… bu        NA    NA   
-#>  8  899223   2026 regular         984           7 shootou… bu        NA    NA   
-#>  9  899223   2026 regular         984           8 shootou… bu        NA    NA   
-#> 10  899223   2026 regular         984           9 shootou… bu        NA    NA   
-#> # ℹ 51 more rows
-#> # ℹ 7 more variables: score <chr>, strength_code <chr>, strength <chr>,
-#> #   text <chr>, player_ids <list>, home_team <chr>, away_team <chr>
+#> Error in .polite_perform(req, max_tries = .VHL_ATTEMPTS, backoff = 2) : 
+#>   www.vhlru.ru/en/calendar/: fetch failed after 3 attempts: Failed to
+#> perform HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Stream
+#> error in the HTTP/2 framing layer [www.vhlru.ru]: HTTP/2 stream 29 was not
+#> closed cleanly: INTERNAL_ERROR (err 2)
+#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
+#> ! Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Stream error in the HTTP/2 framing layer [www.vhlru.ru]:
+#> HTTP/2 stream 29 was not closed cleanly: INTERNAL_ERROR (err 2)
 # }
 ```

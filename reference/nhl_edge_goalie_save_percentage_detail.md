@@ -63,7 +63,7 @@ Returns `NULL` on failure / empty response.
 # \donttest{
   try(nhl_edge_goalie_save_percentage_detail(player_id = 8475883))
 #> ── NHL Edge Goalie Save Percentage Detail ───────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 11:46:27 UTC
+#> ℹ Data updated: 2026-12-24 19:07:07 UTC
 #> # A tibble: 10 × 17
 #>    game_center_link             save_pctg game_date player_on_home_team decision
 #>    <chr>                            <dbl> <chr>     <lgl>               <chr>   
