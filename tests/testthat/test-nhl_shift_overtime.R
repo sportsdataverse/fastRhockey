@@ -26,6 +26,11 @@ test_that("nhl_game_shifts() keeps regular-season overtime from the time-on-ice 
     }
   )
   shifts <- suppressMessages(nhl_game_shifts(2025020305, detailed = TRUE))
+  expect_s3_class(shifts, "data.frame")
+  expect_true(all(
+    c("game_id", "player_id", "team_abbrev", "period", "start_time", "end_time", "start_seconds", "end_seconds",
+      "start_game_seconds", "end_game_seconds", "duration_seconds") %in% names(shifts)
+  ))
   expect_setequal(shifts$period, 1:4)
 
   league <- jsonlite::fromJSON(test_path("fixtures", "nhl", "shiftcharts_ot_2025020305.json"))
@@ -37,4 +42,11 @@ test_that("nhl_game_shifts() keeps regular-season overtime from the time-on-ice 
   )
   expect_true(all(overtime$start_game_seconds >= 3600))
   expect_true(all(overtime$team_abbrev == "CBJ"))
+
+  # the default output counts who came on and off, the overtime's changes included
+  changes <- suppressMessages(nhl_game_shifts(2025020305))
+  expect_s3_class(changes, "data.frame")
+  expect_s3_class(changes, "fastRhockey_data")
+  expect_true(all(c("event_team", "period", "game_seconds", "num_on", "num_off") %in% names(changes)))
+  expect_setequal(changes$period, 1:4)
 })
