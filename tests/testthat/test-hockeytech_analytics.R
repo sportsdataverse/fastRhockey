@@ -69,6 +69,25 @@ test_that("on-ice line-change boundary is not double-counted", {
   expect_equal(out$on_ice_home[1], "2")
 })
 
+test_that("a goal has the players on for it, not the next line", {
+  testthat::skip_on_cran()
+  # the first line stays on until the goal at 1000, and the next one is on from there; the period starts at 1200
+  shifts <- data.frame(
+    player_id = c(1, 2),
+    home      = c(1, 1),
+    period    = c(1, 1),
+    start_s   = c(1200, 1000),
+    end_s     = c(1000, 800)
+  )
+  on <- function(event, time_s) {
+    pbp <- data.frame(event = event, period_of_game = 1L, time_s = time_s)
+    fastRhockey:::hockeytech_build_on_ice(pbp, shifts)$on_ice_home
+  }
+  expect_equal(on(c("goal", "faceoff", "shot"), c(1000L, 1000L, 1100L)), c("1", "2", "1"))
+  expect_equal(on("goal", 1199L), "1")
+  expect_equal(on(c("goal", NA), c(NA, 900L)), c(NA, "2"))
+})
+
 test_that("strength_state: even / power play / pulled goalie / null", {
   testthat::skip_on_cran()
   pbp <- data.frame(
