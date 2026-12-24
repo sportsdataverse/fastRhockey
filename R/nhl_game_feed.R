@@ -882,7 +882,6 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
     # The home team shoots at x = +89, the away team at x = -89. A BLOCKED_SHOT's
     # event team is the blocker's, so it is measured to the other team's net, or to
     # the event team's own when a teammate blocked it.
-    if (!"reason" %in% names(pbp)) pbp$reason <- NA_character_
     pbp <- pbp %>%
         dplyr::mutate(
             .shooter_home = dplyr::if_else(

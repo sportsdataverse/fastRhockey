@@ -1,4 +1,4 @@
-# Real plays, one of each kind (fixtures/nhl/text_plays.json, fixtures/nhl/blocked_shots.json,
+# Real plays, one of each kind (fixtures/nhl/text_plays.json, fixtures/nhl/blocked_shots*.json,
 # fixtures/hockeytech/pwhl_second_players.json).
 
 nhl_plays <- function() {
@@ -119,9 +119,10 @@ test_that("PWHL plays name the second player", {
   expect_true(all(is.na(df$player_two_id[kind == "bench"])))
 })
 
-test_that("a blocked shot belongs to the team of the player who blocked it", {
-  games <- jsonlite::fromJSON(test_path("fixtures", "nhl", "blocked_shots.json"), simplifyVector = FALSE)
-  blocks <- dplyr::bind_rows(lapply(games, function(g) {
+# Runs the parser over the games of one blocked-shot fixture.
+blocked_plays <- function(file) {
+  games <- jsonlite::fromJSON(test_path("fixtures", "nhl", file), simplifyVector = FALSE)
+  dplyr::bind_rows(lapply(games, function(g) {
     plays <- jsonlite::fromJSON(jsonlite::toJSON(g$plays, auto_unbox = TRUE, null = "null"), flatten = TRUE)
     home <- g$homeTeam$abbrev
     away <- g$awayTeam$abbrev
@@ -140,6 +141,10 @@ test_that("a blocked shot belongs to the team of the player who blocked it", {
     pbp$blocker_team <- abbr[match(pbp$event_player_2_id, who)]
     pbp
   }))
+}
+
+test_that("a blocked shot belongs to the team of the player who blocked it", {
+  blocks <- blocked_plays("blocked_shots.json")
   expect_equal(c(table(blocks$reason)), c(blocked = 3L, "other-block" = 1L, "teammate-blocked" = 5L))
   expect_false(".opponent_block" %in% names(blocks))
   named <- !is.na(blocks$blocker_team)
@@ -150,6 +155,15 @@ test_that("a blocked shot belongs to the team of the player who blocked it", {
   by <- ifelse(named, paste0(" by ", blocks$event_player_2_name), "")
   expect_equal(blocks$description, paste0(blocks$event_player_1_name, " shot blocked", by))
   # measured to the net the SHOOTER attacks: home at x = +89, away at x = -89
+  net <- ifelse(blocks$shooter_team == blocks$home, 89, -89)
+  expect_equal(blocks$shot_distance, round(sqrt((blocks$x_fixed - net)^2 + blocks$y_fixed^2), 1))
+})
+
+test_that("a blocked shot with no reason (before 2023-24) belongs to the blocker's team", {
+  blocks <- blocked_plays("blocked_shots_2010.json")
+  expect_equal(blocks$reason, rep(NA_character_, 2))
+  expect_equal(blocks$event_team_abbr, blocks$blocker_team)
+  expect_true(all(blocks$event_team_abbr != blocks$shooter_team))
   net <- ifelse(blocks$shooter_team == blocks$home, 89, -89)
   expect_equal(blocks$shot_distance, round(sqrt((blocks$x_fixed - net)^2 + blocks$y_fixed^2), 1))
 })

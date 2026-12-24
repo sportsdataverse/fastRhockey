@@ -1,0 +1,114 @@
+[
+ {
+  "id": 2010020001,
+  "season": 20102011,
+  "homeTeam": {
+   "id": 10,
+   "abbrev": "TOR"
+  },
+  "awayTeam": {
+   "id": 8,
+   "abbrev": "MTL"
+  },
+  "plays": [
+   {
+    "eventId": 7,
+    "periodDescriptor": {
+     "number": 1,
+     "periodType": "REG",
+     "maxRegulationPeriods": 3
+    },
+    "timeInPeriod": "01:13",
+    "timeRemaining": "18:47",
+    "typeCode": 508,
+    "typeDescKey": "blocked-shot",
+    "sortOrder": 15,
+    "situationCode": "1551",
+    "details": {
+     "eventOwnerTeamId": 8,
+     "xCoord": 74,
+     "yCoord": -10,
+     "zoneCode": "D",
+     "blockingPlayerId": 8474568,
+     "shootingPlayerId": 8474056
+    }
+   },
+   {
+    "eventId": 12,
+    "periodDescriptor": {
+     "number": 1,
+     "periodType": "REG",
+     "maxRegulationPeriods": 3
+    },
+    "timeInPeriod": "01:48",
+    "timeRemaining": "18:12",
+    "typeCode": 508,
+    "typeDescKey": "blocked-shot",
+    "sortOrder": 25,
+    "situationCode": "1551",
+    "details": {
+     "eventOwnerTeamId": 10,
+     "xCoord": -67,
+     "yCoord": -12,
+     "zoneCode": "D",
+     "blockingPlayerId": 8470324,
+     "shootingPlayerId": 8470667
+    }
+   }
+  ],
+  "rosterSpots": [
+   {
+    "teamId": 8,
+    "playerId": 8470324,
+    "firstName": {
+     "default": "Josh"
+    },
+    "lastName": {
+     "default": "Gorges"
+    },
+    "sweaterNumber": 26,
+    "positionCode": "D",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20102011/MTL/8470324.png"
+   },
+   {
+    "teamId": 10,
+    "playerId": 8470667,
+    "firstName": {
+     "default": "Clarke"
+    },
+    "lastName": {
+     "default": "MacArthur"
+    },
+    "sweaterNumber": 16,
+    "positionCode": "L",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20102011/TOR/8470667.png"
+   },
+   {
+    "teamId": 8,
+    "playerId": 8474056,
+    "firstName": {
+     "default": "P.K."
+    },
+    "lastName": {
+     "default": "Subban"
+    },
+    "sweaterNumber": 76,
+    "positionCode": "D",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20102011/MTL/8474056.png"
+   },
+   {
+    "teamId": 10,
+    "playerId": 8474568,
+    "firstName": {
+     "default": "Luke"
+    },
+    "lastName": {
+     "default": "Schenn"
+    },
+    "sweaterNumber": 2,
+    "positionCode": "D",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20102011/TOR/8474568.png"
+   }
+  ]
+ }
+]
