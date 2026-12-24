@@ -160,16 +160,25 @@ for a 400/422 or an argument that is not a whole number.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">nl_current_games</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2027</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Error in .polite_perform(.build_request(url, query, headers), retry_statuses = retry_statuses) : </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   www.nationalleague.ch/api/games/current: fetch failed after 3 attempts:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Failed to perform HTTP request. <span style="font-weight: bold;">Caused by error in `curl::curl_fetch_memory()`:</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Timeout was reached [www.nationalleague.ch]: Operation timed out after 60002</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> milliseconds with 0 bytes received</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Failed to perform HTTP request.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `curl::curl_fetch_memory()`:</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Timeout was reached [www.nationalleague.ch]:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Operation timed out after 60002 milliseconds with 0 bytes received</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── National League Current Games Information from nationalleague.ch ────────────</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-24 11:47:44 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 7 × 29</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   game_id home_team_short_name home_team_name            away_team_short_name</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 2.03<span style="color: #949494;">e</span>13 GSHC                 Genève-Servette HC        SCB                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> 2.03<span style="color: #949494;">e</span>13 HCA                  HC Ajoie                  HCD                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> 2.03<span style="color: #949494;">e</span>13 HCAP                 HC Ambri-Piotta           LHC                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> 2.03<span style="color: #949494;">e</span>13 EHCB                 EHC Biel-Bienne           SCL                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> 2.03<span style="color: #949494;">e</span>13 EHCK                 EHC Kloten                FRI                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> 2.03<span style="color: #949494;">e</span>13 SCRJ                 SC Rapperswil-Jona Lakers HCL                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">7</span> 2.03<span style="color: #949494;">e</span>13 ZSC                  ZSC Lions                 EVZ                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 25 more variables: away_team_name &lt;chr&gt;, home_team_id &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   away_team_id &lt;dbl&gt;, vimeo_video_id &lt;dbl&gt;, date &lt;chr&gt;, status &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   base_status &lt;chr&gt;, home_team_result &lt;int&gt;, away_team_result &lt;int&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   is_overtime &lt;lgl&gt;, is_shootout &lt;lgl&gt;, highlight_vimeo_video_id &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   has_highlight &lt;lgl&gt;, is_current &lt;lgl&gt;, is_current_for_team &lt;lgl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   tv_partner &lt;chr&gt;, spectators &lt;int&gt;, has_my_sports &lt;lgl&gt;, referees &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   is_exhibition &lt;lgl&gt;, home_team_coach &lt;chr&gt;, away_team_coach &lt;chr&gt;, …</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

@@ -48,7 +48,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_draft())
 #> ── NHL Draft data from ESPN.com ─────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 02:17:05 UTC
+#> ℹ Data updated: 2026-12-24 11:41:10 UTC
 #> # A tibble: 40 × 9
 #>     year overall round  pick status       traded team_id team_abbreviation
 #>    <int>   <int> <int> <int> <chr>        <lgl>  <chr>   <chr>            

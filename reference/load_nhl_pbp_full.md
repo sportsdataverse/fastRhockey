@@ -50,8 +50,8 @@ Other NHL Loader Functions:
 # \donttest{
   try(load_nhl_pbp_full(2024))
 #> ── NHL play-by-play data (full) ─────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-11-14 00:31:57 UTC
-#> # A tibble: 1,106,678 × 94
+#> ℹ Data updated: 2026-12-24 05:03:47 UTC
+#> # A tibble: 1,106,678 × 96
 #>    event_type   event secondary_type event_team_abbr event_team_type description
 #>    <chr>        <chr> <chr>          <chr>           <chr>           <chr>      
 #>  1 CHANGE       Chan… NA             NA              NA              ON: Ryan M…
@@ -65,7 +65,7 @@ Other NHL Loader Functions:
 #>  9 CHANGE       Chan… NA             NA              NA              ON: Steven…
 #> 10 STOP         Stop… NA             NA              NA              Stoppage i…
 #> # ℹ 1,106,668 more rows
-#> # ℹ 88 more variables: period <int>, period_type <chr>, period_time <chr>,
+#> # ℹ 90 more variables: period <int>, period_type <chr>, period_time <chr>,
 #> #   period_seconds <int>, period_seconds_remaining <int>,
 #> #   period_time_remaining <chr>, game_seconds <int>,
 #> #   game_seconds_remaining <int>, home_score <int>, away_score <int>,

@@ -136,7 +136,7 @@ Other HA Functions:
 # \donttest{
   try(ha_schedule())
 #> ── HA Schedule Information from hockeyallsvenskan.se ────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 02:18:27 UTC
+#> ℹ Data updated: 2026-12-24 11:43:19 UTC
 #> # A tibble: 364 × 70
 #>    season game_cms_id game_document_id      cms_season statnet_game_number slug 
 #>     <int>       <int> <chr>                 <chr>                    <int> <chr>

@@ -257,7 +257,6 @@ try({
   head(story$edges, 4)
   story$moment[, c("text", "rule")]
 })
-#> Warning: game_story: dropped rows without a game_id (656504 pbp)
 #> # A tibble: 1 × 2
 #>   text                                                                  rule    
 #>   <chr>                                                                 <chr>   

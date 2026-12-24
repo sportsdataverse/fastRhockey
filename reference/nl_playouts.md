@@ -113,10 +113,21 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(nl_playouts(season = 2026))
-#> Error in .euro_check_status(resp) : 
-#>   www.nationalleague.ch/api/games/playouts answered HTTP 500: <!DOCTYPE
-#> html> <html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"> <head> <meta
-#> charset="utf-8" /> <title> HTTP Error 500.30 - ASP.NET Core app failed to start
-#> </title> <style> body { font-famil
+#> ── National League Playouts Information from nationalleague.ch ─────────────────
+#> ℹ Data updated: 2026-12-24 11:47:54 UTC
+#> # A tibble: 4 × 39
+#>   series_group series_home_team_sho…¹ series_away_team_sho…² series_home_team_id
+#>          <int> <chr>                  <chr>                                <dbl>
+#> 1            0 HCAP                   HCA                                 101152
+#> 2            0 HCAP                   HCA                                 101152
+#> 3            0 HCAP                   HCA                                 101152
+#> 4            0 HCAP                   HCA                                 101152
+#> # ℹ abbreviated names: ¹​series_home_team_short_name,
+#> #   ²​series_away_team_short_name
+#> # ℹ 35 more variables: series_away_team_id <dbl>,
+#> #   series_home_team_result <int>, series_away_team_result <int>,
+#> #   series_best_of <int>, series_title <chr>, round <chr>, game_id <dbl>,
+#> #   home_team_short_name <chr>, home_team_name <chr>,
+#> #   away_team_short_name <chr>, away_team_name <chr>, home_team_id <dbl>, …
 # }
 ```

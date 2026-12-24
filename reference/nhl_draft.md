@@ -44,7 +44,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
    try(nhl_draft())
 #> ── NHL Draft Data from NHL.com ──────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 02:21:35 UTC
+#> ℹ Data updated: 2026-12-24 11:46:22 UTC
 #> # A tibble: 32 × 20
 #>    round pick_in_round overall_pick team_id team_abbrev team_name$default  $fr  
 #>    <int>         <int>        <int>   <int> <chr>       <chr>              <chr>

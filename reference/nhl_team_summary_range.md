@@ -74,9 +74,9 @@ A data frame (`fastRhockey_data`) with the following columns:
 ``` r
 # \donttest{
   try(nhl_team_summary_range(start_season = 2023, end_season = 2024))
-#> 2026-12-24 02:23:00.452389: Error fetching team summary for 20222023: No NHL team summary for 20222023 came back. 2026-12-24 02:23:00.451884: Error fetching team stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/team/summary: Unsupported request (SORT)
-#> 2026-12-24 02:23:00.520759: Error fetching team summary for 20232024: No NHL team summary for 20232024 came back. 2026-12-24 02:23:00.520301: Error fetching team stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/team/summary: Unsupported request (SORT)
-#> 2026-12-24 02:23:00.521333: No team summary data aggregated for 2023-2024
+#> 2026-12-24 11:47:40.817436: Error fetching team summary for 20222023: No NHL team summary for 20222023 came back. 2026-12-24 11:47:40.816891: Error fetching team stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/team/summary: Unsupported request (SORT)
+#> 2026-12-24 11:47:40.86783: Error fetching team summary for 20232024: No NHL team summary for 20232024 came back. 2026-12-24 11:47:40.867383: Error fetching team stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/team/summary: Unsupported request (SORT)
+#> 2026-12-24 11:47:40.868422: No team summary data aggregated for 2023-2024
 #> NULL
 # }
 ```

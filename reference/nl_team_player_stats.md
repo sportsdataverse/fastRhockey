@@ -238,10 +238,27 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(nl_team_player_stats(phase = 4940, season = 2026, team_id = 101144))
-#> Error in .euro_check_status(resp) : 
-#>   www.nationalleague.ch/api/player/team/101144 answered HTTP 500:
-#> <!DOCTYPE html> <html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"> <head>
-#> <meta charset="utf-8" /> <title> HTTP Error 500.30 - ASP.NET Core app failed to
-#> start </title> <style> body { font-famil
+#> ── National League Team Player Stats Information from nationalleague.ch ────────
+#> ℹ Data updated: 2026-12-24 11:47:59 UTC
+#> # A tibble: 25 × 145
+#>    player_id first_name last_name team_id team_short_name team_name number
+#>        <dbl> <chr>      <chr>       <dbl> <chr>           <chr>     <chr> 
+#>  1    149134 Tim        Wolf       101144 EVZ             EV Zug    1     
+#>  2    108497 Leonardo   Genoni     101144 EVZ             EV Zug    30    
+#>  3    342896 Lukas      Bengtsson  101144 EVZ             EV Zug    32    
+#>  4    105742 Raphael    Diaz       101144 EVZ             EV Zug    16    
+#>  5    150495 Samuel     Guerra     101144 EVZ             EV Zug    27    
+#>  6    301519 Elia       Riva       101144 EVZ             EV Zug    37    
+#>  7    305519 Tobias     Geisser    101144 EVZ             EV Zug    42    
+#>  8    305399 Livio      Stadler    101144 EVZ             EV Zug    14    
+#>  9    345820 David      Sklenicka  101144 EVZ             EV Zug    66    
+#> 10    349197 Jesse      Graham     101144 EVZ             EV Zug    64    
+#> # ℹ 15 more rows
+#> # ℹ 138 more variables: position <chr>, topscorer_points <int>,
+#> #   topscorer_point_average <dbl>, topscorer_market_value <int>,
+#> #   topscorer_market_value_trend <int>, topscorer_amount <int>,
+#> #   is_topscorer <lgl>, nationality <chr>, birth <chr>, height <int>,
+#> #   weight <int>, hand <chr>, lcrid <int>, noc <int>, gp <int>, g <int>,
+#> #   a1 <int>, a2 <int>, penalties <int>, pim <int>, geq <int>, gpp <int>, …
 # }
 ```

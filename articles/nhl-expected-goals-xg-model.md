@@ -264,7 +264,7 @@ eval_tbl
 #> # A tibble: 2 × 8
 #>   model      shots goals sum_xg goals_per_xg log_loss baseline_log_loss rank_auc
 #>   <chr>      <int> <int>  <dbl>        <dbl>    <dbl>             <dbl>    <dbl>
-#> 1 5v5        86220  5260  5289.        0.994    0.196             0.230    0.793
+#> 1 5v5        86220  5260  5290.        0.994    0.196             0.230    0.793
 #> 2 special t… 23857  2625  2745.        0.956    0.290             0.347    0.766
 ```
 
@@ -387,8 +387,8 @@ pbp %>%
 #> # A tibble: 8 × 5
 #>   event_type  event_team_type events share_raw_x_positive share_x_fixed_positive
 #>   <chr>       <chr>            <int>                <dbl>                  <dbl>
-#> 1 BLOCKED_SH… away             22131                0.484                  0.997
-#> 2 BLOCKED_SH… home             21531                0.512                  0.003
+#> 1 BLOCKED_SH… away             22031                0.485                  0.913
+#> 2 BLOCKED_SH… home             21631                0.511                  0.094
 #> 3 GIVEAWAY    away             21276                0.496                  0.569
 #> 4 GIVEAWAY    home             21321                0.502                  0.451
 #> 5 HIT         away             28597                0.505                  0.478

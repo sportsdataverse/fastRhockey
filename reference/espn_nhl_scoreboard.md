@@ -93,7 +93,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_scoreboard(dates = "20250110"))
 #> ── NHL Scoreboard data from ESPN.com ────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 02:17:35 UTC
+#> ℹ Data updated: 2026-12-24 11:41:40 UTC
 #> # A tibble: 5 × 50
 #>   game_id   uid       date  name  short_name season_year season_type season_slug
 #>   <chr>     <chr>     <chr> <chr> <chr>            <int>       <int> <chr>      

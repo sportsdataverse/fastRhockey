@@ -92,10 +92,10 @@ try({
 #> # A tibble: 6 × 7
 #>   player_id goalie           shots   xga    ga  gsax gsax_per_60
 #>       <int> <chr>            <int> <dbl> <int> <dbl>       <dbl>
-#> 1   8478048 Igor Shesterkin     90  4.63     1  3.63       0.878
-#> 2   8480280 Jeremy Swayman      55  4.07     1  3.07       0.951
-#> 3   8475809 Scott Wedgewood     89  4.87     2  2.87       0.684
-#> 4   8479406 Filip Gustavsson    43  2.76     0  2.76       0.879
-#> 5   8482487 Jakub Dobes         44  3.03     1  2.03       0.590
-#> 6   8477424 Juuse Saros         51  2.73     1  1.73       0.546
+#> 1   8478048 Igor Shesterkin     90  4.63     1  3.63        1.82
+#> 2   8480280 Jeremy Swayman      55  4.07     1  3.07        3.07
+#> 3   8475809 Scott Wedgewood     89  4.87     2  2.87        1.44
+#> 4   8479406 Filip Gustavsson    43  2.76     0  2.76        2.77
+#> 5   8482487 Jakub Dobes         44  3.03     1  2.03        2.03
+#> 6   8477424 Juuse Saros         51  2.73     1  1.73        1.73
 ```

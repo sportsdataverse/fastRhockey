@@ -69,7 +69,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_edge_team_shot_speed_detail(team_id = 10))
 #> ── NHL Edge Team Shot Speed Detail ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 02:21:49 UTC
+#> ℹ Data updated: 2026-12-24 11:46:35 UTC
 #> # A tibble: 10 × 30
 #>    game_center_link    game_date game_type is_home_team time_in_period player_id
 #>    <chr>               <chr>         <int> <lgl>        <chr>              <int>

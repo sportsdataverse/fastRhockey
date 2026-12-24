@@ -30,7 +30,7 @@ failure.
 ``` r
 # \donttest{
   try(nhl_stats_content_module(template_key = "example"))
-#> 2026-12-24 02:22:53.755256: No content module data for 'example'
+#> 2026-12-24 11:47:35.220186: No content module data for 'example'
 #> NULL
 # }
 ```

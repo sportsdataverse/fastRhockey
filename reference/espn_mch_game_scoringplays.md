@@ -92,9 +92,9 @@ Saiem Gilani
     sb <- espn_mch_scoreboard(dates = "20250110")
     espn_mch_game_scoringplays(event_id = sb$game_id[1])
   })
-#> ✖ 2026-12-24 02:16:25.930768: Invalid arguments or no ESPN mens-college-hockey scoring plays for event 401715296 available!
+#> ✖ 2026-12-24 11:40:31.740215: Invalid arguments or no ESPN mens-college-hockey scoring plays for event 401715296 available!
 #> ✖ Args: league = "mens-college-hockey", event_id = "401715296", cid = "401715296", limit = 300
-#> ✖ Error: No ESPN plays came back. ! 2026-12-24 02:16:25.926071: No plays returned for event 401715296.
+#> ✖ Error: No ESPN plays came back. ! 2026-12-24 11:40:31.736051: No plays returned for event 401715296.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
@@ -102,9 +102,9 @@ Saiem Gilani
     sb <- espn_wch_scoreboard(dates = "20260110")
     espn_wch_game_scoringplays(event_id = sb$game_id[1])
   })
-#> ✖ 2026-12-24 02:16:26.120694: Invalid arguments or no ESPN womens-college-hockey scoring plays for event 401814005 available!
+#> ✖ 2026-12-24 11:40:31.948602: Invalid arguments or no ESPN womens-college-hockey scoring plays for event 401814005 available!
 #> ✖ Args: league = "womens-college-hockey", event_id = "401814005", cid = "401814005", limit = 300
-#> ✖ Error: No ESPN plays came back. ! 2026-12-24 02:16:26.116489: No plays returned for event 401814005.
+#> ✖ Error: No ESPN plays came back. ! 2026-12-24 11:40:31.944299: No plays returned for event 401814005.
 #> data frame with 0 columns and 0 rows
 # }
 ```
