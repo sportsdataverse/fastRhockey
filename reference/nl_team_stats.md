@@ -123,18 +123,10 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(nl_team_stats(game_id = 20261105000325))
-#> ── National League Team Stats Information from nationalleague.ch ───────────────
-#> ℹ Data updated: 2026-12-24 01:06:24 UTC
-#> # A tibble: 2 × 40
-#>   game_id team_side team_id     g    ga    sa  sog1  sog2  sog3 sog_ot sog_ot1
-#>     <dbl> <chr>       <dbl> <int> <int> <int> <int> <int> <int>  <int>   <int>
-#> 1 2.03e13 home       101151     4     3    22    11    16     9      0       0
-#> 2 2.03e13 away       102127     3     4    36     7     8     7      0       0
-#> # ℹ 29 more variables: sog_ot2 <int>, sog_ot3 <int>, shm <int>, shp <int>,
-#> #   shb <int>, bks <int>, fow_d <int>, fow_n <int>, fow_o <int>, fol_n <int>,
-#> #   fol_o <int>, fol_d <int>, ppt <int>, ppo <int>, ppg <int>, ppga <int>,
-#> #   pkt <int>, pks <int>, pkg <int>, pkga <int>, faceoffs <int>, pim <int>,
-#> #   sog <int>, sog_percentage <dbl>, pp_percentage <dbl>, pk_percentage <dbl>,
-#> #   fow <int>, fol <int>, faceoffs_percentage <dbl>
+#> Error in .euro_check_status(resp) : 
+#>   www.nationalleague.ch/api/games/20261105000325 answered HTTP 500:
+#> <!DOCTYPE html> <html lang="en-US" xmlns="http://www.w3.org/1999/xhtml"> <head>
+#> <meta charset="utf-8" /> <title> HTTP Error 500.30 - ASP.NET Core app failed to
+#> start </title> <style> body { font-famil
 # }
 ```

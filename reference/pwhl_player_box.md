@@ -199,10 +199,10 @@ A named list of data frames: `skaters`, `goalies`.
 #> 
 #> $goalies
 #>   player_id first_name last_name position team_id game_id league   toi
-#> 1        19       Emma Söderberg        G       1      27   pwhl     0
+#> 1        19       Emma Söderberg        G       1      27   pwhl  <NA>
 #> 2         6      Aerin   Frankel        G       1      27   pwhl 62:36
 #> 3        85     Elaine     Chuli        G       3      27   pwhl 62:36
-#> 4        28  Ann-Renée  Desbiens        G       3      27   pwhl     0
+#> 4        28  Ann-Renée  Desbiens        G       3      27   pwhl  <NA>
 #>   time_on_ice saves goals_against shots_against goals assists points
 #> 1          NA     0             0             0     0       0      0
 #> 2        62.6    28             2            30     0       0      0

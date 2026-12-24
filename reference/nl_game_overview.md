@@ -129,18 +129,15 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(nl_game_overview(game_id = 20261105000325))
-#> ── National League Game Overview Information from nationalleague.ch ────────────
-#> ℹ Data updated: 2026-12-24 01:06:06 UTC
-#> # A tibble: 1 × 47
-#>   game_id home_team_short_name home_team_name away_team_short_name
-#>     <dbl> <chr>                <chr>          <chr>               
-#> 1 2.03e13 HCD                  HC Davos       SCL                 
-#> # ℹ 43 more variables: away_team_name <chr>, home_team_id <dbl>,
-#> #   away_team_id <dbl>, vimeo_video_id <dbl>, date <chr>, status <chr>,
-#> #   base_status <chr>, home_team_result <int>, away_team_result <int>,
-#> #   is_overtime <lgl>, is_shootout <lgl>, highlight_vimeo_video_id <dbl>,
-#> #   has_highlight <lgl>, is_current <lgl>, is_current_for_team <lgl>,
-#> #   tv_partner <chr>, spectators <int>, has_my_sports <lgl>, referees <chr>,
-#> #   is_exhibition <lgl>, home_team_coach <chr>, away_team_coach <chr>, …
+#> Error in .polite_perform(.build_request(url, query, headers), retry_statuses = retry_statuses) : 
+#>   www.nationalleague.ch/api/games/20261105000325: fetch failed after 3
+#> attempts: Failed to perform HTTP request. Caused by error in
+#> `curl::curl_fetch_memory()`: ! Timeout was reached [www.nationalleague.ch]:
+#> Operation timed out after 60001 milliseconds with 0 bytes received
+#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
+#> ! Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Timeout was reached [www.nationalleague.ch]:
+#> Operation timed out after 60001 milliseconds with 0 bytes received
 # }
 ```

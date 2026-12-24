@@ -42,7 +42,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_conferences())
 #> ── NHL Conferences data from ESPN.com ───────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 00:59:49 UTC
+#> ℹ Data updated: 2026-12-24 02:17:04 UTC
 #> # A tibble: 4 × 4
 #>   conference_name    conference_abbreviation division_name division_abbreviation
 #>   <chr>              <chr>                   <chr>         <chr>                

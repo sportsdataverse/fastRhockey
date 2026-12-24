@@ -32,7 +32,7 @@ columns).
 ``` r
  try(fox_nhl_league_leaders("scoring")) 
 #> ── Fox Sports NHL league_leaders ────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 01:01:05 UTC
+#> ℹ Data updated: 2026-12-24 02:18:15 UTC
 #> # A tibble: 100 × 7
 #>    players v2           gp    entity_id g     a     p    
 #>    <chr>   <chr>        <chr> <chr>     <chr> <chr> <chr>

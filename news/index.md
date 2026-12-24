@@ -271,6 +271,10 @@ returned. Code that upgrades from 1.0.0 may need to change.
 
 #### Bug fixes
 
+- [`pwhl_player_box()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_box.md)
+  keeps missing goalie time on ice as `NA` and preserves the recorded
+  values for shots against, goals against and saves.
+
 - [`pwhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_pbp.md)
   and the other HockeyTech `*_pbp()` functions name the blocker of a
   blocked shot (`player_two_*`) and the shooter, goalie and team of a

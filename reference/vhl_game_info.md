@@ -121,7 +121,7 @@ Other VHL Functions:
 # \donttest{
   try(vhl_game_info(season = 2026, game_id = 899223))
 #> ── VHL Game Info Information from vhlru.ru ──────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 01:08:05 UTC
+#> ℹ Data updated: 2026-12-24 02:40:58 UTC
 #> # A tibble: 1 × 32
 #>   game_id season stage   game_number    tn date  local_time date_text attendance
 #>     <int>  <int> <chr>         <int> <int> <chr> <chr>      <chr>          <int>

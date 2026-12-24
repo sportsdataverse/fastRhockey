@@ -73,7 +73,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_season_group(season = 2026, season_type = 2, group_id = 7))
 #> ── NHL Season Group data from ESPN core-v2 ──────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 01:00:25 UTC
+#> ℹ Data updated: 2026-12-24 02:17:37 UTC
 #> # A tibble: 1 × 15
 #>   season season_type group_id id    uid   name  abbreviation slug  is_conference
 #>    <int>       <int>    <int> <chr> <chr> <chr> <chr>        <chr> <lgl>        

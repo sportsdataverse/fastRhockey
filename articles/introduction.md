@@ -123,10 +123,10 @@ library(ggplot2)
 nhl_pbp <- load_nhl_pbp(seasons = 2026)
 
 dim(nhl_pbp)
-#> [1] 1100073      94
+#> [1] 1100073      96
 ```
 
-That is 1,100,073 events from 1,395 games. The columns you will use
+That is 1,100,073 events from 1,394 games. The columns you will use
 most:
 
 - `event_type`: what happened (`SHOT`, `GOAL`, `MISSED_SHOT`,

@@ -53,7 +53,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_news(limit = 10))
 #> ── NHL News data from ESPN.com ──────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 01:00:07 UTC
+#> ℹ Data updated: 2026-12-24 02:17:19 UTC
 #> # A tibble: 10 × 12
 #>    article_id now_id     content_key    type  headline description last_modified
 #>    <chr>      <chr>      <chr>          <chr> <chr>    <chr>       <chr>        

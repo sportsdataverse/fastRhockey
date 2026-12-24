@@ -73,7 +73,7 @@ Saiem Gilani
     # ESPN may list no franchises for a league; skip the detail call then
     if (nrow(fcs) > 0) espn_mch_franchise(franchise_id = fcs$franchise_id[1])
   })
-#> ! 2026-12-24 00:58:48.016535: No franchise items returned for mens-college-hockey.
+#> ! 2026-12-24 02:16:13.712364: No franchise items returned for mens-college-hockey.
 # }
 # \donttest{
   try({
@@ -81,7 +81,7 @@ Saiem Gilani
     if (nrow(fcs) > 0) espn_wch_franchise(franchise_id = fcs$franchise_id[1])
   })
 #> ── WOMENS-COLLEGE-HOCKEY Franchise data from ESPN core-v2 ──────────────────────
-#> ℹ Data updated: 2026-12-24 00:58:48 UTC
+#> ℹ Data updated: 2026-12-24 02:16:13 UTC
 #> # A tibble: 1 × 15
 #>   franchise_id id    uid            slug    location name  nickname abbreviation
 #>   <chr>        <chr> <chr>          <chr>   <chr>    <chr> <chr>    <chr>       
