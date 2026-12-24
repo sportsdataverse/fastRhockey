@@ -1,0 +1,823 @@
+[
+ {
+  "id": 2023020096,
+  "season": 20232024,
+  "homeTeam": {
+   "id": 20,
+   "abbrev": "CGY"
+  },
+  "awayTeam": {
+   "id": 3,
+   "abbrev": "NYR"
+  },
+  "plays": [
+   {
+    "eventId": 72,
+    "periodDescriptor": {
+     "number": 1,
+     "periodType": "REG",
+     "maxRegulationPeriods": 3
+    },
+    "timeInPeriod": "01:50",
+    "timeRemaining": "18:10",
+    "situationCode": "1551",
+    "homeTeamDefendingSide": "right",
+    "typeCode": 508,
+    "typeDescKey": "blocked-shot",
+    "sortOrder": 31,
+    "details": {
+     "eventOwnerTeamId": 20,
+     "losingPlayerId": null,
+     "winningPlayerId": null,
+     "xCoord": -53,
+     "yCoord": -19,
+     "zoneCode": "D",
+     "reason": "blocked",
+     "shotType": null,
+     "shootingPlayerId": 8477851,
+     "goalieInNetId": null,
+     "awaySOG": null,
+     "homeSOG": null,
+     "scoringPlayerId": null,
+     "scoringPlayerTotal": null,
+     "assist1PlayerId": null,
+     "assist1PlayerTotal": null,
+     "assist2PlayerId": null,
+     "assist2PlayerTotal": null,
+     "awayScore": null,
+     "homeScore": null,
+     "highlightClipSharingUrl": null,
+     "highlightClip": null,
+     "blockingPlayerId": 8471218,
+     "hittingPlayerId": null,
+     "hitteePlayerId": null,
+     "playerId": null,
+     "secondaryReason": null,
+     "typeCode": null,
+     "descKey": null,
+     "duration": null,
+     "servedByPlayerId": null,
+     "committedByPlayerId": null,
+     "drawnByPlayerId": null
+    },
+    "pptReplayUrl": null
+   },
+   {
+    "eventId": 1006,
+    "periodDescriptor": {
+     "number": 3,
+     "periodType": "REG",
+     "maxRegulationPeriods": 3
+    },
+    "timeInPeriod": "14:39",
+    "timeRemaining": "05:21",
+    "situationCode": "1551",
+    "homeTeamDefendingSide": "right",
+    "typeCode": 508,
+    "typeDescKey": "blocked-shot",
+    "sortOrder": 699,
+    "details": {
+     "eventOwnerTeamId": 3,
+     "losingPlayerId": null,
+     "winningPlayerId": null,
+     "xCoord": 69,
+     "yCoord": -20,
+     "zoneCode": "O",
+     "reason": "teammate-blocked",
+     "shotType": null,
+     "shootingPlayerId": 8471218,
+     "goalieInNetId": null,
+     "awaySOG": null,
+     "homeSOG": null,
+     "scoringPlayerId": null,
+     "scoringPlayerTotal": null,
+     "assist1PlayerId": null,
+     "assist1PlayerTotal": null,
+     "assist2PlayerId": null,
+     "assist2PlayerTotal": null,
+     "awayScore": null,
+     "homeScore": null,
+     "highlightClipSharingUrl": null,
+     "highlightClip": null,
+     "blockingPlayerId": 8482157,
+     "hittingPlayerId": null,
+     "hitteePlayerId": null,
+     "playerId": null,
+     "secondaryReason": null,
+     "typeCode": null,
+     "descKey": null,
+     "duration": null,
+     "servedByPlayerId": null,
+     "committedByPlayerId": null,
+     "drawnByPlayerId": null
+    },
+    "pptReplayUrl": null
+   }
+  ],
+  "rosterSpots": [
+   {
+    "teamId": 3,
+    "playerId": 8471218,
+    "firstName": {
+     "default": "Blake",
+     "cs": null,
+     "de": null,
+     "es": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "lastName": {
+     "default": "Wheeler",
+     "cs": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "sweaterNumber": 17,
+    "positionCode": "R",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20232024/NYR/8471218.png"
+   },
+   {
+    "teamId": 20,
+    "playerId": 8477851,
+    "firstName": {
+     "default": "Jordan",
+     "cs": null,
+     "de": null,
+     "es": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "lastName": {
+     "default": "Oesterle",
+     "cs": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "sweaterNumber": 82,
+    "positionCode": "D",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20232024/CGY/8477851.png"
+   },
+   {
+    "teamId": 3,
+    "playerId": 8482157,
+    "firstName": {
+     "default": "Will",
+     "cs": null,
+     "de": null,
+     "es": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "lastName": {
+     "default": "Cuylle",
+     "cs": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "sweaterNumber": 50,
+    "positionCode": "L",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20232024/NYR/8482157.png"
+   }
+  ]
+ },
+ {
+  "id": 2023020127,
+  "season": 20232024,
+  "homeTeam": {
+   "id": 1,
+   "abbrev": "NJD"
+  },
+  "awayTeam": {
+   "id": 30,
+   "abbrev": "MIN"
+  },
+  "plays": [
+   {
+    "eventId": 67,
+    "periodDescriptor": {
+     "number": 1,
+     "periodType": "REG",
+     "maxRegulationPeriods": 3
+    },
+    "timeInPeriod": "01:06",
+    "timeRemaining": "18:54",
+    "situationCode": "1451",
+    "homeTeamDefendingSide": "left",
+    "typeCode": 508,
+    "typeDescKey": "blocked-shot",
+    "sortOrder": 24,
+    "details": {
+     "eventOwnerTeamId": 1,
+     "losingPlayerId": null,
+     "winningPlayerId": null,
+     "xCoord": 69,
+     "yCoord": 16,
+     "zoneCode": "D",
+     "reason": "blocked",
+     "typeCode": null,
+     "descKey": null,
+     "duration": null,
+     "committedByPlayerId": null,
+     "drawnByPlayerId": null,
+     "shotType": null,
+     "shootingPlayerId": 8481559,
+     "goalieInNetId": null,
+     "awaySOG": null,
+     "homeSOG": null,
+     "blockingPlayerId": 8477541,
+     "scoringPlayerId": null,
+     "scoringPlayerTotal": null,
+     "assist1PlayerId": null,
+     "assist1PlayerTotal": null,
+     "assist2PlayerId": null,
+     "assist2PlayerTotal": null,
+     "awayScore": null,
+     "homeScore": null,
+     "highlightClipSharingUrl": null,
+     "highlightClip": null,
+     "playerId": null,
+     "hittingPlayerId": null,
+     "hitteePlayerId": null,
+     "secondaryReason": null,
+     "servedByPlayerId": null
+    },
+    "pptReplayUrl": null
+   },
+   {
+    "eventId": 306,
+    "periodDescriptor": {
+     "number": 1,
+     "periodType": "REG",
+     "maxRegulationPeriods": 3
+    },
+    "timeInPeriod": "02:47",
+    "timeRemaining": "17:13",
+    "situationCode": "1551",
+    "homeTeamDefendingSide": "left",
+    "typeCode": 508,
+    "typeDescKey": "blocked-shot",
+    "sortOrder": 46,
+    "details": {
+     "eventOwnerTeamId": 1,
+     "losingPlayerId": null,
+     "winningPlayerId": null,
+     "xCoord": 78,
+     "yCoord": -3,
+     "zoneCode": "O",
+     "reason": "teammate-blocked",
+     "typeCode": null,
+     "descKey": null,
+     "duration": null,
+     "committedByPlayerId": null,
+     "drawnByPlayerId": null,
+     "shotType": null,
+     "shootingPlayerId": 8481559,
+     "goalieInNetId": null,
+     "awaySOG": null,
+     "homeSOG": null,
+     "blockingPlayerId": 8478414,
+     "scoringPlayerId": null,
+     "scoringPlayerTotal": null,
+     "assist1PlayerId": null,
+     "assist1PlayerTotal": null,
+     "assist2PlayerId": null,
+     "assist2PlayerTotal": null,
+     "awayScore": null,
+     "homeScore": null,
+     "highlightClipSharingUrl": null,
+     "highlightClip": null,
+     "playerId": null,
+     "hittingPlayerId": null,
+     "hitteePlayerId": null,
+     "secondaryReason": null,
+     "servedByPlayerId": null
+    },
+    "pptReplayUrl": null
+   },
+   {
+    "eventId": 177,
+    "periodDescriptor": {
+     "number": 3,
+     "periodType": "REG",
+     "maxRegulationPeriods": 3
+    },
+    "timeInPeriod": "19:39",
+    "timeRemaining": "00:21",
+    "situationCode": "0641",
+    "homeTeamDefendingSide": "left",
+    "typeCode": 508,
+    "typeDescKey": "blocked-shot",
+    "sortOrder": 730,
+    "details": {
+     "eventOwnerTeamId": 30,
+     "losingPlayerId": null,
+     "winningPlayerId": null,
+     "xCoord": -54,
+     "yCoord": -29,
+     "zoneCode": "O",
+     "reason": "teammate-blocked",
+     "typeCode": null,
+     "descKey": null,
+     "duration": null,
+     "committedByPlayerId": null,
+     "drawnByPlayerId": null,
+     "shotType": null,
+     "shootingPlayerId": 8478864,
+     "goalieInNetId": null,
+     "awaySOG": null,
+     "homeSOG": null,
+     "blockingPlayerId": 8477451,
+     "scoringPlayerId": null,
+     "scoringPlayerTotal": null,
+     "assist1PlayerId": null,
+     "assist1PlayerTotal": null,
+     "assist2PlayerId": null,
+     "assist2PlayerTotal": null,
+     "awayScore": null,
+     "homeScore": null,
+     "highlightClipSharingUrl": null,
+     "highlightClip": null,
+     "playerId": null,
+     "hittingPlayerId": null,
+     "hitteePlayerId": null,
+     "secondaryReason": null,
+     "servedByPlayerId": null
+    },
+    "pptReplayUrl": null
+   }
+  ],
+  "rosterSpots": [
+   {
+    "teamId": 30,
+    "playerId": 8477451,
+    "firstName": {
+     "default": "Ryan",
+     "cs": null,
+     "de": null,
+     "es": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "lastName": {
+     "default": "Hartman",
+     "cs": null,
+     "sk": null
+    },
+    "sweaterNumber": 38,
+    "positionCode": "R",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20232024/MIN/8477451.png"
+   },
+   {
+    "teamId": 30,
+    "playerId": 8477541,
+    "firstName": {
+     "default": "Dakota",
+     "cs": null,
+     "de": null,
+     "es": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "lastName": {
+     "default": "Mermis",
+     "cs": null,
+     "sk": null
+    },
+    "sweaterNumber": 6,
+    "positionCode": "D",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20232024/MIN/8477541.png"
+   },
+   {
+    "teamId": 1,
+    "playerId": 8478414,
+    "firstName": {
+     "default": "Timo",
+     "cs": null,
+     "de": null,
+     "es": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "lastName": {
+     "default": "Meier",
+     "cs": null,
+     "sk": null
+    },
+    "sweaterNumber": 28,
+    "positionCode": "R",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20232024/NJD/8478414.png"
+   },
+   {
+    "teamId": 30,
+    "playerId": 8478864,
+    "firstName": {
+     "default": "Kirill",
+     "cs": null,
+     "de": null,
+     "es": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "lastName": {
+     "default": "Kaprizov",
+     "cs": null,
+     "sk": null
+    },
+    "sweaterNumber": 97,
+    "positionCode": "L",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20232024/MIN/8478864.png"
+   },
+   {
+    "teamId": 1,
+    "playerId": 8481559,
+    "firstName": {
+     "default": "Jack",
+     "cs": null,
+     "de": null,
+     "es": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "lastName": {
+     "default": "Hughes",
+     "cs": null,
+     "sk": null
+    },
+    "sweaterNumber": 86,
+    "positionCode": "C",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20232024/NJD/8481559.png"
+   }
+  ]
+ },
+ {
+  "id": 2023020124,
+  "season": 20232024,
+  "homeTeam": {
+   "id": 23,
+   "abbrev": "VAN"
+  },
+  "awayTeam": {
+   "id": 3,
+   "abbrev": "NYR"
+  },
+  "plays": [
+   {
+    "eventId": 252,
+    "periodDescriptor": {
+     "number": 1,
+     "periodType": "REG",
+     "maxRegulationPeriods": 3
+    },
+    "timeInPeriod": "03:08",
+    "timeRemaining": "16:52",
+    "situationCode": "1551",
+    "homeTeamDefendingSide": "right",
+    "typeCode": 508,
+    "typeDescKey": "blocked-shot",
+    "sortOrder": 51,
+    "details": {
+     "eventOwnerTeamId": 3,
+     "losingPlayerId": null,
+     "winningPlayerId": null,
+     "xCoord": 78,
+     "yCoord": -1,
+     "zoneCode": "D",
+     "shotType": null,
+     "shootingPlayerId": 8476885,
+     "goalieInNetId": null,
+     "awaySOG": null,
+     "homeSOG": null,
+     "reason": "blocked",
+     "hittingPlayerId": null,
+     "hitteePlayerId": null,
+     "blockingPlayerId": 8477369,
+     "playerId": null,
+     "typeCode": null,
+     "descKey": null,
+     "duration": null,
+     "committedByPlayerId": null,
+     "drawnByPlayerId": null,
+     "secondaryReason": null,
+     "scoringPlayerId": null,
+     "scoringPlayerTotal": null,
+     "assist1PlayerId": null,
+     "assist1PlayerTotal": null,
+     "assist2PlayerId": null,
+     "assist2PlayerTotal": null,
+     "awayScore": null,
+     "homeScore": null,
+     "highlightClipSharingUrl": null,
+     "highlightClip": null,
+     "servedByPlayerId": null
+    },
+    "pptReplayUrl": null
+   },
+   {
+    "eventId": 267,
+    "periodDescriptor": {
+     "number": 2,
+     "periodType": "REG",
+     "maxRegulationPeriods": 3
+    },
+    "timeInPeriod": "03:20",
+    "timeRemaining": "16:40",
+    "situationCode": "1551",
+    "homeTeamDefendingSide": "left",
+    "typeCode": 508,
+    "typeDescKey": "blocked-shot",
+    "sortOrder": 298,
+    "details": {
+     "eventOwnerTeamId": 23,
+     "losingPlayerId": null,
+     "winningPlayerId": null,
+     "xCoord": 76,
+     "yCoord": -6,
+     "zoneCode": "O",
+     "shotType": null,
+     "shootingPlayerId": 8480459,
+     "goalieInNetId": null,
+     "awaySOG": null,
+     "homeSOG": null,
+     "reason": "teammate-blocked",
+     "hittingPlayerId": null,
+     "hitteePlayerId": null,
+     "blockingPlayerId": 8478057,
+     "playerId": null,
+     "typeCode": null,
+     "descKey": null,
+     "duration": null,
+     "committedByPlayerId": null,
+     "drawnByPlayerId": null,
+     "secondaryReason": null,
+     "scoringPlayerId": null,
+     "scoringPlayerTotal": null,
+     "assist1PlayerId": null,
+     "assist1PlayerTotal": null,
+     "assist2PlayerId": null,
+     "assist2PlayerTotal": null,
+     "awayScore": null,
+     "homeScore": null,
+     "highlightClipSharingUrl": null,
+     "highlightClip": null,
+     "servedByPlayerId": null
+    },
+    "pptReplayUrl": null
+   },
+   {
+    "eventId": 276,
+    "periodDescriptor": {
+     "number": 2,
+     "periodType": "REG",
+     "maxRegulationPeriods": 3
+    },
+    "timeInPeriod": "12:12",
+    "timeRemaining": "07:48",
+    "situationCode": "1551",
+    "homeTeamDefendingSide": "left",
+    "typeCode": 508,
+    "typeDescKey": "blocked-shot",
+    "sortOrder": 415,
+    "details": {
+     "eventOwnerTeamId": 23,
+     "losingPlayerId": null,
+     "winningPlayerId": null,
+     "xCoord": 70,
+     "yCoord": 24,
+     "zoneCode": "D",
+     "shotType": null,
+     "shootingPlayerId": 8480800,
+     "goalieInNetId": null,
+     "awaySOG": null,
+     "homeSOG": null,
+     "reason": "other-block",
+     "hittingPlayerId": null,
+     "hitteePlayerId": null,
+     "blockingPlayerId": null,
+     "playerId": null,
+     "typeCode": null,
+     "descKey": null,
+     "duration": null,
+     "committedByPlayerId": null,
+     "drawnByPlayerId": null,
+     "secondaryReason": null,
+     "scoringPlayerId": null,
+     "scoringPlayerTotal": null,
+     "assist1PlayerId": null,
+     "assist1PlayerTotal": null,
+     "assist2PlayerId": null,
+     "assist2PlayerTotal": null,
+     "awayScore": null,
+     "homeScore": null,
+     "highlightClipSharingUrl": null,
+     "highlightClip": null,
+     "servedByPlayerId": null
+    },
+    "pptReplayUrl": null
+   },
+   {
+    "eventId": 286,
+    "periodDescriptor": {
+     "number": 3,
+     "periodType": "REG",
+     "maxRegulationPeriods": 3
+    },
+    "timeInPeriod": "09:37",
+    "timeRemaining": "10:23",
+    "situationCode": "1541",
+    "homeTeamDefendingSide": "right",
+    "typeCode": 508,
+    "typeDescKey": "blocked-shot",
+    "sortOrder": 631,
+    "details": {
+     "eventOwnerTeamId": 23,
+     "losingPlayerId": null,
+     "winningPlayerId": null,
+     "xCoord": -73,
+     "yCoord": -1,
+     "zoneCode": "O",
+     "shotType": null,
+     "shootingPlayerId": 8480012,
+     "goalieInNetId": null,
+     "awaySOG": null,
+     "homeSOG": null,
+     "reason": "teammate-blocked",
+     "hittingPlayerId": null,
+     "hitteePlayerId": null,
+     "blockingPlayerId": 8476468,
+     "playerId": null,
+     "typeCode": null,
+     "descKey": null,
+     "duration": null,
+     "committedByPlayerId": null,
+     "drawnByPlayerId": null,
+     "secondaryReason": null,
+     "scoringPlayerId": null,
+     "scoringPlayerTotal": null,
+     "assist1PlayerId": null,
+     "assist1PlayerTotal": null,
+     "assist2PlayerId": null,
+     "assist2PlayerTotal": null,
+     "awayScore": null,
+     "homeScore": null,
+     "highlightClipSharingUrl": null,
+     "highlightClip": null,
+     "servedByPlayerId": null
+    },
+    "pptReplayUrl": null
+   }
+  ],
+  "rosterSpots": [
+   {
+    "teamId": 23,
+    "playerId": 8476468,
+    "firstName": {
+     "default": "J.T.",
+     "cs": null,
+     "sk": null,
+     "fi": null
+    },
+    "lastName": {
+     "default": "Miller",
+     "cs": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "sweaterNumber": 9,
+    "positionCode": "C",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20232024/VAN/8476468.png"
+   },
+   {
+    "teamId": 3,
+    "playerId": 8476885,
+    "firstName": {
+     "default": "Jacob",
+     "cs": null,
+     "sk": null,
+     "fi": null
+    },
+    "lastName": {
+     "default": "Trouba",
+     "cs": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "sweaterNumber": 8,
+    "positionCode": "D",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20232024/NYR/8476885.png"
+   },
+   {
+    "teamId": 23,
+    "playerId": 8477369,
+    "firstName": {
+     "default": "Carson",
+     "cs": null,
+     "sk": null,
+     "fi": null
+    },
+    "lastName": {
+     "default": "Soucy",
+     "cs": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "sweaterNumber": 7,
+    "positionCode": "D",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20232024/VAN/8477369.png"
+   },
+   {
+    "teamId": 23,
+    "playerId": 8478057,
+    "firstName": {
+     "default": "Dakota",
+     "cs": null,
+     "sk": null,
+     "fi": null
+    },
+    "lastName": {
+     "default": "Joshua",
+     "cs": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "sweaterNumber": 81,
+    "positionCode": "C",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20232024/VAN/8478057.png"
+   },
+   {
+    "teamId": 23,
+    "playerId": 8480012,
+    "firstName": {
+     "default": "Elias",
+     "cs": null,
+     "sk": null,
+     "fi": null
+    },
+    "lastName": {
+     "default": "Pettersson",
+     "cs": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "sweaterNumber": 40,
+    "positionCode": "C",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20232024/VAN/8480012.png"
+   },
+   {
+    "teamId": 23,
+    "playerId": 8480459,
+    "firstName": {
+     "default": "Pius",
+     "cs": null,
+     "sk": null,
+     "fi": null
+    },
+    "lastName": {
+     "default": "Suter",
+     "cs": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "sweaterNumber": 24,
+    "positionCode": "C",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20232024/VAN/8480459.png"
+   },
+   {
+    "teamId": 23,
+    "playerId": 8480800,
+    "firstName": {
+     "default": "Quinn",
+     "cs": null,
+     "sk": null,
+     "fi": null
+    },
+    "lastName": {
+     "default": "Hughes",
+     "cs": null,
+     "fi": null,
+     "sk": null,
+     "sv": null
+    },
+    "sweaterNumber": 43,
+    "positionCode": "D",
+    "headshot": "https://assets.nhle.com/mugs/nhl/20232024/VAN/8480800.png"
+   }
+  ]
+ }
+]

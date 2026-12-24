@@ -62,3 +62,11 @@ instead of 601978.
 `text_plays.json`: one real play of each goal, miss, penalty and rare event kind, 2009-10 to 2025-26, from
 `nhl/json/raw/<game_id>.json` in `sportsdataverse/fastRhockey-nhl-raw`, with the game's `home_id` and `away_id` added.
 `test-play_text.R` reads it.
+
+`blocked_shots.json`: 9 real blocks from games 2023020096, 2023020124 and 2023020127 of the same source, with only the
+players involved kept in `rosterSpots`: 3 `blocked`, 5 `teammate-blocked` and 1 `other-block`, which names no blocker.
+The feed gives all of them the shooter's team. A copy of the same file in `fastRhockey-nhl-raw`; `test-play_text.R` reads it.
+
+`blocked_shots_2010.json`: 2 real blocks (one by each team) from game 2010020001 of the same source, trimmed the same
+way, without the `null` keys the saved copy adds: the feed leaves out a key it has no value for. It gives no reason on a
+blocked shot before 2023-24. `test-play_text.R` reads it.
