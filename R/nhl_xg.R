@@ -47,7 +47,8 @@
 #'
 #' ## **Dependencies**
 #'
-#' The `xgboost` suggested package is required. If it is absent,
+#' The `xgboost` suggested package, 3.1.0 or newer, is required (older versions
+#' score the models wrongly, without an error). If it is absent or older,
 #' [helper_nhl_calculate_xg()] returns `pbp` with an `xg = NA_real_` column
 #' and warns (once per session).
 #'

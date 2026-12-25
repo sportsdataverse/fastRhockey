@@ -46,11 +46,7 @@ local_fake_xgboost <- function(env = parent.frame()) {
 # refresh_xg_models() checks for xgboost (a Suggests) before it touches the cache; the
 # coverage job does not install it, so these tests report it present (the loader is faked).
 local_xgboost_present <- function(env = parent.frame()) {
-    real <- requireNamespace
-    local_mocked_bindings(
-        requireNamespace = function(package, ...) if (identical(package, "xgboost")) TRUE else real(package, ...),
-        .package = "base", .env = env
-    )
+    local_mocked_bindings(.has_xgboost = function() TRUE, .env = env)
 }
 
 test_that("loading the package does not fetch the xG models", {

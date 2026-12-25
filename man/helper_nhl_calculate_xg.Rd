@@ -26,7 +26,8 @@ The original \code{pbp} data frame, same rows in the same order, with an
 }
 
 
-If \code{xgboost} is not installed, every \code{xg} is NA and the function raises a
+If \code{xgboost} 3.1.0 or newer is not installed, every \code{xg} is NA (older
+versions score the models wrongly, without an error) and the function raises a
 warning of class \code{fastRhockey_no_xgboost} (once per session).
 }
 \description{

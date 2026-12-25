@@ -37,7 +37,8 @@
 #'    |:--------|:-------|:----------------------------------------------------|
 #'    |xg       |numeric |Expected-goal probability of the shot, NA for non-shot events. |
 #'
-#'   If `xgboost` is not installed, every `xg` is NA and the function raises a
+#'   If `xgboost` 3.1.0 or newer is not installed, every `xg` is NA (older
+#'   versions score the models wrongly, without an error) and the function raises a
 #'   warning of class `fastRhockey_no_xgboost` (once per session).
 #'
 #' @export
@@ -50,10 +51,11 @@
 #'   pbp[!is.na(pbp$xg), c("event_type", "shot_distance", "shot_angle", "xg")]
 #' }
 helper_nhl_calculate_xg <- function(pbp) {
-    if (!requireNamespace("xgboost", quietly = TRUE)) {
+    if (!.has_xgboost()) {
+        min_xgb <- .XGB_MIN
         cli::cli_warn(c(
-            "Package {.pkg xgboost} is not installed, so {.field xg} is {.val {NA}}.",
-            "i" = "Install it with {.code install.packages(\"xgboost\")}."
+            "Package {.pkg xgboost} {min_xgb} or newer is not installed, so {.field xg} is {.val {NA}}.",
+            "i" = "Older versions score the xG models wrongly. Install it with {.code install.packages(\"xgboost\")} and restart R."
         ), class = "fastRhockey_no_xgboost", .frequency = "once",
         .frequency_id = "fastRhockey_no_xgboost")
         pbp$xg <- rep(NA_real_, nrow(pbp))

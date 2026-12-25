@@ -53,7 +53,8 @@ The input \code{pbp} data frame must include \code{event_type}, \code{secondary_
 
 \subsection{\strong{Dependencies}}{
 
-The \code{xgboost} suggested package is required. If it is absent,
+The \code{xgboost} suggested package, 3.1.0 or newer, is required (older versions
+score the models wrongly, without an error). If it is absent or older,
 \code{\link[=helper_nhl_calculate_xg]{helper_nhl_calculate_xg()}} returns \code{pbp} with an \code{xg = NA_real_} column
 and warns (once per session).
 }

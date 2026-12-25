@@ -100,9 +100,41 @@ test_that("NHL - helper_nhl_calculate_xg returns NA xg with a warning without xg
         class = "fastRhockey_no_xgboost"
     )
     expect_equal(nrow(out), nrow(games[[1]]))
+    expect_type(out$xg, "double")
     expect_true(all(is.na(out$xg)))
 
     empty <- suppressWarnings(helper_nhl_calculate_xg(games[[1]][0, ]))
     expect_equal(nrow(empty), 0L)
     expect_type(empty$xg, "double")
+})
+
+test_that("NHL - an xgboost before 3.1.0 is refused, not scored with", {
+    floor <- utils::packageDescription("fastRhockey")$Suggests
+    expect_match(floor, paste0("xgboost (>= ", .XGB_MIN, ")"), fixed = TRUE)
+    local_mocked_bindings(requireNamespace = function(...) TRUE, .package = "base")
+    local_mocked_bindings(.xgb_version = function() package_version("3.0.5"))
+    expect_false(.has_xgboost())
+
+    games <- readRDS(test_path("fixtures", "nhl", "xg_two_games.rds"))
+    withr::local_options(rlib_warning_verbosity = "verbose")
+    expect_warning(out <- helper_nhl_calculate_xg(games[[1]]), class = "fastRhockey_no_xgboost")
+    expect_equal(nrow(out), nrow(games[[1]]))
+    expect_s3_class(out, class(games[[1]]), exact = TRUE)
+    expect_type(out$xg, "double")
+    expect_true(all(is.na(out$xg)))
+    expect_error(refresh_xg_models(), "3.1.0 or newer")
+
+    local_mocked_bindings(.xgb_version = function() package_version("3.1.0"))
+    expect_true(.has_xgboost())
+})
+
+test_that("NHL - the xgboost version is the loaded one, compared as a version", {
+    local_mocked_bindings(requireNamespace = function(...) TRUE, .package = "base")
+    # Below the floor, at it, and above it, with three and four parts.
+    ok <- c("1.7.11.1" = FALSE, "2.1.4.1" = FALSE, "3.1.0" = TRUE, "3.4.2.1" = TRUE, "3.10.0" = TRUE)
+    for (v in names(ok)) {
+        local_mocked_bindings(getNamespaceVersion = function(ns) c(version = v), .package = "base")
+        expect_true(.xgb_version() == v)
+        expect_equal(.has_xgboost(), ok[[v]], info = v)
+    }
 })

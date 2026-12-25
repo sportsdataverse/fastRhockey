@@ -29,12 +29,12 @@ skip_euro_test <- function() skip_live_test("RUN_EURO_TESTS", "European hockey")
 # Slow NHL tests (one request per team) need RUN_SLOW_NHL_TESTS on top of RUN_NHL_TESTS.
 skip_slow_nhl_test <- function() skip_live_test("RUN_SLOW_NHL_TESTS", "Slow NHL")
 
-# nhl_game_pbp() scores xG. Without xgboost (a Suggests; the coverage job removes it)
+# nhl_game_pbp() scores xG. Without xgboost 3.1.0 or newer (a Suggests; the coverage job removes it)
 # every xg is NA and it warns, by design, once per session. Evaluate `expr` so that
 # warning fires on every call and is asserted, and return its value either way.
 expect_xgboost_warning_if_absent <- function(expr) {
   withr::local_options(rlib_warning_verbosity = "verbose")
-  if (requireNamespace("xgboost", quietly = TRUE)) {
+  if (fastRhockey:::.has_xgboost()) {
     return(expr)
   }
   out <- NULL
