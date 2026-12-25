@@ -217,3 +217,67 @@ test_that(".fetch_nhl_season_playoffs: returns empty tibble when no playoffs", {
     expect_s3_class(out, "data.frame")
     expect_equal(nrow(out), 0L)
 })
+
+test_that(".nhl_eastern_date: dates a game by its Eastern start", {
+    skip_on_cran()
+    expect_equal(
+        fastRhockey:::.nhl_eastern_date(c(
+            "2020-08-13T02:30:00Z", # 10:30 PM on the 12th, daylight time
+            "2024-01-16T04:30:00Z", # 11:30 PM on the 15th, standard time
+            "2024-04-21T16:30:00Z",
+            NA
+        )),
+        c("2020-08-12", "2024-01-15", "2024-04-21", NA)
+    )
+})
+
+test_that("a playoff game keeps the date the league gives it", {
+    skip_on_cran()
+    local_http_fixtures()
+    # Vancouver-St. Louis 2020: the series feed has only UTC starts, the daily
+    # schedule has the league's own dates.
+    raw <- fastRhockey:::.fetch_playoff_series("20192020", "H", flatten = FALSE)
+    series <- fastRhockey:::.parse_playoff_series_games(raw$games, "H", 1L)
+    week <- nhl_schedule(day = "2020-08-09")
+    both <- merge(series, week, by = "game_id")
+
+    expect_equal(sort(both$game_id), c(2019030181L, 2019030182L))
+    expect_equal(both$game_date.x, both$game_date.y)
+    expect_true(any(substr(both$game_time.x, 1, 10) != both$game_date.y))
+})
+
+test_that("the 2020 playoffs include the 12 round-robin games", {
+    skip_on_cran()
+    local_http_fixtures()
+    # Only series "H" is recorded; the other 22 answer 404 and are skipped.
+    out <- suppressMessages(nhl_schedule(season = 2020, game_type = "playoffs"))
+    robin <- out[out$game_id < 2019030021L, ]
+
+    expect_setequal(robin$game_id, c(2019030001:2019030006, 2019030011:2019030016))
+    expect_true(all(robin$game_type == "P" & robin$playoff_round == 0L))
+    expect_true(all(is.na(robin$series_letter) & is.na(robin$series_game_number)))
+    philadelphia <- robin[robin$game_id == 2019030001L, ]
+    expect_equal(philadelphia$game_date, "2020-08-02")
+    expect_equal(c(philadelphia$away_team_abbr, philadelphia$home_team_abbr), c("PHI", "BOS"))
+    expect_equal(c(philadelphia$away_score, philadelphia$home_score), c(4L, 1L))
+    expect_setequal(out$series_letter[out$game_id >= 2019030021L], "H")
+
+    boston <- suppressMessages(
+        nhl_schedule(season = 2020, team_abbr = "BOS", game_type = "playoffs")
+    )
+    expect_equal(boston$game_id, c(2019030001L, 2019030003L, 2019030005L))
+})
+
+test_that("a failed round-robin week leaves the other games in place", {
+    skip_on_cran()
+    local_mocked_bindings(
+        .read_json_url = function(...) stop("HTTP 503"),
+        .package = "fastRhockey"
+    )
+    expect_message(
+        out <- fastRhockey:::.fetch_nhl_round_robin(),
+        "HTTP 503"
+    )
+    expect_equal(nrow(out), 0L)
+    expect_equal(names(out), names(fastRhockey:::.empty_schedule_tibble()))
+})

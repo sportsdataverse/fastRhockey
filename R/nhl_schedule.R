@@ -32,7 +32,7 @@
 #'    |game_id        |integer   |Unique game identifier.                  |
 #'    |season_full    |character |Full 8-digit season identifier.          |
 #'    |game_type      |character |Game type code (PR/R/P/A).               |
-#'    |game_date      |character |Game date.                               |
+#'    |game_date      |character |Game date in US Eastern time.             |
 #'    |game_time      |character |Scheduled game start time (UTC).         |
 #'    |home_team_abbr |character |Home team abbreviation.                  |
 #'    |away_team_abbr |character |Away team abbreviation.                  |
@@ -42,6 +42,14 @@
 #'    |away_score     |integer   |Away team final score.                   |
 #'    |game_state     |character |Current state of the game.               |
 #'    |venue          |character |Name of the venue.                       |
+#'
+#'    In season mode three more columns describe playoff games (`NA` otherwise):
+#'
+#'    |col_name           |types     |description                          |
+#'    |:------------------|:---------|:------------------------------------|
+#'    |series_letter      |character |Playoff series letter; `NA` for the 2020 round robin. |
+#'    |playoff_round      |integer   |Playoff round; 0 for the 2020 qualifying series and round robin. |
+#'    |series_game_number |integer   |Game number within the series.       |
 #' @keywords NHL Schedule
 #' @importFrom jsonlite read_json fromJSON toJSON
 #' @importFrom dplyr bind_rows mutate select rename filter distinct arrange
@@ -294,7 +302,9 @@ nhl_schedule <- function(day = NULL, season = NULL, team_abbr = NULL,
     # api-web overlaps place/common inconsistently across seasons, doubling a
     # token both ways: "NY Rangers" + "Rangers" -> "NY Rangers Rangers", and
     # "Utah" + "Utah Hockey Club" -> "Utah Utah Hockey Club". Collapse adjacent
-    # duplicate words so the full name stays canonical either way.
+    # duplicate words so the full name stays canonical either way. Only the
+    # playoff-series feed writes "NY", which gave a club two names in one season.
+    joined <- sub("^NY ", "New York ", joined)
     vapply(joined, function(s) {
         if (is.na(s)) return(NA_character_)
         w <- strsplit(s, " ", fixed = TRUE)[[1]]
@@ -323,7 +333,7 @@ nhl_schedule <- function(day = NULL, season = NULL, team_abbr = NULL,
             if ("game_date_str" %in% names(games_df)) {
                 games_df$game_date_str
             } else {
-                as.Date(games_df$startTimeUTC)
+                .nhl_eastern_date(games_df$startTimeUTC)
             }
         ),
         game_time = games_df$startTimeUTC,
@@ -492,10 +502,10 @@ nhl_schedule <- function(day = NULL, season = NULL, team_abbr = NULL,
 #' @noRd
 .parse_playoff_series_games <- function(games_df, series_letter, playoff_round) {
     # The playoff-series endpoint returns startTimeUTC but no gameDate field.
-    # Derive gameDate from startTimeUTC so .parse_club_schedule_games() can
-    # produce game_date; mirrors the fallback in .parse_schedule_games().
+    # The league dates a game by its Eastern start, and most playoff games start
+    # after midnight UTC, so the UTC date would be a day late.
     if (!"gameDate" %in% names(games_df) && "startTimeUTC" %in% names(games_df)) {
-        games_df$gameDate <- as.character(as.Date(games_df$startTimeUTC))
+        games_df$gameDate <- .nhl_eastern_date(games_df$startTimeUTC)
     }
 
     base <- .parse_club_schedule_games(games_df)
@@ -514,6 +524,18 @@ nhl_schedule <- function(day = NULL, season = NULL, team_abbr = NULL,
     base$playoff_round <- as.integer(playoff_round)
     base$series_game_number <- sgn
     base
+}
+
+
+#' Eastern calendar date of a UTC start time
+#'
+#' @param start_utc Character vector like `"2024-04-23T00:00:00Z"`.
+#' @return Character vector of `"YYYY-MM-DD"` dates, `NA` where unreadable.
+#' @keywords internal
+#' @noRd
+.nhl_eastern_date <- function(start_utc) {
+    start <- as.POSIXct(start_utc, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
+    format(start, "%Y-%m-%d", tz = "America/New_York")
 }
 
 
@@ -592,9 +614,46 @@ nhl_schedule <- function(day = NULL, season = NULL, team_abbr = NULL,
         )
     }
 
+    if (as.integer(season) == 2020L) {
+        pieces[["round_robin"]] <- .fetch_nhl_round_robin()
+    }
+
     if (length(pieces) == 0) {
         return(.empty_schedule_tibble())
     }
 
     dplyr::bind_rows(pieces)
+}
+
+
+#' Fetch the 2020 seeding round robin
+#'
+#' The 12 games the top four clubs of each conference played on August 2 to 9,
+#' 2020 are playoff games (`gameType` 3) that belong to no series, so the
+#' playoff carousel leaves them out. `playoff_round` is 0, as for the qualifying
+#' series; `series_letter` and `series_game_number` are `NA`.
+#'
+#' @return 16-column tibble of the 12 games; rows of a week that could not be
+#'   fetched are missing, with a `message()` naming the cause.
+#' @keywords internal
+#' @noRd
+.fetch_nhl_round_robin <- function() {
+    weeks <- lapply(c("2020-08-02", "2020-08-09"), function(day) {
+        nhl_schedule(day = day)
+    })
+    games <- dplyr::bind_rows(lapply(weeks, dplyr::as_tibble))
+    if (nrow(games) == 0) {
+        return(.empty_schedule_tibble())
+    }
+
+    # ids 2019030001-06 (East) and 2019030011-16 (West); 2019030021 on are series
+    games <- dplyr::filter(
+        games,
+        .data$game_id >= 2019030001L, .data$game_id <= 2019030016L
+    )
+    games <- dplyr::distinct(games, .data$game_id, .keep_all = TRUE)
+    games$series_letter <- rep(NA_character_, nrow(games))
+    games$playoff_round <- rep(0L, nrow(games))
+    games$series_game_number <- rep(NA_integer_, nrow(games))
+    games
 }

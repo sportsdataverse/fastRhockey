@@ -303,6 +303,6 @@ test_that(".nhl_full_team_name: collapses api-web's inconsistent token doubling"
     )
     expect_equal(
         fastRhockey:::.nhl_full_team_name(team),
-        c("NY Rangers", "Utah Hockey Club", "New York Rangers")
+        c("New York Rangers", "Utah Hockey Club", "New York Rangers")
     )
 })

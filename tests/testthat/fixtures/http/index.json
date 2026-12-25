@@ -347,6 +347,12 @@
     "type": "application/json",
     "trimmed": true
   },
+  "https://api-web.nhle.com/v1/playoff-series/carousel/20192020/": {
+    "file": "0400.gz",
+    "status": 200,
+    "type": "application/json",
+    "trimmed": false
+  },
   "https://api-web.nhle.com/v1/playoff-series/carousel/20242025/": {
     "file": "0183.gz",
     "status": 200,
@@ -587,6 +593,18 @@
     "type": "application/json",
     "trimmed": true
   },
+  "https://api-web.nhle.com/v1/schedule/2020-08-02": {
+    "file": "0402.gz",
+    "status": 200,
+    "type": "application/json",
+    "trimmed": false
+  },
+  "https://api-web.nhle.com/v1/schedule/2020-08-09": {
+    "file": "0403.gz",
+    "status": 200,
+    "type": "application/json",
+    "trimmed": false
+  },
   "https://api-web.nhle.com/v1/schedule-calendar/now": {
     "file": "0227.gz",
     "status": 200,
@@ -598,6 +616,12 @@
     "status": 200,
     "type": "application/json",
     "trimmed": true
+  },
+  "https://api-web.nhle.com/v1/schedule/playoff-series/20192020/H/": {
+    "file": "0404.gz",
+    "status": 200,
+    "type": "application/json",
+    "trimmed": false
   },
   "https://api-web.nhle.com/v1/schedule/playoff-series/20242025/a/": {
     "file": "0184.gz",
