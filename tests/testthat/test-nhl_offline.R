@@ -975,3 +975,31 @@ test_that("nhl_all_players_by_season(season = 2025) parses a recorded response",
   expect_recorded_data(x)
 })
 
+test_that("nhl_playoff_carousel(season = '20192020') parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(nhl_playoff_carousel(season = "20192020"))
+  expect_recorded_data(x)
+})
+
+test_that("nhl_playoff_schedule(season = '20192020', series_letter = 'H') parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(nhl_playoff_schedule(season = "20192020", series_letter = "H"))
+  expect_recorded_data(x)
+})
+
+test_that("nhl_schedule(day = '2020-08-02') parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(nhl_schedule(day = "2020-08-02"))
+  expect_recorded_data(x)
+})
+
+test_that("nhl_schedule(day = '2020-08-09') parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(nhl_schedule(day = "2020-08-09"))
+  expect_recorded_data(x)
+})
+

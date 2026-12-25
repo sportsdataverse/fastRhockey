@@ -300,3 +300,7 @@ espn_nhl_summary(game_id = "401688263") # keep
 espn_nhl_game_all(game_id = "401688263") # keep
 espn_nhl_standings(season = 2025)
 espn_nhl_standings_core(season = 2025)
+nhl_playoff_carousel(season = "20192020") # keep
+nhl_playoff_schedule(season = "20192020", series_letter = "H") # keep
+nhl_schedule(day = "2020-08-02") # keep
+nhl_schedule(day = "2020-08-09") # keep

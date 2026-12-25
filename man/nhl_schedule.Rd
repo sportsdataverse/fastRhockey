@@ -48,7 +48,7 @@ per pre-compiled dataset.\tabular{lll}{
    game_id \tab integer \tab Unique game identifier. \cr
    season_full \tab character \tab Full 8-digit season identifier. \cr
    game_type \tab character \tab Game type code (PR/R/P/A). \cr
-   game_date \tab character \tab Game date. \cr
+   game_date \tab character \tab Game date in US Eastern time. \cr
    game_time \tab character \tab Scheduled game start time (UTC). \cr
    home_team_abbr \tab character \tab Home team abbreviation. \cr
    away_team_abbr \tab character \tab Away team abbreviation. \cr
@@ -58,6 +58,14 @@ per pre-compiled dataset.\tabular{lll}{
    away_score \tab integer \tab Away team final score. \cr
    game_state \tab character \tab Current state of the game. \cr
    venue \tab character \tab Name of the venue. \cr
+}
+
+
+In season mode three more columns describe playoff games (\code{NA} otherwise):\tabular{lll}{
+   col_name \tab types \tab description \cr
+   series_letter \tab character \tab Playoff series letter; \code{NA} for the 2020 round robin. \cr
+   playoff_round \tab integer \tab Playoff round; 0 for the 2020 qualifying series and round robin. \cr
+   series_game_number \tab integer \tab Game number within the series. \cr
 }
 }
 \description{
