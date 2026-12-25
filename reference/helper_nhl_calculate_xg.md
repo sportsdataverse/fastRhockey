@@ -59,8 +59,9 @@ column appended (replacing any existing one):
 | col_name | types | description |
 | xg | numeric | Expected-goal probability of the shot, NA for non-shot events. |
 
-If `xgboost` is not installed, every `xg` is NA and the function raises
-a warning of class `fastRhockey_no_xgboost` (once per session).
+If `xgboost` 3.1.0 or newer is not installed, every `xg` is NA (older
+versions score the models wrongly, without an error) and the function
+raises a warning of class `fastRhockey_no_xgboost` (once per session).
 
 ## Examples
 

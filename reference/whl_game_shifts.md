@@ -40,6 +40,6 @@ Other WHL Functions:
 ``` r
  try(whl_game_shifts(game_id = 27225)) 
 #> ── WHL Game Shifts from HockeyTech ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 19:11:30 UTC
+#> ℹ Data updated: 2026-12-25 01:54:32 UTC
 #> # A tibble: 0 × 0
 ```

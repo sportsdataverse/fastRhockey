@@ -144,7 +144,7 @@ attempt has no `goal` row.
 # \donttest{
 try(pwhl_pbp(game_id = 27))
 #> ── PWHL Play-by-Play data from HockeyTech ───────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 19:08:47 UTC
+#> ℹ Data updated: 2026-12-25 01:51:35 UTC
 #> # A tibble: 114 × 107
 #>    game_id event team_id period_of_game time_of_period x_coord y_coord player_id
 #>      <int> <chr>   <int> <chr>          <chr>            <dbl>   <dbl>     <int>

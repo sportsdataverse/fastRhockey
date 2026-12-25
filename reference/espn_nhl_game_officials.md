@@ -61,7 +61,7 @@ Saiem Gilani
     espn_nhl_game_officials(event_id = sb$game_id[1])
   })
 #> ── NHL Game Officials data from ESPN core-v2 ────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 19:02:24 UTC
+#> ℹ Data updated: 2026-12-25 01:44:20 UTC
 #> # A tibble: 4 × 12
 #>   event_id  cid    official_id first_name last_name full_name display_name order
 #>   <chr>     <chr>  <chr>       <chr>      <chr>     <chr>     <chr>        <int>

@@ -239,7 +239,7 @@ lists every function in this family.
 # \donttest{
   try(nl_team_player_stats(phase = 4940, season = 2026, team_id = 101144))
 #> ── National League Team Player Stats Information from nationalleague.ch ────────
-#> ℹ Data updated: 2026-12-24 19:08:34 UTC
+#> ℹ Data updated: 2026-12-25 01:51:19 UTC
 #> # A tibble: 25 × 145
 #>    player_id first_name last_name team_id team_short_name team_name number
 #>        <dbl> <chr>      <chr>       <dbl> <chr>           <chr>     <chr> 

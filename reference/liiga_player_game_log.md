@@ -94,7 +94,7 @@ lists every function in this family.
 # \donttest{
   try(liiga_player_game_log(player_id = 21870028, season = 2026))
 #> ── Liiga player game log Information from liiga.fi ──────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 19:05:16 UTC
+#> ℹ Data updated: 2026-12-25 01:47:29 UTC
 #> # A tibble: 76 × 42
 #>    player_id season tournament game_str  game_id date                 assists
 #>        <int>  <int> <chr>      <chr>       <int> <chr>                  <int>

@@ -124,12 +124,12 @@ Other VHL Functions:
 #> Error in .polite_perform(req, max_tries = .VHL_ATTEMPTS, backoff = 2) : 
 #>   www.vhlru.ru/en/calendar/: fetch failed after 3 attempts: Failed to
 #> perform HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Stream
-#> error in the HTTP/2 framing layer [www.vhlru.ru]: HTTP/2 stream 43 was not
+#> error in the HTTP/2 framing layer [www.vhlru.ru]: HTTP/2 stream 47 was not
 #> closed cleanly: INTERNAL_ERROR (err 2)
 #> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
 #> ! Failed to perform HTTP request.
 #> Caused by error in `curl::curl_fetch_memory()`:
 #> ! Stream error in the HTTP/2 framing layer [www.vhlru.ru]:
-#> HTTP/2 stream 43 was not closed cleanly: INTERNAL_ERROR (err 2)
+#> HTTP/2 stream 47 was not closed cleanly: INTERNAL_ERROR (err 2)
 # }
 ```

@@ -952,6 +952,12 @@ returned. Code that upgrades from 1.0.0 may need to change.
   stringi and usethis are no longer in Suggests: nothing used them
   ([\#90](https://github.com/sportsdataverse/fastRhockey/issues/90)).
 - `glue (>= 1.5.0)`, for the `.null` argument the failure reports use.
+- `xgboost (>= 3.1.0)` for expected goals. Older versions load the
+  released xG models without an error and score them wrongly, about
+  seven times too high at 5v5. With one installed, `xg` is now `NA` with
+  a warning, as without xgboost, and
+  [`refresh_xg_models()`](https://fastRhockey.sportsdataverse.org/reference/refresh_xg_models.md)
+  stops.
 
 #### Documentation
 

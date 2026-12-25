@@ -180,7 +180,8 @@ Must contain columns needed by <code><a href="helper_nhl_prepare_xg_data.html">h
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The original <code>pbp</code> data frame, same rows in the same order, with an
-<code>xg</code> column appended (replacing any existing one):</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>xg</td><td>numeric</td><td>Expected-goal probability of the shot, NA for non-shot events.</td></tr></table><p>If <code>xgboost</code> is not installed, every <code>xg</code> is NA and the function raises a
+<code>xg</code> column appended (replacing any existing one):</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>xg</td><td>numeric</td><td>Expected-goal probability of the shot, NA for non-shot events.</td></tr></table><p>If <code>xgboost</code> 3.1.0 or newer is not installed, every <code>xg</code> is NA (older
+versions score the models wrongly, without an error) and the function raises a
 warning of class <code>fastRhockey_no_xgboost</code> (once per session).</p>
     </div>
 

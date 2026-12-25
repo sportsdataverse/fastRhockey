@@ -225,6 +225,8 @@
 <code>Rcpp</code> and <code>RcppParallel</code> are no longer Imports (fastRhockey has no compiled code), and furrr, future, ggplot2, ggrepel, rmarkdown, stringi and usethis are no longer in Suggests: nothing used them (<a href="https://github.com/sportsdataverse/fastRhockey/issues/90" class="external-link">#90</a>).</li>
 <li>
 <code>glue (&gt;= 1.5.0)</code>, for the <code>.null</code> argument the failure reports use.</li>
+<li>
+<code>xgboost (&gt;= 3.1.0)</code> for expected goals. Older versions load the released xG models without an error and score them wrongly, about seven times too high at 5v5. With one installed, <code>xg</code> is now <code>NA</code> with a warning, as without xgboost, and <code><a href="../reference/refresh_xg_models.html">refresh_xg_models()</a></code> stops.</li>
 </ul></div>
 <div class="section level4">
 <h4 id="documentation-1-1-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-1-0"></a></h4>

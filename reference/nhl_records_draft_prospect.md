@@ -64,7 +64,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 ``` r
 # \donttest{
   try(nhl_records_draft_prospect())
-#> 2026-12-24 19:07:55.152786: Error fetching records resource 'draft-prospect': HTTP 404 Not Found from https://records.nhl.com/site/api/draft-prospect
+#> 2026-12-25 01:50:36.493583: Error fetching records resource 'draft-prospect': HTTP 404 Not Found from https://records.nhl.com/site/api/draft-prospect
 #> NULL
 # }
 ```

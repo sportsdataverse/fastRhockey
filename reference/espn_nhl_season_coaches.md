@@ -52,7 +52,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_season_coaches(season = 2026))
 #> ── NHL Season Coaches data from ESPN core-v2 ────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 19:02:44 UTC
+#> ℹ Data updated: 2026-12-25 01:44:46 UTC
 #> # A tibble: 32 × 5
 #>    ref                                          coach_id season count page_count
 #>    <chr>                                        <chr>     <int> <int>      <int>
