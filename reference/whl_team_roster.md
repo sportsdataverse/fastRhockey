@@ -48,6 +48,6 @@ Other WHL Functions:
 ``` r
  try(whl_team_roster(team_id = 1)) 
 #> ── WHL Team Roster from HockeyTech ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 01:54:36 UTC
+#> ℹ Data updated: 2026-12-25 23:04:07 UTC
 #> # A tibble: 0 × 0
 ```

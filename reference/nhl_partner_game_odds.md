@@ -24,7 +24,7 @@ Returns a list with game odds data.
 # \donttest{
 try(nhl_partner_game_odds())
 #> $currentOddsDate
-#> [1] "2026-12-24"
+#> [1] "2026-12-25"
 #> 
 #> $bettingPartner
 #> $bettingPartner$partnerId

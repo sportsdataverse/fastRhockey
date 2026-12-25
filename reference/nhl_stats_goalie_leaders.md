@@ -57,7 +57,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 ``` r
 # \donttest{
   try(nhl_stats_goalie_leaders(attribute = "savePctg"))
-#> 2026-12-25 01:50:55.677713: Error fetching goalie leaders: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/leaders/goalies/savePctg: Leaders need a single season, e.g. season=<id>
+#> 2026-12-25 23:01:43.235023: Error fetching goalie leaders: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/leaders/goalies/savePctg: Leaders need a single season, e.g. season=<id>
 #> NULL
 # }
 ```

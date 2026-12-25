@@ -57,13 +57,13 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_mch_franchises())
-#> ! 2026-12-25 01:43:18.651963: No franchise items returned for mens-college-hockey.
+#> ! 2026-12-25 22:54:46.264474: No franchise items returned for mens-college-hockey.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(espn_wch_franchises())
 #> ── WOMENS-COLLEGE-HOCKEY Franchises data from ESPN core-v2 ─────────────────────
-#> ℹ Data updated: 2026-12-25 01:43:18 UTC
+#> ℹ Data updated: 2026-12-25 22:54:46 UTC
 #> # A tibble: 47 × 4
 #>    ref                                             franchise_id count page_count
 #>    <chr>                                           <chr>        <int>      <int>

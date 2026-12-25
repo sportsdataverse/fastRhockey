@@ -41,7 +41,7 @@ Other WHL Functions:
 ``` r
  try(whl_pbp(game_id = 27225)) 
 #> ── WHL Play-by-Play from HockeyTech ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 01:54:34 UTC
+#> ℹ Data updated: 2026-12-25 23:04:05 UTC
 #> # A tibble: 29 × 104
 #>    game_id event team_id period_of_game time_of_period x_coord y_coord player_id
 #>      <int> <chr>   <int> <chr>          <chr>            <dbl>   <dbl>     <int>

@@ -82,7 +82,7 @@ glimpse(pwhl_xg)
 #> $ empty_net      <chr> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "0", NA, NA, NA…
 #> $ penalty_shot   <chr> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "0", NA, NA, NA…
 #> $ goal           <lgl> FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE,…
-#> $ xg             <dbl> 0.03407340, 0.10280321, 0.01676170, 0.15470943, 0.06877…
+#> $ xg             <dbl> 0.03406036, 0.10342805, 0.01679783, 0.15417805, 0.06864…
 #> $ season         <int> 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2…
 ```
 
@@ -189,7 +189,7 @@ pub_eval
 #>    <int> <int> <int>  <dbl>        <dbl>    <dbl>    <dbl>
 #> 1   2024  4922   385   400.        0.962    0.242    0.727
 #> 2   2025  5671   499   464.        1.08     0.266    0.729
-#> 3   2026  7438   601   626.        0.961    0.243    0.752
+#> 3   2026  7438   601   626.        0.961    0.243    0.751
 ```
 
 Across all 18,031 published shots the in-sample rank AUC is 0.7377.
@@ -267,9 +267,9 @@ pwhl_xg %>%
 #> # A tibble: 10 × 5
 #>    player_id shots goals    xg   gax
 #>        <int> <int> <int> <dbl> <dbl>
-#>  1        72   120    18 12.2   5.82
+#>  1        72   120    18 12.2   5.83
 #>  2        32   141    10 12.0  -1.97
-#>  3        20    84    13 10.7   2.33
+#>  3        20    84    13 10.7   2.34
 #>  4        15    84     5 10.4  -5.36
 #>  5        58    97    12 10.1   1.94
 #>  6        23    71    17  9.84  7.16

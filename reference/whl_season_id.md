@@ -37,7 +37,7 @@ Other WHL Functions:
 ``` r
  try(whl_season_id()) 
 #> ── WHL Season IDs from HockeyTech ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 01:54:35 UTC
+#> ℹ Data updated: 2026-12-25 23:04:06 UTC
 #> # A tibble: 80 × 9
 #>    season_id season_name         season_short career playoff start_date end_date
 #>        <int> <chr>               <chr>        <chr>  <chr>   <chr>      <chr>   

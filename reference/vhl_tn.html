@@ -178,27 +178,9 @@ A length-one vector, not a data frame:</p><table class="table table"><tr><td>col
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">vhl_tn</span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Error in .polite_perform(req, max_tries = .VHL_ATTEMPTS, backoff = 2) : </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   www.vhlru.ru/en/calendar/: fetch failed after 3 attempts: Failed to</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> perform HTTP request. <span style="font-weight: bold;">Caused by error in `curl::curl_fetch_memory()`:</span> <span style="color: #BBBB00;">!</span> Stream</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> error in the HTTP/2 framing layer [www.vhlru.ru]: HTTP/2 stream 81 was not</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> closed cleanly: INTERNAL_ERROR (err 2)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Failed to perform HTTP request.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `curl::curl_fetch_memory()`:</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Stream error in the HTTP/2 framing layer [www.vhlru.ru]:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> HTTP/2 stream 81 was not closed cleanly: INTERNAL_ERROR (err 2)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1374</span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">vhl_tn</span><span class="op">(</span><span class="fl">2026</span>, <span class="st">"playoff"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Error in .polite_perform(req, max_tries = .VHL_ATTEMPTS, backoff = 2) : </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   www.vhlru.ru/en/calendar/: fetch failed after 3 attempts: Failed to</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> perform HTTP request. <span style="font-weight: bold;">Caused by error in `curl::curl_fetch_memory()`:</span> <span style="color: #BBBB00;">!</span> Stream</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> error in the HTTP/2 framing layer [www.vhlru.ru]: HTTP/2 stream 87 was not</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> closed cleanly: INTERNAL_ERROR (err 2)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Failed to perform HTTP request.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `curl::curl_fetch_memory()`:</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Stream error in the HTTP/2 framing layer [www.vhlru.ru]:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> HTTP/2 stream 87 was not closed cleanly: INTERNAL_ERROR (err 2)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1375</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

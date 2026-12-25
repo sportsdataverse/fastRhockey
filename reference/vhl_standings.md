@@ -97,15 +97,23 @@ Other VHL Functions:
 ``` r
 # \donttest{
   try(vhl_standings(season = 2026))
-#> Error in .polite_perform(req, max_tries = .VHL_ATTEMPTS, backoff = 2) : 
-#>   www.vhlru.ru/en/calendar/: fetch failed after 3 attempts: Failed to
-#> perform HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Stream
-#> error in the HTTP/2 framing layer [www.vhlru.ru]: HTTP/2 stream 75 was not
-#> closed cleanly: INTERNAL_ERROR (err 2)
-#> Caused by error in `httr2::req_perform()` at fastRhockey/R/euro_hockey_runtime.R:85:5:
-#> ! Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Stream error in the HTTP/2 framing layer [www.vhlru.ru]:
-#> HTTP/2 stream 75 was not closed cleanly: INTERNAL_ERROR (err 2)
+#> ── VHL Standings Information from vhlru.ru ──────────────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-12-25 23:04:02 UTC
+#> # A tibble: 32 × 16
+#>    season stage      tn  rank team     team_season_id games_played  wins ot_wins
+#>     <int> <chr>   <int> <int> <chr>             <int>        <int> <int>   <int>
+#>  1   2026 regular  1374     1 Metallu…          15017           62    40       5
+#>  2   2026 regular  1374     2 Ugra              15035           62    39       4
+#>  3   2026 regular  1374     3 Neftyan…          15019           62    34       3
+#>  4   2026 regular  1374     4 Khimik            15029           62    35       3
+#>  5   2026 regular  1374     5 Magnitka          15016           62    26       7
+#>  6   2026 regular  1374     6 Ryazan-…          15024           62    30       4
+#>  7   2026 regular  1374     7 Omskie …          15021           62    30       4
+#>  8   2026 regular  1374     8 Gornyak…          15008           62    25       3
+#>  9   2026 regular  1374     9 Molot             15018           62    22       4
+#> 10   2026 regular  1374    10 Chelmet           15033           62    30       3
+#> # ℹ 22 more rows
+#> # ℹ 7 more variables: so_wins <int>, so_losses <int>, ot_losses <int>,
+#> #   losses <int>, goals_for <int>, goals_against <int>, points <int>
 # }
 ```

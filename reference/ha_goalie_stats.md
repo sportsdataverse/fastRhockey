@@ -131,7 +131,7 @@ Other HA Functions:
 # \donttest{
   try(ha_goalie_stats(season = 2026, category = "summary"))
 #> ── HA Goalie Stats Information from hockeyallsvenskan.se ── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 01:46:16 UTC
+#> ℹ Data updated: 2026-12-25 22:57:26 UTC
 #> # A tibble: 45 × 16
 #>    season  rank player_name     team_statnet_id   svs svs_perc    gp   gpi    ga
 #>     <int> <int> <chr>           <chr>           <int>    <dbl> <int> <int> <int>
