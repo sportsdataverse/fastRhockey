@@ -302,7 +302,9 @@ nhl_schedule <- function(day = NULL, season = NULL, team_abbr = NULL,
     # api-web overlaps place/common inconsistently across seasons, doubling a
     # token both ways: "NY Rangers" + "Rangers" -> "NY Rangers Rangers", and
     # "Utah" + "Utah Hockey Club" -> "Utah Utah Hockey Club". Collapse adjacent
-    # duplicate words so the full name stays canonical either way.
+    # duplicate words so the full name stays canonical either way. Only the
+    # playoff-series feed writes "NY", which gave a club two names in one season.
+    joined <- sub("^NY ", "New York ", joined)
     vapply(joined, function(s) {
         if (is.na(s)) return(NA_character_)
         w <- strsplit(s, " ", fixed = TRUE)[[1]]
@@ -331,7 +333,7 @@ nhl_schedule <- function(day = NULL, season = NULL, team_abbr = NULL,
             if ("game_date_str" %in% names(games_df)) {
                 games_df$game_date_str
             } else {
-                as.Date(games_df$startTimeUTC)
+                .nhl_eastern_date(games_df$startTimeUTC)
             }
         ),
         game_time = games_df$startTimeUTC,

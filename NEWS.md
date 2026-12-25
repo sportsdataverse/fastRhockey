@@ -170,7 +170,8 @@ Code that upgrades from 1.0.0 may need to change.
   starting at 8 PM Eastern or later (about half of each year's playoffs).
   `nhl_schedule(season = 2020)` also returns the 12 round-robin games of August
   2020, which belong to no playoff series: `playoff_round` is 0 and
-  `series_letter` is `NA`. Seasons already in `load_nhl_schedule()` keep the old
+  `series_letter` is `NA`. The Rangers and Islanders are "New York" in playoff
+  rows too, not "NY". Seasons already in `load_nhl_schedule()` keep the old
   dates until they are rebuilt (#141).
 * `pwhl_pbp()` gives a goal the players who were on the ice for it
   (`on_ice_home`, `on_ice_away`, `strength_state`), overtime goals included.
