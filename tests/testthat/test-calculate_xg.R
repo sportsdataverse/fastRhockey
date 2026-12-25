@@ -109,7 +109,8 @@ test_that("NHL - helper_nhl_calculate_xg returns NA xg with a warning without xg
 })
 
 test_that("NHL - an xgboost before 3.1.0 is refused, not scored with", {
-    floor <- utils::packageDescription("fastRhockey")$Suggests
+    # R wraps Suggests at a width of its own when the package is installed.
+    floor <- gsub("\\s+", " ", utils::packageDescription("fastRhockey")$Suggests)
     expect_match(floor, paste0("xgboost (>= ", .XGB_MIN, ")"), fixed = TRUE)
     local_mocked_bindings(requireNamespace = function(...) TRUE, .package = "base")
     local_mocked_bindings(.xgb_version = function() package_version("3.0.5"))
