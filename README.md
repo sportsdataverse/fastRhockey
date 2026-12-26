@@ -288,7 +288,7 @@ well as the process for scraping that historical data.
 ## **Companion packages**
 
   - [**`sdvplotR`**](https://sdvplotR.sportsdataverse.org/)
-    (`pak::pak("sportsdataverse/sdvplotR")`) adds NHL team logos and
+    (`install.packages("sdvplotR")`) adds NHL team logos and
     colours to `ggplot2` charts and draws shot maps from the
     `fastRhockey` loaders; see its [NHL
     visualization](https://sdvplotR.sportsdataverse.org/articles/nhl-viz.html)

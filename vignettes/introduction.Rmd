@@ -71,8 +71,7 @@ pak::pak("sportsdataverse/fastRhockey")
 **4. Install the helper packages used in this guide.** `dplyr` and `ggplot2` are for data wrangling and plots, `sportyR` and `sdvplotR` draw rinks, and `xgboost` lets you compute NHL xG yourself. None of these are required to use `fastRhockey`.
 
 ```{r install_helpers, eval = FALSE}
-install.packages(c("dplyr", "ggplot2", "sportyR", "xgboost"))
-pak::pak("sportsdataverse/sdvplotR")
+install.packages(c("dplyr", "ggplot2", "sportyR", "sdvplotR", "xgboost"))
 ```
 
 ## How is fastRhockey organised?

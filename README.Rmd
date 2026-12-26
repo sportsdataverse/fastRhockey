@@ -184,7 +184,7 @@ You can view CSVs of historical boxscore and play-by-play on the [**`fastRhockey
 
 ## **Companion packages**
 
-- [**`sdvplotR`**](https://sdvplotR.sportsdataverse.org/) (`pak::pak("sportsdataverse/sdvplotR")`) adds NHL team logos and colours to `ggplot2` charts and draws shot maps from the `fastRhockey` loaders; see its [NHL visualization](https://sdvplotR.sportsdataverse.org/articles/nhl-viz.html) and [NHL shot map](https://sdvplotR.sportsdataverse.org/articles/recipe-nhl-shot-map.html) articles.
+- [**`sdvplotR`**](https://sdvplotR.sportsdataverse.org/) (`install.packages("sdvplotR")`) adds NHL team logos and colours to `ggplot2` charts and draws shot maps from the `fastRhockey` loaders; see its [NHL visualization](https://sdvplotR.sportsdataverse.org/articles/nhl-viz.html) and [NHL shot map](https://sdvplotR.sportsdataverse.org/articles/recipe-nhl-shot-map.html) articles.
 - [**`sportyR`**](https://sportyR.sportsdataverse.org/) (`install.packages("sportyR")`) draws regulation rinks (`sportyR::geom_hockey("nhl")`) to plot the `x_coord_fixed` / `y_coord_fixed` play-by-play coordinates on.
 - [**`hockeyR`**](https://github.com/danmorse314/hockeyR) (Daniel Morse) is the other NHL play-by-play package for R. The `fastRhockey` NHL xG feature pipeline is adapted from hockeyR's.
 - [**`sportsdataverse-py`**](https://py.sportsdataverse.org/) is the Python package; most `fastRhockey` functions have a Python twin of the same name.
