@@ -71,8 +71,7 @@ pak::pak("sportsdataverse/fastRhockey")
 **4. Install the helper packages used in this guide.** `dplyr` and `ggplot2` are for data wrangling and plots, `sportyR` and `sdvplotR` draw rinks, and `xgboost` lets you compute NHL xG yourself. None of these are required to use `fastRhockey`.
 
 ```{r install_helpers, eval = FALSE}
-install.packages(c("dplyr", "ggplot2", "sportyR", "xgboost"))
-pak::pak("sportsdataverse/sdvplotR")
+install.packages(c("dplyr", "ggplot2", "sportyR", "sdvplotR", "xgboost"))
 ```
 
 ## How is fastRhockey organised?
@@ -147,13 +146,12 @@ head(team_xg, 10)
 
 ### Your first hockey chart
 
-Teams above the dashed line scored more goals than their shot quality predicted, through finishing talent, hot goaltending against them, or luck.
+Teams above the dashed line scored more goals than their shot quality predicted, through finishing talent, hot goaltending against them, or luck. The logos come from [`sdvplotR`](https://sdvplotR.sportsdataverse.org/) (`install.packages("sdvplotR")`), whose `geom_sdv_logos()` works like `geom_point()` and reads the team codes as they are.
 
-```{r nhl_first_plot, fig.alt = "Scatter plot of NHL team goals against expected goals for the 2025-26 regular season, with a dashed y equals x line."}
+```{r nhl_first_plot, fig.alt = "Scatter plot of NHL team goals against expected goals for the 2025-26 regular season, each team drawn as its logo, with a dashed y equals x line."}
 ggplot(team_xg, aes(x = xg, y = goals)) +
   geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey50") +
-  geom_point(colour = "#531896", size = 2.5) +
-  geom_text(aes(label = team), vjust = -0.8, size = 3) +
+  sdvplotR::geom_sdv_logos(aes(team = team), league = "nhl", width = 0.055) +
   labs(
     title = "NHL goals vs expected goals, 2025-26 regular season",
     subtitle = "All strengths, unblocked shots; dashed line = goals equal xG",
