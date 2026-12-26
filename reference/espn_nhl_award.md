@@ -55,7 +55,7 @@ Saiem Gilani
     if (nrow(awards) > 0) espn_nhl_award(award_id = awards$award_id[1])
   })
 #> ── NHL Award data from ESPN core-v2 ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 22:55:30 UTC
+#> ℹ Data updated: 2026-12-26 02:43:46 UTC
 #> # A tibble: 1 × 6
 #>   award_id id    name  display_name description award_ref
 #>   <chr>    <chr> <chr> <chr>        <chr>       <chr>    

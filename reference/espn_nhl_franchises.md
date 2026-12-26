@@ -46,7 +46,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_franchises())
 #> ── NHL Franchises data from ESPN core-v2 ────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 22:55:33 UTC
+#> ℹ Data updated: 2026-12-26 02:43:50 UTC
 #> # A tibble: 32 × 4
 #>    ref                                             franchise_id count page_count
 #>    <chr>                                           <chr>        <int>      <int>

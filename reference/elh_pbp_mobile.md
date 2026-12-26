@@ -70,7 +70,7 @@ Other ELH Functions:
 # \donttest{
   try(elh_pbp_mobile(season = 2027, match_id = 2928321))
 #> ── ELH Pbp Mobile Information from hokej.cz ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 22:54:41 UTC
+#> ℹ Data updated: 2026-12-26 02:42:52 UTC
 #> # A tibble: 119 × 4
 #>    comment_id event_type game_seconds content                                   
 #>         <int> <chr>             <int> <chr>                                     

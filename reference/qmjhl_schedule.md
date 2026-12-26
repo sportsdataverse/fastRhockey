@@ -47,7 +47,7 @@ Other QMJHL Functions:
 ``` r
  try(qmjhl_schedule()) 
 #> ── QMJHL Schedule from HockeyTech ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 23:02:29 UTC
+#> ℹ Data updated: 2026-12-26 02:51:22 UTC
 #> # A tibble: 580 × 12
 #>    game_id game_date     game_status home_team home_team_id home_score away_team
 #>      <int> <chr>         <chr>       <chr>            <int> <chr>      <chr>    

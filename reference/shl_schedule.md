@@ -102,7 +102,7 @@ lists every function in this family.
 # \donttest{
   try(shl_schedule(season = 2026))
 #> ── SHL Schedule Information from www.shl.se ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 23:02:51 UTC
+#> ℹ Data updated: 2026-12-26 02:51:44 UTC
 #> # A tibble: 364 × 42
 #>    game_uuid  raw_start_date_time      start_date_time   state overtime shootout
 #>    <chr>      <chr>                    <chr>             <chr> <lgl>    <lgl>   

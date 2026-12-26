@@ -142,7 +142,7 @@ lists every function in this family.
 # \donttest{
   try(khl_game_header(game_id = 898236, season = 2026))
 #> ── KHL Game Header from khl.ru ──────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 22:57:50 UTC
+#> ℹ Data updated: 2026-12-26 02:46:07 UTC
 #> # A tibble: 1 × 47
 #>   game_id tournament_id home_club_id home_team_season_id away_club_id
 #>     <int>         <int>        <int>               <int>        <int>

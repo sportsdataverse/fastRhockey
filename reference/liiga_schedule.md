@@ -88,7 +88,7 @@ lists every function in this family.
 # \donttest{
   try(liiga_schedule(season = 2026, tournament = "runkosarja"))
 #> ── Liiga schedule Information from liiga.fi ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 22:58:45 UTC
+#> ℹ Data updated: 2026-12-26 02:47:00 UTC
 #> # A tibble: 480 × 36
 #>    game_id serie_id season home_team_name away_team_name home_team_id
 #>      <int>    <int>  <int> <chr>          <chr>                 <int>

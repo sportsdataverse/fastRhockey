@@ -108,7 +108,7 @@ Other EIHL eSports functions:
 # \donttest{
   try(eihl_schedule(season = 2027, league_id = 3))
 #> ── EIHL schedule from the eSports hokejovyzapis bucket ──── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 22:54:30 UTC
+#> ℹ Data updated: 2026-12-26 02:42:40 UTC
 #> # A tibble: 270 × 34
 #>    match_id start_date     league_id league season round group home_id home_name
 #>       <int> <chr>              <int> <chr>   <int> <chr> <chr>   <int> <chr>    

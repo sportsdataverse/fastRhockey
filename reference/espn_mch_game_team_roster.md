@@ -81,7 +81,7 @@ Saiem Gilani
     espn_mch_game_team_roster(event_id = eid, team_id = tms$team_id[1])
   })
 #> ── MENS-COLLEGE-HOCKEY Game Team Roster data from ESPN core-v2 ─────────────────
-#> ℹ Data updated: 2026-12-25 22:55:00 UTC
+#> ℹ Data updated: 2026-12-26 02:43:13 UTC
 #> # A tibble: 22 × 13
 #>    event_id cid   team_id player_id jersey display_name scratched scratch_reason
 #>    <chr>    <chr> <chr>   <chr>     <chr>  <chr>        <lgl>     <chr>         
@@ -107,7 +107,7 @@ Saiem Gilani
     espn_wch_game_team_roster(event_id = eid, team_id = tms$team_id[1])
   })
 #> ── WOMENS-COLLEGE-HOCKEY Game Team Roster data from ESPN core-v2 ───────────────
-#> ℹ Data updated: 2026-12-25 22:55:00 UTC
+#> ℹ Data updated: 2026-12-26 02:43:13 UTC
 #> # A tibble: 24 × 13
 #>    event_id cid   team_id player_id jersey display_name scratched scratch_reason
 #>    <chr>    <chr> <chr>   <chr>     <chr>  <chr>        <lgl>     <chr>         

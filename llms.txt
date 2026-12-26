@@ -4549,6 +4549,16 @@ from sportsdataverse-py
 
   **NHL goalie goals saved above expected (GSAx)**
 
+- [`nhl_skater_rapm()`](https://fastRhockey.sportsdataverse.org/reference/nhl_skater_rapm.md)
+  :
+
+  **NHL skater xG RAPM**
+
+- [`nhl_build_stints()`](https://fastRhockey.sportsdataverse.org/reference/nhl_build_stints.md)
+  :
+
+  **Constant-personnel stints from NHL shift charts**
+
 ## Included data
 
 Data included within the package

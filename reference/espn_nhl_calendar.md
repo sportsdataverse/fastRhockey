@@ -42,7 +42,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_calendar())
 #> ── NHL Calendar data from ESPN.com ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 22:55:30 UTC
+#> ℹ Data updated: 2026-12-26 02:43:47 UTC
 #> # A tibble: 193 × 5
 #>    date              calendar_type calendar_start_date calendar_end_date
 #>    <chr>             <chr>         <chr>               <chr>            

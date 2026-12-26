@@ -229,6 +229,21 @@ returned. Code that upgrades from 1.0.0 may need to change.
   A parity test replays sportsdataverse-py’s output on six real 2025-26
   games.
 
+- [`nhl_skater_rapm()`](https://fastRhockey.sportsdataverse.org/reference/nhl_skater_rapm.md)
+  and
+  [`nhl_build_stints()`](https://fastRhockey.sportsdataverse.org/reference/nhl_build_stints.md):
+  per-skater xG RAPM (offense, defense and total per 60) from
+  [`load_nhl_pbp_full()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_pbp_full.md)
+  and
+  [`load_nhl_shifts()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_shifts.md)
+  frames, ports of sportsdataverse-py’s
+  [`nhl_skater_rapm()`](https://fastRhockey.sportsdataverse.org/reference/nhl_skater_rapm.md)
+  and `build_stints()`. The ridge is solved exactly, and lambda is
+  chosen by cross-validation over whole games with no random numbers,
+  matching sportsdataverse-py. A parity test replays its output on seven
+  real 2025-26 games, and the whole 2025-26 season gives the same stints
+  and ratings. Needs the Matrix package (Suggests).
+
 - ESPN college hockey follow-ups: the `espn_mch_*` / `espn_wch_*`
   wrappers take the sportsdataverse-py arguments the shared helpers used
   to drop (scoreboard `week`, `season_type`, `groups`, `limit`;

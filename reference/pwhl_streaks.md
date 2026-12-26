@@ -62,7 +62,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(pwhl_streaks(season = 2025))
 #> ── PWHL Player Streaks ──────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 23:02:25 UTC
+#> ℹ Data updated: 2026-12-26 02:51:16 UTC
 #> # A tibble: 26 × 26
 #>       id player_id rookie first_game_date last_game_date first_name last_name
 #>    <int>     <int> <chr>  <chr>           <chr>          <chr>      <chr>    

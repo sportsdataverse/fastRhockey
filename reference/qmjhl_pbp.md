@@ -41,7 +41,7 @@ Other QMJHL Functions:
 ``` r
  try(qmjhl_pbp(game_id = 27225)) 
 #> ── QMJHL Play-by-Play from HockeyTech ───────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 23:02:28 UTC
+#> ℹ Data updated: 2026-12-26 02:51:20 UTC
 #> # A tibble: 193 × 107
 #>    game_id event team_id period_of_game time_of_period x_coord y_coord player_id
 #>      <int> <chr>   <int> <chr>          <chr>            <dbl>   <dbl>     <int>

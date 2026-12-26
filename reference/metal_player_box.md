@@ -129,7 +129,7 @@ Other Metal Ligaen eSports functions:
 # \donttest{
   try(metal_player_box(match_id = 575, team_id = 8))
 #> ── Metal Ligaen player_box from the eSports hokejovyzapis bucket ───────────────
-#> ℹ Data updated: 2026-12-25 23:00:22 UTC
+#> ℹ Data updated: 2026-12-26 02:48:40 UTC
 #> # A tibble: 24 × 79
 #>    player_id name       firstname surname birthdate active position stick weight
 #>        <int> <chr>      <chr>     <chr>   <chr>     <lgl>  <chr>    <chr>  <int>

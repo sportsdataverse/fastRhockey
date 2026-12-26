@@ -68,7 +68,7 @@ lists every function in this family.
 # \donttest{
   try(liiga_shotmap(game_id = 1, season = 2026))
 #> ── Liiga shotmap Information from liiga.fi ──────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-25 22:58:45 UTC
+#> ℹ Data updated: 2026-12-26 02:47:01 UTC
 #> # A tibble: 90 × 17
 #>    season game_id type     shooting_team_id left_team_id right_team_id game_time
 #>     <int>   <int> <chr>               <int>        <int>         <int>     <int>
