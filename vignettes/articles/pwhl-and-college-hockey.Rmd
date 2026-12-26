@@ -73,10 +73,10 @@ regular <- schedule %>%
   filter(!is.na(home_score), !is.na(away_score))
 
 standings <- bind_rows(
-  regular %>% transmute(team = home_team, gf = home_score, ga = away_score),
-  regular %>% transmute(team = away_team, gf = away_score, ga = home_score)
+  regular %>% transmute(team = home_team, team_id = as.character(home_team_id), gf = home_score, ga = away_score),
+  regular %>% transmute(team = away_team, team_id = as.character(away_team_id), gf = away_score, ga = home_score)
 ) %>%
-  group_by(team) %>%
+  group_by(team, team_id) %>%
   summarise(
     games = n(),
     goals_for = sum(gf),
@@ -91,10 +91,11 @@ standings
 
 The PWHL awards three points for a regulation win and two for an overtime or shootout win, so for official points use `pwhl_standings()`, which calls the live feed.
 
-```{r pwhl_goal_diff, fig.alt = "Bar chart of PWHL team goal differential in the 2025-26 regular season."}
-ggplot(standings, aes(x = goal_diff, y = reorder(team, goal_diff), fill = goal_diff > 0)) +
-  geom_col(show.legend = FALSE) +
-  scale_fill_manual(values = c(`TRUE` = "#531896", `FALSE` = "#A6E5F3")) +
+```{r pwhl_goal_diff, fig.alt = "Bar chart of PWHL team goal differential in the 2025-26 regular season, each bar in its team's color with the team logo at its end."}
+ggplot(standings, aes(x = goal_diff, y = reorder(team, goal_diff))) +
+  geom_col(aes(fill = team_id)) +
+  sdvplotR::geom_sdv_logos(aes(team = team_id), league = "pwhl", height = 0.09) +
+  sdvplotR::scale_fill_sdv(league = "pwhl") +
   labs(
     title = "PWHL goal differential, 2025-26 regular season",
     x = "Goals for minus goals against", y = NULL,
