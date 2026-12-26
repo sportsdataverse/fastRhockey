@@ -67,15 +67,20 @@ Other NHL Analytics Loaders:
 
 ``` r
 try(load_nhl_score_distribution(2024))
-#> Warning: Failed to read
-#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_score_distribution/nhl_score_distribution_2024.rds>
-#> after 1 attempt.
-#> ! The result is incomplete: it is missing this file.
-#> ✖ cannot open the connection to
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_score_distribution/nhl_score_distribution_2024.rds';
-#>   cannot open URL
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_score_distribution/nhl_score_distribution_2024.rds':
-#>   HTTP status was '404 Not Found'
-#> ─────────────────────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> # A tibble: 0 × 0
+#> ── nhl_score_distribution ───────────────────────────────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-12-26 06:24:03 UTC
+#> # A tibble: 13,810 × 7
+#>    season    game_id  rank home_goals away_goals   prob prob_beyond_regulation
+#>     <int>      <int> <int>      <int>      <int>  <dbl>                  <dbl>
+#>  1   2024 2023020015     1          3          2 0.0837                 0.0365
+#>  2   2024 2023020015     2          2          3 0.0786                 0.0332
+#>  3   2024 2023020015     3          4          3 0.0718                 0.0365
+#>  4   2024 2023020015     4          3          4 0.0672                 0.0332
+#>  5   2024 2023020015     5          2          1 0.0477                 0.0162
+#>  6   2024 2023020015     6          1          2 0.0450                 0.0148
+#>  7   2024 2023020015     7          5          4 0.0364                 0.0205
+#>  8   2024 2023020015     8          4          2 0.0361                 0     
+#>  9   2024 2023020015     9          4          5 0.0340                 0.0187
+#> 10   2024 2023020015    10          2          4 0.0333                 0     
+#> # ℹ 13,800 more rows
 ```

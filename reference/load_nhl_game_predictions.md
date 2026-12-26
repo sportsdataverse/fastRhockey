@@ -78,15 +78,23 @@ Other NHL Analytics Loaders:
 
 ``` r
 try(load_nhl_game_predictions(2024))
-#> Warning: Failed to read
-#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_game_predictions/nhl_game_predictions_2024.rds>
-#> after 1 attempt.
-#> ! The result is incomplete: it is missing this file.
-#> ✖ cannot open the connection to
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_game_predictions/nhl_game_predictions_2024.rds';
-#>   cannot open URL
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_game_predictions/nhl_game_predictions_2024.rds':
-#>   HTTP status was '404 Not Found'
-#> ─────────────────────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> # A tibble: 0 × 0
+#> ── nhl_game_predictions ─────────────────────────────────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-12-26 06:24:03 UTC
+#> # A tibble: 1,397 × 16
+#>    season    game_id game_date  as_of_date home_team away_team neutral_site
+#>     <int>      <int> <date>     <date>     <chr>     <chr>     <lgl>       
+#>  1   2024 2023020004 2023-10-11 2023-10-11 CAR       OTT       FALSE       
+#>  2   2024 2023020005 2023-10-11 2023-10-11 TOR       MTL       FALSE       
+#>  3   2024 2023020006 2023-10-11 2023-10-11 BOS       CHI       FALSE       
+#>  4   2024 2023020007 2023-10-11 2023-10-11 CGY       WPG       FALSE       
+#>  5   2024 2023020008 2023-10-11 2023-10-11 LAK       COL       FALSE       
+#>  6   2024 2023020009 2023-10-11 2023-10-11 VAN       EDM       FALSE       
+#>  7   2024 2023020010 2023-10-12 2023-10-12 BUF       NYR       FALSE       
+#>  8   2024 2023020011 2023-10-12 2023-10-12 CBJ       PHI       FALSE       
+#>  9   2024 2023020012 2023-10-12 2023-10-12 NJD       DET       FALSE       
+#> 10   2024 2023020013 2023-10-12 2023-10-12 DAL       STL       FALSE       
+#> # ℹ 1,387 more rows
+#> # ℹ 9 more variables: exp_margin <dbl>, home_win_prob <dbl>, exp_total <dbl>,
+#> #   market_edge <dbl>, home_reg_win_prob <dbl>, reg_tie_prob <dbl>,
+#> #   away_reg_win_prob <dbl>, exp_home_reg_goals <dbl>, exp_away_reg_goals <dbl>
 ```

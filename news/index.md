@@ -304,6 +304,13 @@ returned. Code that upgrades from 1.0.0 may need to change.
   shift chart at the second of the goal, when the next line is already
   on. The chart still lacks a skater now and then.
 
+- [`pwhl_game_shifts()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_game_shifts.md)
+  and the AHL / OHL / WHL / QMJHL shift functions treat a shift that the
+  league never closed as open again. The feed now ends such a shift at
+  `00:00`, which kept the player on the ice until the end of the period
+  in `on_ice_home` / `on_ice_away`, `strength_state` and
+  [`pwhl_player_toi()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_toi.md).
+
 - [`pwhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_pbp.md),
   [`ahl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/ahl_pbp.md),
   [`ohl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/ohl_pbp.md),

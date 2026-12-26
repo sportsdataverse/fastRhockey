@@ -77,7 +77,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(load_pwhl_game_info(2024))
 #> ── PWHL game info ───────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 00:08:02 UTC
+#> ℹ Data updated: 2026-12-26 17:06:24 UTC
 #> # A tibble: 85 × 24
 #>    game_id game_number game_date game_date_iso start_time end_time game_duration
 #>      <int> <chr>       <chr>     <chr>         <chr>      <chr>    <chr>        

@@ -44,19 +44,19 @@ Other PWHL Loader Functions:
 # \donttest{
   try(load_pwhl_goalie_boxscores(2024))
 #> ── PWHL goalie boxscores ────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 00:07:32 UTC
+#> ℹ Data updated: 2026-12-26 17:06:07 UTC
 #> # A tibble: 340 × 21
 #>    player_id first_name last_name  position team_id game_id league toi  
 #>        <int> <chr>      <chr>      <chr>      <int>   <int> <chr>  <chr>
-#>  1        70 Erica      Howe       G              6       2 pwhl   0    
+#>  1        70 Erica      Howe       G              6       2 pwhl   NA   
 #>  2        64 Kristen    Campbell   G              6       2 pwhl   59:59
 #>  3       155 Corinne    Schroeder  G              4       2 pwhl   59:59
-#>  4        41 Abbey      Levy       G              4       2 pwhl   0    
-#>  5        48 Sandra     Abstreiter G              5       3 pwhl   0    
+#>  4        41 Abbey      Levy       G              4       2 pwhl   NA   
+#>  5        48 Sandra     Abstreiter G              5       3 pwhl   NA   
 #>  6        59 Emerance   Maschmeyer G              5       3 pwhl   61:04
-#>  7        85 Elaine     Chuli      G              3       3 pwhl   0    
+#>  7        85 Elaine     Chuli      G              3       3 pwhl   NA   
 #>  8        28 Ann-Renée  Desbiens   G              3       3 pwhl   61:04
-#>  9        19 Emma       Söderberg  G              1       4 pwhl   0    
+#>  9        19 Emma       Söderberg  G              1       4 pwhl   NA   
 #> 10         6 Aerin      Frankel    G              1       4 pwhl   60:00
 #> # ℹ 330 more rows
 #> # ℹ 13 more variables: time_on_ice <dbl>, saves <int>, goals_against <int>,

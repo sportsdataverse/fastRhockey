@@ -67,15 +67,20 @@ Other NHL Analytics Loaders:
 
 ``` r
 try(load_nhl_special_teams_value(2024))
-#> Warning: Failed to read
-#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_special_teams_value/nhl_special_teams_value_2024.rds>
-#> after 1 attempt.
-#> ! The result is incomplete: it is missing this file.
-#> ✖ cannot open the connection to
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_special_teams_value/nhl_special_teams_value_2024.rds';
-#>   cannot open URL
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_special_teams_value/nhl_special_teams_value_2024.rds':
-#>   HTTP status was '404 Not Found'
-#> ─────────────────────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> # A tibble: 0 × 0
+#> ── nhl_special_teams_value ──────────────────────────────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-12-26 11:17:40 UTC
+#> # A tibble: 899 × 6
+#>    season player_id pp_toi_minutes pk_toi_minutes pp_value pk_value
+#>     <int>     <int>          <dbl>          <dbl>    <dbl>    <dbl>
+#>  1   2024   8478402           257.           181.     5.38    1.67 
+#>  2   2024   8475786           238.           162.     5.33    1.88 
+#>  3   2024   8477934           265.           201.     4.98    1.55 
+#>  4   2024   8480803           265.           186.     4.90    2.09 
+#>  5   2024   8476454           312.           282.     4.52    0.666
+#>  6   2024   8478550           248.           150.     4.02    1.20 
+#>  7   2024   8477404           191.           116.     4.00    0.761
+#>  8   2024   8479314           282.           214.     3.88    2.11 
+#>  9   2024   8476453           231.           170.     3.82    1.35 
+#> 10   2024   8477409           219.           145.     3.71    1.69 
+#> # ℹ 889 more rows
 ```

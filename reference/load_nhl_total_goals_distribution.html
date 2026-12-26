@@ -167,17 +167,22 @@ whose predictions are <code>NA</code> have none):</p><table class="table table">
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">load_nhl_total_goals_distribution</span><span class="op">(</span><span class="fl">2024</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Failed to read</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB; font-style: italic;">&lt;https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_total_goals_distribution/nhl_total_goals_distribution_2024.rds&gt;</span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> after 1 attempt.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> The result is incomplete: it is missing this file.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> cannot open the connection to</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_total_goals_distribution/nhl_total_goals_distribution_2024.rds';</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span>   cannot open URL</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_total_goals_distribution/nhl_total_goals_distribution_2024.rds':</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span>   HTTP status was '404 Not Found'</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> ─────────────────────────────────────────────────────────── <span style="font-style: italic;">fastRhockey 1.1.0</span> ──</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 0 × 0</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── nhl_total_goals_distribution ─────────────────────────── <span style="font-style: italic;">fastRhockey 1.1.0</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 06:24:03 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 45,573 × 5</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    season    game_id total_goals   prob prob_over</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   <span style="text-decoration: underline;">2</span>024 <span style="text-decoration: underline;">2</span>023<span style="text-decoration: underline;">020</span>015           0 0         1     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>   <span style="text-decoration: underline;">2</span>024 <span style="text-decoration: underline;">2</span>023<span style="text-decoration: underline;">020</span>015           1 0.017<span style="text-decoration: underline;">2</span>    0.983 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>   <span style="text-decoration: underline;">2</span>024 <span style="text-decoration: underline;">2</span>023<span style="text-decoration: underline;">020</span>015           2 0.020<span style="text-decoration: underline;">6</span>    0.962 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>   <span style="text-decoration: underline;">2</span>024 <span style="text-decoration: underline;">2</span>023<span style="text-decoration: underline;">020</span>015           3 0.113     0.849 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>   <span style="text-decoration: underline;">2</span>024 <span style="text-decoration: underline;">2</span>023<span style="text-decoration: underline;">020</span>015           4 0.077<span style="text-decoration: underline;">2</span>    0.772 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>   <span style="text-decoration: underline;">2</span>024 <span style="text-decoration: underline;">2</span>023<span style="text-decoration: underline;">020</span>015           5 0.218     0.554 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>   <span style="text-decoration: underline;">2</span>024 <span style="text-decoration: underline;">2</span>023<span style="text-decoration: underline;">020</span>015           6 0.102     0.452 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   <span style="text-decoration: underline;">2</span>024 <span style="text-decoration: underline;">2</span>023<span style="text-decoration: underline;">020</span>015           7 0.197     0.255 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   <span style="text-decoration: underline;">2</span>024 <span style="text-decoration: underline;">2</span>023<span style="text-decoration: underline;">020</span>015           8 0.069<span style="text-decoration: underline;">2</span>    0.186 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   <span style="text-decoration: underline;">2</span>024 <span style="text-decoration: underline;">2</span>023<span style="text-decoration: underline;">020</span>015           9 0.103     0.083<span style="text-decoration: underline;">5</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 45,563 more rows</span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

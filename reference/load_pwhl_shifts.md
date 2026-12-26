@@ -55,7 +55,7 @@ Other PWHL Loader Functions:
 # \donttest{
   try(load_pwhl_shifts(2024))
 #> ── PWHL per-game player shifts (on-ice stints) ──────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 00:07:00 UTC
+#> ℹ Data updated: 2026-12-26 17:05:48 UTC
 #> # A tibble: 66,752 × 14
 #>    game_id player_id first_name last_name jersey_number  home period start_time
 #>      <int>     <int> <chr>      <chr>     <chr>         <int>  <int> <chr>     

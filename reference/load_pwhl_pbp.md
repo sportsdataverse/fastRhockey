@@ -147,7 +147,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(load_pwhl_pbp(2024))
 #> ── PWHL play-by-play data ───────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 00:06:43 UTC
+#> ℹ Data updated: 2026-12-26 17:05:35 UTC
 #> # A tibble: 14,246 × 107
 #>    game_id event team_id period_of_game time_of_period x_coord y_coord player_id
 #>      <int> <chr>   <int> <chr>          <chr>            <dbl>   <dbl>     <int>
@@ -164,9 +164,9 @@ A data frame (`fastRhockey_data`) with the following columns:
 #> # ℹ 14,236 more rows
 #> # ℹ 99 more variables: player_name_first <chr>, player_name_last <chr>,
 #> #   player_position <chr>, goal <lgl>, goalie_id <int>, goalie_first <chr>,
-#> #   goalie_last <chr>, home_win <chr>, player_team_id <int>, event_type <chr>,
-#> #   shot_quality <chr>, empty_net <chr>, game_winner <chr>, penalty_shot <chr>,
-#> #   insurance <chr>, short_handed <chr>, power_play <chr>, player_two_id <int>,
-#> #   player_two_name_first <chr>, player_two_name_last <chr>, …
+#> #   goalie_last <chr>, goalie_out_id <int>, goalie_out_first <chr>,
+#> #   goalie_out_last <chr>, home_win <chr>, player_two_id <int>,
+#> #   player_two_name_first <chr>, player_two_name_last <chr>,
+#> #   player_two_position <chr>, player_team_id <int>, event_type <chr>, …
 # }
 ```

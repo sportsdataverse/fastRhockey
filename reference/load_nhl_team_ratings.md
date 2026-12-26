@@ -73,15 +73,22 @@ Other NHL Analytics Loaders:
 
 ``` r
 try(load_nhl_team_ratings(2024))
-#> Warning: Failed to read
-#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_team_ratings/nhl_team_ratings_2024.rds>
-#> after 1 attempt.
-#> ! The result is incomplete: it is missing this file.
-#> ✖ cannot open the connection to
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_team_ratings/nhl_team_ratings_2024.rds';
-#>   cannot open URL
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_team_ratings/nhl_team_ratings_2024.rds':
-#>   HTTP status was '404 Not Found'
-#> ─────────────────────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> # A tibble: 0 × 0
+#> ── nhl_team_ratings ─────────────────────────────────────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-12-26 06:24:03 UTC
+#> # A tibble: 7,345 × 13
+#>    season as_of_date team  adj_xgf adj_xga adj_xg_net adj_gf adj_ga games
+#>     <int> <date>     <chr>   <dbl>   <dbl>      <dbl>  <dbl>  <dbl> <int>
+#>  1   2024 2023-10-11 CHI      2       2        0        3.10   3.10     1
+#>  2   2024 2023-10-11 NSH      2       2        0        3.10   3.10     1
+#>  3   2024 2023-10-11 PIT      2       2        0        3.10   3.10     1
+#>  4   2024 2023-10-11 SEA      2       2        0        3.10   3.10     1
+#>  5   2024 2023-10-11 TBL      2       2        0        3.10   3.10     1
+#>  6   2024 2023-10-11 VGK      2       2        0        3.10   3.10     1
+#>  7   2024 2023-10-12 BOS      2.00    1.97     0.0353   3.10   3.03     1
+#>  8   2024 2023-10-12 CAR      2       2        0        3.10   3.10     1
+#>  9   2024 2023-10-12 CGY      2       2        0        3.10   3.10     1
+#> 10   2024 2023-10-12 CHI      2       2        0        3.10   3.10     2
+#> # ℹ 7,335 more rows
+#> # ℹ 4 more variables: off_rank <int>, def_rank <int>, net_rank <int>,
+#> #   net_z <dbl>
 ```

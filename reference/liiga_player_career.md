@@ -86,11 +86,11 @@ lists every function in this family.
 # \donttest{
   try(liiga_player_career(player_id = 21870028))
 #> ── Liiga player career Information from liiga.fi ────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 02:46:54 UTC
+#> ℹ Data updated: 2026-12-26 17:11:29 UTC
 #> # A tibble: 29 × 39
 #>    player_id season games played_games goals assists points penalty_minutes
 #>        <int>  <int> <int>        <int> <int>   <int>  <int>           <int>
-#>  1  21870028   2027    34           34     4       7     11               8
+#>  1  21870028   2027    35           35     4       7     11               8
 #>  2  21870028   2026    60           60    12      14     26               6
 #>  3  21870028   2025    57           57     5      10     15              18
 #>  4  21870028   2024    36           36     3       8     11              10

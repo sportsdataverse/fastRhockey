@@ -73,7 +73,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(load_pwhl_three_stars(2024))
 #> ── PWHL three stars ─────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 00:09:02 UTC
+#> ℹ Data updated: 2026-12-26 17:06:55 UTC
 #> # A tibble: 255 × 20
 #>    game_id  star team_id team           team_abbr player_id first_name last_name
 #>      <int> <int>   <int> <chr>          <chr>         <int> <chr>      <chr>    
@@ -84,7 +84,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 #>  5       3     2       3 PWHL Montreal  MTL              28 Ann-Renée  Desbiens 
 #>  6       3     3       5 PWHL Ottawa    OTT              61 Hayley     Scamurra 
 #>  7       4     1       2 PWHL Minnesota MIN              22 Nicole     Hensley  
-#>  8       4     2       2 PWHL Minnesota MIN              21 Taylor     Heise    
+#>  8       4     2       2 PWHL Minnesota MIN              21 Taylor     Fox      
 #>  9       4     3       1 PWHL Boston    BOS              17 Theresa    Schafzahl
 #> 10       5     1       6 PWHL Toronto   TOR              64 Kristen    Campbell 
 #> # ℹ 245 more rows

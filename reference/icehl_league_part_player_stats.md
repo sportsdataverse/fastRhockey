@@ -141,8 +141,8 @@ Other ICE Hockey League eSports functions:
 # \donttest{
   try(icehl_league_part_player_stats(league_part_id = 56))
 #> ── ICE Hockey League league_part_player_stats from the eSports hokejovyzapis buc
-#> ℹ Data updated: 2026-12-26 02:45:57 UTC
-#> # A tibble: 387 × 91
+#> ℹ Data updated: 2026-12-26 17:10:32 UTC
+#> # A tibble: 388 × 91
 #>    player_id name       firstname surname birthdate position stick weight height
 #>        <int> <chr>      <chr>     <chr>   <chr>     <chr>    <chr>  <int>  <int>
 #>  1      4024 Nick Swan… Nick      Swaney  1997-09-… FW       left       0      0
@@ -155,7 +155,7 @@ Other ICE Hockey League eSports functions:
 #>  8      3499 Cole Schn… Cole      Schnei… 1990-08-… FW       NA         0      0
 #>  9      2979 Graham Kn… Graham    Knott   1997-01-… FW       left      87    191
 #> 10      3016 Guus van … Guus      van Nes 1997-02-… FW       left      93    190
-#> # ℹ 377 more rows
+#> # ℹ 378 more rows
 #> # ℹ 82 more variables: jersey <int>, birth_country <chr>, nationality <chr>,
 #> #   nationality_short <chr>, team_id <int>, team_shortcut <chr>, games <int>,
 #> #   goals <int>, goals_home <int>, goals_away <int>, assists <int>,

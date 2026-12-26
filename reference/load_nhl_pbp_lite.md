@@ -96,7 +96,7 @@ and the attempts from
 # \donttest{
   try(load_nhl_pbp_lite(2026))
 #> ── NHL play-by-play data (lite) ─────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-24 05:17:04 UTC
+#> ℹ Data updated: 2026-12-26 05:52:51 UTC
 #> # A tibble: 443,569 × 96
 #>    event_type   event secondary_type event_team_abbr event_team_type description
 #>    <chr>        <chr> <chr>          <chr>           <chr>           <chr>      

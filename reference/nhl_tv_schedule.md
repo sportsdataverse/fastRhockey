@@ -45,7 +45,7 @@ A named list of data frames: `broadcasts`.
 #> [1] "2026-12-12"
 #> 
 #> $endDate
-#> [1] "2027-01-08"
+#> [1] "2027-01-09"
 #> 
 #> $broadcasts
 #>              startTime             endTime durationSeconds

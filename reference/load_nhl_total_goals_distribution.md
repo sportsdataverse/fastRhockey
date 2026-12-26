@@ -65,15 +65,20 @@ Other NHL Analytics Loaders:
 
 ``` r
 try(load_nhl_total_goals_distribution(2024))
-#> Warning: Failed to read
-#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_total_goals_distribution/nhl_total_goals_distribution_2024.rds>
-#> after 1 attempt.
-#> ! The result is incomplete: it is missing this file.
-#> ✖ cannot open the connection to
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_total_goals_distribution/nhl_total_goals_distribution_2024.rds';
-#>   cannot open URL
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_total_goals_distribution/nhl_total_goals_distribution_2024.rds':
-#>   HTTP status was '404 Not Found'
-#> ─────────────────────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> # A tibble: 0 × 0
+#> ── nhl_total_goals_distribution ─────────────────────────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-12-26 06:24:03 UTC
+#> # A tibble: 45,573 × 5
+#>    season    game_id total_goals   prob prob_over
+#>     <int>      <int>       <int>  <dbl>     <dbl>
+#>  1   2024 2023020015           0 0         1     
+#>  2   2024 2023020015           1 0.0172    0.983 
+#>  3   2024 2023020015           2 0.0206    0.962 
+#>  4   2024 2023020015           3 0.113     0.849 
+#>  5   2024 2023020015           4 0.0772    0.772 
+#>  6   2024 2023020015           5 0.218     0.554 
+#>  7   2024 2023020015           6 0.102     0.452 
+#>  8   2024 2023020015           7 0.197     0.255 
+#>  9   2024 2023020015           8 0.0692    0.186 
+#> 10   2024 2023020015           9 0.103     0.0835
+#> # ℹ 45,563 more rows
 ```
