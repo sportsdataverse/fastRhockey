@@ -27,6 +27,30 @@ test_that("pwhl game shifts offline parse", {
   )
 })
 
+test_that("a shift the league never closed stays open", {
+  testthat::skip_on_cran()
+  read_shifts <- function(file, game_id) {
+    payload <- jsonlite::read_json(testthat::test_path("fixtures", "hockeytech", file))
+    fastRhockey:::.parse_hockeytech_shifts(payload, game_id = game_id)
+  }
+
+  # The league rewrote these six to end at 00:00; its earlier reply left them empty.
+  df   <- read_shifts("pwhl_gameshifts_339_trimmed.json", 339)
+  open <- df[df$start_s > 0 & is.na(df$end_s), ]
+  expect_equal(open$player_id, c(16, 97, 243, 243, 256, 217))
+  expect_equal(open$period, c(1L, 1L, 1L, 3L, 3L, 2L))
+  expect_equal(open$start_time, c("17:28", "18:31", "18:31", "16:35", "16:35", "12:19"))
+  expect_equal(unique(open$end_time), "")
+  expect_equal(unique(open$length), "00:00")
+
+  # Goalie 6 played the whole third period and carries a stray second entry;
+  # skater 23 has eleven more shifts after the one that "ends" at 00:00.
+  df    <- read_shifts("pwhl_gameshifts_4_trimmed.json", 4)
+  first <- df[df$period == 3L & df$start_time %in% c("20:00", "19:30"), ]
+  expect_equal(first$player_id, c(6, 23))
+  expect_equal(first$end_s, c(0L, NA))
+})
+
 
 ## Live test (network; skipped on CRAN and when RUN_PWHL_TESTS != "true") -------
 
