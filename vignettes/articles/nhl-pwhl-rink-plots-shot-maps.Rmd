@@ -32,7 +32,7 @@ knitr::opts_chunk$set(
 - How to draw team-coloured rinks with [`sdvplotR`](https://sdvplotR.sportsdataverse.org/).
 - How to size shots by xG and build a shot-density heatmap.
 
-You need `ggplot2` and `sportyR` (`install.packages(c("ggplot2", "sportyR"))`), and optionally `sdvplotR` (`pak::pak("sportsdataverse/sdvplotR")`). None of them are `fastRhockey` dependencies.
+You need `ggplot2` and `sportyR` (`install.packages(c("ggplot2", "sportyR"))`), and optionally `sdvplotR` (`install.packages("sdvplotR")`). None of them are `fastRhockey` dependencies.
 
 ```{r load_pkgs}
 library(fastRhockey)
