@@ -185,6 +185,11 @@ Code that upgrades from 1.0.0 may need to change.
   (`on_ice_home`, `on_ice_away`, `strength_state`), overtime goals included.
   It read the shift chart at the second of the goal, when the next line is
   already on. The chart still lacks a skater now and then.
+* `pwhl_game_shifts()` and the AHL / OHL / WHL / QMJHL shift functions treat a
+  shift that the league never closed as open again. The feed now ends such a
+  shift at `00:00`, which kept the player on the ice until the end of the
+  period in `on_ice_home` / `on_ice_away`, `strength_state` and
+  `pwhl_player_toi()`.
 * `pwhl_pbp()`, `ahl_pbp()`, `ohl_pbp()`, `whl_pbp()` and `qmjhl_pbp()`:
   `clock` was a minute low on a whole minute (3:00 played read 16:00, now
   17:00) and -1:00 at a period's end. `sec_from_start` restarted at the third

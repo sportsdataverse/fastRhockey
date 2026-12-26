@@ -393,12 +393,42 @@
 }
 
 
+#' Whether a shift the HockeyTech feed ends at "00:00" was never closed.
+#'
+#' The league used to leave `end_time` empty on such a shift. It now also
+#' writes "00:00", which keeps the player on the ice until the period ends. A
+#' player can't start another shift during one that is still running, so a
+#' later start in the same period gives it away. A shift from the opening
+#' faceoff ("20:00") is left alone: those are goalies who played the whole
+#' period and carry a stray second entry.
+#'
+#' @param sh One shift of `shifts`.
+#' @param shifts The player's shifts, as the feed lists them.
+#' @return `TRUE` or `FALSE`.
+#' @noRd
+.hockeytech_never_closed <- function(sh, shifts) {
+  start <- .mmss_to_seconds(sh$start_time %||% NA_character_)
+  end   <- .mmss_to_seconds(sh$end_time   %||% NA_character_)
+  if (is.na(start) || start %in% c(0L, 1200L) || is.na(end) || end != 0L) {
+    return(FALSE)
+  }
+  # a phantom entry starts at "00:00", so 0 is not a later shift
+  any(vapply(shifts, function(other) {
+    other_start <- .mmss_to_seconds(other$start_time %||% NA_character_)
+    identical(other$period, sh$period) && !is.na(other_start) &&
+      other_start > 0L && other_start < start
+  }, logical(1)))
+}
+
+
 #' Parse a HockeyTech modulekit/gameshifts JSON payload into a data.frame.
 #'
 #' Mirrors Python sportsdataverse/hockeytech/_parsers.py::parse_shifts().
 #' Reads payload$SiteKit$Gameshifts$home and $visitor (lists of player dicts,
 #' each with a $shifts list of shift dicts). Emits one row per player-shift
 #' stint with start_s/end_s as countdown-clock seconds (start_s >= end_s).
+#' A shift the league never closed has an empty end_time, a "00:00" length and
+#' an NA end_s (see .hockeytech_never_closed()).
 #' An empty or NULL payload returns an empty data.frame().
 #'
 #' @param payload Parsed JSON list from .hockeytech_api().
@@ -415,6 +445,10 @@
     for (player in players) {
       shifts <- player$shifts %||% list()
       for (sh in shifts) {
+        if (.hockeytech_never_closed(sh, shifts)) {
+          sh$end_time <- ""
+          sh$length   <- "00:00"
+        }
         rows[[length(rows) + 1L]] <- list(
           game_id           = game_id,
           player_id         = player$player_id %||% NA,
