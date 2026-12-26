@@ -7,46 +7,50 @@ hockey, four NHL conference/division reference loaders and
 ESPN's), `nhl_pbp_game_story()` and `pwhl_game_story()` (how the winner won
 a game, from the released play-by-play and box scores; `arrow` and `bit64`
 join Suggests), `nhl_goalie_gsax()` (goals saved above expected, a port of
-sportsdataverse-py's), nine loaders for the NHL and PWHL analytics releases,
-a `season` argument for the ESPN injury functions, and several fixes; six
+sportsdataverse-py's), `nhl_skater_rapm()` and `nhl_build_stints()` (how much
+each skater moves the expected goals), nine loaders for the NHL and PWHL
+analytics releases, a `season` argument for the ESPN injury functions, and several fixes; six
 changes to returned output are listed under "Breaking changes" in NEWS.md.
 
 ## Test environments
 
-The package files (R code, help pages, tests) are as at f9e146990
-(2026-12-11), before the HockeyTech functions' ids became integers. Repeat
-the checks below on the commit to be submitted and update this section.
+The first two checks below ran on 1e3ec1d03 (2026-12-26). Repeat all of them,
+the PDF manual included, on the commit to be submitted and update this section.
 
-* Local Windows 10 x64, R 4.6.0 (ucrt), at f9e146990: `R CMD check
-  --as-cran --timings --run-donttest` on the tarball built from a clean
-  `git archive` export (2026-12-11, an empty user `.Renviron`, NOT_CRAN unset,
-  `_R_CHECK_CRAN_INCOMING_REMOTE_=true`): `Status: OK`.
-* R-hub v2, R-devel, `--as-cran --no-manual`, at f9e146990, 2026-12-11 (US Eastern)
-  (https://github.com/sportsdataverse/fastRhockey/actions/runs/48919527722):
-  `Status: OK` on linux and windows, tests 0 failures, 0 warnings, 1,315
-  skips, 1,018 passes on each; installed size 7.8 Mb on both, reported as
-  INFO. Its macOS job hung in R setup before the check started and was
-  cancelled, and a macOS-only re-run (48922610845) hung at the same step.
-  macOS is covered by GitHub Actions R-CMD-check (macos-latest, R
-  release) on this release's pull request.
+* R-hub v2, R-devel, `--as-cran --no-manual`, 2026-12-26
+  (https://github.com/sportsdataverse/fastRhockey/actions/runs/51969214819):
+  `Status: OK` on linux and windows, tests 0 failures, 0 warnings, 1,333
+  skips, 1,169 passes on each; installed size 7.9 Mb on both, reported as INFO.
+* Ubuntu 24.04, R 4.5.3, `R CMD check --as-cran --run-donttest --timings
+  --no-manual` on the tarball built from `git archive` (3,076,272 bytes),
+  NOT_CRAN unset, 2026-12-26: 0 errors, 0 warnings, 1 NOTE (links, below).
+  Tests: 0 failures, 0 warnings, 1,333 skips, 1,169 passes.
+* GitHub Actions R-CMD-check on 1e3ec1d03
+  (https://github.com/sportsdataverse/fastRhockey/actions/runs/51880900014):
+  macos-latest and ubuntu-latest (R release) both pass.
+* Local Windows 10 x64, R 4.6.0 (ucrt), with the PDF and HTML manuals, on
+  f9e146990 (2026-12-11, before the HockeyTech functions' ids became
+  integers): `Status: OK`.
 * win-builder: not used (unreachable since 2026-11-24).
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes (local R 4.6.0, f9e146990)
+0 errors | 0 warnings | 0 notes on R-hub (linux and windows, R-devel;
+R-hub does not run `\donttest{}` examples). The Ubuntu check gave 1 NOTE:
 
-In the local check the incoming feasibility check, the examples (463 s in
-all with `--run-donttest`; the slowest, `liiga_games()`, used 2.93 s of CPU
-and 4.28 s elapsed), the tests (`[ FAIL 0 | WARN 0 | SKIP 1315 | PASS 1018 ]`)
-and the PDF and HTML manuals are OK.
+* **Possibly invalid URLs.** GitHub and orcid.org links answered 403 to that
+  machine's proxy. They open in a browser, and R-hub reports none of them.
+
+The examples took 713 s with `--run-donttest`, 69 s of it CPU, and none used
+5 s of CPU. Eleven `khl_*()` examples took 31 to 42 s elapsed each: the KHL's
+data host (khl.api.webcaster.pro) refused that machine, and each request is
+retried before it gives up inside `try()`. On 2026-12-11, from a home
+connection, all examples took 463 s and none went over 5 s.
 
 The examples NOTE of the 2026-12-11 check on 9ac7d8891 is gone: six Hockey
 Allsvenskan statistics examples waited 60 to 75 s each on HTTP 502s from the
 site's statistics API, and the game-story page used 11.9 s of CPU. Those
-examples now run only in interactive sessions (see Examples). The NOTE's
-seventh entry, `sihf_player_faceoffs_by_zone_per_game()` (7.31 s elapsed,
-a network wait in a `\donttest{}` example), took 0.90 s in the check on
-f9e146990.
+examples now run only in interactive sessions (see Examples).
 
 There is one INFO:
 
@@ -55,13 +59,12 @@ There is one INFO:
   ```
   installed size is  6.3Mb
   sub-directories of 1Mb or more:
-    R      2.2Mb
-    help   3.6Mb
+    help   3.5Mb
+    R      2.3Mb
   ```
 
-  R-hub run 48919527722 (f9e146990) reports 7.8 Mb on linux and windows,
-  also as INFO, but the CRAN flavors may show the installed-size NOTE. The help
-  pages document 893 exported functions, and 741 of them carry a table of the
+  R-hub reports 7.9 Mb on linux and windows, also as INFO, but
+  the CRAN flavors may show the installed-size NOTE. The help pages document 895 exported functions, and 745 of them carry a table of the
   columns they return; those tables are most of the help. Since the
   2026-11-05 check the local size came down from 8.9 Mb: each `espn_wch_*()`
   function now shares its help page with its `espn_mch_*()` twin (121 pages
@@ -83,7 +86,7 @@ There is one INFO:
   without network access. The only examples run unconditionally are
   `most_recent_nhl_season()`, `most_recent_nhl_season_api_param()` and
   `most_recent_pwhl_season()`, which compute a season from the date.
-* 56 help pages have examples that run only in interactive sessions
+* 58 help pages have examples that run only in interactive sessions
   (`@examplesIf interactive()`; the older ones are also inside `\donttest{}`,
   and all wrap their calls in `try()`):
   * All 17 Swiss National League examples (`nl_*()`). The functions read
@@ -115,6 +118,8 @@ There is one INFO:
     their examples load a full season of play-by-play, schedules and box
     scores first, and took 11.9 s of CPU together (one help page) in the
     2026-12-11 local check on 9ac7d8891.
+  * `nhl_skater_rapm()` and `nhl_build_stints()`: their examples load a season
+    of play-by-play and shifts and the xG models first.
   * The nine NHL and PWHL analytics loaders (`load_nhl_goalie_gsax()` and
     the others listed in NEWS.md) and `nhl_goalie_gsax()`, which downloads
     a full season of play-by-play and the xG models.
@@ -174,7 +179,7 @@ committed fixtures and mock the HTTP layer.
 
 There are no reverse dependencies on CRAN
 (`tools::package_dependencies("fastRhockey", reverse = TRUE, which = "most", db = available.packages(repos = "https://cloud.r-project.org"))`
-is empty, 2026-12-11).
+is empty, 2026-12-26).
 
 ## Internet resources
 
