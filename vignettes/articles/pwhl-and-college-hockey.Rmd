@@ -64,6 +64,7 @@ Aliases named to match sportsdataverse-py (`load_pwhl_schedules()`, `load_pwhl_s
 library(fastRhockey)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 
 schedule <- load_pwhl_schedule(seasons = 2026)
 

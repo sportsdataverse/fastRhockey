@@ -54,6 +54,7 @@ If you are new to the package, start with [Getting started with fastRhockey](int
 library(fastRhockey)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 
 pbp <- load_nhl_pbp(seasons = 2026)
 
