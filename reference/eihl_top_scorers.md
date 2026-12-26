@@ -93,7 +93,7 @@ Other EIHL eSports functions:
 # \donttest{
   try(eihl_top_scorers(season = 2027, league_id = 3))
 #> ── EIHL top_scorers from the eSports hokejovyzapis bucket ──────────────────────
-#> ℹ Data updated: 2026-12-26 17:08:15 UTC
+#> ℹ Data updated: 2026-12-26 22:41:44 UTC
 #> # A tibble: 269 × 16
 #>    player_id name     surname   jersey birthdate team_id team_name team_shortcut
 #>        <int> <chr>    <chr>      <int> <chr>       <int> <chr>     <chr>        
@@ -101,12 +101,12 @@ Other EIHL eSports functions:
 #>  2      4843 Josh     MacDonald     92 1994-03-…      92 Cardiff … CAR          
 #>  3      4291 David    Goodwin       64 1992-02-…      91 Belfast … BEL          
 #>  4      4973 Brandon  Cutler        29 2000-01-…      98 Manchest… MAN          
-#>  5      4879 Kristoff Kontos        27 1993-12-…      92 Cardiff … CAR          
-#>  6      4757 Mitchell Balmas        92 1998-03-…     100 Sheffiel… SHE          
-#>  7      4373 JJ       Piccinich     12 1996-06-…      91 Belfast … BEL          
-#>  8      4913 Mike     Lee           23 1996-04-…      91 Belfast … BEL          
-#>  9      4527 Ryan     Tait           8 1996-06-…     100 Sheffiel… SHE          
-#> 10      4104 Joshua   Waller        91 1999-06-…      97 Guildfor… GUI          
+#>  5      4913 Mike     Lee           23 1996-04-…      91 Belfast … BEL          
+#>  6      4879 Kristoff Kontos        27 1993-12-…      92 Cardiff … CAR          
+#>  7      4757 Mitchell Balmas        92 1998-03-…     100 Sheffiel… SHE          
+#>  8      4373 JJ       Piccinich     12 1996-06-…      91 Belfast … BEL          
+#>  9      5171 Olivier  Archamba…     93 1993-02-…     100 Sheffiel… SHE          
+#> 10      4527 Ryan     Tait           8 1996-06-…     100 Sheffiel… SHE          
 #> # ℹ 259 more rows
 #> # ℹ 8 more variables: matches <int>, goals <int>, assists <int>, points <int>,
 #> #   shots <int>, positives <int>, negatives <int>, positives_negatives <int>

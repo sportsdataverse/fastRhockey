@@ -19,7 +19,7 @@ shot maps, xG shot charts and heatmaps from `fastRhockey` play-by-play.
 
 You need `ggplot2` and `sportyR`
 (`install.packages(c("ggplot2", "sportyR"))`), and optionally `sdvplotR`
-(`pak::pak("sportsdataverse/sdvplotR")`). None of them are `fastRhockey`
+(`install.packages("sdvplotR")`). None of them are `fastRhockey`
 dependencies.
 
 ``` r

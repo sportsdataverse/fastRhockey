@@ -60,11 +60,11 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_team_depthcharts(team_id = "4"))
 #> ── NHL Team Depth Charts data from ESPN.com ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 17:10:04 UTC
+#> ℹ Data updated: 2026-12-26 22:43:27 UTC
 #> # A tibble: 1 × 16
 #>   team_id timestamp      status season_year season_type season_name team_espn_id
 #>   <chr>   <chr>          <chr>        <int>       <int> <chr>       <chr>       
-#> 1 4       2026-12-26T17… succe…        2027           2 Regular Se… 4           
+#> 1 4       2026-12-26T22… succe…        2027           2 Regular Se… 4           
 #> # ℹ 9 more variables: abbreviation <chr>, location <chr>, name <chr>,
 #> #   display_name <chr>, color <chr>, logo <chr>, record_summary <chr>,
 #> #   season_summary <chr>, standing_summary <chr>

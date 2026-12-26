@@ -34,7 +34,7 @@ failure.
 ``` r
 # \donttest{
   try(nhl_records_player_stats(cayenne_exp = "playerId=8478402"))
-#> 2026-12-26 17:14:13.717966: Error fetching records resource 'player-stats': HTTP 404 Not Found from https://records.nhl.com/site/api/player-stats
+#> 2026-12-26 22:48:18.408968: Error fetching records resource 'player-stats': HTTP 404 Not Found from https://records.nhl.com/site/api/player-stats
 #> NULL
 # }
 ```

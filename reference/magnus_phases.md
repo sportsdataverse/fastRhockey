@@ -63,7 +63,7 @@ Other Ligue Magnus Functions:
 # \donttest{
   try(magnus_phases(season = 2027))
 #> ── Ligue Magnus Phases Information from liguemagnus.com ─── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 17:12:49 UTC
+#> ℹ Data updated: 2026-12-26 22:46:47 UTC
 #> # A tibble: 1 × 8
 #>   phase_id phase            phase_type_code visible competition n_teams overtime
 #>      <int> <chr>            <chr>           <lgl>   <chr>         <int> <lgl>   

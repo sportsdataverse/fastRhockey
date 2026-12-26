@@ -65,6 +65,7 @@ reference](https://fastRhockey.sportsdataverse.org/reference/index.html#pwhl-dat
 library(fastRhockey)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 
 schedule <- load_pwhl_schedule(seasons = 2026)
 
@@ -74,10 +75,10 @@ regular <- schedule %>%
   filter(!is.na(home_score), !is.na(away_score))
 
 standings <- bind_rows(
-  regular %>% transmute(team = home_team, gf = home_score, ga = away_score),
-  regular %>% transmute(team = away_team, gf = away_score, ga = home_score)
+  regular %>% transmute(team = home_team, team_id = as.character(home_team_id), gf = home_score, ga = away_score),
+  regular %>% transmute(team = away_team, team_id = as.character(away_team_id), gf = away_score, ga = home_score)
 ) %>%
-  group_by(team) %>%
+  group_by(team, team_id) %>%
   summarise(
     games = n(),
     goals_for = sum(gf),
@@ -88,17 +89,17 @@ standings <- bind_rows(
   arrange(desc(goal_diff))
 
 standings
-#> # A tibble: 8 × 5
-#>   team      games goals_for goals_against goal_diff
-#>   <chr>     <int>     <int>         <int>     <int>
-#> 1 Montréal     30        78            41        37
-#> 2 Boston       30        74            45        29
-#> 3 Minnesota    30        91            73        18
-#> 4 Ottawa       30        71            73        -2
-#> 5 Vancouver    30        68            81       -13
-#> 6 New York     30        63            83       -20
-#> 7 Toronto      30        51            72       -21
-#> 8 Seattle      30        64            92       -28
+#> # A tibble: 8 × 6
+#>   team      team_id games goals_for goals_against goal_diff
+#>   <chr>     <chr>   <int>     <int>         <int>     <int>
+#> 1 Montréal  3          30        78            41        37
+#> 2 Boston    1          30        74            45        29
+#> 3 Minnesota 2          30        91            73        18
+#> 4 Ottawa    5          30        71            73        -2
+#> 5 Vancouver 9          30        68            81       -13
+#> 6 New York  4          30        63            83       -20
+#> 7 Toronto   6          30        51            72       -21
+#> 8 Seattle   8          30        64            92       -28
 ```
 
 The PWHL awards three points for a regulation win and two for an
@@ -108,9 +109,10 @@ which calls the live feed.
 
 ``` r
 
-ggplot(standings, aes(x = goal_diff, y = reorder(team, goal_diff), fill = goal_diff > 0)) +
-  geom_col(show.legend = FALSE) +
-  scale_fill_manual(values = c(`TRUE` = "#531896", `FALSE` = "#A6E5F3")) +
+ggplot(standings, aes(x = goal_diff, y = reorder(team, goal_diff))) +
+  geom_col(aes(fill = team_id)) +
+  sdvplotR::geom_sdv_logos(aes(team = team_id), league = "pwhl", height = 0.09) +
+  sdvplotR::scale_fill_sdv(league = "pwhl") +
   labs(
     title = "PWHL goal differential, 2025-26 regular season",
     x = "Goals for minus goals against", y = NULL,
@@ -120,7 +122,8 @@ ggplot(standings, aes(x = goal_diff, y = reorder(team, goal_diff), fill = goal_d
 ```
 
 ![Bar chart of PWHL team goal differential in the 2025-26 regular
-season.](pwhl-and-college-hockey_files/figure-html/pwhl_goal_diff-1.png)
+season, each bar in its team's color with the team logo at its
+end.](pwhl-and-college-hockey_files/figure-html/pwhl_goal_diff-1.png)
 
 ### Who led the league in scoring?
 
@@ -144,7 +147,7 @@ skaters %>%
 #>    player_id first_name   last_name    games goals assists points shots
 #>        <int> <chr>        <chr>        <int> <int>   <int>  <int> <int>
 #>  1        23 Kelly        Pannek          35    17      20     37    72
-#>  2        21 Taylor       Heise           35    13      19     32   107
+#>  2        21 Taylor       Fox             35    13      19     32   107
 #>  3       189 Britta       Curl-Salemme    34    11      20     31    64
 #>  4        42 Abby         Roque           38    12      18     30    84
 #>  5        72 Rebecca      Leslie          38    18      11     29   120
@@ -177,14 +180,14 @@ pwhl_pbp %>%
 #> # A tibble: 8 × 2
 #>   strength_state     n
 #>   <chr>          <int>
-#> 1 5v5             5208
-#> 2 5v4              796
-#> 3 4v5              725
-#> 4 5v3              144
-#> 5 4v4              139
-#> 6 5v6              126
-#> 7 6v5              124
-#> 8 3v5              105
+#> 1 5v5             5149
+#> 2 5v4              832
+#> 3 4v5              745
+#> 4 5v6              149
+#> 5 5v3              146
+#> 6 4v4              143
+#> 7 6v5              134
+#> 8 3v5              106
 ```
 
 A republish of the PWHL release files with corrected `x_coord` columns

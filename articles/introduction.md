@@ -72,8 +72,7 @@ these are required to use `fastRhockey`.
 
 ``` r
 
-install.packages(c("dplyr", "ggplot2", "sportyR", "xgboost"))
-pak::pak("sportsdataverse/sdvplotR")
+install.packages(c("dplyr", "ggplot2", "sportyR", "sdvplotR", "xgboost"))
 ```
 
 ## How is fastRhockey organised?
@@ -200,14 +199,17 @@ head(team_xg, 10)
 
 Teams above the dashed line scored more goals than their shot quality
 predicted, through finishing talent, hot goaltending against them, or
-luck.
+luck. The logos come from
+[`sdvplotR`](https://sdvplotR.sportsdataverse.org/)
+(`install.packages("sdvplotR")`), whose `geom_sdv_logos()` works like
+[`geom_point()`](https://ggplot2.tidyverse.org/reference/geom_point.html)
+and reads the team codes as they are.
 
 ``` r
 
 ggplot(team_xg, aes(x = xg, y = goals)) +
   geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey50") +
-  geom_point(colour = "#531896", size = 2.5) +
-  geom_text(aes(label = team), vjust = -0.8, size = 3) +
+  sdvplotR::geom_sdv_logos(aes(team = team), league = "nhl", width = 0.055) +
   labs(
     title = "NHL goals vs expected goals, 2025-26 regular season",
     subtitle = "All strengths, unblocked shots; dashed line = goals equal xG",
@@ -218,7 +220,7 @@ ggplot(team_xg, aes(x = xg, y = goals)) +
 ```
 
 ![Scatter plot of NHL team goals against expected goals for the 2025-26
-regular season, with a dashed y equals x
+regular season, each team drawn as its logo, with a dashed y equals x
 line.](introduction_files/figure-html/nhl_first_plot-1.png)
 
 The xG behind this chart has known limitations, including a coordinate

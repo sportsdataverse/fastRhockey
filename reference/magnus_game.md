@@ -77,7 +77,7 @@ Other Ligue Magnus Functions:
 # \donttest{
   try(magnus_game(game_id = 77779))
 #> ── Ligue Magnus Game Information from liguemagnus.com ───── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 17:12:47 UTC
+#> ℹ Data updated: 2026-12-26 22:46:44 UTC
 #> # A tibble: 1 × 21
 #>   game_id competition        phase round game_datetime       status home_team_id
 #>     <int> <chr>              <chr> <int> <dttm>              <chr>         <int>

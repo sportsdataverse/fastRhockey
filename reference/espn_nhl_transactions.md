@@ -45,20 +45,20 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_transactions())
 #> ── NHL Transactions data from ESPN.com ──────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 17:10:07 UTC
+#> ℹ Data updated: 2026-12-26 22:43:30 UTC
 #> # A tibble: 25 × 8
 #>    date            description team_id team_location team_name team_abbreviation
 #>    <chr>           <chr>       <chr>   <chr>         <chr>     <chr>            
-#>  1 2026-12-25T08:… Placed F G… 28      Winnipeg      Jets      WPG              
-#>  2 2026-12-24T08:… Placed Kal… 1       Boston        Bruins    BOS              
-#>  3 2026-12-23T08:… Assigned F… 30      Minnesota     Wild      MIN              
-#>  4 2026-12-22T08:… Granted D … 28      Winnipeg      Jets      WPG              
-#>  5 2026-12-22T08:… Assigned F… 20      Tampa Bay     Lightning TB               
-#>  6 2026-12-22T08:… Recalled D… 16      Pittsburgh    Penguins  PIT              
-#>  7 2026-12-22T08:… Placed F O… 15      Philadelphia  Flyers    PHI              
-#>  8 2026-12-22T08:… Signed F T… 13      New York      Rangers   NYR              
-#>  9 2026-12-22T08:… Reinstated… 10      Montreal      Canadiens MTL              
-#> 10 2026-12-21T08:… Recalled D… 124292  Seattle       Kraken    SEA              
+#>  1 2026-12-26T08:… Recalled D… 37      Vegas         Golden K… VGK              
+#>  2 2026-12-26T08:… Activated … 21      Toronto       Maple Le… TOR              
+#>  3 2026-12-26T08:… Activated … 20      Tampa Bay     Lightning TB               
+#>  4 2026-12-26T08:… Placed D S… 16      Pittsburgh    Penguins  PIT              
+#>  5 2026-12-26T08:… Recalled F… 15      Philadelphia  Flyers    PHI              
+#>  6 2026-12-25T08:… Placed F G… 28      Winnipeg      Jets      WPG              
+#>  7 2026-12-24T08:… Placed Kal… 1       Boston        Bruins    BOS              
+#>  8 2026-12-23T08:… Assigned F… 30      Minnesota     Wild      MIN              
+#>  9 2026-12-22T08:… Granted D … 28      Winnipeg      Jets      WPG              
+#> 10 2026-12-22T08:… Assigned F… 20      Tampa Bay     Lightning TB               
 #> # ℹ 15 more rows
 #> # ℹ 2 more variables: team_display_name <chr>, team_color <chr>
 # }

@@ -50,6 +50,7 @@ have five skaters and a goalie.
 library(fastRhockey)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 
 pbp <- load_nhl_pbp(seasons = 2026)
 
@@ -201,8 +202,7 @@ ggplot(team_5v5, aes(x = CF_pct, y = GF_pct)) +
   geom_hline(yintercept = 0.5, colour = "grey80") +
   geom_vline(xintercept = 0.5, colour = "grey80") +
   geom_smooth(method = "lm", se = FALSE, colour = "grey60", linewidth = 0.6) +
-  geom_point(colour = "#531896", size = 2.5) +
-  geom_text(aes(label = team), vjust = -0.8, size = 3) +
+  sdvplotR::geom_sdv_logos(aes(team = team), league = "nhl", width = 0.055) +
   scale_x_continuous(labels = scales::percent) +
   scale_y_continuous(labels = scales::percent) +
   labs(
@@ -214,8 +214,8 @@ ggplot(team_5v5, aes(x = CF_pct, y = GF_pct)) +
 ```
 
 ![Scatter plot of NHL team 5v5 Corsi for percentage against goals for
-percentage, 2025-26 regular season, with team
-labels.](hockey-advanced-metrics-corsi-fenwick_files/figure-html/cf_vs_gf-1.png)
+percentage, 2025-26 regular season, each team drawn as its
+logo.](hockey-advanced-metrics-corsi-fenwick_files/figure-html/cf_vs_gf-1.png)
 
 ``` r
 
@@ -242,9 +242,10 @@ where PDO comes in.
 
 team_5v5 %>%
   mutate(team = reorder(team, PDO)) %>%
-  ggplot(aes(x = PDO - 1, y = team, fill = PDO > 1)) +
-  geom_col(show.legend = FALSE) +
-  scale_fill_manual(values = c(`TRUE` = "#531896", `FALSE` = "#A6E5F3")) +
+  ggplot(aes(x = PDO - 1, y = team)) +
+  geom_col(aes(fill = team)) +
+  sdvplotR::geom_sdv_logos(aes(team = team), league = "nhl", height = 0.032) +
+  sdvplotR::scale_fill_sdv(league = "nhl") +
   scale_x_continuous(labels = function(x) sprintf("%.3f", x + 1)) +
   labs(
     title = "5v5 PDO by team, NHL 2025-26 regular season",
@@ -254,8 +255,9 @@ team_5v5 %>%
   theme_minimal()
 ```
 
-![Bar chart of NHL team 5v5 PDO for 2025-26, centred on
-1.](hockey-advanced-metrics-corsi-fenwick_files/figure-html/pdo_plot-1.png)
+![Bar chart of NHL team 5v5 PDO for 2025-26, centred on 1, each bar in
+its team's color with the team logo at its
+end.](hockey-advanced-metrics-corsi-fenwick_files/figure-html/pdo_plot-1.png)
 
 ## How do I compute on-ice Corsi for players?
 

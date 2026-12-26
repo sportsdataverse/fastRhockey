@@ -68,12 +68,16 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_mch_team_history(team_id = "104"))
-#> ! ESPN MENS-COLLEGE-HOCKEY team history returned no data for team_id=104. This endpoint may not be populated for MENS-COLLEGE-HOCKEY.
+#> ✖ 2026-12-26 22:42:29.678992: Invalid arguments or no ESPN mens-college-hockey team history data for team_id=104 available!
+#> ✖ Args: league = "mens-college-hockey", team_id = "104"
+#> ✖ Error: HTTP 400 Bad Request from https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/teams/104/history: Failed to get league teams summary
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(espn_wch_team_history(team_id = "2137"))
-#> ! ESPN WOMENS-COLLEGE-HOCKEY team history returned no data for team_id=2137. This endpoint may not be populated for WOMENS-COLLEGE-HOCKEY.
+#> ✖ 2026-12-26 22:42:29.751835: Invalid arguments or no ESPN womens-college-hockey team history data for team_id=2137 available!
+#> ✖ Args: league = "womens-college-hockey", team_id = "2137"
+#> ✖ Error: HTTP 400 Bad Request from https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/teams/2137/history: Failed to get league teams summary
 #> data frame with 0 columns and 0 rows
 # }
 ```
