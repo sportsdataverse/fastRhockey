@@ -4,11 +4,13 @@
 \alias{espn_nhl_positions}
 \title{\strong{Get ESPN NHL Positions (core-v2)}}
 \usage{
-espn_nhl_positions(limit = 100, ...)
+espn_nhl_positions(limit = 100, follow_links = FALSE, ...)
 }
 \arguments{
 \item{limit}{Maximum number of positions to return (default \code{100}). The
 NHL position catalog contains ~28 entries (positions + sub-positions).}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -24,6 +26,18 @@ A \code{fastRhockey_data} tibble with one row per position reference:\tabular{ll
 \description{
 \strong{Get ESPN NHL Positions (core-v2)}
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   display_name \tab character \tab Display name. \cr
+   name \tab character \tab Name. \cr
+   abbreviation \tab character \tab Abbreviation. \cr
+   leaf \tab logical \tab Whether the position has no narrower ones. \cr
+   parent_ref \tab character \tab \verb{$ref} URL for the parent. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_nhl_positions())

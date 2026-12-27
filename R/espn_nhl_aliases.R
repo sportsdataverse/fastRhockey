@@ -404,6 +404,7 @@ NULL
 #' @title **Get ESPN NHL League Leaders (core-v2)**
 #' @rdname espn_nhl_leaders_core
 #' @author Saiem Gilani
+#' @eval .follow_links_rd("leader")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per (category, leader)
 #'   combination. For a typical NHL season there are 7 stat categories with
@@ -431,8 +432,9 @@ NULL
 #' \donttest{
 #'   try(espn_nhl_leaders_core())
 #' }
-espn_nhl_leaders_core <- function(...) {
-  .espn_hockey_leaders_core(league = "nhl", ...)
+espn_nhl_leaders_core <- function(follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_leaders_core(league = "nhl", ...)
+  .espn_follow_leaders(tbl, follow_links, "espn_nhl_leaders_core", ...)
 }
 
 

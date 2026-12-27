@@ -88,6 +88,7 @@ NULL
 #'   `most_recent_nhl_season()`.
 #' @param limit Maximum number of teams to return per page (default `100`).
 #'   The NHL has 32 active teams; `100` returns all in one request.
+#' @eval .follow_links_rd("team")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per team in the season:
 #'
@@ -109,9 +110,11 @@ NULL
 #' }
 espn_nhl_season_teams <- function(season = most_recent_nhl_season(),
                                    limit  = 100,
+                                   follow_links = FALSE,
                                    ...) {
-  .espn_hockey_season_teams(league = "nhl", season = season,
-                             limit = limit, ...)
+  tbl <- .espn_hockey_season_teams(league = "nhl", season = season,
+                                    limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_season_teams", ...)
 }
 
 
@@ -319,6 +322,7 @@ NULL
 #'   iterate.
 #' @param page Page number (1-indexed, default `1`). Check the returned
 #'   `page_count` column to determine how many pages are available.
+#' @eval .follow_links_rd("athlete")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per athlete reference for
 #'   the requested page:
@@ -343,9 +347,11 @@ NULL
 espn_nhl_season_athletes <- function(season = most_recent_nhl_season(),
                                       limit  = 100,
                                       page   = 1,
+                                      follow_links = FALSE,
                                       ...) {
-  .espn_hockey_season_athletes(league = "nhl", season = season,
-                                limit = limit, page = page, ...)
+  tbl <- .espn_hockey_season_athletes(league = "nhl", season = season,
+                                       limit = limit, page = page, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_season_athletes", ...)
 }
 
 
@@ -409,6 +415,7 @@ NULL
 #'   `most_recent_nhl_season()`.
 #' @param limit Maximum number of coaches to return (default `100`). The NHL
 #'   typically lists ~30 head coaches per season.
+#' @eval .follow_links_rd("coach")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per coach:
 #'
@@ -430,9 +437,11 @@ NULL
 #' }
 espn_nhl_season_coaches <- function(season = most_recent_nhl_season(),
                                      limit  = 100,
+                                     follow_links = FALSE,
                                      ...) {
-  .espn_hockey_season_coaches(league = "nhl", season = season,
-                               limit = limit, ...)
+  tbl <- .espn_hockey_season_coaches(league = "nhl", season = season,
+                                      limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_season_coaches", ...)
 }
 
 
@@ -966,6 +975,7 @@ NULL
 #'   `most_recent_nhl_season()`.
 #' @param season_type Season type code: `1`=pre-season, `2`=regular season,
 #'   `3`=post-season. Defaults to `2`.
+#' @eval .follow_links_rd("leader")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per (category, leader)
 #'   combination. For a typical NHL regular season there are 9 categories
@@ -997,7 +1007,9 @@ NULL
 #' }
 espn_nhl_season_type_leaders <- function(season      = most_recent_nhl_season(),
                                           season_type = 2,
+                                          follow_links = FALSE,
                                           ...) {
-  .espn_hockey_season_type_leaders(league = "nhl", season = season,
-                                    season_type = season_type, ...)
+  tbl <- .espn_hockey_season_type_leaders(league = "nhl", season = season,
+                                           season_type = season_type, ...)
+  .espn_follow_leaders(tbl, follow_links, "espn_nhl_season_type_leaders", ...)
 }

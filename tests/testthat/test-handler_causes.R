@@ -12,6 +12,8 @@
   refresh_xg_models = "replaces the user's xG model cache",
   .nhl_gs_wp = "writes the user's model-constants cache and keeps its result for the session; its fallback message names the cause (test-nhl_model_constants)",
   .vhl_page_record = "parses page HTML it is given; a parse failure is raised (euro contract)",
+  .espn_follow_links = "a failed link is reported by .espn_fetch_refs(); its own handler is covered by test-espn_follow_links",
+  .espn_follow_leaders = "as .espn_follow_links()",
   phf_game_all = "defunct: stops with lifecycle::deprecate_stop() before any request",
   phf_leaders = "defunct", phf_league_info = "defunct", phf_pbp = "defunct",
   phf_player_box = "defunct", phf_player_stats = "defunct", phf_schedule = "defunct",
@@ -29,7 +31,8 @@
   official_id = "1", opponent_id = "1", position_id = "1", postal_code = "10001",
   search_term = "Crosby", season_id = 5L, series_letter = "A", venue_id = "1",
   label = "items", kind = "fpi", page = 1L, player_type = "skater", resource = "teams",
-  path = "teams", sport = "hockey", template_key = "x", include_shifts = FALSE
+  path = "teams", sport = "hockey", template_key = "x", include_shifts = FALSE,
+  refs = "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/venues/1"
 )
 
 # Where one shared value does not fit.
@@ -81,10 +84,12 @@ test_that("error handlers report the cause of a failed request", {
 
   local_mocked_bindings(
     .polite_wait = function(...) invisible(0),
+    .espn_wait = function(...) NULL,
     .download_url = function(...) stop("mock outage")
   )
   local_mocked_bindings(
     req_perform = function(...) stop("mock outage"),
+    req_perform_parallel = function(reqs, ...) lapply(reqs, function(req) simpleError("mock outage")),
     .package = "httr2"
   )
 

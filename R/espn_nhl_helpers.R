@@ -142,10 +142,21 @@
 #'   if \code{ref} is \code{NULL}/empty.
 #' @noRd
 .espn_ref_id <- function(ref) {
-  if (is.null(ref) || !nzchar(ref %||% "")) return(NA_character_)
+  if (is.null(ref) || is.na(ref) || !nzchar(ref)) return(NA_character_)
   no_qs <- sub("[?].*$", "", ref)
   parts  <- strsplit(no_qs, "/")[[1]]
   tail(parts[nzchar(parts)], 1)
+}
+
+#' An athlete's id from the links to the player's ESPN pages
+#' (`.../nhl/player/_/id/3942905`), for payloads that leave out `id`.
+#' @noRd
+.espn_card_id <- function(athlete) {
+  for (link in athlete[["links"]]) {
+    id <- regmatches(link[["href"]] %||% "", regexec("/id/([0-9]+)", link[["href"]] %||% ""))[[1]]
+    if (length(id) == 2L) return(id[2])
+  }
+  NA_character_
 }
 
 #' Convert a core-v2 collection response's \code{items} field to a tibble.
@@ -178,4 +189,172 @@
   out <- data.frame(ref = refs, stringsAsFactors = FALSE)
   out[[id_col]] <- ids
   out
+}
+
+# The records behind a list of links ---------------------------------------
+#
+# ESPN's core-v2 lists hold `$ref` links and nothing else: names and other
+# details are in the record behind each link. The list wrappers return the link
+# and the id parsed from it, and read the records with `follow_links = TRUE`.
+
+#' Perform requests ten at a time and return the responses in order. A request
+#' that gets no answer comes back as its error. One that fails in passing (no
+#' connection, 429 or a 5xx) is tried again, three times in all: httr2's
+#' parallel requests do not follow `req_retry(max_tries = )`.
+#' @noRd
+.espn_perform_parallel <- function(reqs, max_tries = 3L) {
+  answers <- vector("list", length(reqs))
+  todo <- seq_along(reqs)
+  for (try in seq_len(max_tries)) {
+    answers[todo] <- httr2::req_perform_parallel(
+      reqs[todo], on_error = "continue", max_active = 10, progress = FALSE
+    )
+    passing <- vapply(answers[todo], function(answer) {
+      inherits(answer, "error") || httr2::resp_status(answer) == 429L ||
+        httr2::resp_status(answer) >= 500L
+    }, logical(1))
+    todo <- todo[passing]
+    if (length(todo) == 0L || try == max_tries) break
+    .espn_wait(try, answers[todo])
+  }
+  answers
+}
+
+#' Wait before another try: about 2, then 4 seconds, or as long as ESPN asks
+#' (a minute at most).
+#' @noRd
+.espn_wait <- function(try, answers) {
+  asked <- vapply(answers, function(answer) {
+    if (inherits(answer, "error")) NA_real_ else as.numeric(httr2::resp_retry_after(answer))
+  }, numeric(1))
+  Sys.sleep(min(60, max(stats::runif(1, 0.5, 1.5) * 2^try, asked, na.rm = TRUE)))
+}
+
+#' Fetch each distinct link once, ten at a time, and return the parsed records,
+#' named by link. A link that fails is `NULL`, and the failures are reported
+#' once, with their causes. Of `...`, the arguments `.build_request()` takes
+#' (`headers`, `timeout`, `proxy`) are passed on.
+#' @noRd
+.espn_fetch_refs <- function(refs, ...) {
+  refs <- unique(refs[!is.na(refs)])
+  if (length(refs) == 0L) return(list())
+  dots <- list(...)
+  dots <- dots[intersect(names(dots), c("headers", "timeout", "proxy"))]
+  reqs <- lapply(sub("^http://", "https://", refs), function(ref) {
+    httr2::req_error(do.call(.build_request, c(list(ref), dots)), is_error = function(resp) FALSE)
+  })
+  causes <- character(0)
+  found <- lapply(.espn_perform_parallel(reqs), function(answer) {
+    tryCatch(
+      {
+        if (inherits(answer, "error")) stop(answer)
+        check_status(answer)
+        .resp_json(answer, simplifyVector = FALSE)
+      },
+      error = function(e) {
+        causes <<- c(causes, conditionMessage(e))
+        NULL
+      }
+    )
+  })
+  if (length(causes) > 0L) {
+    shown <- paste(utils::head(unique(causes), 3L), collapse = "; ")
+    cli::cli_alert_warning(
+      "{Sys.time()}: {length(causes)} of {length(refs)} linked records failed, so their details are NA: {shown}"
+    )
+  }
+  stats::setNames(found, refs)
+}
+
+#' One record as a flat list: a nested object's fields get its name in front,
+#' a nested link becomes `<name>_ref`. Arrays and nested lists (`items` with
+#' their page counts) are left out.
+#' @noRd
+.espn_flat_record <- function(record, prefix = NULL) {
+  out <- list()
+  for (nm in names(record)) {
+    value <- record[[nm]]
+    if (is.null(value)) next
+    name <- paste(c(prefix, if (nm == "$ref") "ref" else nm), collapse = "_")
+    if (!is.list(value)) {
+      out[[name]] <- value
+    } else if (!is.null(names(value)) && !"items" %in% names(value)) {
+      out <- c(out, .espn_flat_record(value, name))
+    }
+  }
+  out
+}
+
+#' Read the record behind each row's `ref` and add its fields as columns.
+#'
+#' The list's own columns come first and are unchanged. The record's `id` and
+#' its own link repeat them and are left out. A field that shares the name of
+#' one of the list's columns gets the kind of record in front: `active` of
+#' `espn_nhl_athletes_index()` is the argument, `athlete_active` the player's.
+#' @noRd
+.espn_follow_links <- function(tbl, follow_links, fn, ...) {
+  if (!isTRUE(follow_links) || !is.data.frame(tbl) || nrow(tbl) == 0L ||
+      !"ref" %in% colnames(tbl)) {
+    return(tbl)
+  }
+  tryCatch(
+    expr = .fastRhockey_with_warnings(fn, {
+      found <- .espn_fetch_refs(tbl[["ref"]], ...)
+      records <- lapply(found, function(record) {
+        record <- .espn_flat_record(record[setdiff(names(record), c("$ref", "id"))])
+        names(record) <- janitor::make_clean_names(names(record))
+        record
+      })
+      rows <- match(tbl[["ref"]], names(records))
+      fields <- unique(unlist(lapply(records, names), use.names = FALSE))
+      kind <- sub("_id$", "", setdiff(colnames(tbl), "ref")[1])
+      for (field in fields) {
+        values <- lapply(records[rows], function(record) record[[field]] %||% NA)
+        name <- if (field %in% colnames(tbl)) paste0(kind, "_", field) else field
+        values <- unlist(values, use.names = FALSE)
+        # sent as 75.0, but a half inch or pound must not change the type
+        if (field %in% c("height", "weight")) values <- as.numeric(values)
+        tbl[[name]] <- values
+      }
+      tbl
+    }),
+    error = function(e) {
+      .report_api_error(e, hint = "The records behind the links could not be read!")
+      tbl
+    }
+  )
+}
+
+#' Read the player and the team behind each leader's links, and add their ids
+#' and names. A list without teams (`espn_nhl_leaders_core()`) gets the player's
+#' columns only.
+#' @noRd
+.espn_follow_leaders <- function(tbl, follow_links, fn, ...) {
+  if (!isTRUE(follow_links) || !is.data.frame(tbl) || nrow(tbl) == 0L ||
+      !"athlete_ref" %in% colnames(tbl)) {
+    return(tbl)
+  }
+  tryCatch(
+    expr = .fastRhockey_with_warnings(fn, {
+      links <- unlist(tbl[intersect(c("athlete_ref", "team_ref"), colnames(tbl))], use.names = FALSE)
+      found <- .espn_fetch_refs(links, ...)
+      field <- function(refs, name) {
+        vapply(found[match(refs, names(found))], function(record) {
+          as.character(record[[name]] %||% NA_character_)
+        }, character(1), USE.NAMES = FALSE)
+      }
+      tbl[["athlete_id"]] <- vapply(tbl[["athlete_ref"]], .espn_ref_id, character(1), USE.NAMES = FALSE)
+      tbl[["athlete_name"]] <- field(tbl[["athlete_ref"]], "displayName")
+      if ("team_ref" %in% colnames(tbl)) {
+        tbl[["team_id"]] <- vapply(tbl[["team_ref"]], .espn_ref_id, character(1), USE.NAMES = FALSE)
+        tbl[["team_name"]] <- field(tbl[["team_ref"]], "displayName")
+        tbl[["team_abbreviation"]] <- field(tbl[["team_ref"]], "abbreviation")
+      }
+      tbl
+    }),
+    error = function(e) {
+      .report_api_error(e, hint = "The players behind the links could not be read!")
+      tbl
+    }
+  )
 }

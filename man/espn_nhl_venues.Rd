@@ -4,11 +4,13 @@
 \alias{espn_nhl_venues}
 \title{\strong{Get ESPN NHL Venues (core-v2)}}
 \usage{
-espn_nhl_venues(limit = 200, ...)
+espn_nhl_venues(limit = 200, follow_links = FALSE, ...)
 }
 \arguments{
 \item{limit}{Maximum number of venues to return (default \code{200}). The NHL
 venue catalog contains ~180 entries; \code{200} returns all in one request.}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -24,6 +26,22 @@ A \code{fastRhockey_data} tibble with one row per venue reference:\tabular{lll}{
 \description{
 \strong{Get ESPN NHL Venues (core-v2)}
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   full_name \tab character \tab Full name. \cr
+   short_name \tab character \tab Short name. \cr
+   address_city \tab character \tab City. \cr
+   address_country \tab character \tab Country. \cr
+   address_state \tab character \tab State or province. \cr
+   address_zip_code \tab character \tab Postal code. \cr
+   grass \tab logical \tab Whether the surface is grass. \cr
+   guid \tab character \tab ESPN's global id. \cr
+   indoor \tab logical \tab Whether it is indoors. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_nhl_venues())

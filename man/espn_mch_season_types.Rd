@@ -5,13 +5,23 @@
 \alias{espn_wch_season_types}
 \title{\strong{Get ESPN MCH / WCH Season Types (core-v2)}}
 \usage{
-espn_mch_season_types(season = most_recent_nhl_season(), ...)
+espn_mch_season_types(
+  season = most_recent_nhl_season(),
+  follow_links = FALSE,
+  ...
+)
 
-espn_wch_season_types(season = most_recent_nhl_season(), ...)
+espn_wch_season_types(
+  season = most_recent_nhl_season(),
+  follow_links = FALSE,
+  ...
+)
 }
 \arguments{
 \item{season}{Season end-year (e.g. \code{2026}). Defaults to
 \code{most_recent_nhl_season()}.}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -33,6 +43,31 @@ League slug \code{mens-college-hockey}; \code{season} is the END year (\code{202
 \code{espn_wch_season_types()} is the same wrapper for women's college hockey
 (league slug \code{womens-college-hockey}): same arguments, same columns.
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   name \tab character \tab Name. \cr
+   year \tab integer \tab Season end year. \cr
+   abbreviation \tab character \tab Abbreviation. \cr
+   end_date \tab character \tab Last day (ISO 8601). \cr
+   has_groups \tab logical \tab Whether it has groups. \cr
+   has_legs \tab logical \tab Whether it has legs. \cr
+   has_standings \tab logical \tab Whether it has standings. \cr
+   slug \tab character \tab Name as used in URLs. \cr
+   start_date \tab character \tab First day (ISO 8601). \cr
+   type \tab integer \tab Season type code. \cr
+   week_end_date \tab character \tab Current week: last day (ISO 8601). \cr
+   week_number \tab integer \tab Current week: week number. \cr
+   week_start_date \tab character \tab Current week: first day (ISO 8601). \cr
+   week_text \tab character \tab Current week: week label. \cr
+   corrections_ref \tab character \tab \verb{$ref} URL for the corrections. \cr
+   groups_ref \tab character \tab \verb{$ref} URL for the groups. \cr
+   leaders_ref \tab character \tab \verb{$ref} URL for the leaders. \cr
+   weeks_ref \tab character \tab \verb{$ref} URL for the weeks. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_mch_season_types(season = 2026))

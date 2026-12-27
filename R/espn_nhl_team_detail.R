@@ -1024,6 +1024,7 @@ NULL
 #' @author Saiem Gilani
 #' @param limit Maximum number of teams to return (default `100`; the NHL has
 #'   32 active teams so the default returns all).
+#' @eval .follow_links_rd("team")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per team:
 #'
@@ -1042,6 +1043,7 @@ NULL
 #' \donttest{
 #'   try(espn_nhl_teams_core(limit = 100))
 #' }
-espn_nhl_teams_core <- function(limit = 100, ...) {
-  .espn_hockey_teams_core(league = "nhl", limit = limit, ...)
+espn_nhl_teams_core <- function(limit = 100, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_teams_core(league = "nhl", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_teams_core", ...)
 }

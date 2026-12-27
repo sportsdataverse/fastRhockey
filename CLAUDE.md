@@ -84,6 +84,14 @@ Responses go through `janitor::clean_names()`.
   otherwise requests the collection endpoint); `test-espn_id_guards.R` sets
   each required id to `NULL` and fails on any request.
 
+- **ESPN lists of links:** core-v2 lists hold `$ref` links only. The exported
+  wrapper keeps the link and id, and `follow_links = TRUE` passes the result
+  through `.espn_follow_links()` (`.espn_follow_leaders()` for leaders), ten
+  requests at a time. A new list wrapper takes the argument, the tag
+  `#' @eval .follow_links_rd("<kind>")` and rows in
+  `data-raw/espn_link_fields.csv`; `test-espn_follow_links.R` checks columns
+  and types against that file.
+
 | Family | Prefix(es) | Source | Files |
 |---|---|---|---|
 | NHL Web API | `nhl_*` | `api-web.nhle.com/v1/` | `nhl_*.R`, `helpers_nhl.R` |
