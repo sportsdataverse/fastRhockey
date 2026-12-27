@@ -18,7 +18,19 @@ sweep_fns <- function() {
                          "nhl_in_game_win_prob",
                          # and these read a season through a load_nhl_*() loader
                          "nhl_team_ratings", "nhl_team_ratings_history", "nhl_player_props",
-                         "nhl_goalie_saves"))
+                         "nhl_goalie_saves",
+                         # nor these: they read loaded frames, or load a season themselves
+                         "nhl_arena_adjusted_shots", "nhl_deserve_to_win", "nhl_goalie_games",
+                         "nhl_line_games", "nhl_player_projection", "nhl_shooting_talent",
+                         "nhl_shot_shift_context", "nhl_shot_value", "nhl_shot_value_summary",
+                         "nhl_skater_games", "nhl_skater_totals", "nhl_starting_goalies",
+                         "nhl_team_games", "pwhl_arena_adjusted_shots", "pwhl_fit_shot_xg",
+                         "pwhl_game_total", "pwhl_goalie_games", "pwhl_goalie_gsax",
+                         "pwhl_in_game_win_prob", "pwhl_line_games", "pwhl_player_props",
+                         "pwhl_predict_games", "pwhl_shooting_talent", "pwhl_shot_shift_context",
+                         "pwhl_shot_value", "pwhl_shot_xg", "pwhl_skater_games", "pwhl_skater_rapm",
+                         "pwhl_skater_war", "pwhl_special_teams_value", "pwhl_team_games",
+                         "pwhl_team_ratings", "pwhl_unit_ratings"))
   sort(fns[grepl("^(espn_nhl|nhl|pwhl|fox|ahl|ohl|whl|qmjhl)_", fns)])
 }
 
