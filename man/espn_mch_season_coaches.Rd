@@ -5,9 +5,19 @@
 \alias{espn_wch_season_coaches}
 \title{\strong{Get ESPN MCH / WCH Season Coaches (core-v2)}}
 \usage{
-espn_mch_season_coaches(season = most_recent_nhl_season(), limit = 100, ...)
+espn_mch_season_coaches(
+  season = most_recent_nhl_season(),
+  limit = 100,
+  follow_links = FALSE,
+  ...
+)
 
-espn_wch_season_coaches(season = most_recent_nhl_season(), limit = 100, ...)
+espn_wch_season_coaches(
+  season = most_recent_nhl_season(),
+  limit = 100,
+  follow_links = FALSE,
+  ...
+)
 }
 \arguments{
 \item{season}{Season end-year (e.g. \code{2026}). Defaults to
@@ -15,6 +25,8 @@ espn_wch_season_coaches(season = most_recent_nhl_season(), limit = 100, ...)
 
 \item{limit}{Maximum number of coaches to return (default \code{100}). The MCH
 typically lists ~30 head coaches per season.}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -37,6 +49,25 @@ League slug \code{mens-college-hockey}; \code{season} is the END year (\code{202
 \code{espn_wch_season_coaches()} is the same wrapper for women's college hockey
 (league slug \code{womens-college-hockey}): same arguments, same columns.
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   first_name \tab character \tab First name. \cr
+   last_name \tab character \tab Last name. \cr
+   birth_place_city \tab character \tab City of birth. \cr
+   birth_place_country \tab character \tab Country of birth. \cr
+   birth_place_state \tab character \tab State or province of birth. \cr
+   date_of_birth \tab character \tab Date of birth (ISO 8601). \cr
+   experience \tab integer \tab Years of experience. \cr
+   headshot_alt \tab character \tab Headshot alt text. \cr
+   headshot_href \tab character \tab Headshot image URL. \cr
+   uid \tab character \tab ESPN's unique id. \cr
+   college_ref \tab character \tab \verb{$ref} URL for the college. \cr
+   person_ref \tab character \tab \verb{$ref} URL for the person. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_mch_season_coaches(season = 2026))

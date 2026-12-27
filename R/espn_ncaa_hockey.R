@@ -2159,6 +2159,7 @@ NULL
 #' @rdname espn_mch_seasons
 #' @author Saiem Gilani
 #' @param limit Maximum number of seasons to return (default `200`).
+#' @eval .follow_links_rd("season")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_seasons()`; columns verified against a captured MCH body.
 #' @details `espn_wch_seasons()` is the same wrapper for women's college hockey
@@ -2183,8 +2184,9 @@ NULL
 #' \donttest{
 #'   try(espn_wch_seasons(limit = 10))
 #' }
-espn_mch_seasons <- function(limit = 200, ...) {
-  .espn_hockey_seasons(league = "mens-college-hockey", limit = limit, ...)
+espn_mch_seasons <- function(limit = 200, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_seasons(league = "mens-college-hockey", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_seasons", ...)
 }
 
 #' @name espn_mch_season_info
@@ -2238,6 +2240,7 @@ NULL
 #' @author Saiem Gilani
 #' @param season Season end-year (e.g. `2026`). Defaults to
 #'   `most_recent_nhl_season()`.
+#' @eval .follow_links_rd("season_type")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_season_types()`; columns verified against a captured MCH body.
 #' @details `espn_wch_season_types()` is the same wrapper for women's college hockey
@@ -2262,8 +2265,9 @@ NULL
 #' \donttest{
 #'   try(espn_wch_season_types(season = 2026))
 #' }
-espn_mch_season_types <- function(season = most_recent_nhl_season(), ...) {
-  .espn_hockey_season_types(league = "mens-college-hockey", season = season, ...)
+espn_mch_season_types <- function(season = most_recent_nhl_season(), follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_season_types(league = "mens-college-hockey", season = season, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_season_types", ...)
 }
 
 #' @name espn_mch_season_type
@@ -2383,6 +2387,7 @@ NULL
 #'   `most_recent_nhl_season()`.
 #' @param season_type Season type code: `1`=pre-season, `2`=regular season,
 #'   `3`=post-season, `4`=off-season. Defaults to `2`.
+#' @eval .follow_links_rd("group")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_season_groups()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_season_groups()` is the same wrapper for women's college hockey
@@ -2410,9 +2415,11 @@ NULL
 #' }
 espn_mch_season_groups <- function(season = most_recent_nhl_season(),
                                     season_type = 2,
+                                    follow_links = FALSE,
                                     ...) {
-  .espn_hockey_season_groups(league = "mens-college-hockey", season = season,
-                              season_type = season_type, ...)
+  tbl <- .espn_hockey_season_groups(league = "mens-college-hockey", season = season,
+                                     season_type = season_type, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_season_groups", ...)
 }
 
 #' @name espn_mch_season_group_teams
@@ -2427,6 +2434,7 @@ NULL
 #' @param group_id ESPN group identifier (integer or character). Use
 #'   `espn_mch_season_groups()` to discover valid ids for a season/type.
 #' @param limit Maximum number of teams to return (default `500`).
+#' @eval .follow_links_rd("team")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_season_group_teams()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_season_group_teams()` is the same wrapper for women's college hockey
@@ -2464,10 +2472,12 @@ espn_mch_season_group_teams <- function(season = most_recent_nhl_season(),
                                          season_type = 2,
                                          group_id,
                                          limit = 500,
+                                         follow_links = FALSE,
                                          ...) {
-  .espn_hockey_season_group_teams(league = "mens-college-hockey", season = season,
-                                   season_type = season_type,
-                                   group_id = group_id, limit = limit, ...)
+  tbl <- .espn_hockey_season_group_teams(league = "mens-college-hockey", season = season,
+                                          season_type = season_type,
+                                          group_id = group_id, limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_season_group_teams", ...)
 }
 
 #' @name espn_mch_season_group_children
@@ -2482,6 +2492,7 @@ NULL
 #' @param group_id ESPN group identifier (integer or character). Pass a
 #'   conference-level `group_id` from `espn_mch_season_groups()` to retrieve
 #'   its child divisions.
+#' @eval .follow_links_rd("group")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_season_group_children()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_season_group_children()` is the same wrapper for women's college hockey
@@ -2522,10 +2533,12 @@ NULL
 espn_mch_season_group_children <- function(season      = most_recent_nhl_season(),
                                             season_type = 2,
                                             group_id,
+                                            follow_links = FALSE,
                                             ...) {
-  .espn_hockey_season_group_children(league = "mens-college-hockey", season = season,
-                                      season_type = season_type,
-                                      group_id = group_id, ...)
+  tbl <- .espn_hockey_season_group_children(league = "mens-college-hockey", season = season,
+                                             season_type = season_type,
+                                             group_id = group_id, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_season_group_children", ...)
 }
 
 #' @name espn_mch_season_type_leaders
@@ -2537,6 +2550,7 @@ NULL
 #'   `most_recent_nhl_season()`.
 #' @param season_type Season type code: `1`=pre-season, `2`=regular season,
 #'   `3`=post-season. Defaults to `2`.
+#' @eval .follow_links_rd("leader")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_season_type_leaders()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_season_type_leaders()` is the same wrapper for women's college hockey
@@ -2574,9 +2588,11 @@ NULL
 #' }
 espn_mch_season_type_leaders <- function(season      = most_recent_nhl_season(),
                                           season_type = 2,
+                                          follow_links = FALSE,
                                           ...) {
-  .espn_hockey_season_type_leaders(league = "mens-college-hockey", season = season,
-                                    season_type = season_type, ...)
+  tbl <- .espn_hockey_season_type_leaders(league = "mens-college-hockey", season = season,
+                                           season_type = season_type, ...)
+  .espn_follow_leaders(tbl, follow_links, "espn_mch_season_type_leaders", ...)
 }
 
 #' @name espn_mch_season_type_corrections
@@ -2635,6 +2651,7 @@ NULL
 #'   `most_recent_nhl_season()`.
 #' @param season_type Season type code: `1`=pre-season, `2`=regular season,
 #'   `3`=post-season. Defaults to `2`.
+#' @eval .follow_links_rd("week")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_season_weeks()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_season_weeks()` is the same wrapper for women's college hockey
@@ -2668,9 +2685,11 @@ NULL
 #' }
 espn_mch_season_weeks <- function(season      = most_recent_nhl_season(),
                                    season_type = 2,
+                                   follow_links = FALSE,
                                    ...) {
-  .espn_hockey_season_weeks(league = "mens-college-hockey", season = season,
-                             season_type = season_type, ...)
+  tbl <- .espn_hockey_season_weeks(league = "mens-college-hockey", season = season,
+                                    season_type = season_type, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_season_weeks", ...)
 }
 
 #' @name espn_mch_season_week
@@ -2737,6 +2756,7 @@ NULL
 #' @param week Week number (integer). Derive valid week numbers from
 #'   `espn_mch_season_weeks()`.
 #' @param limit Maximum number of events to return (default `100`).
+#' @eval .follow_links_rd("game")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_season_week_games()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_season_week_games()` is the same wrapper for women's college hockey
@@ -2772,10 +2792,12 @@ espn_mch_season_week_games <- function(season      = most_recent_nhl_season(),
                                         season_type = 2,
                                         week,
                                         limit       = 100,
+                                        follow_links = FALSE,
                                         ...) {
-  .espn_hockey_season_week_games(league = "mens-college-hockey", season = season,
-                                  season_type = season_type, week = week,
-                                  limit = limit, ...)
+  tbl <- .espn_hockey_season_week_games(league = "mens-college-hockey", season = season,
+                                         season_type = season_type, week = week,
+                                         limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_season_week_games", ...)
 }
 
 #' @name espn_mch_season_teams
@@ -2787,6 +2809,7 @@ NULL
 #'   `most_recent_nhl_season()`.
 #' @param limit Maximum number of teams to return per page (default `100`).
 #'   The MCH has 32 active teams; `100` returns all in one request.
+#' @eval .follow_links_rd("team")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_season_teams()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_season_teams()` is the same wrapper for women's college hockey
@@ -2814,9 +2837,11 @@ NULL
 #' }
 espn_mch_season_teams <- function(season = most_recent_nhl_season(),
                                    limit  = 100,
+                                   follow_links = FALSE,
                                    ...) {
-  .espn_hockey_season_teams(league = "mens-college-hockey", season = season,
-                             limit = limit, ...)
+  tbl <- .espn_hockey_season_teams(league = "mens-college-hockey", season = season,
+                                    limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_season_teams", ...)
 }
 
 #' @name espn_mch_season_team
@@ -2902,6 +2927,7 @@ NULL
 #'   iterate.
 #' @param page Page number (1-indexed, default `1`). Check the returned
 #'   `page_count` column to determine how many pages are available.
+#' @eval .follow_links_rd("athlete")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_season_players()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_season_players()` is the same wrapper for women's college hockey
@@ -2935,9 +2961,11 @@ NULL
 espn_mch_season_players <- function(season = most_recent_nhl_season(),
                                      limit  = 100,
                                      page   = 1,
+                                     follow_links = FALSE,
                                      ...) {
-  .espn_hockey_season_players(league = "mens-college-hockey", season = season,
-                               limit = limit, page = page, ...)
+  tbl <- .espn_hockey_season_players(league = "mens-college-hockey", season = season,
+                                      limit = limit, page = page, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_season_players", ...)
 }
 
 #' @name espn_mch_season_coaches
@@ -2949,6 +2977,7 @@ NULL
 #'   `most_recent_nhl_season()`.
 #' @param limit Maximum number of coaches to return (default `100`). The MCH
 #'   typically lists ~30 head coaches per season.
+#' @eval .follow_links_rd("coach")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_season_coaches()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_season_coaches()` is the same wrapper for women's college hockey
@@ -2976,9 +3005,11 @@ NULL
 #' }
 espn_mch_season_coaches <- function(season = most_recent_nhl_season(),
                                      limit  = 100,
+                                     follow_links = FALSE,
                                      ...) {
-  .espn_hockey_season_coaches(league = "mens-college-hockey", season = season,
-                               limit = limit, ...)
+  tbl <- .espn_hockey_season_coaches(league = "mens-college-hockey", season = season,
+                                      limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_season_coaches", ...)
 }
 
 #' @name espn_mch_season_draft
@@ -3254,6 +3285,7 @@ NULL
 #' @param season Season end-year (e.g. `2026`). Defaults to
 #'   `most_recent_nhl_season()`.
 #' @param limit Maximum number of awards (ESPN `limit`; default `200`, as sportsdataverse-py).
+#' @eval .follow_links_rd("award")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_season_awards()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_season_awards()` is the same wrapper for women's college hockey
@@ -3281,8 +3313,9 @@ NULL
 #' \donttest{
 #'   try(espn_wch_season_awards(season = 2025))
 #' }
-espn_mch_season_awards <- function(season = most_recent_nhl_season(), limit = 200, ...) {
-  .espn_hockey_season_awards(league = "mens-college-hockey", season = season, limit = limit, ...)
+espn_mch_season_awards <- function(season = most_recent_nhl_season(), limit = 200, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_season_awards(league = "mens-college-hockey", season = season, limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_season_awards", ...)
 }
 
 #' @name espn_mch_players_index
@@ -3300,6 +3333,7 @@ NULL
 #' @param limit Number of athletes per page (default `100`; max ~200).
 #' @param page Page number (default `1`). Use the `page_count` column in the
 #'   result to determine the total number of pages.
+#' @eval .follow_links_rd("athlete")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_players_index()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_players_index()` is the same wrapper for women's college hockey
@@ -3331,12 +3365,14 @@ NULL
 espn_mch_players_index <- function(active = TRUE,
                                     limit  = 100,
                                     page   = 1,
+                                    follow_links = FALSE,
                                     ...) {
-  .espn_hockey_players_index(league = "mens-college-hockey",
-                              active = active,
-                              limit  = limit,
-                              page   = page,
-                              ...)
+  tbl <- .espn_hockey_players_index(league = "mens-college-hockey",
+                                     active = active,
+                                     limit  = limit,
+                                     page   = page,
+                                     ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_players_index", ...)
 }
 
 #' @name espn_mch_player_core
@@ -3568,6 +3604,7 @@ NULL
 #' @rdname espn_mch_player_awards
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
+#' @eval .follow_links_rd("award")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_player_awards()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_player_awards()` is the same wrapper for women's college hockey
@@ -3595,8 +3632,9 @@ NULL
 #' \donttest{
 #'   try(espn_wch_player_awards(athlete_id = "5263060"))
 #' }
-espn_mch_player_awards <- function(athlete_id, ...) {
-  .espn_hockey_player_awards(league = "mens-college-hockey", athlete_id = athlete_id, ...)
+espn_mch_player_awards <- function(athlete_id, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_player_awards(league = "mens-college-hockey", athlete_id = athlete_id, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_player_awards", ...)
 }
 
 #' @name espn_mch_player_seasons
@@ -3781,6 +3819,7 @@ NULL
 #' @param dates Optional date string `"YYYYMMDD"` or range `"YYYYMMDD-YYYYMMDD"`.
 #'   When `NULL` (default) the most recent games are returned.
 #' @param limit Maximum number of events per page (default `500`).
+#' @eval .follow_links_rd("game")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_games()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_games()` is the same wrapper for women's college hockey
@@ -3806,8 +3845,9 @@ NULL
 #' \donttest{
 #'   try(espn_wch_games(limit = 10))
 #' }
-espn_mch_games <- function(dates = NULL, limit = 500, ...) {
-  .espn_hockey_games(league = "mens-college-hockey", dates = dates, limit = limit, ...)
+espn_mch_games <- function(dates = NULL, limit = 500, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_games(league = "mens-college-hockey", dates = dates, limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_games", ...)
 }
 
 #' @name espn_mch_game
@@ -5153,6 +5193,7 @@ NULL
 #' @author Saiem Gilani
 #' @param limit Maximum number of teams to return (default `1000`; the MCH has
 #'   32 active teams so the default returns all).
+#' @eval .follow_links_rd("team")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_teams_core()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_teams_core()` is the same wrapper for women's college hockey
@@ -5177,8 +5218,9 @@ NULL
 #' \donttest{
 #'   try(espn_wch_teams_core(limit = 100))
 #' }
-espn_mch_teams_core <- function(limit = 1000, ...) {
-  .espn_hockey_teams_core(league = "mens-college-hockey", limit = limit, ...)
+espn_mch_teams_core <- function(limit = 1000, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_teams_core(league = "mens-college-hockey", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_teams_core", ...)
 }
 
 #' @name espn_mch_team_core
@@ -5250,6 +5292,7 @@ NULL
 #' @author Saiem Gilani
 #' @param limit Maximum number of venues to return (default `1000`). The MCH
 #'   venue catalog contains ~180 entries; `200` returns all in one request.
+#' @eval .follow_links_rd("venue")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_venues()`; columns verified against a captured MCH body.
 #' @details `espn_wch_venues()` is the same wrapper for women's college hockey
@@ -5274,8 +5317,9 @@ NULL
 #' \donttest{
 #'   try(espn_wch_venues())
 #' }
-espn_mch_venues <- function(limit = 1000, ...) {
-  .espn_hockey_venues(league = "mens-college-hockey", limit = limit, ...)
+espn_mch_venues <- function(limit = 1000, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_venues(league = "mens-college-hockey", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_venues", ...)
 }
 
 #' @name espn_mch_venue
@@ -5333,6 +5377,7 @@ NULL
 #' @author Saiem Gilani
 #' @param limit Maximum number of franchises to return (default `200`). The
 #'   MCH has 32 active franchises; `100` returns all in one request.
+#' @eval .follow_links_rd("franchise")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_franchises()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_franchises()` is the same wrapper for women's college hockey
@@ -5357,8 +5402,9 @@ NULL
 #' \donttest{
 #'   try(espn_wch_franchises())
 #' }
-espn_mch_franchises <- function(limit = 200, ...) {
-  .espn_hockey_franchises(league = "mens-college-hockey", limit = limit, ...)
+espn_mch_franchises <- function(limit = 200, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_franchises(league = "mens-college-hockey", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_franchises", ...)
 }
 
 #' @name espn_mch_franchise
@@ -5569,6 +5615,7 @@ NULL
 #' @author Saiem Gilani
 #' @param limit Maximum number of positions to return (default `200`). The
 #'   MCH position catalog contains ~28 entries (positions + sub-positions).
+#' @eval .follow_links_rd("position")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_positions()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_positions()` is the same wrapper for women's college hockey
@@ -5593,8 +5640,9 @@ NULL
 #' \donttest{
 #'   try(espn_wch_positions())
 #' }
-espn_mch_positions <- function(limit = 200, ...) {
-  .espn_hockey_positions(league = "mens-college-hockey", limit = limit, ...)
+espn_mch_positions <- function(limit = 200, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_positions(league = "mens-college-hockey", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_positions", ...)
 }
 
 #' @name espn_mch_position
@@ -5648,6 +5696,7 @@ NULL
 #' @rdname espn_mch_tournaments
 #' @author Saiem Gilani
 #' @param limit Maximum number of tournaments to return (default `200`).
+#' @eval .follow_links_rd("tournament")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_tournaments()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_tournaments()` is the same wrapper for women's college hockey
@@ -5673,8 +5722,9 @@ NULL
 #' \donttest{
 #'   try(espn_wch_tournaments())
 #' }
-espn_mch_tournaments <- function(limit = 200, ...) {
-  .espn_hockey_tournaments(league = "mens-college-hockey", limit = limit, ...)
+espn_mch_tournaments <- function(limit = 200, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_tournaments(league = "mens-college-hockey", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_mch_tournaments", ...)
 }
 
 #' @name espn_mch_awards
@@ -5765,6 +5815,7 @@ NULL
 #' @title **Get ESPN MCH / WCH League Leaders (core-v2)**
 #' @rdname espn_mch_leaders_core
 #' @author Saiem Gilani
+#' @eval .follow_links_rd("leader")
 #' @param ... Reserved for forward compatibility.
 #' @details League slug `mens-college-hockey`; `season` is the END year (`2026` = 2025-26). Same ESPN helper as `espn_nhl_leaders_core()` (columns inherited); a collection may be empty.
 #' @details `espn_wch_leaders_core()` is the same wrapper for women's college hockey
@@ -5798,8 +5849,9 @@ NULL
 #' \donttest{
 #'   try(espn_wch_leaders_core())
 #' }
-espn_mch_leaders_core <- function(...) {
-  .espn_hockey_leaders_core(league = "mens-college-hockey", ...)
+espn_mch_leaders_core <- function(follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_leaders_core(league = "mens-college-hockey", ...)
+  .espn_follow_leaders(tbl, follow_links, "espn_mch_leaders_core", ...)
 }
 
 #' @name espn_mch_league_notes
@@ -6554,8 +6606,9 @@ espn_wch_season_pointer <- function(...) {
 #' @rdname espn_mch_seasons
 #' @importFrom janitor clean_names
 #' @export
-espn_wch_seasons <- function(limit = 200, ...) {
-  .espn_hockey_seasons(league = "womens-college-hockey", limit = limit, ...)
+espn_wch_seasons <- function(limit = 200, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_seasons(league = "womens-college-hockey", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_seasons", ...)
 }
 
 #' @rdname espn_mch_season_info
@@ -6568,8 +6621,9 @@ espn_wch_season_info <- function(season = most_recent_nhl_season(), ...) {
 #' @rdname espn_mch_season_types
 #' @importFrom janitor clean_names
 #' @export
-espn_wch_season_types <- function(season = most_recent_nhl_season(), ...) {
-  .espn_hockey_season_types(league = "womens-college-hockey", season = season, ...)
+espn_wch_season_types <- function(season = most_recent_nhl_season(), follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_season_types(league = "womens-college-hockey", season = season, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_season_types", ...)
 }
 
 #' @rdname espn_mch_season_type
@@ -6598,9 +6652,11 @@ espn_wch_season_group <- function(season = most_recent_nhl_season(),
 #' @export
 espn_wch_season_groups <- function(season = most_recent_nhl_season(),
                                     season_type = 2,
+                                    follow_links = FALSE,
                                     ...) {
-  .espn_hockey_season_groups(league = "womens-college-hockey", season = season,
-                              season_type = season_type, ...)
+  tbl <- .espn_hockey_season_groups(league = "womens-college-hockey", season = season,
+                                     season_type = season_type, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_season_groups", ...)
 }
 
 #' @rdname espn_mch_season_group_teams
@@ -6610,10 +6666,12 @@ espn_wch_season_group_teams <- function(season = most_recent_nhl_season(),
                                          season_type = 2,
                                          group_id,
                                          limit = 500,
+                                         follow_links = FALSE,
                                          ...) {
-  .espn_hockey_season_group_teams(league = "womens-college-hockey", season = season,
-                                   season_type = season_type,
-                                   group_id = group_id, limit = limit, ...)
+  tbl <- .espn_hockey_season_group_teams(league = "womens-college-hockey", season = season,
+                                          season_type = season_type,
+                                          group_id = group_id, limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_season_group_teams", ...)
 }
 
 #' @rdname espn_mch_season_group_children
@@ -6622,10 +6680,12 @@ espn_wch_season_group_teams <- function(season = most_recent_nhl_season(),
 espn_wch_season_group_children <- function(season      = most_recent_nhl_season(),
                                             season_type = 2,
                                             group_id,
+                                            follow_links = FALSE,
                                             ...) {
-  .espn_hockey_season_group_children(league = "womens-college-hockey", season = season,
-                                      season_type = season_type,
-                                      group_id = group_id, ...)
+  tbl <- .espn_hockey_season_group_children(league = "womens-college-hockey", season = season,
+                                             season_type = season_type,
+                                             group_id = group_id, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_season_group_children", ...)
 }
 
 #' @rdname espn_mch_season_type_leaders
@@ -6634,9 +6694,11 @@ espn_wch_season_group_children <- function(season      = most_recent_nhl_season(
 #' @export
 espn_wch_season_type_leaders <- function(season      = most_recent_nhl_season(),
                                           season_type = 2,
+                                          follow_links = FALSE,
                                           ...) {
-  .espn_hockey_season_type_leaders(league = "womens-college-hockey", season = season,
-                                    season_type = season_type, ...)
+  tbl <- .espn_hockey_season_type_leaders(league = "womens-college-hockey", season = season,
+                                           season_type = season_type, ...)
+  .espn_follow_leaders(tbl, follow_links, "espn_wch_season_type_leaders", ...)
 }
 
 #' @rdname espn_mch_season_type_corrections
@@ -6654,9 +6716,11 @@ espn_wch_season_type_corrections <- function(season      = most_recent_nhl_seaso
 #' @export
 espn_wch_season_weeks <- function(season      = most_recent_nhl_season(),
                                    season_type = 2,
+                                   follow_links = FALSE,
                                    ...) {
-  .espn_hockey_season_weeks(league = "womens-college-hockey", season = season,
-                             season_type = season_type, ...)
+  tbl <- .espn_hockey_season_weeks(league = "womens-college-hockey", season = season,
+                                    season_type = season_type, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_season_weeks", ...)
 }
 
 #' @rdname espn_mch_season_week
@@ -6677,10 +6741,12 @@ espn_wch_season_week_games <- function(season      = most_recent_nhl_season(),
                                         season_type = 2,
                                         week,
                                         limit       = 100,
+                                        follow_links = FALSE,
                                         ...) {
-  .espn_hockey_season_week_games(league = "womens-college-hockey", season = season,
-                                  season_type = season_type, week = week,
-                                  limit = limit, ...)
+  tbl <- .espn_hockey_season_week_games(league = "womens-college-hockey", season = season,
+                                         season_type = season_type, week = week,
+                                         limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_season_week_games", ...)
 }
 
 #' @rdname espn_mch_season_teams
@@ -6688,9 +6754,11 @@ espn_wch_season_week_games <- function(season      = most_recent_nhl_season(),
 #' @export
 espn_wch_season_teams <- function(season = most_recent_nhl_season(),
                                    limit  = 100,
+                                   follow_links = FALSE,
                                    ...) {
-  .espn_hockey_season_teams(league = "womens-college-hockey", season = season,
-                             limit = limit, ...)
+  tbl <- .espn_hockey_season_teams(league = "womens-college-hockey", season = season,
+                                    limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_season_teams", ...)
 }
 
 #' @rdname espn_mch_season_team
@@ -6709,9 +6777,11 @@ espn_wch_season_team <- function(season  = most_recent_nhl_season(),
 espn_wch_season_players <- function(season = most_recent_nhl_season(),
                                      limit  = 100,
                                      page   = 1,
+                                     follow_links = FALSE,
                                      ...) {
-  .espn_hockey_season_players(league = "womens-college-hockey", season = season,
-                               limit = limit, page = page, ...)
+  tbl <- .espn_hockey_season_players(league = "womens-college-hockey", season = season,
+                                      limit = limit, page = page, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_season_players", ...)
 }
 
 #' @rdname espn_mch_season_coaches
@@ -6719,9 +6789,11 @@ espn_wch_season_players <- function(season = most_recent_nhl_season(),
 #' @export
 espn_wch_season_coaches <- function(season = most_recent_nhl_season(),
                                      limit  = 100,
+                                     follow_links = FALSE,
                                      ...) {
-  .espn_hockey_season_coaches(league = "womens-college-hockey", season = season,
-                               limit = limit, ...)
+  tbl <- .espn_hockey_season_coaches(league = "womens-college-hockey", season = season,
+                                      limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_season_coaches", ...)
 }
 
 #' @rdname espn_mch_season_draft
@@ -6780,8 +6852,9 @@ espn_wch_season_powerindex_leaders <- function(season = most_recent_nhl_season()
 #' @rdname espn_mch_season_awards
 #' @importFrom janitor clean_names
 #' @export
-espn_wch_season_awards <- function(season = most_recent_nhl_season(), limit = 200, ...) {
-  .espn_hockey_season_awards(league = "womens-college-hockey", season = season, limit = limit, ...)
+espn_wch_season_awards <- function(season = most_recent_nhl_season(), limit = 200, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_season_awards(league = "womens-college-hockey", season = season, limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_season_awards", ...)
 }
 
 #' @rdname espn_mch_players_index
@@ -6790,12 +6863,14 @@ espn_wch_season_awards <- function(season = most_recent_nhl_season(), limit = 20
 espn_wch_players_index <- function(active = TRUE,
                                     limit  = 100,
                                     page   = 1,
+                                    follow_links = FALSE,
                                     ...) {
-  .espn_hockey_players_index(league = "womens-college-hockey",
-                              active = active,
-                              limit  = limit,
-                              page   = page,
-                              ...)
+  tbl <- .espn_hockey_players_index(league = "womens-college-hockey",
+                                     active = active,
+                                     limit  = limit,
+                                     page   = page,
+                                     ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_players_index", ...)
 }
 
 #' @rdname espn_mch_player_core
@@ -6838,8 +6913,9 @@ espn_wch_player_contracts <- function(athlete_id, ...) {
 #' @rdname espn_mch_player_awards
 #' @importFrom janitor clean_names
 #' @export
-espn_wch_player_awards <- function(athlete_id, ...) {
-  .espn_hockey_player_awards(league = "womens-college-hockey", athlete_id = athlete_id, ...)
+espn_wch_player_awards <- function(athlete_id, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_player_awards(league = "womens-college-hockey", athlete_id = athlete_id, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_player_awards", ...)
 }
 
 #' @rdname espn_mch_player_seasons
@@ -6882,8 +6958,9 @@ espn_wch_player_vs_player <- function(athlete_id, opp_id, ...) {
 #' @rdname espn_mch_games
 #' @importFrom janitor clean_names
 #' @export
-espn_wch_games <- function(dates = NULL, limit = 500, ...) {
-  .espn_hockey_games(league = "womens-college-hockey", dates = dates, limit = limit, ...)
+espn_wch_games <- function(dates = NULL, limit = 500, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_games(league = "womens-college-hockey", dates = dates, limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_games", ...)
 }
 
 #' @rdname espn_mch_game
@@ -7088,8 +7165,9 @@ espn_wch_game_official_detail <- function(event_id, cid = event_id,
 #' @rdname espn_mch_teams_core
 #' @importFrom janitor clean_names
 #' @export
-espn_wch_teams_core <- function(limit = 1000, ...) {
-  .espn_hockey_teams_core(league = "womens-college-hockey", limit = limit, ...)
+espn_wch_teams_core <- function(limit = 1000, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_teams_core(league = "womens-college-hockey", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_teams_core", ...)
 }
 
 #' @rdname espn_mch_team_core
@@ -7102,8 +7180,9 @@ espn_wch_team_core <- function(team_id, ...) {
 #' @rdname espn_mch_venues
 #' @importFrom janitor clean_names
 #' @export
-espn_wch_venues <- function(limit = 1000, ...) {
-  .espn_hockey_venues(league = "womens-college-hockey", limit = limit, ...)
+espn_wch_venues <- function(limit = 1000, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_venues(league = "womens-college-hockey", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_venues", ...)
 }
 
 #' @rdname espn_mch_venue
@@ -7116,8 +7195,9 @@ espn_wch_venue <- function(venue_id, ...) {
 #' @rdname espn_mch_franchises
 #' @importFrom janitor clean_names
 #' @export
-espn_wch_franchises <- function(limit = 200, ...) {
-  .espn_hockey_franchises(league = "womens-college-hockey", limit = limit, ...)
+espn_wch_franchises <- function(limit = 200, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_franchises(league = "womens-college-hockey", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_franchises", ...)
 }
 
 #' @rdname espn_mch_franchise
@@ -7157,8 +7237,9 @@ espn_wch_coach_season <- function(coach_id,
 #' @rdname espn_mch_positions
 #' @importFrom janitor clean_names
 #' @export
-espn_wch_positions <- function(limit = 200, ...) {
-  .espn_hockey_positions(league = "womens-college-hockey", limit = limit, ...)
+espn_wch_positions <- function(limit = 200, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_positions(league = "womens-college-hockey", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_positions", ...)
 }
 
 #' @rdname espn_mch_position
@@ -7171,8 +7252,9 @@ espn_wch_position <- function(position_id, ...) {
 #' @rdname espn_mch_tournaments
 #' @importFrom janitor clean_names
 #' @export
-espn_wch_tournaments <- function(limit = 200, ...) {
-  .espn_hockey_tournaments(league = "womens-college-hockey", limit = limit, ...)
+espn_wch_tournaments <- function(limit = 200, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_tournaments(league = "womens-college-hockey", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_wch_tournaments", ...)
 }
 
 #' @rdname espn_mch_awards
@@ -7193,8 +7275,9 @@ espn_wch_award <- function(award_id, ...) {
 #' @importFrom dplyr bind_rows
 #' @importFrom janitor clean_names
 #' @export
-espn_wch_leaders_core <- function(...) {
-  .espn_hockey_leaders_core(league = "womens-college-hockey", ...)
+espn_wch_leaders_core <- function(follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_leaders_core(league = "womens-college-hockey", ...)
+  .espn_follow_leaders(tbl, follow_links, "espn_wch_leaders_core", ...)
 }
 
 #' @rdname espn_mch_league_notes

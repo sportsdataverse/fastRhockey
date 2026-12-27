@@ -9,6 +9,7 @@ espn_nhl_season_group_teams(
   season_type = 2,
   group_id,
   limit = 100,
+  follow_links = FALSE,
   ...
 )
 }
@@ -23,6 +24,8 @@ espn_nhl_season_group_teams(
 \code{espn_nhl_season_groups()} to discover valid ids for a season/type.}
 
 \item{limit}{Maximum number of teams to return (default \code{100}).}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -39,6 +42,49 @@ A \code{fastRhockey_data} tibble with one row per team:\tabular{lll}{
 \description{
 \strong{Get ESPN NHL Season Group Teams (core-v2)}
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   display_name \tab character \tab Display name. \cr
+   name \tab character \tab Name. \cr
+   nickname \tab character \tab Nickname. \cr
+   short_display_name \tab character \tab Short display name. \cr
+   abbreviation \tab character \tab Abbreviation. \cr
+   alternate_color \tab character \tab Second color, hex without the \verb{#}. \cr
+   alternate_ids_sdr \tab character \tab Id in the league's own data feed. \cr
+   color \tab character \tab Primary color, hex without the \verb{#}. \cr
+   guid \tab character \tab ESPN's global id. \cr
+   is_active \tab logical \tab Whether it is active now. \cr
+   is_all_star \tab logical \tab Whether it is an all-star team. \cr
+   location \tab character \tab Location. \cr
+   slug \tab character \tab Name as used in URLs. \cr
+   uid \tab character \tab ESPN's unique id. \cr
+   venue_address_city \tab character \tab Home venue: city. \cr
+   venue_address_country \tab character \tab Home venue: country. \cr
+   venue_address_state \tab character \tab Home venue: state or province. \cr
+   venue_address_zip_code \tab character \tab Home venue: postal code. \cr
+   venue_full_name \tab character \tab Home venue: full name. \cr
+   venue_grass \tab logical \tab Home venue: whether the surface is grass. \cr
+   venue_guid \tab character \tab Home venue: eSPN's global id. \cr
+   venue_id \tab character \tab ESPN id of the home venue. \cr
+   venue_indoor \tab logical \tab Home venue: whether it is indoors. \cr
+   athletes_ref \tab character \tab \verb{$ref} URL for the athletes. \cr
+   awards_ref \tab character \tab \verb{$ref} URL for the awards. \cr
+   coaches_ref \tab character \tab \verb{$ref} URL for the coaches. \cr
+   depth_charts_ref \tab character \tab \verb{$ref} URL for the depth charts. \cr
+   events_ref \tab character \tab \verb{$ref} URL for the events. \cr
+   franchise_ref \tab character \tab \verb{$ref} URL for the franchise. \cr
+   groups_ref \tab character \tab \verb{$ref} URL for the groups. \cr
+   injuries_ref \tab character \tab \verb{$ref} URL for the injuries. \cr
+   leaders_ref \tab character \tab \verb{$ref} URL for the leaders. \cr
+   record_ref \tab character \tab \verb{$ref} URL for the record. \cr
+   statistics_ref \tab character \tab \verb{$ref} URL for the statistics. \cr
+   transactions_ref \tab character \tab \verb{$ref} URL for the transactions. \cr
+   venue_ref \tab character \tab \verb{$ref} URL for the venue. \cr
+}
+}
+
 \examples{
 \donttest{
   try({

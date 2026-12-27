@@ -4,7 +4,13 @@
 \alias{espn_nhl_coaches}
 \title{\strong{Get ESPN NHL Coaches (core-v2)}}
 \usage{
-espn_nhl_coaches(season = most_recent_nhl_season(), limit = 100, page = 1, ...)
+espn_nhl_coaches(
+  season = most_recent_nhl_season(),
+  limit = 100,
+  page = 1,
+  follow_links = FALSE,
+  ...
+)
 }
 \arguments{
 \item{season}{Season end-year (e.g. \code{2026}). Defaults to
@@ -16,6 +22,8 @@ season-scoped path (\code{seasons/{season}/coaches}) which is confirmed to work.
 The NHL typically lists ~30 head coaches per season.}
 
 \item{page}{Page number (1-indexed, default \code{1}).}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -33,6 +41,25 @@ A \code{fastRhockey_data} tibble with one row per coach reference:\tabular{lll}{
 \description{
 \strong{Get ESPN NHL Coaches (core-v2)}
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   first_name \tab character \tab First name. \cr
+   last_name \tab character \tab Last name. \cr
+   birth_place_city \tab character \tab City of birth. \cr
+   birth_place_country \tab character \tab Country of birth. \cr
+   birth_place_state \tab character \tab State or province of birth. \cr
+   date_of_birth \tab character \tab Date of birth (ISO 8601). \cr
+   experience \tab integer \tab Years of experience. \cr
+   headshot_alt \tab character \tab Headshot alt text. \cr
+   headshot_href \tab character \tab Headshot image URL. \cr
+   uid \tab character \tab ESPN's unique id. \cr
+   college_ref \tab character \tab \verb{$ref} URL for the college. \cr
+   person_ref \tab character \tab \verb{$ref} URL for the person. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_nhl_coaches(season = 2026))

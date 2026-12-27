@@ -5,11 +5,13 @@
 \alias{espn_wch_leaders_core}
 \title{\strong{Get ESPN MCH / WCH League Leaders (core-v2)}}
 \usage{
-espn_mch_leaders_core(...)
+espn_mch_leaders_core(follow_links = FALSE, ...)
 
-espn_wch_leaders_core(...)
+espn_wch_leaders_core(follow_links = FALSE, ...)
 }
 \arguments{
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the player and the team behind each row's links (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
+
 \item{...}{Reserved for forward compatibility.}
 }
 \value{
@@ -38,6 +40,18 @@ League slug \code{mens-college-hockey}; \code{season} is the END year (\code{202
 \code{espn_wch_leaders_core()} is the same wrapper for women's college hockey
 (league slug \code{womens-college-hockey}): same arguments, same columns.
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   athlete_id \tab character \tab ESPN athlete id parsed from \code{athlete_ref}. \cr
+   athlete_name \tab character \tab Player's name. \cr
+   team_abbreviation \tab character \tab Team's abbreviation. \cr
+   team_id \tab character \tab ESPN team id parsed from \code{team_ref}. \cr
+   team_name \tab character \tab Team's display name. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_mch_leaders_core())

@@ -5,9 +5,19 @@
 \alias{espn_wch_season_weeks}
 \title{\strong{Get ESPN MCH / WCH Season Weeks (core-v2)}}
 \usage{
-espn_mch_season_weeks(season = most_recent_nhl_season(), season_type = 2, ...)
+espn_mch_season_weeks(
+  season = most_recent_nhl_season(),
+  season_type = 2,
+  follow_links = FALSE,
+  ...
+)
 
-espn_wch_season_weeks(season = most_recent_nhl_season(), season_type = 2, ...)
+espn_wch_season_weeks(
+  season = most_recent_nhl_season(),
+  season_type = 2,
+  follow_links = FALSE,
+  ...
+)
 }
 \arguments{
 \item{season}{Season end-year (e.g. \code{2026}). Defaults to
@@ -15,6 +25,8 @@ espn_wch_season_weeks(season = most_recent_nhl_season(), season_type = 2, ...)
 
 \item{season_type}{Season type code: \code{1}=pre-season, \code{2}=regular season,
 \code{3}=post-season. Defaults to \code{2}.}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -41,6 +53,18 @@ League slug \code{mens-college-hockey}; \code{season} is the END year (\code{202
 \code{espn_wch_season_weeks()} is the same wrapper for women's college hockey
 (league slug \code{womens-college-hockey}): same arguments, same columns.
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   number \tab integer \tab Week number. \cr
+   text \tab character \tab Week label. \cr
+   end_date \tab character \tab Last day (ISO 8601). \cr
+   start_date \tab character \tab First day (ISO 8601). \cr
+   rankings_ref \tab character \tab \verb{$ref} URL for the rankings. \cr
+}
+}
+
 \examples{
 \donttest{
   # NOTE: Returns empty tibble for MCH (ESPN does not populate weeks for hockey)

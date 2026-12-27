@@ -5,9 +5,19 @@
 \alias{espn_wch_season_groups}
 \title{\strong{Get ESPN MCH / WCH Season Groups (core-v2)}}
 \usage{
-espn_mch_season_groups(season = most_recent_nhl_season(), season_type = 2, ...)
+espn_mch_season_groups(
+  season = most_recent_nhl_season(),
+  season_type = 2,
+  follow_links = FALSE,
+  ...
+)
 
-espn_wch_season_groups(season = most_recent_nhl_season(), season_type = 2, ...)
+espn_wch_season_groups(
+  season = most_recent_nhl_season(),
+  season_type = 2,
+  follow_links = FALSE,
+  ...
+)
 }
 \arguments{
 \item{season}{Season end-year (e.g. \code{2026}). Defaults to
@@ -15,6 +25,8 @@ espn_wch_season_groups(season = most_recent_nhl_season(), season_type = 2, ...)
 
 \item{season_type}{Season type code: \code{1}=pre-season, \code{2}=regular season,
 \code{3}=post-season, \code{4}=off-season. Defaults to \code{2}.}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -37,6 +49,23 @@ League slug \code{mens-college-hockey}; \code{season} is the END year (\code{202
 \code{espn_wch_season_groups()} is the same wrapper for women's college hockey
 (league slug \code{womens-college-hockey}): same arguments, same columns.
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   name \tab character \tab Name. \cr
+   abbreviation \tab character \tab Abbreviation. \cr
+   is_conference \tab logical \tab Whether the group is a conference. \cr
+   slug \tab character \tab Name as used in URLs. \cr
+   uid \tab character \tab ESPN's unique id. \cr
+   children_ref \tab character \tab \verb{$ref} URL for the children. \cr
+   parent_ref \tab character \tab \verb{$ref} URL for the parent. \cr
+   season_ref \tab character \tab \verb{$ref} URL for the season. \cr
+   standings_ref \tab character \tab \verb{$ref} URL for the standings. \cr
+   teams_ref \tab character \tab \verb{$ref} URL for the teams. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_mch_season_groups(season = 2026, season_type = 2))

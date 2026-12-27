@@ -236,6 +236,7 @@ NULL
 #' @rdname espn_nhl_seasons
 #' @author Saiem Gilani
 #' @param limit Maximum number of seasons to return (default `100`).
+#' @eval .follow_links_rd("season")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per season:
 #'
@@ -254,8 +255,9 @@ NULL
 #' \donttest{
 #'   try(espn_nhl_seasons(limit = 10))
 #' }
-espn_nhl_seasons <- function(limit = 100, ...) {
-  .espn_hockey_seasons(league = "nhl", limit = limit, ...)
+espn_nhl_seasons <- function(limit = 100, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_seasons(league = "nhl", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_seasons", ...)
 }
 
 
@@ -407,6 +409,7 @@ NULL
 #' @author Saiem Gilani
 #' @param season Season end-year (e.g. `2026`). Defaults to
 #'   `most_recent_nhl_season()`.
+#' @eval .follow_links_rd("season_type")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per season type
 #'   (pre-season, regular, post-season, off-season):
@@ -425,8 +428,9 @@ NULL
 #' \donttest{
 #'   try(espn_nhl_season_types(season = 2026))
 #' }
-espn_nhl_season_types <- function(season = most_recent_nhl_season(), ...) {
-  .espn_hockey_season_types(league = "nhl", season = season, ...)
+espn_nhl_season_types <- function(season = most_recent_nhl_season(), follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_season_types(league = "nhl", season = season, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_season_types", ...)
 }
 
 
@@ -598,6 +602,7 @@ NULL
 #'   `most_recent_nhl_season()`.
 #' @param season_type Season type code: `1`=pre-season, `2`=regular season,
 #'   `3`=post-season, `4`=off-season. Defaults to `2`.
+#' @eval .follow_links_rd("group")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per group
 #'   (conference or division):
@@ -619,9 +624,11 @@ NULL
 #' }
 espn_nhl_season_groups <- function(season = most_recent_nhl_season(),
                                     season_type = 2,
+                                    follow_links = FALSE,
                                     ...) {
-  .espn_hockey_season_groups(league = "nhl", season = season,
-                              season_type = season_type, ...)
+  tbl <- .espn_hockey_season_groups(league = "nhl", season = season,
+                                     season_type = season_type, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_season_groups", ...)
 }
 
 
@@ -803,6 +810,7 @@ NULL
 #' @param group_id ESPN group identifier (integer or character). Use
 #'   `espn_nhl_season_groups()` to discover valid ids for a season/type.
 #' @param limit Maximum number of teams to return (default `100`).
+#' @eval .follow_links_rd("team")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per team:
 #'
@@ -830,8 +838,10 @@ espn_nhl_season_group_teams <- function(season = most_recent_nhl_season(),
                                          season_type = 2,
                                          group_id,
                                          limit = 100,
+                                         follow_links = FALSE,
                                          ...) {
-  .espn_hockey_season_group_teams(league = "nhl", season = season,
-                                   season_type = season_type,
-                                   group_id = group_id, limit = limit, ...)
+  tbl <- .espn_hockey_season_group_teams(league = "nhl", season = season,
+                                          season_type = season_type,
+                                          group_id = group_id, limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_season_group_teams", ...)
 }

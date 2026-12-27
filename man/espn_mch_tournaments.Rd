@@ -5,12 +5,14 @@
 \alias{espn_wch_tournaments}
 \title{\strong{Get ESPN MCH / WCH Tournaments (core-v2)}}
 \usage{
-espn_mch_tournaments(limit = 200, ...)
+espn_mch_tournaments(limit = 200, follow_links = FALSE, ...)
 
-espn_wch_tournaments(limit = 200, ...)
+espn_wch_tournaments(limit = 200, follow_links = FALSE, ...)
 }
 \arguments{
 \item{limit}{Maximum number of tournaments to return (default \code{200}).}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -33,6 +35,16 @@ League slug \code{mens-college-hockey}; \code{season} is the END year (\code{202
 \code{espn_wch_tournaments()} is the same wrapper for women's college hockey
 (league slug \code{womens-college-hockey}): same arguments, same columns.
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   display_name \tab character \tab Display name. \cr
+   short_display_name \tab character \tab Short display name. \cr
+   seasons_ref \tab character \tab \verb{$ref} URL for the seasons. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_mch_tournaments())

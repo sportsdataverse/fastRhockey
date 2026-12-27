@@ -630,6 +630,7 @@ NULL
 #' @rdname espn_nhl_player_awards
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
+#' @eval .follow_links_rd("award")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per award, or an empty
 #'   data frame if the athlete has no award entries. Each `$ref` follows to
@@ -651,8 +652,9 @@ NULL
 #' \donttest{
 #'   try(espn_nhl_player_awards(athlete_id = "3114"))
 #' }
-espn_nhl_player_awards <- function(athlete_id, ...) {
-  .espn_hockey_player_awards(league = "nhl", athlete_id = athlete_id, ...)
+espn_nhl_player_awards <- function(athlete_id, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_player_awards(league = "nhl", athlete_id = athlete_id, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_player_awards", ...)
 }
 
 
@@ -1222,6 +1224,7 @@ NULL
 #' @param limit Number of athletes per page (default `100`; max ~200).
 #' @param page Page number (default `1`). Use `page_count` from the result
 #'   to determine the total number of pages.
+#' @eval .follow_links_rd("athlete")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per athlete in the requested
 #'   page. Surface `count` and `page_count` to manage pagination.
@@ -1246,10 +1249,12 @@ NULL
 espn_nhl_athletes_index <- function(active = TRUE,
                                      limit  = 100,
                                      page   = 1,
+                                     follow_links = FALSE,
                                      ...) {
-  .espn_hockey_athletes_index(league = "nhl",
-                               active = active,
-                               limit  = limit,
-                               page   = page,
-                               ...)
+  tbl <- .espn_hockey_athletes_index(league = "nhl",
+                                      active = active,
+                                      limit  = limit,
+                                      page   = page,
+                                      ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_athletes_index", ...)
 }

@@ -167,7 +167,7 @@ espn_nhl_news <- function(limit = 50, ...) {
           rows <- c(rows, list(list(
             team_id            = team_id_val,
             team_display_name  = team_name_val,
-            player_id          = as.character(ath$id          %||% NA_character_),
+            player_id          = as.character(ath$id          %||% .espn_card_id(ath)),
             player_display_name= as.character(ath$displayName %||% NA_character_),
             player_short_name  = as.character(ath$shortName   %||% NA_character_),
             player_position    = as.character(
@@ -737,6 +737,7 @@ NULL
 #' @param dates Optional date string `"YYYYMMDD"` or range `"YYYYMMDD-YYYYMMDD"`.
 #'   When `NULL` (default) the most recent games are returned.
 #' @param limit Maximum number of events per page (default `100`).
+#' @eval .follow_links_rd("game")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per game event reference:
 #'
@@ -756,8 +757,9 @@ NULL
 #' \donttest{
 #'   try(espn_nhl_games(limit = 10))
 #' }
-espn_nhl_games <- function(dates = NULL, limit = 100, ...) {
-  .espn_hockey_games(league = "nhl", dates = dates, limit = limit, ...)
+espn_nhl_games <- function(dates = NULL, limit = 100, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_games(league = "nhl", dates = dates, limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_games", ...)
 }
 
 
@@ -978,6 +980,7 @@ NULL
 #' @rdname espn_nhl_tournaments
 #' @author Saiem Gilani
 #' @param limit Maximum number of tournaments to return (default `100`).
+#' @eval .follow_links_rd("tournament")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per tournament reference.
 #'   The NHL tournaments endpoint is sparsely populated (typically 1 entry):
@@ -997,8 +1000,9 @@ NULL
 #' \donttest{
 #'   try(espn_nhl_tournaments())
 #' }
-espn_nhl_tournaments <- function(limit = 100, ...) {
-  .espn_hockey_tournaments(league = "nhl", limit = limit, ...)
+espn_nhl_tournaments <- function(limit = 100, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_tournaments(league = "nhl", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_tournaments", ...)
 }
 
 

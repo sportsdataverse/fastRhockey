@@ -5,15 +5,27 @@
 \alias{espn_wch_season_awards}
 \title{\strong{Get ESPN MCH / WCH Season Awards (core-v2)}}
 \usage{
-espn_mch_season_awards(season = most_recent_nhl_season(), limit = 200, ...)
+espn_mch_season_awards(
+  season = most_recent_nhl_season(),
+  limit = 200,
+  follow_links = FALSE,
+  ...
+)
 
-espn_wch_season_awards(season = most_recent_nhl_season(), limit = 200, ...)
+espn_wch_season_awards(
+  season = most_recent_nhl_season(),
+  limit = 200,
+  follow_links = FALSE,
+  ...
+)
 }
 \arguments{
 \item{season}{Season end-year (e.g. \code{2026}). Defaults to
 \code{most_recent_nhl_season()}.}
 
 \item{limit}{Maximum number of awards (ESPN \code{limit}; default \code{200}, as sportsdataverse-py).}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -38,6 +50,16 @@ League slug \code{mens-college-hockey}; \code{season} is the END year (\code{202
 \code{espn_wch_season_awards()} is the same wrapper for women's college hockey
 (league slug \code{womens-college-hockey}): same arguments, same columns.
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   name \tab character \tab Name. \cr
+   description \tab character \tab Description. \cr
+   season_ref \tab character \tab \verb{$ref} URL for the season. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_mch_season_awards(season = 2025))

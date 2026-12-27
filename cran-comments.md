@@ -9,7 +9,8 @@ a game, from the released play-by-play and box scores; `arrow` and `bit64`
 join Suggests), `nhl_goalie_gsax()` (goals saved above expected, a port of
 sportsdataverse-py's), `nhl_skater_rapm()` and `nhl_build_stints()` (how much
 each skater moves the expected goals), nine loaders for the NHL and PWHL
-analytics releases, a `season` argument for the ESPN injury functions, and several fixes; six
+analytics releases, a `season` argument for the ESPN injury functions, a `follow_links` argument for
+ESPN's lists of links, and several fixes; six
 changes to returned output are listed under "Breaking changes" in NEWS.md.
 
 ## Test environments
