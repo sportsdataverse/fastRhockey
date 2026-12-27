@@ -78,14 +78,14 @@
   data.frame(team = teams, adj_for = shrink(off), adj_against = shrink(def), games = games)
 }
 
-.ratings_from_rates <- function(rates, const) {
+.ratings_from_rates <- function(rates, const, season = rates$season[1]) {
   xg <- .adjust_rates(rates, "xgf", "xga", const$hfa, const$avg_xgf, const$shrink_k)
   goals <- .adjust_rates(rates, "gf", "ga", const$hfa, const$avg_total_goals / 2, const$shrink_k)
   net <- xg$adj_for - xg$adj_against
   spread <- stats::sd(net)
   place <- function(v) as.integer(rank(v, ties.method = "first"))
   tibble::tibble(
-    season = rep(rates$season[1], nrow(xg)), team = xg$team, adj_xgf = xg$adj_for, adj_xga = xg$adj_against,
+    season = rep(season, nrow(xg)), team = xg$team, adj_xgf = xg$adj_for, adj_xga = xg$adj_against,
     adj_xg_net = net, adj_gf = goals$adj_for, adj_ga = goals$adj_against, games = xg$games,
     off_rank = place(-xg$adj_for), def_rank = place(xg$adj_against), net_rank = place(-net),
     net_z = if (is.na(spread) || spread == 0) 0 else (net - mean(net)) / spread
@@ -150,7 +150,7 @@ nhl_team_ratings <- function(seasons, as_of_date = NULL, pbp = NULL, schedule = 
   if (nrow(rates) == 0) {
     return(.ratings_empty())
   }
-  .ratings_from_rates(rates, .prediction_constants())
+  .ratings_from_rates(rates, .prediction_constants(), intersect(seasons, rates$season)[1])
 }
 
 #' @rdname nhl_team_ratings

@@ -19,7 +19,7 @@ nhl_total_goals_distribution(preds, league = "nhl")
 use.}
 }
 \value{
-\code{nhl_score_distribution()}: a tibble, \code{top_n} rows per game:\tabular{lll}{
+\code{nhl_score_distribution()}: a tibble, up to \code{top_n} rows per game:\tabular{lll}{
    col_name \tab type \tab description \cr
    game_id \tab integer \tab The game's id. \cr
    rank \tab integer \tab 1 is the most likely score. \cr

@@ -33,7 +33,8 @@
 #'   use.
 #'
 #' @return A tibble, one row per game in the order given. A game with an
-#'   unrated team has `NA` forecasts.
+#'   unrated team has `NA` forecasts, and so does every game when `ratings` has
+#'   no rows yet.
 #'
 #'    |col_name           |type      |description |
 #'    |:------------------|:---------|:-----------|
@@ -73,7 +74,7 @@ nhl_predict_games <- function(games, ratings, odds = NULL, league = "nhl") {
     cli::cli_abort(c("{.arg ratings} must have one row per team.",
                      "i" = "Keep one {.field as_of_date} of a ratings history."))
   }
-  if (nrow(games) == 0 || nrow(ratings) == 0) {
+  if (nrow(games) == 0) {
     return(.predictions_empty())
   }
   const <- .prediction_constants(league)
@@ -258,7 +259,7 @@ nhl_game_total <- function(games, ratings, league = "nhl") {
 #' @param top_n How many scores to keep for a game, the most likely first.
 #' @inheritParams nhl_predict_games
 #'
-#' @return `nhl_score_distribution()`: a tibble, `top_n` rows per game:
+#' @return `nhl_score_distribution()`: a tibble, up to `top_n` rows per game:
 #'
 #'    |col_name               |type    |description |
 #'    |:----------------------|:-------|:-----------|

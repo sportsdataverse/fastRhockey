@@ -108,7 +108,8 @@
 #'
 #' @return A tibble, one row per shot: `game_id`, `event_id`, `season_end` and
 #'   the 40 model inputs. An input the feed does not give is `NA`; the yes/no
-#'   inputs are 0 when unknown.
+#'   inputs are 0 when unknown, except the shooter's two, and `last_same_team` for
+#'   the first play of a period, which are `NA`.
 #'
 #'    |col_name             |type    |description |
 #'    |:--------------------|:-------|:-----------|

@@ -28,7 +28,9 @@
 #'   `strength_state`, `game_id`, `event_id`, `season`.
 #'
 #'   `pbp` may hold more than one game: predictions are matched back by
-#'   `game_id` and `event_id`. An existing `xg` column is replaced.
+#'   `game_id` and `event_id`. An existing `xg` column is replaced, and
+#'   [nhl_shot_quality()]'s outcome chances, which go with its own `xg`, are
+#'   dropped.
 #'
 #' @return The original `pbp` data frame, same rows in the same order, with an
 #'   `xg` column appended (replacing any existing one):
@@ -51,6 +53,8 @@
 #'   pbp[!is.na(pbp$xg), c("event_type", "shot_distance", "shot_angle", "xg")]
 #' }
 helper_nhl_calculate_xg <- function(pbp) {
+    # nhl_shot_quality()'s outcome chances belong to its own xg, and mark a frame it scored
+    pbp[intersect(names(pbp), .shot_scores)] <- NULL
     if (!.has_xgboost()) {
         min_xgb <- .XGB_MIN
         cli::cli_warn(c(

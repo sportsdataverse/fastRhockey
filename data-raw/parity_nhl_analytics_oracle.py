@@ -21,11 +21,13 @@ import json
 import os
 import pathlib
 import shutil
+import sys
 import warnings
 
 import polars as pl
 from sklearn.linear_model import LogisticRegression
 
+sys.path.insert(0, os.environ["SDV_PY_ROOT"])
 from sportsdataverse.nhl import nhl_faceoff_value as _  # noqa: F401  (loads the subpackage)
 import importlib
 

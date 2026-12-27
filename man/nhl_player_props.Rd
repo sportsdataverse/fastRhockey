@@ -13,7 +13,8 @@ nhl_player_props(
 )
 }
 \arguments{
-\item{seasons}{Seasons by the year they end (2024 is 2023-24).}
+\item{seasons}{Seasons by the year they end (2024 is 2023-24). With more than
+one, a skater's earlier games include those of the seasons before.}
 
 \item{as_of_date}{Project only games before this date, with ratings from
 before it.}
@@ -46,8 +47,7 @@ For a line of 2.5 shots, the chance of the over is
 }
 \description{
 What each skater was expected to do in each game, shots on goal
-and points, from their earlier games of the season, the opponent and the
-expected margin. A port of sportsdataverse-py's \code{nhl_player_props()}.
+and points, from their earlier games, the opponent and the expected margin. A port of sportsdataverse-py's \code{nhl_player_props()}.
 
 A skater's average over earlier games is pulled toward the average of their
 position, strongly at first. It is then scaled by the opponent's

@@ -22,7 +22,8 @@ use.}
 }
 \value{
 A tibble, one row per game in the order given. A game with an
-unrated team has \code{NA} forecasts.\tabular{lll}{
+unrated team has \code{NA} forecasts, and so does every game when \code{ratings} has
+no rows yet.\tabular{lll}{
    col_name \tab type \tab description \cr
    game_id \tab integer \tab The game's id. \cr
    home_team \tab character \tab Home team. \cr

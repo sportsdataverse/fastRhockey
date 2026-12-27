@@ -102,6 +102,10 @@ test_that("NHL - helper_nhl_calculate_xg returns NA xg with a warning without xg
     expect_equal(nrow(out), nrow(games[[1]]))
     expect_type(out$xg, "double")
     expect_true(all(is.na(out$xg)))
+    # the second model's outcome chances go with its own xg: kept, they would mark these shots as that model's
+    twice <- games[[1]]
+    twice[c("x_rebound", "x_on_goal")] <- 0.1
+    expect_named(suppressWarnings(helper_nhl_calculate_xg(twice)), names(out), ignore.order = TRUE)
 
     empty <- suppressWarnings(helper_nhl_calculate_xg(games[[1]][0, ]))
     expect_equal(nrow(empty), 0L)

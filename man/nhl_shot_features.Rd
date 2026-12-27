@@ -18,7 +18,8 @@ Without it, or for a player it does not list, the three shooter inputs are
 \value{
 A tibble, one row per shot: \code{game_id}, \code{event_id}, \code{season_end} and
 the 40 model inputs. An input the feed does not give is \code{NA}; the yes/no
-inputs are 0 when unknown.\tabular{lll}{
+inputs are 0 when unknown, except the shooter's two, and \code{last_same_team} for
+the first play of a period, which are \code{NA}.\tabular{lll}{
    col_name \tab type \tab description \cr
    game_id \tab integer \tab The game's id. \cr
    event_id \tab integer \tab Event id, unique within a game. \cr

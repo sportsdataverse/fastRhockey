@@ -18,14 +18,14 @@
 #' **NHL skater shot and point projections**
 #'
 #' @description What each skater was expected to do in each game, shots on goal
-#'   and points, from their earlier games of the season, the opponent and the
-#'   expected margin. A port of sportsdataverse-py's `nhl_player_props()`.
+#'   and points, from their earlier games, the opponent and the expected margin. A port of sportsdataverse-py's `nhl_player_props()`.
 #'
 #'   A skater's average over earlier games is pulled toward the average of their
 #'   position, strongly at first. It is then scaled by the opponent's
 #'   `adj_xga` against the league's, and lowered a little for the favorite.
 #'
-#' @param seasons Seasons by the year they end (2024 is 2023-24).
+#' @param seasons Seasons by the year they end (2024 is 2023-24). With more than
+#'   one, a skater's earlier games include those of the seasons before.
 #' @param as_of_date Project only games before this date, with ratings from
 #'   before it.
 #' @param stats `"shots"`, `"points"` or both.
@@ -127,7 +127,7 @@ nhl_player_props <- function(seasons, as_of_date = NULL, stats = c("shots", "poi
     game_id = .as_int_id(box$game_id), date = as.Date(as.character(box$game_date)),
     team = as.character(box$team_abbrev), is_home = box$home_away == "home", player_id = .as_int_id(box$player_id),
     shots = as.numeric(box$shots_against), saves = as.numeric(box$saves),
-    target = if (is.null(starters)) box$starter %in% TRUE else FALSE
+    target = if (is.null(starters)) box$starter %in% TRUE else rep(FALSE, nrow(box))
   )
   if (!is.null(starters)) {
     .need_columns(starters, c("game_id", "game_date", "team", "is_home", "player_id"), "starters",
@@ -197,7 +197,8 @@ nhl_player_props <- function(seasons, as_of_date = NULL, stats = c("shots", "poi
 #' @param starters Games still to play, one row per projected starter:
 #'   `game_id`, `game_date`, `team`, `is_home` and `player_id`, both teams of
 #'   every game. Only these are returned. A game already in the box scores is
-#'   projected without its own result.
+#'   projected without its own result, and none of the games listed counts in
+#'   another's history: ask for past days one at a time.
 #' @param coverage The chance the range should hold, between 0 and 1.
 #' @param box [load_nhl_goalie_boxscores()] output; `NULL` downloads it.
 #'
@@ -232,7 +233,7 @@ nhl_goalie_saves <- function(seasons, starters = NULL, coverage = 0.8, box = NUL
   box <- as.data.frame(box %||% load_nhl_goalie_boxscores(seasons))
   .need_columns(box, c("game_id", "game_date", "home_away", "team_abbrev", "player_id", "starter", "shots_against",
                        "saves"), "box", "Pass {.fn load_nhl_goalie_boxscores} output.")
-  if (nrow(box) == 0 || (!is.null(starters) && NROW(starters) == 0)) {
+  if (if (is.null(starters)) nrow(box) == 0 else NROW(starters) == 0) {
     return(.saves_empty())
   }
   const <- .prediction_constants()
