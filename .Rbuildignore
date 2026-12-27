@@ -28,4 +28,5 @@ CLAUDE\.md$
 ^\.worktrees$
 ^\.wt-
 ^tests/testthat/fixtures/http$
+^tests/testthat/fixtures/nhl_analytics$
 ^\.covrignore$

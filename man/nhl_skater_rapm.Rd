@@ -10,13 +10,17 @@ nhl_skater_rapm(
   lam = NULL,
   as_of = NULL,
   strength_states = NULL,
-  lambda_grid = c(100, 1000, 5000, 10000, 20000, 40000, 80000)
+  lambda_grid = c(100, 1000, 5000, 10000, 20000, 40000, 80000),
+  xg_scored = FALSE,
+  xg_model = NULL,
+  players = NULL
 )
 }
 \arguments{
 \item{pbp}{A play-by-play frame shaped like \code{\link[=load_nhl_pbp_full]{load_nhl_pbp_full()}} output.
-Its shots are rescored with \code{\link[=helper_nhl_calculate_xg]{helper_nhl_calculate_xg()}} (needs
-\pkg{xgboost} and the \code{nhl_xg_models} release).}
+Its shots are scored with \code{\link[=nhl_shot_quality]{nhl_shot_quality()}} unless \code{xg_model} or
+\code{xg_scored} says otherwise (needs \pkg{xgboost} and the \code{nhl_xg_models}
+release).}
 
 \item{shifts}{The same games' \code{\link[=load_nhl_shifts]{load_nhl_shifts()}} rows.}
 
@@ -31,6 +35,18 @@ Its shots are rescored with \code{\link[=helper_nhl_calculate_xg]{helper_nhl_cal
 \item{lambda_grid}{Candidate penalties for the cross-validation, in order.
 The default is sportsdataverse-py's NHL grid. A full season at 5v5 picks
 40000 (2025-26). Not used when \code{lam} is given.}
+
+\item{xg_scored}{\code{TRUE} when \code{pbp} already carries the shot \code{xg} to use, such
+as the published play-by-play's: it is not scored again.}
+
+\item{xg_model}{\code{"v1"} scores the shots with \code{\link[=helper_nhl_calculate_xg]{helper_nhl_calculate_xg()}},
+\code{"v2"} with \code{\link[=nhl_shot_quality]{nhl_shot_quality()}}. The league rates the values are measured
+against are that model's. \code{NULL} is \code{"v2"}, as in sportsdataverse-py; with
+\code{xg_scored = TRUE} it is read off \code{pbp}: \code{"v2"} when \code{\link[=nhl_shot_quality]{nhl_shot_quality()}}
+scored it, else \code{"v1"} (the published play-by-play).}
+
+\item{players}{\code{\link[=load_nhl_rosters]{load_nhl_rosters()}} rows for the \code{"v2"} model: the shooters'
+positions and shooting sides.}
 }
 \value{
 A tibble, one row per skater, by \code{player_id}:\tabular{lll}{
@@ -67,7 +83,8 @@ try({
   shifts <- load_nhl_shifts(2026)
   games <- unique(pbp$game_id)[1:20]
   rapm <- nhl_skater_rapm(pbp[pbp$game_id \%in\% games, ],
-                          shifts[shifts$game_id \%in\% games, ])
+                          shifts[shifts$game_id \%in\% games, ],
+                          players = load_nhl_rosters(2026))
   head(rapm[order(-rapm$xg_rapm), ])
 })
 \dontshow{\}) # examplesIf}

@@ -51,7 +51,7 @@ test_that("nhl_goalie_gsax matches sportsdataverse-py given its xG", {
     pbp$xg <- NULL
     dplyr::left_join(pbp, py_xg, by = c("game_id", "event_id"))
   })
-  out <- nhl_goalie_gsax(pbp)
+  out <- nhl_goalie_gsax(pbp, xg_model = "v1")
   expect_equal(calls, 1L)
   expect_named(out, gsax_cols)
   expect_type(out$player_id, "integer")
@@ -75,7 +75,7 @@ test_that("nhl_goalie_gsax rescoring with the R xG model matches sportsdataverse
   expect_equal(nrow(both), nrow(py_xg))
   expect_equal(is.na(both$xg_r), is.na(both$xg_py))
   expect_equal(both$xg_r, both$xg_py, tolerance = 1e-6)
-  expect_equal(by_player(nhl_goalie_gsax(pbp)), gsax_oracle(),
+  expect_equal(by_player(nhl_goalie_gsax(pbp, xg_model = "v1")), gsax_oracle(),
                ignore_attr = TRUE, tolerance = 1e-6)
 })
 
@@ -107,7 +107,7 @@ edge_pbp <- function() {
 
 test_that("nhl_goalie_gsax credits, drops and times attempts as sdv-py does", {
   local_mocked_bindings(helper_nhl_calculate_xg = function(pbp) pbp)
-  out <- as.data.frame(nhl_goalie_gsax(edge_pbp()))
+  out <- as.data.frame(nhl_goalie_gsax(edge_pbp(), xg_model = "v1"))
   home <- out[out$player_id == 10L, ]
   away <- out[out$player_id == 20L, ]
   # home faces rows 2, 4 and 6; the NaN xG on row 6 counts, as polars'
@@ -127,7 +127,7 @@ test_that("nhl_goalie_gsax is empty when no attempt has xG (no xgboost)", {
     pbp$xg <- NA_real_
     pbp
   })
-  out <- nhl_goalie_gsax(edge_pbp())
+  out <- nhl_goalie_gsax(edge_pbp(), xg_model = "v1")
   expect_equal(nrow(out), 0)
   expect_named(out, gsax_cols)
   expect_type(out$player_id, "integer")
@@ -138,7 +138,7 @@ test_that("nhl_goalie_gsax is empty when no attempt has xG (no xgboost)", {
 test_that("nhl_goalie_gsax leaves gsax_per_60 NA for a zero-second span", {
   local_mocked_bindings(helper_nhl_calculate_xg = function(pbp) pbp)
   one <- edge_pbp()[1, ]
-  out <- nhl_goalie_gsax(one)
+  out <- nhl_goalie_gsax(one, xg_model = "v1")
   expect_equal(out$shots, 1L)
   expect_true(is.na(out$gsax_per_60))
 })

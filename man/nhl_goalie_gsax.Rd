@@ -4,7 +4,13 @@
 \alias{nhl_goalie_gsax}
 \title{\strong{NHL goalie goals saved above expected (GSAx)}}
 \usage{
-nhl_goalie_gsax(pbp, shifts = NULL)
+nhl_goalie_gsax(
+  pbp,
+  shifts = NULL,
+  xg_scored = FALSE,
+  xg_model = NULL,
+  players = NULL
+)
 }
 \arguments{
 \item{pbp}{A play-by-play frame shaped like \code{\link[=load_nhl_pbp_full]{load_nhl_pbp_full()}} output:
@@ -14,6 +20,18 @@ it needs \code{game_id}, \code{event_id}, \code{event_type}, \code{event_team_ab
 
 \item{shifts}{Accepted for the same signature as the other
 player-impact functions and sportsdataverse-py; not used.}
+
+\item{xg_scored}{\code{TRUE} when \code{pbp} already carries the shot \code{xg} to use, such
+as the published play-by-play's: it is not scored again.}
+
+\item{xg_model}{\code{"v1"} scores the shots with \code{\link[=helper_nhl_calculate_xg]{helper_nhl_calculate_xg()}},
+\code{"v2"} with \code{\link[=nhl_shot_quality]{nhl_shot_quality()}}. The league rates the values are measured
+against are that model's. \code{NULL} is \code{"v2"}, as in sportsdataverse-py; with
+\code{xg_scored = TRUE} it is read off \code{pbp}: \code{"v2"} when \code{\link[=nhl_shot_quality]{nhl_shot_quality()}}
+scored it, else \code{"v1"} (the published play-by-play).}
+
+\item{players}{\code{\link[=load_nhl_rosters]{load_nhl_rosters()}} rows for the \code{"v2"} model: the shooters'
+positions and shooting sides.}
 }
 \value{
 A tibble, one row per goalie:\tabular{lll}{
@@ -31,25 +49,24 @@ A tibble, one row per goalie:\tabular{lll}{
 Per-goalie goals saved above expected over the games in \code{pbp},
 a port of sportsdataverse-py's \code{nhl_goalie_gsax()}. Every unblocked
 attempt (\code{SHOT}, \code{MISSED_SHOT}, \code{GOAL}) with an xG value is credited to
-the defending team's on-ice goalie, then
+the defending team's on-ice goalie (the one the league names on the shot,
+in \code{event_goalie_id}, when \code{pbp} has that column), then
 \code{gsax = xga - ga}, where \code{xga} is the sum of the attempts' xG and \code{ga}
 the goals among them. An attempt with no defending goalie (an empty net)
 counts for nobody.
 
-The shots are rescored with \code{\link[=helper_nhl_calculate_xg]{helper_nhl_calculate_xg()}} first, so any
-\code{xg} column already on \code{pbp} is replaced, as sportsdataverse-py does.
-That needs the \pkg{xgboost} package and the \code{nhl_xg_models} release
-(downloaded once and cached). Without \pkg{xgboost} every \code{xg} is \code{NA},
-so the result is empty (the helper warns once per session). When the
-models cannot be downloaded and none are cached, it stops with the
-helper's error.
+The shots are scored with \code{\link[=nhl_shot_quality]{nhl_shot_quality()}} first, so any \code{xg} column
+already on \code{pbp} is replaced, as sportsdataverse-py does. That needs the
+\pkg{xgboost} package and the \code{nhl_xg_models} release (downloaded once and
+cached). \code{xg_model = "v1"} scores with \code{\link[=helper_nhl_calculate_xg]{helper_nhl_calculate_xg()}}, the
+model behind the published play-by-play's \code{xg}, and \code{xg_scored = TRUE}
+keeps the \code{xg} that \code{pbp} carries, which needs neither.
 
 It stops when \code{pbp} is not a data frame or lacks a column listed under
 \code{pbp}; sportsdataverse-py fails on those too, with polars' own error.
 
 sportsdataverse-py's \code{league} and \code{model_dir} arguments are not ported:
-this is the NHL function, and the model cache is managed by
-\code{\link[=refresh_xg_models]{refresh_xg_models()}}.
+this is the NHL function, and fastRhockey manages the model cache.
 }
 \details{
 Time on ice is the span between a goalie's first and last event
@@ -66,15 +83,15 @@ sportsdataverse-py.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-# Downloads a season of play-by-play and the xG models.
+# Downloads a season of play-by-play and rosters, and the xG models.
 try({
   pbp <- load_nhl_pbp_full(2026)
   pbp <- pbp[pbp$game_id \%in\% unique(pbp$game_id)[1:20], ]
-  head(nhl_goalie_gsax(pbp))
+  head(nhl_goalie_gsax(pbp, players = load_nhl_rosters(2026)))
 })
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-\code{\link[=load_nhl_pbp_full]{load_nhl_pbp_full()}} for the input and \code{\link[=helper_nhl_calculate_xg]{helper_nhl_calculate_xg()}}
-for the xG model.
+\code{\link[=load_nhl_pbp_full]{load_nhl_pbp_full()}} for the input, \code{\link[=nhl_shot_quality]{nhl_shot_quality()}} for the
+xG model and \code{\link[=load_nhl_goalie_gsax]{load_nhl_goalie_gsax()}} for the published seasons.
 }

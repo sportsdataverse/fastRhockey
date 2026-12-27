@@ -84,7 +84,7 @@ test_that("nhl_skater_rapm matches sportsdataverse-py given its xG", {
     as_of = list(as_of = 2400, lam = 100)
   )
   for (case in names(args)) {
-    out <- do.call(nhl_skater_rapm, c(list(inp$pbp, inp$shifts), args[[case]]))
+    out <- do.call(nhl_skater_rapm, c(list(inp$pbp, inp$shifts, xg_model = "v1"), args[[case]]))
     expect_named(out, c("player_id", "xg_rapm_off", "xg_rapm_def", "xg_rapm", "toi_minutes"))
     expect_type(out$player_id, "integer")
     expect_equal(as_plain(out), rapm_oracle(case), tolerance = 1e-9, label = case)
@@ -113,7 +113,7 @@ test_that("nhl_skater_rapm rescoring with the R xG model matches sportsdataverse
   skip_if(inherits(try(fastRhockey:::.load_xg_models(), silent = TRUE), "try-error"),
           message = "xG models could not be loaded (offline?)")
   inp <- rapm_inputs()
-  out <- nhl_skater_rapm(inp$pbp, inp$shifts, lam = 100)
+  out <- nhl_skater_rapm(inp$pbp, inp$shifts, lam = 100, xg_model = "v1")
   expect_equal(as_plain(out), rapm_oracle("lam100"), tolerance = 1e-6)
 })
 

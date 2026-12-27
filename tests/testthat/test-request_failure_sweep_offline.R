@@ -9,7 +9,16 @@ sweep_fns <- function() {
   # the game stories and the player-impact analytics read frames already loaded
   # and make no request
   fns <- setdiff(fns, c("nhl_pbp_game_story", "pwhl_game_story", "nhl_goalie_gsax",
-                         "nhl_build_stints", "nhl_skater_rapm"))
+                         "nhl_build_stints", "nhl_skater_rapm", "nhl_skater_war",
+                         "nhl_special_teams_value", "nhl_unit_ratings", "nhl_shot_features",
+                         "nhl_shot_quality", "nhl_web_pbp_to_microstat", "nhl_faceoff_value",
+                         "nhl_penalty_value", "nhl_expected_assists", "nhl_zone_transitions",
+                         "nhl_edge_skating_value", "nhl_predict_games", "nhl_game_total",
+                         "nhl_score_distribution", "nhl_total_goals_distribution",
+                         "nhl_in_game_win_prob",
+                         # and these read a season through a load_nhl_*() loader
+                         "nhl_team_ratings", "nhl_team_ratings_history", "nhl_player_props",
+                         "nhl_goalie_saves"))
   sort(fns[grepl("^(espn_nhl|nhl|pwhl|fox|ahl|ohl|whl|qmjhl)_", fns)])
 }
 
