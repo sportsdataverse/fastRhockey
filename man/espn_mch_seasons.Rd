@@ -5,12 +5,14 @@
 \alias{espn_wch_seasons}
 \title{\strong{Get ESPN MCH / WCH Seasons List (core-v2)}}
 \usage{
-espn_mch_seasons(limit = 200, ...)
+espn_mch_seasons(limit = 200, follow_links = FALSE, ...)
 
-espn_wch_seasons(limit = 200, ...)
+espn_wch_seasons(limit = 200, follow_links = FALSE, ...)
 }
 \arguments{
 \item{limit}{Maximum number of seasons to return (default \code{200}).}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -32,6 +34,46 @@ League slug \code{mens-college-hockey}; \code{season} is the END year (\code{202
 \code{espn_wch_seasons()} is the same wrapper for women's college hockey
 (league slug \code{womens-college-hockey}): same arguments, same columns.
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   display_name \tab character \tab Season label, such as 2025-26. \cr
+   year \tab integer \tab Season end year. \cr
+   end_date \tab character \tab Last day (ISO 8601). \cr
+   start_date \tab character \tab First day (ISO 8601). \cr
+   type_abbreviation \tab character \tab ESPN's current or default season type: abbreviation. \cr
+   type_end_date \tab character \tab ESPN's current or default season type: last day (ISO 8601). \cr
+   type_has_groups \tab logical \tab ESPN's current or default season type: whether it has groups. \cr
+   type_has_legs \tab logical \tab ESPN's current or default season type: whether it has legs. \cr
+   type_has_standings \tab logical \tab ESPN's current or default season type: whether it has standings. \cr
+   type_id \tab character \tab ESPN's current or default season type: id. \cr
+   type_name \tab character \tab ESPN's current or default season type: name. \cr
+   type_slug \tab character \tab ESPN's current or default season type: name as used in URLs. \cr
+   type_start_date \tab character \tab ESPN's current or default season type: first day (ISO 8601). \cr
+   type_type \tab integer \tab ESPN's current or default season type: code. \cr
+   type_week_end_date \tab character \tab ESPN's current or default week: last day (ISO 8601). \cr
+   type_week_number \tab integer \tab ESPN's current or default week: week number. \cr
+   type_week_start_date \tab character \tab ESPN's current or default week: first day (ISO 8601). \cr
+   type_week_text \tab character \tab ESPN's current or default week: week label. \cr
+   type_year \tab integer \tab ESPN's current or default season type: season end year. \cr
+   athletes_ref \tab character \tab \verb{$ref} URL for the athletes. \cr
+   awards_ref \tab character \tab \verb{$ref} URL for the awards. \cr
+   coaches_ref \tab character \tab \verb{$ref} URL for the coaches. \cr
+   free_agents_ref \tab character \tab \verb{$ref} URL for the free agents. \cr
+   futures_ref \tab character \tab \verb{$ref} URL for the futures. \cr
+   leaders_ref \tab character \tab \verb{$ref} URL for the leaders. \cr
+   rankings_ref \tab character \tab \verb{$ref} URL for the rankings. \cr
+   type_corrections_ref \tab character \tab \verb{$ref} URL for the type corrections. \cr
+   type_groups_ref \tab character \tab \verb{$ref} URL for the type groups. \cr
+   type_leaders_ref \tab character \tab \verb{$ref} URL for the type leaders. \cr
+   type_ref \tab character \tab \verb{$ref} URL for the type. \cr
+   type_week_rankings_ref \tab character \tab \verb{$ref} URL for the type week rankings. \cr
+   type_week_ref \tab character \tab \verb{$ref} URL for the type week. \cr
+   type_weeks_ref \tab character \tab \verb{$ref} URL for the type weeks. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_mch_seasons(limit = 10))

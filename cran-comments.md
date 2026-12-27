@@ -14,7 +14,7 @@ functions ported from sportsdataverse-py (such as `nhl_skater_war()`,
 on-ice, team and goalie tables, starting goalies, player projections and the
 PWHL (such as `nhl_skater_games()`, `nhl_starting_goalies()` and
 `pwhl_skater_war()`; one bundled model file, 245 KB), nine loaders for the NHL and PWHL
-analytics releases, a `season` argument for the ESPN injury functions, and several fixes; six
+analytics releases, a `season` argument for the ESPN injury functions, a `follow_links` argument for ESPN's lists of links, and several fixes; six
 changes to returned output are listed under "Breaking changes" in NEWS.md.
 
 ## Test environments

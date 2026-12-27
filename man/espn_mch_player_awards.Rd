@@ -5,12 +5,14 @@
 \alias{espn_wch_player_awards}
 \title{\strong{Get ESPN MCH / WCH Player Awards (core-v2)}}
 \usage{
-espn_mch_player_awards(athlete_id, ...)
+espn_mch_player_awards(athlete_id, follow_links = FALSE, ...)
 
-espn_wch_player_awards(athlete_id, ...)
+espn_wch_player_awards(athlete_id, follow_links = FALSE, ...)
 }
 \arguments{
 \item{athlete_id}{ESPN athlete identifier (character or numeric).}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -35,6 +37,16 @@ League slug \code{mens-college-hockey}; \code{season} is the END year (\code{202
 \code{espn_wch_player_awards()} is the same wrapper for women's college hockey
 (league slug \code{womens-college-hockey}): same arguments, same columns.
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   name \tab character \tab Name. \cr
+   description \tab character \tab Description. \cr
+   season_ref \tab character \tab \verb{$ref} URL for the season. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_mch_player_awards(athlete_id = "5136656"))

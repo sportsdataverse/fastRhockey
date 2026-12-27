@@ -330,4 +330,9 @@ test_that("refresh_xg_models() loads the second shot model again when it is in u
     suppressMessages(refresh_xg_models())
     expect_identical(asked, 2L)
     expect_null(.v2_env$models)
+    # one that can be neither fetched nor read from the cache leaves the loaded one in use
+    local_mocked_bindings(.load_shot_quality_models = function(refresh) stop("no network"))
+    .v2_env$models <- "loaded"
+    expect_error(suppressMessages(refresh_xg_models()), "second could not be: no network")
+    expect_identical(.v2_env$models, "loaded")
 })

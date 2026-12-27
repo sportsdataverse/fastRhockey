@@ -593,6 +593,12 @@
     "type": "application/json",
     "trimmed": true
   },
+  "https://api-web.nhle.com/v1/schedule-calendar/now": {
+    "file": "0227.gz",
+    "status": 200,
+    "type": "application/json",
+    "trimmed": true
+  },
   "https://api-web.nhle.com/v1/schedule/2020-08-02": {
     "file": "0402.gz",
     "status": 200,
@@ -604,12 +610,6 @@
     "status": 200,
     "type": "application/json",
     "trimmed": false
-  },
-  "https://api-web.nhle.com/v1/schedule-calendar/now": {
-    "file": "0227.gz",
-    "status": 200,
-    "type": "application/json",
-    "trimmed": true
   },
   "https://api-web.nhle.com/v1/schedule/2024-01-15": {
     "file": "0328.gz",
@@ -941,6 +941,12 @@
     "type": "application/json",
     "trimmed": true
   },
+  "https://api.nhle.com/stats/rest/en/team?start=0&limit=100": {
+    "file": "0251.gz",
+    "status": 200,
+    "type": "application/json",
+    "trimmed": true
+  },
   "https://api.nhle.com/stats/rest/en/team/id/10": {
     "file": "0252.gz",
     "status": 200,
@@ -961,12 +967,6 @@
   },
   "https://api.nhle.com/stats/rest/en/team/summary?isAggregate=false&isGame=false&sort=%5B%7B%22property%22%3A%22points%22%2C%22direction%22%3A%22DESC%22%7D%5D&start=0&limit=50&cayenneExp=gameTypeId%3D2%20and%20seasonId%3C%3D20242025%20and%20seasonId%3E%3D20242025": {
     "file": "0353.gz",
-    "status": 200,
-    "type": "application/json",
-    "trimmed": true
-  },
-  "https://api.nhle.com/stats/rest/en/team?start=0&limit=100": {
-    "file": "0251.gz",
     "status": 200,
     "type": "application/json",
     "trimmed": true
@@ -1697,8 +1697,140 @@
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/venues?limit=5": {
+    "file": "0523.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/venues/117?lang=en&region=us": {
+    "file": "0527.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/venues/135?lang=en&region=us": {
+    "file": "0528.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/venues/14?lang=en&region=us": {
+    "file": "0524.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/venues/20?lang=en&region=us": {
+    "file": "0525.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/venues/64?lang=en&region=us": {
+    "file": "0526.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl": {
     "file": "0058.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes?active=true&limit=10&page=1": {
+    "file": "0011.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes?active=true&limit=5&page=1": {
+    "file": "0417.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/108?lang=en&region=us": {
+    "file": "0492.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/1958760?lang=en&region=us": {
+    "file": "0490.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/2016272?lang=en&region=us": {
+    "file": "0482.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/2019083?lang=en&region=us": {
+    "file": "0487.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/222?lang=en&region=us": {
+    "file": "0489.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/2273?lang=en&region=us": {
+    "file": "0418.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/2300?lang=en&region=us": {
+    "file": "0419.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/2346?lang=en&region=us": {
+    "file": "0493.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/2389?lang=en&region=us": {
+    "file": "0420.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/2666?lang=en&region=us": {
+    "file": "0421.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/286?lang=en&region=us": {
+    "file": "0483.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/2931?lang=en&region=us": {
+    "file": "0422.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/3101?lang=en&region=us": {
+    "file": "0478.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/3114?lang=en&region=us": {
+    "file": "0486.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -1711,6 +1843,12 @@
   },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/3895074/eventlog": {
     "file": "0391.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/395?lang=en&region=us": {
+    "file": "0481.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -1733,26 +1871,74 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/405?lang=en&region=us": {
+    "file": "0480.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/4128?lang=en&region=us": {
+    "file": "0479.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/4406?lang=en&region=us": {
+    "file": "0488.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/5149125/statistics": {
     "file": "0063.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes?active=true&limit=10&page=1": {
-    "file": "0011.gz",
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/551?lang=en&region=us": {
+    "file": "0495.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/awards/1": {
-    "file": "0013.gz",
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/56?lang=en&region=us": {
+    "file": "0496.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/611?lang=en&region=us": {
+    "file": "0484.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/742?lang=en&region=us": {
+    "file": "0491.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/804?lang=en&region=us": {
+    "file": "0494.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/95?lang=en&region=us": {
+    "file": "0485.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/awards?limit=100": {
     "file": "0012.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/awards/1": {
+    "file": "0013.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -1771,6 +1957,12 @@
   },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/coaches/900": {
     "file": "0020.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events?limit=10": {
+    "file": "0053.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -1847,6 +2039,12 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events/401688263/competitions/401688263/plays?limit=300": {
+    "file": "0036.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": false
+  },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events/401688263/competitions/401688263/plays/401688263000000520": {
     "file": "0037.gz",
     "status": 200,
@@ -1858,12 +2056,6 @@
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events/401688263/competitions/401688263/plays?limit=300": {
-    "file": "0036.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": false
   },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events/401688263/competitions/401688263/scoringplays": {
     "file": "0331.gz",
@@ -1883,14 +2075,32 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events?limit=10": {
-    "file": "0053.gz",
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events/401802554?lang=en&region=us": {
+    "file": "0441.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/franchises/1": {
-    "file": "0027.gz",
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events/401802555?lang=en&region=us": {
+    "file": "0440.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events/401802556?lang=en&region=us": {
+    "file": "0443.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events/401802557?lang=en&region=us": {
+    "file": "0442.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events/401802558?lang=en&region=us": {
+    "file": "0444.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -1901,14 +2111,50 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/leaders": {
-    "file": "0056.gz",
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/franchises?limit=5": {
+    "file": "0465.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/positions/1": {
-    "file": "0080.gz",
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/franchises/1": {
+    "file": "0027.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/franchises/1?lang=en&region=us": {
+    "file": "0466.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/franchises/2?lang=en&region=us": {
+    "file": "0467.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/franchises/3?lang=en&region=us": {
+    "file": "0468.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/franchises/4?lang=en&region=us": {
+    "file": "0469.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/franchises/5?lang=en&region=us": {
+    "file": "0470.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/leaders": {
+    "file": "0056.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -1919,8 +2165,86 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/positions?limit=5": {
+    "file": "0447.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/positions/1": {
+    "file": "0080.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/positions/1?lang=en&region=us": {
+    "file": "0448.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/positions/2?lang=en&region=us": {
+    "file": "0449.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/positions/3?lang=en&region=us": {
+    "file": "0450.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/positions/4?lang=en&region=us": {
+    "file": "0451.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/positions/5?lang=en&region=us": {
+    "file": "0452.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/providers?limit=100": {
     "file": "0081.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/providers?limit=5": {
+    "file": "0453.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/providers/25?lang=en&region=us": {
+    "file": "0454.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/providers/28?lang=en&region=us": {
+    "file": "0455.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/providers/31?lang=en&region=us": {
+    "file": "0456.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/providers/32?lang=en&region=us": {
+    "file": "0457.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/providers/35?lang=en&region=us": {
+    "file": "0458.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -1931,8 +2255,74 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons?limit=10": {
+    "file": "0107.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons?limit=5": {
+    "file": "0459.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2023?lang=en&region=us": {
+    "file": "0464.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2024?lang=en&region=us": {
+    "file": "0463.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2025?lang=en&region=us": {
+    "file": "0462.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2025/awards": {
     "file": "0084.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2025/awards?limit=5": {
+    "file": "0471.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2025/awards/100?lang=en&region=us": {
+    "file": "0476.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2025/awards/101?lang=en&region=us": {
+    "file": "0475.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2025/awards/497?lang=en&region=us": {
+    "file": "0473.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2025/awards/498?lang=en&region=us": {
+    "file": "0472.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2025/awards/499?lang=en&region=us": {
+    "file": "0474.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -1949,14 +2339,152 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026?lang=en&region=us": {
+    "file": "0461.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes?limit=10&page=1": {
     "file": "0083.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/coaches/900": {
-    "file": "0022.gz",
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes?limit=5&page=1": {
+    "file": "0411.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/1?lang=en&region=us": {
+    "file": "0412.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/2?lang=en&region=us": {
+    "file": "0413.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/2562632?lang=en&region=us": {
+    "file": "0505.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/2563060?lang=en&region=us": {
+    "file": "0502.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/2590829?lang=en&region=us": {
+    "file": "0508.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/2976847?lang=en&region=us": {
+    "file": "0510.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/3?lang=en&region=us": {
+    "file": "0414.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/3025540?lang=en&region=us": {
+    "file": "0512.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/3041969?lang=en&region=us": {
+    "file": "0497.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/3895074?lang=en&region=us": {
+    "file": "0499.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/3942459?lang=en&region=us": {
+    "file": "0511.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/4?lang=en&region=us": {
+    "file": "0415.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/4233586?lang=en&region=us": {
+    "file": "0506.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/4233594?lang=en&region=us": {
+    "file": "0504.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/4233875?lang=en&region=us": {
+    "file": "0501.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/4272888?lang=en&region=us": {
+    "file": "0513.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/4352722?lang=en&region=us": {
+    "file": "0503.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/4565236?lang=en&region=us": {
+    "file": "0498.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/5?lang=en&region=us": {
+    "file": "0416.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/5136735?lang=en&region=us": {
+    "file": "0507.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/5206628?lang=en&region=us": {
+    "file": "0500.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/athletes/5622?lang=en&region=us": {
+    "file": "0509.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -1973,14 +2501,50 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/futures": {
-    "file": "0089.gz",
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/coaches?limit=5": {
+    "file": "0423.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/1": {
-    "file": "0099.gz",
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/coaches/2017787?lang=en&region=us": {
+    "file": "0428.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/coaches/2018453?lang=en&region=us": {
+    "file": "0425.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/coaches/2591437?lang=en&region=us": {
+    "file": "0427.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/coaches/4626?lang=en&region=us": {
+    "file": "0426.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/coaches/900": {
+    "file": "0022.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/coaches/900?lang=en&region=us": {
+    "file": "0424.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/futures": {
+    "file": "0089.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -1991,14 +2555,122 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams?limit=5": {
+    "file": "0429.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/1": {
+    "file": "0099.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/1?lang=en&region=us": {
+    "file": "0430.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/10?lang=en&region=us": {
+    "file": "0515.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/15?lang=en&region=us": {
+    "file": "0521.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/17?lang=en&region=us": {
+    "file": "0514.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/18?lang=en&region=us": {
+    "file": "0517.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/2?lang=en&region=us": {
+    "file": "0431.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/20?lang=en&region=us": {
+    "file": "0519.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/23?lang=en&region=us": {
+    "file": "0522.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/28?lang=en&region=us": {
+    "file": "0520.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/3?lang=en&region=us": {
+    "file": "0432.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/4?lang=en&region=us": {
+    "file": "0433.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/5?lang=en&region=us": {
+    "file": "0434.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/6?lang=en&region=us": {
+    "file": "0516.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/teams/9?lang=en&region=us": {
+    "file": "0518.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types": {
     "file": "0103.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/1?lang=en&region=us": {
+    "file": "0435.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/2": {
     "file": "0100.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/2?lang=en&region=us": {
+    "file": "0436.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -2015,6 +2687,12 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/2/groups/7?lang=en&region=us": {
+    "file": "0445.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/2/groups/7/children": {
     "file": "0092.gz",
     "status": 200,
@@ -2023,6 +2701,12 @@
   },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/2/groups/7/teams?limit=100": {
     "file": "0093.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/2/groups/8?lang=en&region=us": {
+    "file": "0446.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -2045,20 +2729,62 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/2/weeks/1?lang=en&region=us": {
+    "file": "0535.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/2/weeks/1/events?limit=100": {
     "file": "0105.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons?limit=10": {
-    "file": "0107.gz",
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/2/weeks/2?lang=en&region=us": {
+    "file": "0536.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/teams/4": {
-    "file": "0111.gz",
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/2/weeks/3?lang=en&region=us": {
+    "file": "0537.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/2/weeks/4?lang=en&region=us": {
+    "file": "0538.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/2/weeks/5?lang=en&region=us": {
+    "file": "0539.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/2/weeks/5/events?limit=5": {
+    "file": "0439.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/3?lang=en&region=us": {
+    "file": "0437.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2026/types/4?lang=en&region=us": {
+    "file": "0438.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027?lang=en&region=us": {
+    "file": "0460.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -2069,8 +2795,32 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/teams/4": {
+    "file": "0111.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
   "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/tournaments?limit=100": {
     "file": "0122.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/tournaments/1?lang=en&region=us": {
+    "file": "0477.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/venues?limit=200": {
+    "file": "0124.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/venues?limit=5": {
+    "file": "0405.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -2081,8 +2831,68 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/venues?limit=200": {
-    "file": "0124.gz",
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/venues/1?lang=en&region=us": {
+    "file": "0406.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/venues/10?lang=en&region=us": {
+    "file": "0410.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/venues/4?lang=en&region=us": {
+    "file": "0407.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/venues/8?lang=en&region=us": {
+    "file": "0408.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/venues/9?lang=en&region=us": {
+    "file": "0409.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/seasons/2026/athletes?limit=5&page=1": {
+    "file": "0529.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/seasons/2026/athletes/3988803?lang=en&region=us": {
+    "file": "0530.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/seasons/2026/athletes/4197165?lang=en&region=us": {
+    "file": "0531.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/seasons/2026/athletes/4419646?lang=en&region=us": {
+    "file": "0532.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/seasons/2026/athletes/4565255?lang=en&region=us": {
+    "file": "0533.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/seasons/2026/athletes/4565270?lang=en&region=us": {
+    "file": "0534.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true

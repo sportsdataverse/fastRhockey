@@ -7,6 +7,7 @@
 espn_nhl_season_type_leaders(
   season = most_recent_nhl_season(),
   season_type = 2,
+  follow_links = FALSE,
   ...
 )
 }
@@ -16,6 +17,8 @@ espn_nhl_season_type_leaders(
 
 \item{season_type}{Season type code: \code{1}=pre-season, \code{2}=regular season,
 \code{3}=post-season. Defaults to \code{2}.}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the player and the team behind each row's links (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -41,6 +44,18 @@ with 25 leaders each (225 rows):\tabular{lll}{
 \description{
 \strong{Get ESPN NHL Season Type Leaders (core-v2)}
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   athlete_id \tab character \tab ESPN athlete id parsed from \code{athlete_ref}. \cr
+   athlete_name \tab character \tab Player's name. \cr
+   team_abbreviation \tab character \tab Team's abbreviation. \cr
+   team_id \tab character \tab ESPN team id parsed from \code{team_ref}. \cr
+   team_name \tab character \tab Team's display name. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_nhl_season_type_leaders(season = 2026, season_type = 2))

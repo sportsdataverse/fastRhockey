@@ -81,6 +81,7 @@ NULL
 #'   `most_recent_nhl_season()`.
 #' @param season_type Season type code: `1`=pre-season, `2`=regular season,
 #'   `3`=post-season. Defaults to `2`.
+#' @eval .follow_links_rd("week")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per week, or an empty
 #'   tibble when the endpoint returns no items. **Note**: The NHL does not use
@@ -107,9 +108,11 @@ NULL
 #' }
 espn_nhl_season_weeks <- function(season      = most_recent_nhl_season(),
                                    season_type = 2,
+                                   follow_links = FALSE,
                                    ...) {
-  .espn_hockey_season_weeks(league = "nhl", season = season,
-                             season_type = season_type, ...)
+  tbl <- .espn_hockey_season_weeks(league = "nhl", season = season,
+                                    season_type = season_type, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_season_weeks", ...)
 }
 
 
@@ -286,6 +289,7 @@ NULL
 #' @param week Week number (integer). Derive valid week numbers from
 #'   `espn_nhl_season_weeks()`.
 #' @param limit Maximum number of events to return (default `100`).
+#' @eval .follow_links_rd("game")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per game (event) in the
 #'   week, or an empty tibble when the endpoint is unavailable. **Note**: NHL
@@ -314,10 +318,12 @@ espn_nhl_season_week_games <- function(season      = most_recent_nhl_season(),
                                         season_type = 2,
                                         week,
                                         limit       = 100,
+                                        follow_links = FALSE,
                                         ...) {
-  .espn_hockey_season_week_games(league = "nhl", season = season,
-                                  season_type = season_type, week = week,
-                                  limit = limit, ...)
+  tbl <- .espn_hockey_season_week_games(league = "nhl", season = season,
+                                         season_type = season_type, week = week,
+                                         limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_season_week_games", ...)
 }
 
 
@@ -384,6 +390,7 @@ NULL
 #' @author Saiem Gilani
 #' @param season Season end-year (e.g. `2026`). Defaults to
 #'   `most_recent_nhl_season()`.
+#' @eval .follow_links_rd("award")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per award reference, or an
 #'   empty tibble when no awards are available for the season. Awards are
@@ -405,8 +412,9 @@ NULL
 #' \donttest{
 #'   try(espn_nhl_season_awards(season = 2025))
 #' }
-espn_nhl_season_awards <- function(season = most_recent_nhl_season(), ...) {
-  .espn_hockey_season_awards(league = "nhl", season = season, ...)
+espn_nhl_season_awards <- function(season = most_recent_nhl_season(), follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_season_awards(league = "nhl", season = season, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_season_awards", ...)
 }
 
 
@@ -663,6 +671,7 @@ NULL
 #' @param group_id ESPN group identifier (integer or character). Pass a
 #'   conference-level `group_id` from `espn_nhl_season_groups()` to retrieve
 #'   its child divisions.
+#' @eval .follow_links_rd("group")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per child group (division
 #'   under a conference). Conference-level groups typically have 2 division
@@ -693,10 +702,12 @@ NULL
 espn_nhl_season_group_children <- function(season      = most_recent_nhl_season(),
                                             season_type = 2,
                                             group_id,
+                                            follow_links = FALSE,
                                             ...) {
-  .espn_hockey_season_group_children(league = "nhl", season = season,
-                                      season_type = season_type,
-                                      group_id = group_id, ...)
+  tbl <- .espn_hockey_season_group_children(league = "nhl", season = season,
+                                             season_type = season_type,
+                                             group_id = group_id, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_season_group_children", ...)
 }
 
 
@@ -861,6 +872,7 @@ NULL
 #'   iterate.
 #' @param page Page number (1-indexed, default `1`). Check the returned
 #'   `page_count` column to determine how many pages are available.
+#' @eval .follow_links_rd("athlete")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per player reference for
 #'   the requested page. This function hits the same endpoint as
@@ -888,7 +900,9 @@ NULL
 espn_nhl_season_players <- function(season = most_recent_nhl_season(),
                                      limit  = 100,
                                      page   = 1,
+                                     follow_links = FALSE,
                                      ...) {
-  .espn_hockey_season_players(league = "nhl", season = season,
-                               limit = limit, page = page, ...)
+  tbl <- .espn_hockey_season_players(league = "nhl", season = season,
+                                      limit = limit, page = page, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_season_players", ...)
 }

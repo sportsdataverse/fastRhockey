@@ -653,3 +653,136 @@ test_that("espn_nhl_standings_core(season = 2025) parses a recorded response", {
   expect_recorded_data(x)
 })
 
+test_that("espn_nhl_venues(limit = 5, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_venues(limit = 5, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_season_athletes(season = 2026, limit = 5, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_season_athletes(season = 2026, limit = 5, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_athletes_index(limit = 5, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_athletes_index(limit = 5, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_season_coaches(season = 2026, limit = 5, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_season_coaches(season = 2026, limit = 5, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_season_teams(season = 2026, limit = 5, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_season_teams(season = 2026, limit = 5, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_season_types(season = 2026, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_season_types(season = 2026, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_season_weeks(season = 2026, season_type = 2, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_season_weeks(season = 2026, season_type = 2, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_season_week_games(season = 2026, season_type = 2, week = 5, limit = 5, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_season_week_games(season = 2026, season_type = 2, week = 5, limit = 5, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_season_groups(season = 2026, season_type = 2, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_season_groups(season = 2026, season_type = 2, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_positions(limit = 5, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_positions(limit = 5, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_providers(limit = 5, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_providers(limit = 5, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_seasons(limit = 5, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_seasons(limit = 5, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_franchises(limit = 5, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_franchises(limit = 5, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_season_awards(season = 2025, limit = 5, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_season_awards(season = 2025, limit = 5, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_tournaments(follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_tournaments(follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_leaders_core(follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_leaders_core(follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nhl_season_type_leaders(season = 2026, season_type = 2, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nhl_season_type_leaders(season = 2026, season_type = 2, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_mch_venues(limit = 5, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_mch_venues(limit = 5, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+
+test_that("espn_wch_season_players(season = 2026, limit = 5, follow_links = TRUE) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_wch_season_players(season = 2026, limit = 5, follow_links = TRUE))
+  expect_recorded_data(x)
+})
+

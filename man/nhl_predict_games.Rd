@@ -36,8 +36,8 @@ no rows yet.\tabular{lll}{
    home_reg_win_prob \tab double \tab Chance the home side leads after 60 minutes. \cr
    reg_tie_prob \tab double \tab Chance of a tie after 60 minutes. \cr
    away_reg_win_prob \tab double \tab Chance the away side leads after 60 minutes. \cr
-   exp_home_reg_goals \tab double \tab Home side's mean goals in the 60-minute model. \cr
-   exp_away_reg_goals \tab double \tab Away side's mean goals in the 60-minute model. \cr
+   exp_home_reg_goals \tab double \tab Home side's mean goals in the 60-minute model, before ties are made likelier. \cr
+   exp_away_reg_goals \tab double \tab Away side's mean goals in the 60-minute model, before ties are made likelier. \cr
 }
 }
 \description{

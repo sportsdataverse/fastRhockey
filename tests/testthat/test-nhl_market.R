@@ -64,6 +64,7 @@ test_that("the score and total distributions match sportsdataverse-py", {
   expect_parity(totals, read_analytics("total_distribution"), c("game_id", "total_goals"))
   # every score together is the forecast it came from
   all <- nhl_score_distribution(preds, top_n = 1000)
+  expect_identical(nhl_score_distribution(preds, top_n = Inf), all)
   home <- all$home_goals > all$away_goals
   expect_equal(as.numeric(tapply(all$prob * home, all$game_id, sum)), preds$home_win_prob, tolerance = 1e-6)
   expect_equal(as.numeric(tapply(totals$prob * totals$total_goals, totals$game_id, sum)), preds$exp_total,

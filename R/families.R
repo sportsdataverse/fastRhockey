@@ -40,6 +40,35 @@
     if (length(note)) c("", note))
 }
 
+#' Roxygen lines for the `follow_links` argument of an ESPN list wrapper and the
+#' columns it adds (roxygen `@eval`, run by `devtools::document()` from the
+#' package root). The columns are in `data-raw/espn_link_fields.csv`, one row
+#' per kind of record and column.
+#'
+#' @param kind The kind of record behind the links, as in the CSV.
+#' @return Character vector of roxygen lines.
+#' @noRd
+.follow_links_rd <- function(kind) {
+  fields <- utils::read.csv(file.path("data-raw", "espn_link_fields.csv"), colClasses = "character")
+  fields <- fields[fields$kind == kind, ]
+  if (!nrow(fields)) stop("no `", kind, "` rows in data-raw/espn_link_fields.csv", call. = FALSE)
+  leader <- kind == "leader"
+  c(
+    paste0(
+      "@param follow_links ESPN lists only links here. `TRUE` also reads ",
+      if (leader) "the player and the team behind each row's links" else "the record behind each link",
+      " (one more request for each distinct link, ten at a time) and adds the columns below. ",
+      "`FALSE` (the default) returns the links alone."
+    ),
+    "@section With `follow_links = TRUE`:",
+    "These columns are added after the others. A column ESPN sends for no row of the result is left out.",
+    "",
+    "|col_name |types |description |",
+    "|:--------|:-----|:-----------|",
+    paste0("|", fields$col_name, " |", fields$type, " |", fields$description, " |")
+  )
+}
+
 #' ESPN NHL Functions: family index
 #'
 #' @name family_espn_nhl

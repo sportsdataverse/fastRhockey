@@ -879,6 +879,7 @@ NULL
 #' @param limit Number of athletes per page (default `100`; max ~200).
 #' @param page Page number (default `1`). Use the `page_count` column in the
 #'   result to determine the total number of pages.
+#' @eval .follow_links_rd("athlete")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per athlete in the
 #'   requested page:
@@ -904,10 +905,12 @@ NULL
 espn_nhl_players_index <- function(active = TRUE,
                                     limit  = 100,
                                     page   = 1,
+                                    follow_links = FALSE,
                                     ...) {
-  .espn_hockey_players_index(league = "nhl",
-                              active = active,
-                              limit  = limit,
-                              page   = page,
-                              ...)
+  tbl <- .espn_hockey_players_index(league = "nhl",
+                                     active = active,
+                                     limit  = limit,
+                                     page   = page,
+                                     ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_players_index", ...)
 }
