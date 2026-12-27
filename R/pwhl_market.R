@@ -5,7 +5,8 @@
 # The league wrote the team's name without its accent in 2023-24 only; the team id never changed.
 .pwhl_one_spelling <- function(frame, columns) {
   for (column in intersect(columns, names(frame))) {
-    frame[[column]][frame[[column]] %in% "Montreal"] <- "Montr\u00e9al"
+    name <- as.character(frame[[column]]) # a factor has no level for the other spelling
+    frame[[column]] <- replace(name, name %in% "Montreal", "Montr\u00e9al")
   }
   frame
 }
