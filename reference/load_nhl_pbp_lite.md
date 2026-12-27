@@ -96,8 +96,8 @@ and the attempts from
 # \donttest{
   try(load_nhl_pbp_lite(2026))
 #> ── NHL play-by-play data (lite) ─────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 05:52:51 UTC
-#> # A tibble: 443,569 × 96
+#> ℹ Data updated: 2026-12-27 03:09:48 UTC
+#> # A tibble: 443,569 × 107
 #>    event_type   event secondary_type event_team_abbr event_team_type description
 #>    <chr>        <chr> <chr>          <chr>           <chr>           <chr>      
 #>  1 FACEOFF      Face… NA             CHI             away            Jason Dick…
@@ -111,7 +111,7 @@ and the attempts from
 #>  9 STOP         Stop… NA             NA              NA              Stoppage i…
 #> 10 FACEOFF      Face… NA             FLA             home            Jesper Boq…
 #> # ℹ 443,559 more rows
-#> # ℹ 90 more variables: period <int>, period_type <chr>, period_time <chr>,
+#> # ℹ 101 more variables: period <int>, period_type <chr>, period_time <chr>,
 #> #   period_seconds <int>, period_seconds_remaining <int>,
 #> #   period_time_remaining <chr>, game_seconds <int>,
 #> #   game_seconds_remaining <int>, home_score <int>, away_score <int>,

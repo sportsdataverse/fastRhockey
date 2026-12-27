@@ -82,7 +82,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_venues())
 #> ── MENS-COLLEGE-HOCKEY Venues data from ESPN core-v2 ────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 03:49:56 UTC
+#> ℹ Data updated: 2026-12-27 05:37:15 UTC
 #> # A tibble: 133 × 4
 #>    ref                                                 venue_id count page_count
 #>    <chr>                                               <chr>    <int>      <int>
@@ -101,7 +101,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_venues())
 #> ── WOMENS-COLLEGE-HOCKEY Venues data from ESPN core-v2 ──── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 03:49:56 UTC
+#> ℹ Data updated: 2026-12-27 05:37:15 UTC
 #> # A tibble: 58 × 4
 #>    ref                                                 venue_id count page_count
 #>    <chr>                                               <chr>    <int>      <int>

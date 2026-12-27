@@ -160,7 +160,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_players_index(active = TRUE, limit = 10, page = 1))
 #> ── MENS-COLLEGE-HOCKEY Players Index data from ESPN.com ─── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 03:49:35 UTC
+#> ℹ Data updated: 2026-12-27 05:37:00 UTC
 #> # A tibble: 10 × 6
 #>    ref                                  athlete_id active  page count page_count
 #>    <chr>                                <chr>      <lgl>  <int> <int>      <int>
@@ -178,7 +178,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_players_index(active = TRUE, limit = 10, page = 1))
 #> ── WOMENS-COLLEGE-HOCKEY Players Index data from ESPN.com ──────────────────────
-#> ℹ Data updated: 2026-12-27 03:49:35 UTC
+#> ℹ Data updated: 2026-12-27 05:37:00 UTC
 #> # A tibble: 10 × 6
 #>    ref                                  athlete_id active  page count page_count
 #>    <chr>                                <chr>      <lgl>  <int> <int>      <int>

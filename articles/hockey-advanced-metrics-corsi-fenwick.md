@@ -168,16 +168,16 @@ team_5v5 %>%
 #> # A tibble: 10 × 8
 #>    team     CF    CA CF_pct FF_pct xGF_pct GF_pct   PDO
 #>    <chr> <int> <int>  <dbl>  <dbl>   <dbl>  <dbl> <dbl>
-#>  1 CAR    4564  3168  0.59   0.589   0.564  0.536 0.984
-#>  2 COL    4591  3545  0.564  0.559   0.575  0.629 1.02 
-#>  3 TBL    3830  3394  0.53   0.524   0.543  0.563 1.02 
-#>  4 UTA    3983  3554  0.528  0.529   0.523  0.532 1.00 
-#>  5 OTT    3776  3409  0.526  0.537   0.553  0.522 0.992
-#>  6 VGK    3955  3605  0.523  0.528   0.553  0.503 0.983
-#>  7 ANA    4166  3824  0.521  0.525   0.504  0.475 0.982
-#>  8 LAK    4111  3775  0.521  0.522   0.514  0.52  1.00 
-#>  9 FLA    3774  3489  0.52   0.509   0.502  0.472 0.989
-#> 10 NJD    4010  3803  0.513  0.513   0.489  0.426 0.971
+#>  1 CAR    4564  3168  0.59   0.589   0.558  0.536 0.984
+#>  2 COL    4591  3545  0.564  0.559   0.578  0.629 1.02 
+#>  3 TBL    3830  3394  0.53   0.524   0.542  0.563 1.02 
+#>  4 UTA    3983  3554  0.528  0.529   0.524  0.532 1.00 
+#>  5 OTT    3776  3409  0.526  0.537   0.554  0.522 0.992
+#>  6 VGK    3955  3605  0.523  0.528   0.557  0.503 0.983
+#>  7 ANA    4166  3824  0.521  0.525   0.51   0.475 0.982
+#>  8 LAK    4111  3775  0.521  0.522   0.516  0.52  1.00 
+#>  9 FLA    3774  3489  0.52   0.509   0.499  0.472 0.989
+#> 10 NJD    4010  3803  0.513  0.513   0.485  0.426 0.971
 ```
 
 A quick check: league-wide, goals for equal goals against, so PDO
@@ -229,7 +229,7 @@ team_5v5 %>%
 #> # A tibble: 1 × 3
 #>   cor_CF_GF cor_FF_GF cor_xGF_GF
 #>       <dbl>     <dbl>      <dbl>
-#> 1     0.487      0.55      0.745
+#> 1     0.487      0.55      0.774
 ```
 
 Here xGF% tracks goal share more closely than raw Corsi or Fenwick,
@@ -307,18 +307,18 @@ player_5v5 %>%
   mutate(across(c(CF_pct, xGF_pct), ~ round(.x, 3)), across(c(xGF, xGA), ~ round(.x, 1))) %>%
   head(10)
 #> # A tibble: 10 × 9
-#>    player_id player            team     CF    CA   xGF   xGA CF_pct xGF_pct
-#>        <int> <chr>             <chr> <int> <int> <dbl> <dbl>  <dbl>   <dbl>
-#>  1   8480817 K'Andre Miller    CAR    1577  1008  67.9  51.1  0.61    0.571
-#>  2   8478427 Sebastian Aho     CAR    1297   833  60.7  45.2  0.609   0.573
-#>  3   8480336 Sean Walker       CAR    1730  1130  72.5  53.7  0.605   0.575
-#>  4   8480830 Andrei Svechnikov CAR    1275   833  59    46    0.605   0.562
-#>  5   8482702 Logan Stankoven   CAR    1279   837  61.6  43.4  0.604   0.586
-#>  6   8482093 Seth Jarvis       CAR    1094   728  48.9  38.4  0.6     0.56 
-#>  7   8477940 Nikolaj Ehlers    CAR    1209   808  53.5  39.2  0.599   0.577
-#>  8   8482809 Jackson Blake     CAR    1268   855  61.9  44    0.597   0.585
-#>  9   8481606 Jordan Spence     OTT    1364   920  62.7  39.1  0.597   0.616
-#> 10   8475791 Taylor Hall       CAR    1152   809  53.4  40.9  0.587   0.566
+#>    player_id player              team     CF    CA   xGF   xGA CF_pct xGF_pct
+#>        <int> <chr>               <chr> <int> <int> <dbl> <dbl>  <dbl>   <dbl>
+#>  1   8480817 K'Andre Miller      CAR    1577  1008  68    52.9  0.61    0.562
+#>  2   8478427 Sebastian Aho       CAR    1297   833  60.5  47.5  0.609   0.56 
+#>  3   8480336 Sean Walker         CAR    1730  1130  73.4  57    0.605   0.563
+#>  4   8480830 Andrei Svechnikov   CAR    1275   833  58.4  48.2  0.605   0.548
+#>  5   8482702 Logan Stankoven     CAR    1279   837  62.9  44.3  0.604   0.587
+#>  6   8482093 Seth Jarvis         CAR    1094   728  48.5  40.2  0.6     0.547
+#>  7   8477940 Nikolaj Ehlers      CAR    1209   808  53.7  41.1  0.599   0.566
+#>  8   8482809 Jackson Blake       CAR    1268   855  63.6  45.4  0.597   0.583
+#>  9   8481606 Jordan Spence       OTT    1364   920  64.7  40    0.597   0.618
+#> 10   8476906 Shayne Gostisbehere CAR     945   659  45.5  31    0.589   0.595
 ```
 
 Grouping by `team` as well as `player_id` keeps a traded player’s stints

@@ -1,7 +1,9 @@
 # **Load PWHL special-teams value from the SportsDataverse data repo**
 
 Loads season-level power-play and penalty-kill value per skater,
-sportsdataverse-py's `pwhl_special_teams_value()` over the season's
+sportsdataverse-py's
+[`pwhl_special_teams_value()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_impact.md)
+over the season's
 [`load_pwhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_pbp.md)
 and
 [`load_pwhl_shifts()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_shifts.md),

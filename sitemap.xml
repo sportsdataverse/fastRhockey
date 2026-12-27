@@ -504,6 +504,7 @@
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/most_recent_whl_season.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_all_players_by_season.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_analytics_loaders.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_arena_adjusted_shots.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_build_stints.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_cat_edge_goalie_detail.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_cat_edge_skater_detail.html</loc></url>
@@ -511,6 +512,7 @@
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_club_stats_season.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_conferences.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_conferences_info.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_deserve_to_win.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_divisions.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_divisions_info.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_draft.html</loc></url>
@@ -566,11 +568,13 @@
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_game_total.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_gamecenter_landing.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_gamecenter_right_rail.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_games.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_gsax.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_saves.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_stats_leaders.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_summary_range.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_in_game_win_prob.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_line_games.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_loaders.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_location.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_meta.html</loc></url>
@@ -581,6 +585,7 @@
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_player_career_stats.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_player_game_log.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_player_info.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_player_projection.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_player_props.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_player_spotlight.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_player_stats.html</loc></url>
@@ -624,8 +629,13 @@
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_scoreboard.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_scores.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_seasons.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_shooting_talent.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_shot_features.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_shot_quality.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_shot_shift_context.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_shot_value.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_shot_value_summary.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_skater_games.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_skater_rapm.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_skater_stats_leaders.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_skater_summary_range.html</loc></url>
@@ -634,6 +644,7 @@
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_special_teams_value.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_standings.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_standings_season.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_starting_goalies.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_stats_config.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_stats_content_module.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_stats_country.html</loc></url>
@@ -654,6 +665,7 @@
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_stats_skaters.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_stats_team_listing.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_stats_teams.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_team_games.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_team_prospects.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_team_ratings.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/nhl_team_scoreboard.html</loc></url>
@@ -721,12 +733,16 @@
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_game_info.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_game_shifts.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_game_summary.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_game_tables.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_in_game_win_prob.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_leaders.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_loaders.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_pbp.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_player_box.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_player_game_log.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_player_impact.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_player_info.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_player_props.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_player_search.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_player_stats.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_player_toi.html</loc></url>
@@ -734,9 +750,12 @@
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_schedule.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_scorebar.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_season_id.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_shot_value.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_shot_xg.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_standings.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_stats.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_streaks.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_team_ratings.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_team_roster.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_teams.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/pwhl_transactions.html</loc></url>

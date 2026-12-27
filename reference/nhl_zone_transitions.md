@@ -7,9 +7,10 @@ expected goals. A port of sportsdataverse-py's `nhl_zone_transitions()`.
 The feed does not record entries, so these are read off the plays that
 show who has the puck. A team's play in the offensive zone after one of
 its own in the neutral or defensive zone is an entry; one in the neutral
-zone after the defensive zone is an exit. An entry is controlled when
-the same team also makes the very next such play within four seconds.
-Treat the controlled share as an approximation, or pass `tags`.
+zone after the defensive zone is an exit. A team's first such play of a
+period is neither. An entry is controlled when the same team also makes
+the very next such play within four seconds. Treat the controlled share
+as an approximation, or pass `tags`.
 
 ## Usage
 
@@ -59,7 +60,7 @@ row with no player; this function leaves that row out.
 ``` r
 # \donttest{
   try(nhl_zone_transitions(nhl_microstat_pbp(2023020001:2023020005)))
-#> # A tibble: 95 × 7
+#> # A tibble: 94 × 7
 #>    player_id controlled_entries dump_entries exits controlled_entry_rate
 #>        <int>              <int>        <int> <int>                 <dbl>
 #>  1   8471675                  2            3     0                 0.4  
@@ -72,7 +73,7 @@ row with no player; this function leaves that row out.
 #>  8   8476826                  1            2     0                 0.333
 #>  9   8477503                  1            2     0                 0.333
 #> 10   8478178                  1            2     0                 0.333
-#> # ℹ 85 more rows
+#> # ℹ 84 more rows
 #> # ℹ 2 more variables: entry_value <dbl>, exit_value <dbl>
 # }
 ```

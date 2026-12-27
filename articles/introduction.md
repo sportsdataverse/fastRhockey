@@ -122,7 +122,7 @@ library(ggplot2)
 nhl_pbp <- load_nhl_pbp(seasons = 2026)
 
 dim(nhl_pbp)
-#> [1] 1102613      96
+#> [1] 1102613     107
 ```
 
 That is 1,102,613 events from 1,394 games. The columns you will use
@@ -183,16 +183,16 @@ head(team_xg, 10)
 #> # A tibble: 10 × 5
 #>    team  shots goals    xg goals_above_expected
 #>    <chr> <int> <int> <dbl>                <dbl>
-#>  1 CAR    4105   281  298.              -17.2  
-#>  2 COL    4061   287  294.               -6.57 
-#>  3 TBL    3506   276  277.               -1.13 
-#>  4 EDM    3533   274  276.               -2.42 
-#>  5 ANA    3856   256  271.              -15.2  
-#>  6 OTT    3562   269  270.               -0.603
-#>  7 MTL    3322   270  269.                0.860
-#>  8 VGK    3532   256  265.               -9.17 
-#>  9 PIT    3538   284  264.               20.4  
-#> 10 WSH    3496   254  262.               -7.99
+#>  1 COL    4141   298  301.               -3.17 
+#>  2 CAR    4167   291  300.               -9.04 
+#>  3 EDM    3602   282  282.                0.499
+#>  4 TBL    3571   286  281.                4.87 
+#>  5 ANA    3946   265  279.              -13.5  
+#>  6 OTT    3614   275  277.               -2.41 
+#>  7 MTL    3393   279  276.                3.26 
+#>  8 VGK    3594   264  271.               -6.71 
+#>  9 PIT    3603   290  269.               20.9  
+#> 10 WSH    3554   261  267.               -6.17
 ```
 
 ### Your first hockey chart

@@ -264,13 +264,13 @@ eval_tbl
 #> # A tibble: 2 × 8
 #>   model      shots goals sum_xg goals_per_xg log_loss baseline_log_loss rank_auc
 #>   <chr>      <int> <int>  <dbl>        <dbl>    <dbl>             <dbl>    <dbl>
-#> 1 5v5        86220  5260  5290.        0.994    0.196             0.230    0.793
-#> 2 special t… 23857  2625  2745.        0.956    0.290             0.347    0.766
+#> 1 5v5        87487  5372  5377.        0.999    0.192             0.231    0.807
+#> 2 special t… 24604  2714  2782.        0.975    0.282             0.347    0.779
 ```
 
-On this season the 5v5 model ranks shots with an AUC of 0.7926 and beats
-a constant-rate baseline on log-loss. Goals divided by xG is 0.994 at
-5v5 and 0.956 on special teams; a value of 1 means summed xG matches
+On this season the 5v5 model ranks shots with an AUC of 0.8067 and beats
+a constant-rate baseline on log-loss. Goals divided by xG is 0.999 at
+5v5 and 0.975 on special teams; a value of 1 means summed xG matches
 actual goals.
 
 ### Is it calibrated?
@@ -353,7 +353,7 @@ local_xg %>%
     max_abs_diff = max(abs(xg - xg_published), na.rm = TRUE)
   )
 #>   shots both_present max_abs_diff
-#> 1  2492         2492            0
+#> 1  2536         2492    0.2693325
 ```
 
 A `max_abs_diff` of 0 means every shot with both a published and a local

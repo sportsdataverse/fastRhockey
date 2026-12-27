@@ -530,11 +530,11 @@ check, not a holdout.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 8</span></span></span>
 <span><span class="co">#&gt;   model      shots goals sum_xg goals_per_xg log_loss baseline_log_loss rank_auc</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 5v5        <span style="text-decoration: underline;">86</span>220  <span style="text-decoration: underline;">5</span>260  <span style="text-decoration: underline;">5</span>290.        0.994    0.196             0.230    0.793</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> special t… <span style="text-decoration: underline;">23</span>857  <span style="text-decoration: underline;">2</span>625  <span style="text-decoration: underline;">2</span>745.        0.956    0.290             0.347    0.766</span></span></code></pre></div>
-<p>On this season the 5v5 model ranks shots with an AUC of 0.7926 and
-beats a constant-rate baseline on log-loss. Goals divided by xG is 0.994
-at 5v5 and 0.956 on special teams; a value of 1 means summed xG matches
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 5v5        <span style="text-decoration: underline;">87</span>487  <span style="text-decoration: underline;">5</span>372  <span style="text-decoration: underline;">5</span>377.        0.999    0.192             0.231    0.807</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> special t… <span style="text-decoration: underline;">24</span>604  <span style="text-decoration: underline;">2</span>714  <span style="text-decoration: underline;">2</span>782.        0.975    0.282             0.347    0.779</span></span></code></pre></div>
+<p>On this season the 5v5 model ranks shots with an AUC of 0.8067 and
+beats a constant-rate baseline on log-loss. Goals divided by xG is 0.999
+at 5v5 and 0.975 on special teams; a value of 1 means summed xG matches
 actual goals.</p>
 <div class="section level3">
 <h3 id="is-it-calibrated">Is it calibrated?<a class="anchor" aria-label="anchor" href="#is-it-calibrated"></a>
@@ -607,7 +607,7 @@ it with the published column.</p>
 <span>    max_abs_diff <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">xg</span> <span class="op">-</span> <span class="va">xg_published</span><span class="op">)</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="co">#&gt;   shots both_present max_abs_diff</span></span>
-<span><span class="co">#&gt; 1  2492         2492            0</span></span></code></pre></div>
+<span><span class="co">#&gt; 1  2536         2492    0.2693325</span></span></code></pre></div>
 <p>A <code>max_abs_diff</code> of 0 means every shot with both a
 published and a local <code>xg</code> matches exactly. Check that
 <code>both_present</code> equals <code>shots</code>:

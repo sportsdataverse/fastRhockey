@@ -263,7 +263,7 @@ returned. Code that upgrades from 1.0.0 may need to change.
 
 - The rest of sportsdataverse-py’s NHL value and forecasting functions,
   each with a parity test that replays its output on real games (R 4.5
-  against sportsdataverse-py 09edbe956a96):
+  against sportsdataverse-py 94363edf):
 
   - [`nhl_shot_quality()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shot_quality.md)
     and
@@ -304,6 +304,54 @@ returned. Code that upgrades from 1.0.0 may need to change.
     and
     [`nhl_goalie_saves()`](https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_saves.md):
     shots, points and saves expected in each game.
+  - [`nhl_shot_value()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shot_value.md),
+    [`nhl_shot_value_summary()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shot_value_summary.md),
+    [`nhl_shooting_talent()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shooting_talent.md),
+    [`nhl_deserve_to_win()`](https://fastRhockey.sportsdataverse.org/reference/nhl_deserve_to_win.md)
+    and
+    [`nhl_arena_adjusted_shots()`](https://fastRhockey.sportsdataverse.org/reference/nhl_arena_adjusted_shots.md):
+    what each shot was worth, who finishes better than average, how
+    often a team wins a game with those shots, and shot locations
+    corrected for the arena’s scorer.
+  - [`nhl_skater_games()`](https://fastRhockey.sportsdataverse.org/reference/nhl_skater_games.md),
+    [`nhl_skater_totals()`](https://fastRhockey.sportsdataverse.org/reference/nhl_skater_games.md),
+    [`nhl_line_games()`](https://fastRhockey.sportsdataverse.org/reference/nhl_line_games.md),
+    [`nhl_team_games()`](https://fastRhockey.sportsdataverse.org/reference/nhl_team_games.md),
+    [`nhl_goalie_games()`](https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_games.md)
+    and
+    [`nhl_shot_shift_context()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shot_shift_context.md):
+    ice time, on-ice and individual numbers per game and situation.
+  - [`nhl_starting_goalies()`](https://fastRhockey.sportsdataverse.org/reference/nhl_starting_goalies.md):
+    the chance that each goalie starts. The model ships with the package
+    (245 KB).
+  - [`nhl_player_projection()`](https://fastRhockey.sportsdataverse.org/reference/nhl_player_projection.md):
+    next season’s games, goals, assists and shots.
+
+- The same analytics for the PWHL, with that league’s own rates and
+  expected goals:
+  [`pwhl_shot_xg()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_shot_xg.md)
+  and
+  [`pwhl_fit_shot_xg()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_shot_xg.md),
+  [`pwhl_goalie_gsax()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_impact.md),
+  [`pwhl_skater_rapm()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_impact.md),
+  [`pwhl_unit_ratings()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_impact.md),
+  [`pwhl_special_teams_value()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_impact.md),
+  [`pwhl_skater_war()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_impact.md),
+  [`pwhl_shot_value()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_shot_value.md),
+  [`pwhl_shooting_talent()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shooting_talent.md),
+  [`pwhl_arena_adjusted_shots()`](https://fastRhockey.sportsdataverse.org/reference/nhl_arena_adjusted_shots.md),
+  [`pwhl_skater_games()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_game_tables.md),
+  [`pwhl_line_games()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_game_tables.md),
+  [`pwhl_team_games()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_game_tables.md),
+  [`pwhl_goalie_games()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_game_tables.md),
+  [`pwhl_shot_shift_context()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_game_tables.md),
+  [`pwhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_team_ratings.md),
+  [`pwhl_predict_games()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_team_ratings.md),
+  [`pwhl_game_total()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_team_ratings.md),
+  [`pwhl_in_game_win_prob()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_in_game_win_prob.md)
+  and
+  [`pwhl_player_props()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_props.md).
+  Every one is tested against sportsdataverse-py on real games.
 
 - ESPN college hockey follow-ups: the `espn_mch_*` / `espn_wch_*`
   wrappers take the sportsdataverse-py arguments the shared helpers used

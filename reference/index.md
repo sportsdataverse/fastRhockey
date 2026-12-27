@@ -146,6 +146,58 @@ On-ice analytics for PWHL games (shifts, TOI, Corsi/Fenwick)
 
   **PWHL Game Corsi/Fenwick (player-level on-ice)**
 
+### PWHL Value and Forecasts
+
+Expected goals, player ratings, on-ice tables and forecasts computed
+from the released PWHL play-by-play and shift charts, ported from
+sportsdataverse-py
+
+- [`pwhl_shot_xg()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_shot_xg.md)
+  [`pwhl_fit_shot_xg()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_shot_xg.md)
+  :
+
+  **PWHL expected goals**
+
+- [`pwhl_goalie_gsax()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_impact.md)
+  [`pwhl_skater_rapm()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_impact.md)
+  [`pwhl_unit_ratings()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_impact.md)
+  [`pwhl_special_teams_value()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_impact.md)
+  [`pwhl_skater_war()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_impact.md)
+  :
+
+  **PWHL player ratings, wins above replacement and goalies**
+
+- [`pwhl_shot_value()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_shot_value.md)
+  :
+
+  **PWHL shot values**
+
+- [`pwhl_skater_games()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_game_tables.md)
+  [`pwhl_line_games()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_game_tables.md)
+  [`pwhl_team_games()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_game_tables.md)
+  [`pwhl_goalie_games()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_game_tables.md)
+  [`pwhl_shot_shift_context()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_game_tables.md)
+  :
+
+  **PWHL skater, line, team and goalie games**
+
+- [`pwhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_team_ratings.md)
+  [`pwhl_predict_games()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_team_ratings.md)
+  [`pwhl_game_total()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_team_ratings.md)
+  :
+
+  **PWHL team ratings and game forecasts**
+
+- [`pwhl_in_game_win_prob()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_in_game_win_prob.md)
+  :
+
+  **PWHL live win probability**
+
+- [`pwhl_player_props()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_props.md)
+  :
+
+  **PWHL skater shot and point projections**
+
 ## AHL Data
 
 ### AHL Endpoint Family
@@ -4138,6 +4190,64 @@ from sportsdataverse-py
 
   **NHL EDGE skating value**
 
+- [`nhl_shot_value()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shot_value.md)
+  :
+
+  **NHL shot values**
+
+- [`nhl_shot_value_summary()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shot_value_summary.md)
+  :
+
+  **Sum NHL shot values by shooter, team, goalie or game**
+
+- [`nhl_shooting_talent()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shooting_talent.md)
+  [`pwhl_shooting_talent()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shooting_talent.md)
+  :
+
+  **NHL shooting talent**
+
+- [`nhl_arena_adjusted_shots()`](https://fastRhockey.sportsdataverse.org/reference/nhl_arena_adjusted_shots.md)
+  [`pwhl_arena_adjusted_shots()`](https://fastRhockey.sportsdataverse.org/reference/nhl_arena_adjusted_shots.md)
+  :
+
+  **Arena-adjusted shot locations**
+
+- [`nhl_deserve_to_win()`](https://fastRhockey.sportsdataverse.org/reference/nhl_deserve_to_win.md)
+  :
+
+  **Deserve to win**
+
+### On-ice, team and goalie tables
+
+One row per player, line, team or goalie, game and situation, from the
+released play-by-play and shift charts
+
+- [`nhl_skater_games()`](https://fastRhockey.sportsdataverse.org/reference/nhl_skater_games.md)
+  [`nhl_skater_totals()`](https://fastRhockey.sportsdataverse.org/reference/nhl_skater_games.md)
+  :
+
+  **NHL skater games: ice time, shifts and on-ice results**
+
+- [`nhl_line_games()`](https://fastRhockey.sportsdataverse.org/reference/nhl_line_games.md)
+  :
+
+  **NHL line and pair games**
+
+- [`nhl_team_games()`](https://fastRhockey.sportsdataverse.org/reference/nhl_team_games.md)
+  :
+
+  **NHL team games**
+
+- [`nhl_goalie_games()`](https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_games.md)
+  :
+
+  **NHL goalie games**
+
+- [`nhl_shot_shift_context()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shot_shift_context.md)
+  :
+
+  **How long both sides had been out at each NHL shot**
+
 ### Microstat values
 
 Faceoffs, penalties, passing and zone entries, from the NHL’s own
@@ -4210,6 +4320,16 @@ projections, ported from sportsdataverse-py
   :
 
   **NHL goalie save projections**
+
+- [`nhl_starting_goalies()`](https://fastRhockey.sportsdataverse.org/reference/nhl_starting_goalies.md)
+  :
+
+  **NHL starting goalies**
+
+- [`nhl_player_projection()`](https://fastRhockey.sportsdataverse.org/reference/nhl_player_projection.md)
+  :
+
+  **NHL player projections**
 
 ## Included data
 

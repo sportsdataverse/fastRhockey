@@ -88,10 +88,10 @@ try(head(nhl_player_props(2026, stats = "shots")))
 #> # A tibble: 6 × 10
 #>     season game_id player_id team  opp_team stat  proj_mean proj_sd p_over  line
 #>      <int>   <int>     <int> <chr> <chr>    <chr>     <dbl>   <dbl>  <dbl> <dbl>
-#> 1 20252026  2.03e9   8470613 COL   LAK      shots      1.09    1.04     NA    NA
+#> 1 20252026  2.03e9   8470613 COL   LAK      shots      1.08    1.04     NA    NA
 #> 2 20252026  2.03e9   8470613 COL   UTA      shots      1.62    1.27     NA    NA
 #> 3 20252026  2.03e9   8470613 COL   DAL      shots      1.79    1.34     NA    NA
-#> 4 20252026  2.03e9   8470613 COL   BUF      shots      2.11    1.45     NA    NA
-#> 5 20252026  2.03e9   8470613 COL   CBJ      shots      1.96    1.40     NA    NA
-#> 6 20252026  2.03e9   8470613 COL   BOS      shots      2.11    1.45     NA    NA
+#> 4 20252026  2.03e9   8470613 COL   BUF      shots      2.09    1.44     NA    NA
+#> 5 20252026  2.03e9   8470613 COL   CBJ      shots      1.95    1.40     NA    NA
+#> 6 20252026  2.03e9   8470613 COL   BOS      shots      2.07    1.44     NA    NA
 ```

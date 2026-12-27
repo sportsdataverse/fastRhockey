@@ -1,7 +1,9 @@
 # **Load PWHL pregame game predictions from the SportsDataverse data repo**
 
 Loads pregame margin, win-probability and total predictions per game,
-sportsdataverse-py's `pwhl_predict_games()` on each game date's
+sportsdataverse-py's
+[`pwhl_predict_games()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_team_ratings.md)
+on each game date's
 [`load_pwhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_team_ratings.md)
 snapshot, from the `pwhl_game_predictions` release tag. A season's first
 game date has no ratings, so its games have no row. A later game whose

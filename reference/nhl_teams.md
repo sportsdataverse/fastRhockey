@@ -51,7 +51,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_teams())
 #> ── NHL Teams ────────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 04:00:27 UTC
+#> ℹ Data updated: 2026-12-27 05:47:27 UTC
 #> # A tibble: 32 × 20
 #>    team_abbr team_name            team_common_name team_logo     conference_abbr
 #>    <chr>     <chr>                <chr>            <chr>         <chr>          
@@ -60,9 +60,9 @@ A data frame (`fastRhockey_data`) with the following columns:
 #>  3 MIN       Minnesota Wild       Wild             https://asse… Western        
 #>  4 NJD       New Jersey Devils    Devils           https://asse… Eastern        
 #>  5 OTT       Ottawa Senators      Senators         https://asse… Eastern        
-#>  6 COL       Colorado Avalanche   Avalanche        https://asse… Western        
-#>  7 FLA       Florida Panthers     Panthers         https://asse… Eastern        
-#>  8 VGK       Vegas Golden Knights Golden Knights   https://asse… Western        
+#>  6 VGK       Vegas Golden Knights Golden Knights   https://asse… Western        
+#>  7 COL       Colorado Avalanche   Avalanche        https://asse… Western        
+#>  8 FLA       Florida Panthers     Panthers         https://asse… Eastern        
 #>  9 NSH       Nashville Predators  Predators        https://asse… Western        
 #> 10 DAL       Dallas Stars         Stars            https://asse… Western        
 #> # ℹ 22 more rows
