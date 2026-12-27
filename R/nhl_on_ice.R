@@ -80,6 +80,24 @@
   list(id = as.integer(id[id > 0]), from = from[id > 0])
 }
 
+# What the table function `f` gives for no plays: its columns, and no rows. Read off three made-up plays, so the
+# columns are written down once, where the table is made.
+.on_ice_empty <- function(f) {
+  fives <- c(11:15, 21:25)
+  p <- data.frame(
+    game_id = 1L, event_id = 1:3, season = 1L, period = 1L, period_type = "REGULAR", game_seconds = c(0L, 9L, 20L),
+    event_type = c("CHANGE", "SHOT", "CHANGE"), event_team_abbr = "H", home_abbr = "H", away_abbr = "A", x_fixed = 80,
+    y_fixed = 0, home_skaters = 5L, away_skaters = 5L, strength_state = "5v5", home_goalie_id = 1L, away_goalie_id = 2L,
+    event_player_1_id = 11L, event_player_2_id = NA_integer_, event_player_3_id = NA_integer_,
+    penalty_minutes = NA_integer_,
+    ids_on = c(paste(c(1:2, fives), collapse = ", "), NA, NA), ids_off = NA_character_, empty_net = FALSE, xg = 0.1
+  )
+  p[c(.oi_on$home[1:5], .oi_on$away[1:5])] <- rep(fives, each = 3)
+  skaters <- data.frame(player_id = fives, position = c("C", "C", "C", "D", "D"))
+  args <- list(p, .shot_value(p), positions = skaters)
+  do.call(f, args[c(TRUE, TRUE, "positions" %in% names(formals(f)))])[0, ]
+}
+
 # ---- the plays, the line changes and the goalies ----
 
 .oi_prepare <- function(pbp, shifts = NULL, positions = NULL, call = rlang::caller_env()) {
@@ -125,6 +143,10 @@
   }
   ch <- ch[!is.na(ch$game_seconds), , drop = FALSE]
   ch <- ch[order(ch$game_id, ch$game_seconds, method = "radix"), , drop = FALSE]
+  if (nrow(p) && !any(nzchar(c(ch$ids_on, ch$ids_off), keepNA = TRUE), na.rm = TRUE)) {
+    cli::cli_abort("{.arg {if (is.null(shifts)) 'pbp' else 'shifts'}} has no line changes to say who was on the ice.",
+                   call = call)
+  }
   pos <- if (!is.null(positions)) .skater_positions(positions, arg = "positions", call = call)
   list(
     p = p, changes = ch, pos = pos,
@@ -536,14 +558,13 @@
 nhl_skater_games <- function(pbp, shots, positions = NULL, shifts = NULL) {
   .need_columns(shots, .sv_columns, "shots", "Pass {.fn nhl_shot_value} output.")
   prep <- .oi_prepare(pbp, shifts, positions)
+  if (nrow(prep$p) == 0) return(.on_ice_empty(nhl_skater_games))
   drops <- .oi_faceoffs(prep$p)
   pass <- .oi_pass(prep, function(chart) .oi_skater_time(chart, drops[[as.character(chart$game)]]))
   part <- function(name) as.data.frame(data.table::rbindlist(lapply(pass$parts, `[[`, name)))
   key <- c("game_id", "player_id", "situation")
   ice <- part("time")
-  if (nrow(ice) == 0) {
-    cli::cli_abort("{.arg pbp} has no line changes to count ice time from.")
-  }
+  if (nrow(ice) == 0) return(.on_ice_empty(nhl_skater_games))
   everywhere <- ice
   everywhere$situation <- 1L
   out <- as.data.frame(data.table::rbindlist(list(everywhere, ice))[
@@ -780,6 +801,7 @@ nhl_skater_totals <- function(games, by = c("season", "player_id", "situation"))
 nhl_line_games <- function(pbp, shots, positions, shifts = NULL) {
   .need_columns(shots, .sv_columns, "shots", "Pass {.fn nhl_shot_value} output.")
   prep <- .oi_prepare(pbp, shifts, positions)
+  if (nrow(prep$p) == 0) return(.on_ice_empty(nhl_line_games))
   pass <- .oi_pass(prep, .oi_fives)
   fives <- lapply(pass$parts, function(x) x$ids)
   seconds <- lapply(pass$parts, function(x) x$seconds)
@@ -792,6 +814,7 @@ nhl_line_games <- function(pbp, shots, positions, shifts = NULL) {
   )
   long <- data.frame(set = rep(sets$set, lengths(unlist(fives, recursive = FALSE))), id = unlist(fives))
   units <- .oi_units(long$set, long$id, pos)
+  if (nrow(units) == 0) return(.on_ice_empty(nhl_line_games))
   ice <- data.table::data.table(sets[units$set, c("game_id", "home", "seconds")], unit_ids = units$unit_ids,
                                 line_type = units$line_type)
   out <- as.data.frame(ice[, list(ice_time = as.integer(sum(seconds))), by = c("game_id", "unit_ids", "line_type", "home")])
@@ -851,6 +874,7 @@ nhl_line_games <- function(pbp, shots, positions, shifts = NULL) {
 
 # The trio (three forwards exactly) and the pair (two defenders) in each set of skaters.
 .oi_units <- function(set, id, pos) {
+  if (length(set) == 0) return(data.frame(set = set, unit_ids = character(), line_type = character()))
   kind <- unname(pos[as.character(id)])
   kind[is.na(kind)] <- "F"
   levels <- unique(set)

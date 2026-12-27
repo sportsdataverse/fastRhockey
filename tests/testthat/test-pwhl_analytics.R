@@ -118,6 +118,34 @@ test_that("the PWHL game tables match sportsdataverse-py", {
                 c("game_id", "event_id"), 1e-8)
 })
 
+test_that("the PWHL functions take games with no plays, no clock or hardly a shift", {
+  skip_tables_parity()
+  d <- pwhl_games(c(248, 260))
+  model <- pwhl_fit_shot_xg(pwhl_games()$pbp)
+  tables <- function(pbp, shifts) {
+    list(pwhl_skater_games(pbp, shifts, d$rosters, model), pwhl_line_games(pbp, shifts, d$rosters, model),
+         pwhl_team_games(pbp, shifts, model), pwhl_goalie_games(pbp, shifts, model),
+         pwhl_shot_shift_context(pbp, shifts, d$rosters, model))
+  }
+  rows <- function(x) vapply(x, nrow, 0L)
+  types <- function(x) lapply(x, function(t) vapply(t, function(c) class(c)[1], ""))
+  full <- tables(d$pbp, d$shifts)
+  none <- tables(d$pbp[0, ], d$shifts[0, ])
+  expect_identical(rows(none), rep(0L, 5))
+  expect_identical(types(none), types(full))
+  expect_identical(nrow(pwhl_goalie_gsax(d$pbp[0, ], d$shifts[0, ], model)), 0L)
+  expect_identical(nrow(pwhl_arena_adjusted_shots(d$pbp[0, ])), 0L)
+  still <- d$pbp
+  still$time_of_period <- NA_character_
+  still <- tables(still, d$shifts)
+  bare <- tables(d$pbp, d$shifts[0, ])
+  expect_identical(types(still), types(full))
+  expect_identical(types(bare), types(full))
+  # the rows sportsdataverse-py gives
+  expect_identical(rows(bare), c(0L, 0L, 20L, 16L, 153L))
+  expect_identical(rows(still), c(380L, 71L, 20L, 8L, 0L))
+})
+
 test_that("the PWHL ratings and forecasts match sportsdataverse-py", {
   skip_tables_parity()
   mock_released_constants()

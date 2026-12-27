@@ -141,3 +141,28 @@ test_that("the game tables say what is missing", {
   expect_named(nhl_shot_value(pbp[0, ], xg_scored = TRUE), names(shots))
   expect_identical(nrow(nhl_deserve_to_win(shots[0, ])), 0L)
 })
+
+# the class of every column, which a table with no rows keeps
+column_types <- function(d) vapply(d, function(x) class(x)[1], "")
+
+test_that("a frame with no plays gives every game table its columns and no rows", {
+  skip_tables_parity()
+  pbp <- tables_nhl()
+  shots <- shots_of()
+  people <- read_tables("nhl_players")
+  tables <- list(
+    function(p, s) nhl_skater_games(p, s, people), function(p, s) nhl_line_games(p, s, people), nhl_team_games,
+    nhl_goalie_games, function(p, s) nhl_shot_shift_context(p, s, people)
+  )
+  for (f in tables) {
+    none <- f(pbp[0, ], shots[0, ])
+    expect_identical(nrow(none), 0L)
+    expect_identical(column_types(none), column_types(f(pbp, shots)))
+    expect_error(f(pbp[pbp$event_type != "CHANGE", ], shots), "no line changes")
+  }
+  expect_identical(nrow(nhl_shot_shift_context(pbp, shots[0, ], people)), 0L)
+  # nobody at five skaters: no line to name
+  few <- pbp[pbp$event_type == "CHANGE" & pbp$game_seconds > 0 | pbp$event_type == "SHOT", ]
+  first <- few[few$game_id == few$game_id[1], ][1:3, ]
+  expect_identical(nrow(nhl_line_games(first, shots, people)), 0L)
+})

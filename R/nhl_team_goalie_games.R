@@ -52,6 +52,7 @@
 nhl_team_games <- function(pbp, shots, shifts = NULL) {
   .need_columns(shots, .sv_columns, "shots", "Pass {.fn nhl_shot_value} output.")
   prep <- .oi_prepare(pbp, shifts)
+  if (nrow(prep$p) == 0) return(.on_ice_empty(nhl_team_games))
   pass <- .oi_pass(prep, function(chart) {
     seconds <- vapply(chart$clock, colSums, numeric(4))
     seconds <- rbind(colSums(seconds), seconds)
@@ -60,9 +61,6 @@ nhl_team_games <- function(pbp, shots, shifts = NULL) {
   })
   key <- c("game_id", "home", "situation")
   out <- as.data.frame(data.table::rbindlist(pass$parts))
-  if (nrow(out) == 0) {
-    cli::cli_abort("{.arg pbp} has no line changes to count ice time from.")
-  }
   p <- pass$p
   att <- .oi_attempts(pass, shots, prep$listed)
   a <- att$a
@@ -100,7 +98,8 @@ nhl_team_games <- function(pbp, shots, shifts = NULL) {
 .oi_goalie_time <- function(chart, named, faced) {
   size <- chart$end + 1L
   back <- list()
-  time <- list()
+  time <- list(data.frame(game_id = integer(), player_id = integer(), home = logical(), situation = integer(),
+                          ice_time = integer()))
   starters <- integer()
   for (home in c(TRUE, FALSE)) {
     rows <- which(chart$goalie & chart$home == home)
@@ -215,6 +214,7 @@ nhl_goalie_games <- function(pbp, shots, shifts = NULL) {
   .need_columns(shots, .sv_columns, "shots", "Pass {.fn nhl_shot_value} output.")
   prep <- .oi_prepare(pbp, shifts)
   p <- prep$p
+  if (nrow(p) == 0) return(.on_ice_empty(nhl_goalie_games))
   play <- !p$event_type %in% "CHANGE" & !is.na(p$game_seconds)
   net <- function(side) {
     id <- p[[paste0(side, "_goalie_id")]]
@@ -239,11 +239,8 @@ nhl_goalie_games <- function(pbp, shots, shifts = NULL) {
   part <- function(name) as.data.frame(data.table::rbindlist(lapply(pass$parts, `[[`, name)))
   key <- c("game_id", "player_id", "home", "situation")
   time <- part("time")
-  if (nrow(time) == 0) {
-    cli::cli_abort("{.arg pbp} has no line changes to count time in goal from.")
-  }
   all <- time
-  all$situation <- 1L
+  all$situation <- rep(1L, nrow(all))
   out <- as.data.frame(data.table::rbindlist(list(all, time))[, list(ice_time = sum(ice_time)), by = key])
   p <- pass$p
   att <- .oi_attempts(pass, shots, prep$listed)
@@ -511,6 +508,7 @@ nhl_shot_shift_context <- function(pbp, shots, positions, shifts = NULL) {
 .shot_shift_context <- function(pbp, shots, positions, shifts, jailbreak, call = rlang::caller_env()) {
   .need_columns(shots, .sv_columns, "shots", "Pass {.fn nhl_shot_value} output.", call = call)
   prep <- .oi_prepare(pbp, shifts, positions, call = call)
+  if (nrow(prep$p) == 0 || all(is.na(shots$game_seconds))) return(.on_ice_empty(nhl_shot_shift_context))
   p <- prep$p
   # by row order, not the clock: the faceoff after a goal is dropped at the same second as the goal
   drop <- .within(p$game_id)(ifelse(p$event_type %in% "FACEOFF", p$game_seconds, NA), .run_fill)
@@ -571,7 +569,7 @@ nhl_shot_shift_context <- function(pbp, shots, positions, shifts = NULL) {
   shooter <- match(s$shooter_id, x$id)
   own <- x$out[cbind(shooter, seq_len(nrow(s)))]
   fewer <- function(v) pmin(v, whistle, na.rm = TRUE) # no faceoff yet leaves the time as it is
-  capped <- function(v) ifelse(is.na(v), NA, fewer(v))
+  capped <- function(v) replace(fewer(v), is.na(v), NA)
   home <- s$is_home %in% TRUE
   out <- list(game_id = s$game_id, event_id = s$event_id, row = s$row, is_home = s$is_home, shooter_time_on_ice = own,
               time_since_faceoff = whistle, shooter_time_on_ice_since_faceoff = capped(own))

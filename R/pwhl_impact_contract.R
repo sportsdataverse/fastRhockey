@@ -24,10 +24,10 @@
   pbp$skaters_home <- found$plays$skaters_home
   pbp$skaters_away <- found$plays$skaters_away
   valid <- !is.na(pbp$skaters_home) & !is.na(pbp$skaters_away)
-  pbp$strength_state <- ifelse(valid, paste0(pbp$skaters_home, "v", pbp$skaters_away), NA)
+  pbp$strength_state <- ifelse(valid, paste(pbp$skaters_home, pbp$skaters_away, sep = "v"), NA)
   pbp$strength_state_valid <- valid
   line <- found$timeline
-  line$strength_state <- paste0(line$home_skaters, "v", line$away_skaters)
+  line$strength_state <- paste(line$home_skaters, line$away_skaters, sep = "v")
   list(plays = pbp, timeline = line)
 }
 
@@ -157,7 +157,7 @@
     on = c(as.character(s$player_id), rep(NA, n)), off = c(rep(NA, n), as.character(s$player_id))
   )
   known <- function(v) paste(v[!is.na(v)], collapse = ", ")
-  out <- as.data.frame(ev[, list(period = max(period), ids_on = known(on), ids_off = known(off)),
+  out <- as.data.frame(ev[, list(period = period[which.max(period)], ids_on = known(on), ids_off = known(off)),
                           by = c("game_id", "game_seconds", "team_abbr")])
   out[order(out$game_id, out$game_seconds, method = "radix"), ]
 }
@@ -263,11 +263,11 @@
   moves$period <- ch$period
   moves$period_type <- ifelse(ch$period <= 3, "REGULAR", "OVERTIME")
   moves$game_seconds <- ch$game_seconds
-  moves$event_type <- "CHANGE"
+  moves$event_type <- rep("CHANGE", nrow(ch))
   moves$event_team_abbr <- ch$team_abbr
   moves$home_abbr <- games$home_abbr[at]
   moves$away_abbr <- games$away_abbr[at]
-  moves$empty_net <- FALSE
+  moves$empty_net <- rep(FALSE, nrow(ch))
   for (c in c("strength_state", "home_skaters", "away_skaters")) moves[[c]] <- state[[c]]
   all <- rbind(plays, moves)
   all <- .pwhl_numbered(all[order(all$game_id, all$game_seconds, method = "radix"), ])
@@ -281,8 +281,8 @@
   chart$is_goalie <- rep(FALSE, nrow(chart))
   columns <- c("game_id", "game_seconds", "team_abbr", "ids_on", "ids_off", "is_goalie")
   only <- inputs$timeline[c("game_id", "game_seconds")]
-  only[c("team_abbr", "ids_on", "ids_off")] <- NA_character_
-  only$is_goalie <- NA
+  for (c in c("team_abbr", "ids_on", "ids_off")) only[[c]] <- rep(NA_character_, nrow(only))
+  only$is_goalie <- rep(NA, nrow(only))
   chart <- rbind(chart[columns], .pwhl_goalie_changes(as.data.frame(pbp))[columns], only[columns])
   chart <- chart[order(chart$game_id, chart$game_seconds, method = "radix"), ]
   state <- .strength_at(inputs$timeline, chart$game_id, chart$game_seconds)

@@ -237,6 +237,15 @@
 # sides, an extra attacker included, and the goalies in the nets as they were when the play happened.
 .hk_strength <- function(pbp, overtime = .HK_OVERTIME, jailbreak = TRUE) {
   p <- .hk_plays(pbp)
+  if (nrow(p) == 0) { # no play has a time
+    none <- rep(NA_integer_, nrow(pbp))
+    return(list(
+      plays = data.frame(row = seq_len(nrow(pbp)), skaters_home = none, skaters_away = none, home_net = none,
+                         away_net = none, period = none, t = none),
+      timeline = data.frame(game_id = integer(), game_seconds = integer(), home_skaters = integer(),
+                            away_skaters = integer())
+    ))
+  }
   five <- .hk_five_a_side(p, overtime)
   p$minutes[.hk_not_served(p)] <- NA
   ends <- .hk_game_ends(p, overtime)

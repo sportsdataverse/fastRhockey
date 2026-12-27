@@ -2,8 +2,10 @@
 # pwhl/pwhl_player_impact.py. The math is the NHL functions'; the plays and shifts are put in their shape
 # (pwhl_impact_contract.R), scored with the PWHL's own shot model and measured against the league's own rates.
 
-# Too few shift rows mean no chart worth fitting: say so and give the empty result.
-.pwhl_no_chart <- function(shifts, call = rlang::caller_env()) {
+# No plays, or too few shift rows for a chart: give the empty result, and say so where there were plays.
+.pwhl_no_chart <- function(pbp, shifts, call = rlang::caller_env()) {
+  if (NROW(pbp) == 0) return(TRUE)
+  .need_pwhl(pbp, call = call)
   thin <- NROW(shifts) < 10
   if (thin) {
     n <- NROW(shifts)
@@ -95,7 +97,7 @@ pwhl_goalie_gsax <- function(pbp, shifts = NULL, xg_model = NULL) {
 #' @export
 pwhl_skater_rapm <- function(pbp, shifts, lam = NULL, as_of = NULL, strength_states = NULL,
                              lambda_grid = c(100, 1000, 5000, 10000, 20000, 40000, 80000), xg_model = NULL) {
-  if (.pwhl_no_chart(shifts)) return(.rapm_empty())
+  if (.pwhl_no_chart(pbp, shifts)) return(.rapm_empty())
   d <- .pwhl_adapted(pbp, shifts, xg_model)
   nhl_skater_rapm(d$pbp, d$chart, lam = lam, as_of = as_of, strength_states = strength_states,
                   lambda_grid = lambda_grid, xg_scored = TRUE, xg_model = "v1")
@@ -105,7 +107,7 @@ pwhl_skater_rapm <- function(pbp, shifts, lam = NULL, as_of = NULL, strength_sta
 #' @export
 pwhl_unit_ratings <- function(pbp, shifts, unit_type = "forward_line", min_toi = 20, players = NULL,
                               strength_states = "5v5", xg_model = NULL) {
-  if (.pwhl_no_chart(shifts)) return(.unit_empty())
+  if (.pwhl_no_chart(pbp, shifts)) return(.unit_empty())
   d <- .pwhl_adapted(pbp, shifts, xg_model)
   nhl_unit_ratings(d$pbp, d$chart, unit_type = unit_type, min_toi = min_toi, players = players,
                    strength_states = strength_states, xg_scored = TRUE, xg_model = "v1")
@@ -114,7 +116,7 @@ pwhl_unit_ratings <- function(pbp, shifts, unit_type = "forward_line", min_toi =
 #' @rdname pwhl_player_impact
 #' @export
 pwhl_special_teams_value <- function(pbp, shifts, xg_model = NULL) {
-  if (.pwhl_no_chart(shifts)) return(.special_teams_empty())
+  if (.pwhl_no_chart(pbp, shifts)) return(.special_teams_empty())
   d <- .pwhl_adapted(pbp, shifts, xg_model)
   .special_teams_from_stints(nhl_build_stints(d$chart, d$pbp), .PWHL_IMPACT)
 }
@@ -122,7 +124,7 @@ pwhl_special_teams_value <- function(pbp, shifts, xg_model = NULL) {
 #' @rdname pwhl_player_impact
 #' @export
 pwhl_skater_war <- function(pbp, shifts, xg_model = NULL) {
-  if (.pwhl_no_chart(shifts)) return(.war_empty())
+  if (.pwhl_no_chart(pbp, shifts)) return(.war_empty())
   d <- .pwhl_adapted(pbp, shifts, xg_model)
   .skater_war(d$pbp, d$chart, .PWHL_IMPACT)
 }
