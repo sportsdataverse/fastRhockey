@@ -40,7 +40,7 @@ Other OHL Functions:
 ``` r
  try(ohl_game_corsi(game_id = 27225)) 
 #> ── OHL Game Corsi from HockeyTech ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 15:47:17 UTC
+#> ℹ Data updated: 2026-12-27 17:41:51 UTC
 #> # A tibble: 0 × 10
 #> # ℹ 10 variables: player_id <int>, corsi_for <int>, corsi_against <int>,
 #> #   corsi_for_pct <dbl>, fenwick_for <int>, fenwick_against <int>,

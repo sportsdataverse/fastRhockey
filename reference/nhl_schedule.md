@@ -93,7 +93,7 @@ otherwise):
 # \donttest{
   try(nhl_schedule(day = "2024-01-15"))
 #> ── NHL Schedule ─────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 15:42:28 UTC
+#> ℹ Data updated: 2026-12-27 17:34:55 UTC
 #> # A tibble: 53 × 13
 #>       game_id season_full game_type game_date  game_time          home_team_abbr
 #>         <int> <chr>       <chr>     <chr>      <chr>              <chr>         
@@ -113,7 +113,7 @@ otherwise):
 #> #   venue <chr>
   try(nhl_schedule(season = 2025, team_abbr = "TOR"))
 #> ── NHL Schedule ─────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 15:42:32 UTC
+#> ℹ Data updated: 2026-12-27 17:34:57 UTC
 #> # A tibble: 95 × 16
 #>       game_id season_full game_type game_date  game_time          home_team_abbr
 #>         <int> <chr>       <chr>     <chr>      <chr>              <chr>         
@@ -137,7 +137,7 @@ otherwise):
 # \donttest{
   try(nhl_schedule(season = 2024, team_abbr = "TOR", game_type = "playoffs"))
 #> ── NHL Schedule ─────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 15:42:35 UTC
+#> ℹ Data updated: 2026-12-27 17:35:00 UTC
 #> # A tibble: 7 × 16
 #>      game_id season_full game_type game_date  game_time           home_team_abbr
 #>        <int> <chr>       <chr>     <chr>      <chr>               <chr>         
@@ -154,7 +154,7 @@ otherwise):
 #> #   series_game_number <int>
   try(nhl_schedule(day = "2024-01-15", include_data_flags = TRUE))
 #> ── NHL Schedule ─────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 15:42:36 UTC
+#> ℹ Data updated: 2026-12-27 17:35:00 UTC
 #> # A tibble: 53 × 29
 #>       game_id season_full game_type game_date  game_time          home_team_abbr
 #>         <int> <chr>       <chr>     <chr>      <chr>              <chr>         

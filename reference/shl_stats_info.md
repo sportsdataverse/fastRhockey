@@ -327,7 +327,7 @@ lists every function in this family.
 # \donttest{
   try(shl_stats_info(module = "players_summary", season = 2026))
 #> ── SHL Stats Info Information from www.shl.se ───────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 15:48:48 UTC
+#> ℹ Data updated: 2026-12-27 17:43:56 UTC
 #> # A tibble: 473 × 262
 #>     rank    gp     w     l leading trailing     g    ga   gfg   otw   otl   sow
 #>    <int> <dbl> <dbl> <dbl>   <dbl>    <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>

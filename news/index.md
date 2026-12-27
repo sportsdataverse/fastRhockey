@@ -351,7 +351,9 @@ returned. Code that upgrades from 1.0.0 may need to change.
   [`pwhl_in_game_win_prob()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_in_game_win_prob.md)
   and
   [`pwhl_player_props()`](https://fastRhockey.sportsdataverse.org/reference/pwhl_player_props.md).
-  Every one is tested against sportsdataverse-py on real games.
+  Every one is tested against sportsdataverse-py on real games. The
+  ratings, forecasts and projections call Montréal by one name: the
+  league’s 2023-24 schedule leaves out the accent.
 
 - ESPN college hockey follow-ups: the `espn_mch_*` / `espn_wch_*`
   wrappers take the sportsdataverse-py arguments the shared helpers used

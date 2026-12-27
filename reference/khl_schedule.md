@@ -106,7 +106,7 @@ lists every function in this family.
 # \donttest{
   try(khl_schedule(season = 2026))
 #> ── KHL Schedule from khl.ru ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 15:38:08 UTC
+#> ℹ Data updated: 2026-12-27 17:29:31 UTC
 #> # A tibble: 748 × 16
 #>    game_id tournament_id date       time  home_club_id home_name    away_club_id
 #>      <int>         <int> <chr>      <chr>        <int> <chr>               <int>

@@ -95,19 +95,19 @@ Other DEL eSports functions:
 # \donttest{
   try(del_top_scorers(season = 2027, league_id = 1))
 #> ── DEL top_scorers from the eSports hokejovyzapis bucket ── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 15:35:22 UTC
+#> ℹ Data updated: 2026-12-27 17:25:19 UTC
 #> # A tibble: 387 × 13
 #>    player_id name   surname team_id team_name team_shortcut goals assists points
 #>        <int> <chr>  <chr>     <int> <chr>     <chr>         <int>   <int>  <int>
 #>  1      3410 Liam   Kirk          3 Eisbären… EBB              20      21     41
 #>  2      2411 Nicol… Mattin…       2 Adler Ma… MAN              13      23     36
 #>  3      1553 Alexa… Blank        13 Augsburg… AEV              12      23     35
-#>  4      2209 Ty     Ronning       3 Eisbären… EBB              17      16     33
-#>  5      3950 Mathew Santos        5 Krefeld … KEV              17      16     33
-#>  6        80 Yasin  Ehliz        12 EHC Red … RBM              11      19     30
-#>  7      3426 Taro   Hirose       12 EHC Red … RBM               8      21     29
-#>  8      2387 Evan   Barratt      14 Nürnberg… NIT              13      15     28
-#>  9      1339 Phill… Bruggi…       9 Pinguins… BHV              17      10     27
+#>  4      3950 Mathew Santos        5 Krefeld … KEV              18      16     34
+#>  5      2209 Ty     Ronning       3 Eisbären… EBB              17      16     33
+#>  6      3426 Taro   Hirose       12 EHC Red … RBM               8      23     31
+#>  7        80 Yasin  Ehliz        12 EHC Red … RBM              11      19     30
+#>  8      1339 Phill… Bruggi…       9 Pinguins… BHV              17      11     28
+#>  9      2387 Evan   Barratt      14 Nürnberg… NIT              13      15     28
 #> 10      3442 Samuel Dove-M…      14 Nürnberg… NIT              15      12     27
 #> # ℹ 377 more rows
 #> # ℹ 4 more variables: shots <int>, games <int>, penalty_minutes <int>,

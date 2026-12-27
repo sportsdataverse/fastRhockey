@@ -64,8 +64,9 @@ pwhl_game_total(games, ratings)
 `pwhl_team_ratings()`: a tibble, one row per season and team, with the
 columns of
 [`nhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/nhl_team_ratings.md).
-`net_z` is over all the rows. `pwhl_predict_games()` and
-`pwhl_game_total()`: the columns of
+`net_z` is over all the rows. The 2023-24 schedule spells Montreal
+without its accent; these functions give it the accent in every season.
+`pwhl_predict_games()` and `pwhl_game_total()`: the columns of
 [`nhl_predict_games()`](https://fastRhockey.sportsdataverse.org/reference/nhl_predict_games.md)
 and
 [`nhl_game_total()`](https://fastRhockey.sportsdataverse.org/reference/nhl_game_total.md).

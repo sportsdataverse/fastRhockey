@@ -40,6 +40,6 @@ Other OHL Functions:
 ``` r
  try(ohl_game_shifts(game_id = 27225)) 
 #> ── OHL Game Shifts from HockeyTech ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 15:47:17 UTC
+#> ℹ Data updated: 2026-12-27 17:41:52 UTC
 #> # A tibble: 0 × 0
 ```

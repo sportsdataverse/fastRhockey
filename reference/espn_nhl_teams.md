@@ -58,7 +58,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_teams())
 #> ── NHL Teams data from ESPN.com ─────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 15:37:13 UTC
+#> ℹ Data updated: 2026-12-27 17:27:47 UTC
 #> # A tibble: 32 × 25
 #>    abbreviation alternate_color color  display_name     espn_team_id team  logo 
 #>    <chr>        <chr>           <chr>  <chr>                   <int> <chr> <chr>

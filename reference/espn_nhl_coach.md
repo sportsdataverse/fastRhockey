@@ -60,7 +60,7 @@ Saiem Gilani
     espn_nhl_coach(coach_id = ccs$coach_id[1])
   })
 #> ── NHL Coach data from ESPN core-v2 ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 15:36:25 UTC
+#> ℹ Data updated: 2026-12-27 17:26:37 UTC
 #> # A tibble: 1 × 10
 #>   coach_id id    uid              first_name last_name date_of_birth  birth_city
 #>   <chr>    <chr> <chr>            <chr>      <chr>     <chr>          <chr>     

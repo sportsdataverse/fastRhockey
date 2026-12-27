@@ -141,13 +141,13 @@ Other ICE Hockey League eSports functions:
 # \donttest{
   try(icehl_league_part_player_stats(league_part_id = 56))
 #> ── ICE Hockey League league_part_player_stats from the eSports hokejovyzapis buc
-#> ℹ Data updated: 2026-12-27 15:37:37 UTC
+#> ℹ Data updated: 2026-12-27 17:29:01 UTC
 #> # A tibble: 389 × 91
 #>    player_id name       firstname surname birthdate position stick weight height
 #>        <int> <chr>      <chr>     <chr>   <chr>     <chr>    <chr>  <int>  <int>
-#>  1      4700 Carter Sa… Carter    Savoie  2002-01-… FW       left      86    178
-#>  2      4795 Joshua Da… Joshua D… Lawren… 2002-01-… FW       NA         0      0
-#>  3      4024 Nick Swan… Nick      Swaney  1997-09-… FW       left       0      0
+#>  1      4024 Nick Swan… Nick      Swaney  1997-09-… FW       left       0      0
+#>  2      4700 Carter Sa… Carter    Savoie  2002-01-… FW       left      86    178
+#>  3      4795 Joshua Da… Joshua D… Lawren… 2002-01-… FW       NA         0      0
 #>  4      2861 Nicolai M… Nicolai   Meyer   1993-07-… FW       left      82    179
 #>  5      2999 Brad McCl… Brad      McClure 1993-08-… FW       right     79    180
 #>  6      4716 Brady Shaw Brady     Shaw    1992-10-… FW       left      91    185
