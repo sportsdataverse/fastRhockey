@@ -11,7 +11,8 @@ file and its row in ``manifests.csv``. Add the tag to ``TAGS`` once it is publis
 
 Run from the fastRhockey checkout (needs the network)::
 
-    SDV_PY_ROOT="<sdv-py checkout>" "$SDV_PY_ROOT/.venv/bin/python" data-raw/analytics_loader_fixtures.py
+    export SDV_PY_ROOT="<sdv-py checkout>"
+    "$SDV_PY_ROOT/.venv/bin/python" data-raw/analytics_loader_fixtures.py
 """
 
 import hashlib
@@ -47,7 +48,7 @@ def download(tag: str, name: str) -> bytes:
 
 def main() -> None:
     kept = pl.read_csv(OUT / "manifests.csv").filter(~pl.col("tag").is_in(list(TAGS)))
-    rows = []
+    rows, samples = [], {}
     for tag, season in TAGS.items():
         manifest = json.loads(download(tag, f"{tag}_manifest.json"))
         info = manifest["seasons"][str(season)]
@@ -56,7 +57,7 @@ def main() -> None:
         if hashlib.sha256(raw).hexdigest() != info["files"][name]:
             raise ValueError(f"{name} is not the file its manifest names")
         full = pl.read_parquet(io.BytesIO(raw))
-        write_rds(pl.concat([full.head(3), full.tail(2)]), OUT / f"{tag}_{season}.rds")
+        samples[f"{tag}_{season}.rds"] = pl.concat([full.head(3), full.tail(2)])
         rows.append(
             {
                 "tag": tag,
@@ -69,6 +70,9 @@ def main() -> None:
             }
         )
         print(f"{tag} {season}: {full.width} columns, {info['rows']} rows in the season file")
+    # nothing is replaced until every download has passed, so the files always match manifests.csv
+    for name, sample in samples.items():
+        write_rds(sample, OUT / name)
     pl.concat([pl.DataFrame(rows), kept]).write_csv(OUT / "manifests.csv")
 
 
