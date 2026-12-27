@@ -106,6 +106,14 @@ test_that("the goalie the league names on a shot is credited over the chart's", 
   expect_identical(out$away_goalie_id, c(8L, 8L, 7L, NA, NA))
   expect_identical(out$away_goalie, c("Named", "Named", "Same", NA, NA))
   expect_identical(out$home_goalie_id, pbp$home_goalie_id)
+  no_period <- .gsax_named_goalies(pbp[-4, names(pbp) != "period_type"])
+  expect_identical(no_period$away_goalie_id, out$away_goalie_id[-4])
+})
+
+test_that("ids are read the same as integers, text, factors or integer64", {
+  skip_if_not_installed("bit64")
+  id <- c(8478402L, NA, 2025020001L)
+  for (as in list(as.character, factor, as.double, bit64::as.integer64)) expect_identical(.as_int_id(as(id)), id)
 })
 
 test_that("empty input gives the documented empty frames", {

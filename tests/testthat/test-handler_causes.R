@@ -11,6 +11,7 @@
   helper_nhl_calculate_xg = "scores a pbp frame it is given; the model download is covered by test-xg",
   refresh_xg_models = "replaces the user's xG model cache",
   .nhl_gs_wp = "writes the user's model-constants cache and keeps its result for the session; its fallback message names the cause (test-nhl_model_constants)",
+  .v2_sync = "falls back to the cached shot models and raises the cause without them; no message of its own (test-nhl_shot_quality)",
   .vhl_page_record = "parses page HTML it is given; a parse failure is raised (euro contract)",
   phf_game_all = "defunct: stops with lifecycle::deprecate_stop() before any request",
   phf_leaders = "defunct", phf_league_info = "defunct", phf_pbp = "defunct",
@@ -20,7 +21,7 @@
 )
 
 .handler_cause_args <- list(
-  game_id = 2023020001L, event_id = "401715296", athlete_id = "4024981", team_id = "1",
+  game_id = 2023020001L, game_ids = 2023020001L, event_id = "401715296", athlete_id = "4024981", team_id = "1",
   player_id = 8478402L, team_abbr = "TOR", season = 2024L, coach_id = "1",
   start_season = 2024L, end_season = 2024L, game_type = 2L, group_id = "1",
   league = "nhl", team = "TOR", year = 2024L, attribute = "goals", event_number = 1L,

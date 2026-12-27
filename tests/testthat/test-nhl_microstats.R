@@ -17,6 +17,7 @@ test_that("nhl_web_pbp_to_microstat matches sportsdataverse-py", {
   expect_parity(out, oracle, by = "event_idx")
   expect_identical(nhl_web_pbp_to_microstat(jsonlite::fromJSON(text, simplifyVector = FALSE)), out)
   expect_equal(nrow(nhl_web_pbp_to_microstat(list(payload, payload))), 2 * nrow(out))
+  expect_identical(nhl_web_pbp_to_microstat(list(`2023020001` = payload)), out) # a list named by game
   payload$gameState <- "LIVE"
   expect_error(nhl_web_pbp_to_microstat(payload), "not final")
   expect_identical(nhl_web_pbp_to_microstat(payload, require_final = FALSE), out)
@@ -119,4 +120,6 @@ test_that("frames without the plays give the documented empty frames", {
   expect_named(nhl_expected_assists(none), names(nhl_expected_assists(few)))
   expect_named(nhl_zone_transitions(none), names(nhl_zone_transitions(few)))
   expect_error(nhl_faceoff_value(data.frame(type_desc_key = "faceoff")), "zone_code")
+  few$event_owner_team_id[few$type_desc_key == "faceoff"][1] <- NA
+  expect_error(nhl_faceoff_value(few), "event_owner_team_id")
 })

@@ -117,7 +117,8 @@ nhl_goalie_gsax <- function(pbp, shifts = NULL, xg_scored = FALSE, xg_model = NU
 # hundred. `event_goalie_id` is the league's own answer for a shot on that net. The shootout is left alone.
 .gsax_named_goalies <- function(pbp) {
   if (!"event_goalie_id" %in% names(pbp)) return(pbp)
-  faced <- pbp$event_type %in% c("SHOT", "MISSED_SHOT", "GOAL") & !(pbp[["period_type"]] %in% "SHOOTOUT")
+  faced <- pbp$event_type %in% c("SHOT", "MISSED_SHOT", "GOAL")
+  if ("period_type" %in% names(pbp)) faced <- faced & !pbp$period_type %in% "SHOOTOUT"
   by_home <- as.character(pbp$event_team_abbr) == as.character(pbp$home_abbr)
   named <- .as_num_id(pbp$event_goalie_id)
   for (side in c("home", "away")) {
@@ -213,6 +214,7 @@ nhl_goalie_gsax <- function(pbp, shifts = NULL, xg_scored = FALSE, xg_model = NU
 
 # Ids arrive as integer, double or bit64::integer64 depending on the reader.
 .as_num_id <- function(x) {
+  if (is.factor(x)) x <- as.character(x) # its labels, not its level codes
   if (inherits(x, "integer64")) as.numeric(as.character(x)) else as.numeric(x)
 }
 .as_int_id <- function(x) as.integer(.as_num_id(x))

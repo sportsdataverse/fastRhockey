@@ -157,7 +157,7 @@ nhl_web_pbp_to_microstat <- function(payloads, require_final = TRUE) {
   if (!is.list(payloads)) {
     cli::cli_abort("{.arg payloads} must be a payload read with {.fn jsonlite::fromJSON}, or a list of them.")
   }
-  if (!is.null(names(payloads))) payloads <- list(payloads)
+  if (any(c("plays", "gameState", "id") %in% names(payloads))) payloads <- list(payloads)
   dplyr::bind_rows(c(list(.microstat_empty()), lapply(payloads, .microstat_convert, require_final = require_final)))
 }
 
@@ -210,8 +210,8 @@ nhl_web_pbp_to_microstat <- function(payloads, require_final = TRUE) {
   code[!grepl("^[0-9]{4}$", code)] <- NA
   away <- as.integer(substr(code, 2, 2))
   home <- as.integer(substr(code, 3, 3))
-  own <- ifelse(is.na(home_win) | !home_win, away, home)
-  other <- ifelse(is.na(home_win) | !home_win, home, away)
+  own <- ifelse(home_win, home, away)
+  other <- ifelse(home_win, away, home)
   strength <- ifelse(own == other, "even", ifelse(own > other, "pp", "pk"))
   flip <- function(v, a, b) ifelse(v %in% a, b, ifelse(v %in% b, a, v))
   out <- data.frame(
@@ -264,7 +264,11 @@ nhl_web_pbp_to_microstat <- function(payloads, require_final = TRUE) {
 nhl_faceoff_value <- function(pbp) {
   .need_columns(pbp, c("type_desc_key", "zone_code", "situation_code", "winning_player_id", "losing_player_id",
                        "event_owner_team_id", "home_team_id"), "pbp", .microstat_needed)
-  takers <- .faceoff_takers(pbp[pbp$type_desc_key %in% "faceoff", ])
+  fo <- pbp[pbp$type_desc_key %in% "faceoff", ]
+  if (anyNA(fo$event_owner_team_id) || anyNA(fo$home_team_id)) {
+    cli::cli_abort("Every faceoff in {.arg pbp} needs an {.field event_owner_team_id} and a {.field home_team_id}.")
+  }
+  takers <- .faceoff_takers(fo)
   if (nrow(takers) == 0) {
     return(.faceoff_empty())
   }
