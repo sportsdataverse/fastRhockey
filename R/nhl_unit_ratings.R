@@ -11,10 +11,10 @@
 .UNIT_SHRINK_MINUTES <- 30
 
 # sdv-py _positions(): F, D or G by player id, the last row a player has.
-.skater_positions <- function(players, call = rlang::caller_env()) {
+.skater_positions <- function(players, arg = "players", call = rlang::caller_env()) {
   column <- intersect(c("position", "position_code"), names(players))
   if (length(column) == 0 || !"player_id" %in% names(players)) {
-    cli::cli_abort("{.arg players} needs {.field player_id} and {.field position} or {.field position_code}.",
+    cli::cli_abort("{.arg {arg}} needs {.field player_id} and {.field position} or {.field position_code}.",
                    call = call)
   }
   id <- .as_int_id(players$player_id)
@@ -43,8 +43,11 @@
 # A line is three forwards and a pair two defenders, so the one unlisted skater of a five is whichever it lacks; one
 # placed can settle the next. A forward when nothing says.
 .place_unlisted <- function(pos, stints) {
-  fives <- c(stints$home_ids, stints$away_ids)
-  seconds <- rep(ifelse(stints$strength_state %in% "5v5", as.numeric(stints$duration), 0), 2)
+  .place_fives(pos, c(stints$home_ids, stints$away_ids),
+               rep(ifelse(stints$strength_state %in% "5v5", as.numeric(stints$duration), 0), 2), "players")
+}
+
+.place_fives <- function(pos, fives, seconds, arg) {
   unlisted <- setdiff(sort(unique(unlist(fives))), as.integer(names(pos)))
   if (length(unlisted) == 0) {
     return(pos)
@@ -71,7 +74,7 @@
   shown <- utils::head(paste0(unlisted, ifelse(is.na(known), " (unknown, read as F)", paste0(" (", known, ")"))), 10)
   n <- length(unlisted)
   cli::cli_warn(c(
-    "{n} skater{?s} {?has/have} no position in {.arg players}. Read from who they played with: {shown}{if (n > 10) ' and more'}.",
+    "{n} skater{?s} {?has/have} no position in {.arg {arg}}. Read from who they played with: {shown}{if (n > 10) ' and more'}.",
     "i" = "Pass rosters that list them to be sure."
   ))
   pos[as.character(unlisted[is.na(known)])] <- "F"

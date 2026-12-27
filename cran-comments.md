@@ -10,9 +10,11 @@ join Suggests), `nhl_goalie_gsax()` (goals saved above expected, a port of
 sportsdataverse-py's), `nhl_skater_rapm()` and `nhl_build_stints()` (how much
 each skater moves the expected goals), 21 more NHL value and forecasting
 functions ported from sportsdataverse-py (such as `nhl_skater_war()`,
-`nhl_team_ratings()` and `nhl_predict_games()`), nine loaders for the NHL and PWHL
-analytics releases, a `season` argument for the ESPN injury functions, a `follow_links` argument for
-ESPN's lists of links, and several fixes; six
+`nhl_team_ratings()` and `nhl_predict_games()`), another 33 for
+on-ice, team and goalie tables, starting goalies, player projections and the
+PWHL (such as `nhl_skater_games()`, `nhl_starting_goalies()` and
+`pwhl_skater_war()`; one bundled model file, 245 KB), nine loaders for the NHL and PWHL
+analytics releases, a `season` argument for the ESPN injury functions, a `follow_links` argument for ESPN's lists of links, and several fixes; six
 changes to returned output are listed under "Breaking changes" in NEWS.md.
 
 ## Test environments
@@ -127,6 +129,9 @@ There is one INFO:
     `nhl_game_total()`, `nhl_in_game_win_prob()`, `nhl_player_props()` and
     `nhl_goalie_saves()`: their examples load a season of play-by-play, box
     scores or ratings first, and some the xG models.
+  * The later ports (the shot value, on-ice, team, goalie, starting-goalie and
+    projection functions and every `pwhl_*` one of them): their examples load a
+    season of play-by-play, shifts or box scores first.
   * The nine NHL and PWHL analytics loaders (`load_nhl_goalie_gsax()` and
     the others listed in NEWS.md) and `nhl_goalie_gsax()`, which downloads
     a full season of play-by-play and the xG models.

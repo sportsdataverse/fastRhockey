@@ -56,22 +56,41 @@
   )
 }
 
-# sdv-py adjust_rate_opponent(): each team's rate for and against, corrected for who it played and where by repeated
-# passes until nothing moves by 1e-4, then pulled toward the league average as if it had `shrink_k` more games.
+# A group number per team, the same for all teams a chain of games ties together. A season is one group after its first
+# days, except 2012-13 (conferences never met) and 2020-21 (nor did divisions).
+.linked_groups <- function(team, opponent, n) {
+  group <- seq_len(n)
+  repeat {
+    met <- tapply(c(group[opponent], group[team]), factor(c(team, opponent), seq_len(n)), min)
+    smallest <- pmin(group, as.integer(met), na.rm = TRUE)
+    if (identical(smallest, group)) return(group)
+    group <- smallest
+  }
+}
+
+# sdv-py adjust_rate_opponent(): each team's rate for and against, corrected for who it played and where, centered on
+# `avg` within each group of teams that games tie together, then pulled toward it as if it had `shrink_k` more games.
+# Each pass moves half way to the new estimate: with full steps two teams that have only met each other, or most of a
+# season's first week, swap between two answers and never settle.
 .adjust_rates <- function(rates, for_col, against_col, hfa, avg, shrink_k) {
   teams <- sort(unique(rates$team), method = "radix")
+  n <- length(teams)
   t <- match(rates$team, teams)
   o <- match(rates$opp_team, teams)
-  games <- tabulate(t, nbins = length(teams))
+  games <- tabulate(t, nbins = n)
   side <- ifelse(rates$is_home, hfa / 2, -hfa / 2)
+  group <- .linked_groups(t, o, n)[t]
+  level <- stats::ave((rates[[for_col]] + rates[[against_col]]) / 2, group) - avg
+  ours <- rates[[for_col]] - level - side + avg
+  theirs <- rates[[against_col]] - level + side + avg
   mean_of <- function(v) rowsum(v, t)[, 1] / games
-  off <- def <- rep(avg, length(teams))
-  for (i in seq_len(100)) {
-    new_off <- mean_of(rates[[for_col]] - (def[o] - avg) - side)
-    new_def <- mean_of(rates[[against_col]] - (off[o] - avg) + side)
+  off <- def <- rep(avg, n)
+  for (i in seq_len(5000)) {
+    new_off <- mean_of(ours - def[o])
+    new_def <- mean_of(theirs - off[o])
     moved <- max(abs(new_off - off), abs(new_def - def))
-    off <- new_off
-    def <- new_def
+    off <- (off + new_off) / 2
+    def <- (def + new_def) / 2
     if (moved < 1e-4) break
   }
   shrink <- function(v) unname((games * v + shrink_k * avg) / (games + shrink_k))

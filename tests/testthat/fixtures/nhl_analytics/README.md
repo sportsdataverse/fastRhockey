@@ -2,7 +2,7 @@
 
 Inputs and oracles for `test-nhl_shot_quality.R`, `test-nhl_player_impact.R`, `test-nhl_microstats.R` and
 `test-nhl_market.R`, written by `data-raw/parity_nhl_analytics_oracle.py` (see its docstring for the run command) on
-2026-12-27 from sportsdataverse-py 09edbe956a96 (polars 2.2.0, numpy 2.5.5, scikit-learn 1.10.0, xgboost 3.5.0). The
+2026-12-27 from sportsdataverse-py 94363edf (polars 2.2.0, numpy 2.5.5, scikit-learn 1.10.0, xgboost 3.5.0). The
 folder is not in the source package (`.Rbuildignore`), so the tests that read it skip there.
 
 Every input is real. The release files, from sportsdataverse-data:

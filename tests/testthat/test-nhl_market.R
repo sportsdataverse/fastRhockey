@@ -99,6 +99,11 @@ test_that("nhl_player_props matches sportsdataverse-py", {
   oracle <- read_analytics("player_props", "all")
   oracle[c("p_over", "line")] <- NA_real_
   expect_parity(nhl_player_props(2026, box = box, ratings = ratings), oracle, by)
+  # ratings of two seasons: each game reads its own, though the box scores write both years
+  other <- ratings
+  other$season <- ratings$season - 1L
+  other$adj_xga <- rev(ratings$adj_xga) + 1
+  expect_parity(nhl_player_props(2026, box = box, ratings = rbind(other, ratings)), oracle, by)
   oracle <- read_analytics("player_props", "as_of")
   oracle[c("p_over", "line")] <- NA_real_
   out <- nhl_player_props(2026, "2025-10-20", stats = "points", box = box, ratings = ratings)

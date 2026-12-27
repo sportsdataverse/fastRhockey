@@ -448,6 +448,10 @@ nhl_expected_assists <- function(pbp) {
 
 # ---- zone entries and exits ----
 
+# Mean expected goals in the eight seconds after each, from sportsdataverse-py. They come with the package because they
+# only mean something beside the rule that finds the entries: a team's previous zone is looked up within the period.
+.ZONE_VALUES <- c(controlled = 0.1103, dump = 0.0533, exit = 0.0077)
+
 .possession_types <- c("faceoff", "shot-on-goal", "goal", "missed-shot", "takeaway", "giveaway")
 
 # sdv-py infer_zone_transitions(): one row per entry or exit read off the possession plays.
@@ -458,7 +462,7 @@ nhl_expected_assists <- function(pbp) {
   secs <- vapply(clock, function(p) if (length(p) >= 2) as.numeric(p[1]) * 60 + as.numeric(p[2]) else NA_real_,
                  numeric(1))
   team <- poss$event_owner_team_id
-  before <- .lag_within(poss$zone_code, paste(poss$game_id, team))
+  before <- .lag_within(poss$zone_code, paste(poss$game_id, poss$period, team))
   next_team <- .lag_within(team, poss$game_id, -1L)
   # the clock restarts each period: a step back is the next period, where nothing says who kept the puck
   wait <- .lag_within(secs, poss$game_id, -1L) - secs
@@ -490,7 +494,8 @@ nhl_expected_assists <- function(pbp) {
 #'   The feed does not record entries, so these are read off the plays that show
 #'   who has the puck. A team's play in the offensive zone after one of its own
 #'   in the neutral or defensive zone is an entry; one in the neutral zone after
-#'   the defensive zone is an exit. An entry is controlled when the same team
+#'   the defensive zone is an exit. A team's first such play of a period is
+#'   neither. An entry is controlled when the same team
 #'   also makes the very next such play within four seconds. Treat the
 #'   controlled share as an approximation, or pass `tags`.
 #'
@@ -522,9 +527,9 @@ nhl_expected_assists <- function(pbp) {
 #' }
 nhl_zone_transitions <- function(pbp, tags = NULL) {
   .need_columns(pbp, c("game_id", "event_idx", "time_in_period", "type_desc_key", "event_owner_team_id", "zone_code",
-                       "winning_player_id", "shooting_player_id"), "pbp", .microstat_needed)
-  value <- .microstat_constants()
-  moves <- .zone_events(pbp, value$controlled_window_s, tags)
+                       "winning_player_id", "shooting_player_id", "period"), "pbp", .microstat_needed)
+  window <- .microstat_constants()$controlled_window_s
+  moves <- .zone_events(pbp, window, tags)
   moves <- moves[!is.na(moves$player_id), ]
   if (nrow(moves) == 0) {
     return(tibble::tibble(
@@ -539,8 +544,8 @@ nhl_zone_transitions <- function(pbp, tags = NULL) {
   out <- tibble::tibble(
     player_id = s$player_id, controlled_entries = as.integer(s$kept), dump_entries = as.integer(s$dumped),
     exits = as.integer(s$exits), controlled_entry_rate = s$kept / (s$kept + s$dumped),
-    entry_value = s$kept * value$zone_entry_value_controlled + s$dumped * value$zone_entry_value_dump,
-    exit_value = s$exits * value$zone_exit_value
+    entry_value = s$kept * .ZONE_VALUES[["controlled"]] + s$dumped * .ZONE_VALUES[["dump"]],
+    exit_value = s$exits * .ZONE_VALUES[["exit"]]
   )
   out[order(-out$entry_value, out$player_id), ]
 }

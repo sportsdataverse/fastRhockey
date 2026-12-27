@@ -30,3 +30,4 @@ CLAUDE\.md$
 ^tests/testthat/fixtures/http$
 ^tests/testthat/fixtures/nhl_analytics$
 ^\.covrignore$
+^tests/testthat/fixtures/hockey_tables$
