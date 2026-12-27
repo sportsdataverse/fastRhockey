@@ -183,7 +183,7 @@ refit in sportsdataverse-py reaches installed copies without a fastRhockey
 release. When the release cannot be read (offline or mid-update) the last
 complete cached copy is used; a model this version cannot score with, or no
 cache, uses the constants bundled in the package (the 2026-12-11 fit, a prior
-of \code{pnorm(0.0298 / 0.5109)}, about 0.523), with a message; that choice
+of \code{pnorm(0.0296 / 0.5077)}, about 0.523), with a message; that choice
 holds for the rest of the session. The first play's change is taken from
 the prior. Shootout attempts are not
 scored: one closing \code{Shootout} row carries the swing from the end of

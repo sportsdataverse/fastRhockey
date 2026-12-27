@@ -1,10 +1,10 @@
 {
   "files": {
     "nhl_in_game_wp.json": "637a864d50659f21bad715d5c926d545b908bb7656c88f9986fd9ebb99f46884",
-    "nhl_microstat_constants.json": "a6c3601e4ab753e41cc8c9df56f4eee7e6813d0ce9b4665b9b1ce6f98fed00b8",
-    "nhl_player_impact_constants.json": "a555d465e4928c73fed162486b76adc8cf96e9d0dd963d0e7e05ca9dcb471d2a",
-    "nhl_prediction_constants.json": "f30d382ee4b92d280482f63958fcf9903c0fee4d48208e5b277988a752f1eaa4"
+    "nhl_microstat_constants.json": "1cfe1158126af3a462263fd1f5fe1f88d8682be0fb01bb6519e3f5ca42a122dd",
+    "nhl_player_impact_constants.json": "37e2e44fff382b10557f3abfefe8334bb557f573af9721f09116b7b162252ef6",
+    "nhl_prediction_constants.json": "cc29c68b3eed6718f79db9fb4dc8297e400572a6d541020553c6e43b901383b5"
   },
-  "source": "sportsdataverse/sportsdataverse-py@5e2fc0cb5ad26ac57b1161da7f1f6c69db464552",
-  "version": "5e2fc0cb5ad2"
+  "source": "sportsdataverse/sportsdataverse-py@a47ea574af28f10b7985f792d6904f830020f701",
+  "version": "a47ea574af28"
 }

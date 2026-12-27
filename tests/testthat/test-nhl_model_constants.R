@@ -115,7 +115,7 @@ test_that("every constants set is read by name, synced once per session", {
   ms <- .nhl_model_constants("nhl_microstat_constants.json")
   expect_identical(ms$module, "sportsdataverse.nhl.nhl_microstat_constants")
   pc <- .nhl_model_constants("nhl_prediction_constants.json")
-  expect_identical(pc$constants$nhl$margin_sd, 0.5109)
+  expect_identical(pc$constants$nhl$margin_sd, 0.5077)
   expect_match(env$calls[[1]], "releases/download/nhl_xg_models/nhl_model_constants_meta.json$")
   expect_length(env$calls, 1L + length(.mc_files)) # the manifest, then each file once
   expect_setequal(list.files(cache), c(.mc_files, .mc_manifest_name)) # no temp files left

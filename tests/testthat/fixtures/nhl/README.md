@@ -28,9 +28,8 @@ unspaced "J.Kulich") and all four goalies. `test-nhl_game_boxscore.R` mocks the
 network call with it.
 
 `model_constants/`: the sportsdataverse-py model constants set as `fastRhockey-nhl-data`'s
-`nhl_data_build.xg_publish --only constants` builds it for the `nhl_xg_models` release (2026-11-30,
-from sportsdataverse-py `5e2fc0cb5`; `nhl_in_game_wp.json` and its manifest sha256 replaced by hand on
-2026-12-11, so the manifest's `source` still names `5e2fc0cb5` until the release is republished):
+`nhl_data_build.xg_publish --only constants` builds it for the `nhl_xg_models` release (2026-12-27,
+from sportsdataverse-py `a47ea574a`):
 `nhl_in_game_wp.json` (sdv-py's `sportsdataverse/nhl/models/nhl_in_game_wp.json` byte for byte, the
 2026-12-11 refit from sportsdataverse-py `93ad42a1a56`, on main as `f24a908be73`),
 `nhl_prediction_constants.json`, `nhl_player_impact_constants.json` and
@@ -47,7 +46,7 @@ goalie) and of 2024030143 (a 2024-25 playoff game into a second overtime), every
 each: a real play with a null period, clock, score, skater count or goalie flag, a clock outside 0..3600, a tied
 end of regulation, a shootout attempt, tied or untied, without `period_type`): the columns `.nhl_gs_win_prob()` reads and
 sportsdataverse-py's `nhl_in_game_win_prob()` home win probability at the constant home-ice prior (`NaN`
-where it scores none). Captured 2026-12-11 from sportsdataverse-py `65858c2585e` (polars 2.2.0);
+where it scores none). Captured 2026-12-27 from sportsdataverse-py `a47ea574a` (polars 2.2.0);
 `data-raw/nhl_in_game_wp_parity.py` rebuilds it and prints both. `test-game_story.R` checks the R scorer
 against it to 1e-12.
 

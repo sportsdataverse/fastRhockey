@@ -48,7 +48,7 @@
 #' release. When the release cannot be read (offline or mid-update) the last
 #' complete cached copy is used; a model this version cannot score with, or no
 #' cache, uses the constants bundled in the package (the 2026-12-11 fit, a prior
-#' of `pnorm(0.0298 / 0.5109)`, about 0.523), with a message; that choice
+#' of `pnorm(0.0296 / 0.5077)`, about 0.523), with a message; that choice
 #' holds for the rest of the session. The first play's change is taken from
 #' the prior. Shootout attempts are not
 #' scored: one closing `Shootout` row carries the swing from the end of
@@ -266,9 +266,9 @@ pwhl_game_story <- function(pbp, schedule, skater_box, xg_shots = NULL) {
   "penalty_shot_goals", "shootout"
 )
 
-# The NHL in-game win-probability logistic and its home-ice prior, as sportsdataverse-py shipped them
-# on 2026-12-11: coefficients and the time floor from sportsdataverse/nhl/models/nhl_in_game_wp.json
-# (trained on the 2010-11 to 2023-24 seasons), hfa and margin_sd from
+# The NHL in-game win-probability logistic and its home-ice prior, as sportsdataverse-py ships them:
+# coefficients and the time floor from sportsdataverse/nhl/models/nhl_in_game_wp.json (the 2026-12-11
+# fit, on the 2010-11 to 2023-24 seasons), hfa and margin_sd from the 2026-12-27 pregame refit in
 # sportsdataverse/nhl/nhl_prediction_constants.py (LEAGUE_CONSTANTS["nhl"]). Game stories score with
 # the copy on the `nhl_xg_models` release (.nhl_gs_wp(), nhl_model_constants.R); these are its
 # offline fallback.
@@ -285,8 +285,8 @@ pwhl_game_story <- function(pbp, schedule, skater_box, xg_shots = NULL) {
   ),
   intercept = 0.01602914450755666,
   time_floor_sec = 120,
-  hfa = 0.0298,
-  margin_sd = 0.5109,
+  hfa = 0.0296,
+  margin_sd = 0.5077,
   version = "bundled"
 )
 # High-danger shots: within these feet of the goal line's centre (x = 89) and degrees of the net's axis,

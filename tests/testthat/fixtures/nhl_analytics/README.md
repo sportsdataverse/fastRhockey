@@ -2,15 +2,15 @@
 
 Inputs and oracles for `test-nhl_shot_quality.R`, `test-nhl_player_impact.R`, `test-nhl_microstats.R` and
 `test-nhl_market.R`, written by `data-raw/parity_nhl_analytics_oracle.py` (see its docstring for the run command) on
-2026-12-27 from sportsdataverse-py 94363edf (polars 2.2.0, numpy 2.5.5, scikit-learn 1.10.0, xgboost 3.5.0). The
+2026-12-27 from sportsdataverse-py a47ea574 (polars 2.2.0, numpy 2.5.5, scikit-learn 1.10.0, xgboost 3.5.0). The
 folder is not in the source package (`.Rbuildignore`), so the tests that read it skip there.
 
 Every input is real. The release files, from sportsdataverse-data:
 
 | File | Release asset | sha256 |
 |---|---|---|
-| plays, 2025-26 | `nhl_pbp_full/play_by_play_2026.parquet` | `e9881e82fd235f48f1080c13d892eacff540ee9597fbfd900bd0fe16e22df988` |
-| plays, 2022-23 | `nhl_pbp_full/play_by_play_2023.parquet` | `9c98b236208c3e3ae01e1d15afb80399afc923796401043d9f46306c2aecbff9` |
+| plays, 2025-26 | `nhl_pbp_full/play_by_play_2026.parquet` | `c56339fb9bac2c27f6ae9184b9113d027019f6542cf8bda81f1636408d57405e` |
+| plays, 2022-23 | `nhl_pbp_full/play_by_play_2023.parquet` | `f36d88a400c3001c3f43061e4bd2a35b622d24665456a8a7da8dd9d88509dffd` |
 | rosters, 2025-26 | `nhl_rosters/rosters_2026.parquet` | `6e5d04342aafcb781415d05656f953931fc4ce826700a7905d8689edc2428c00` |
 | schedule, 2025-26 | `nhl_schedules/nhl_schedule_2026.parquet` | `5d063f2b4334abd4953f12702c8caee2703576177e2083c945a0ce5363ab6b1b` |
 | skater boxes, 2025-26 | `nhl_skater_boxscores/skater_box_2026.parquet` | `781c2bc6611cdce4d4f311cf8ce1d54a60891f089e49f77d847140cc7eb08567` |
