@@ -73,7 +73,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_team_depthcharts(team_id = "104"))
 #> ── MENS-COLLEGE-HOCKEY Team Depth Charts data from ESPN.com ────────────────────
-#> ℹ Data updated: 2026-12-27 03:09:30 UTC
+#> ℹ Data updated: 2026-12-27 03:49:51 UTC
 #> # A tibble: 1 × 16
 #>   team_id timestamp      status season_year season_type season_name team_espn_id
 #>   <chr>   <chr>          <chr>        <int>       <int> <chr>       <chr>       
@@ -85,7 +85,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_team_depthcharts(team_id = "2137"))
 #> ── WOMENS-COLLEGE-HOCKEY Team Depth Charts data from ESPN.com ──────────────────
-#> ℹ Data updated: 2026-12-27 03:09:30 UTC
+#> ℹ Data updated: 2026-12-27 03:49:51 UTC
 #> # A tibble: 1 × 16
 #>   team_id timestamp      status season_year season_type season_name team_espn_id
 #>   <chr>   <chr>          <chr>        <int>       <int> <chr>       <chr>       

@@ -47,7 +47,9 @@ helper_nhl_calculate_xg(pbp)
   `season`.
 
   `pbp` may hold more than one game: predictions are matched back by
-  `game_id` and `event_id`. An existing `xg` column is replaced.
+  `game_id` and `event_id`. An existing `xg` column is replaced, and
+  [`nhl_shot_quality()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shot_quality.md)'s
+  outcome chances, which go with its own `xg`, are dropped.
 
 ## Value
 

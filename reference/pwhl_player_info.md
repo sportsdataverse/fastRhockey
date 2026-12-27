@@ -48,7 +48,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(pwhl_player_info(player_id = 28))
 #> ── PWHL Player Info ─────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 03:16:33 UTC
+#> ℹ Data updated: 2026-12-27 04:01:23 UTC
 #> # A tibble: 1 × 20
 #>   player_id first_name last_name name      jersey_number position shoots catches
 #>       <int> <chr>      <chr>     <chr>     <chr>         <chr>    <chr>  <chr>  

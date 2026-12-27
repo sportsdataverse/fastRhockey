@@ -66,7 +66,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_goalie_stats_leaders())
 #> ── NHL Goalie Stats Leaders ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 03:15:02 UTC
+#> ℹ Data updated: 2026-12-27 03:55:27 UTC
 #> # A tibble: 20 × 21
 #>         id sweater_number headshot         team_abbrev team_logo position  value
 #>      <int>          <int> <chr>            <chr>       <chr>     <chr>     <dbl>
@@ -81,15 +81,15 @@ A data frame (`fastRhockey_data`) with the following columns:
 #>  9 8480313             48 https://assets.… WSH         https://… G         3    
 #> 10 8480981             30 https://assets.… STL         https://… G         3    
 #> 11 8476999             35 https://assets.… OTT         https://… G         0.928
-#> 12 8480981             30 https://assets.… STL         https://… G         0.92 
-#> 13 8480022             30 https://assets.… BOS         https://… G         0.92 
+#> 12 8480022             30 https://assets.… BOS         https://… G         0.920
+#> 13 8480981             30 https://assets.… STL         https://… G         0.92 
 #> 14 8478009             30 https://assets.… NYI         https://… G         0.918
 #> 15 8481611             52 https://assets.… CAR         https://… G         0.912
 #> 16 8476999             35 https://assets.… OTT         https://… G         1.78 
 #> 17 8481611             52 https://assets.… CAR         https://… G         1.81 
 #> 18 8479979             29 https://assets.… DAL         https://… G         2.16 
-#> 19 8480981             30 https://assets.… STL         https://… G         2.35 
-#> 20 8480022             30 https://assets.… BOS         https://… G         2.37 
+#> 19 8480022             30 https://assets.… BOS         https://… G         2.34 
+#> 20 8480981             30 https://assets.… STL         https://… G         2.35 
 #> # ℹ 14 more variables: first_name_default <chr>, last_name_default <chr>,
 #> #   team_name_default <chr>, first_name_cs <chr>, first_name_fi <chr>,
 #> #   first_name_sk <chr>, last_name_fi <chr>, team_name_fr <chr>,

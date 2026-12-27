@@ -4559,6 +4559,109 @@ from sportsdataverse-py
 
   **Constant-personnel stints from NHL shift charts**
 
+- [`nhl_skater_war()`](https://fastRhockey.sportsdataverse.org/reference/nhl_skater_war.md)
+  :
+
+  **NHL skater goals and wins above replacement**
+
+- [`nhl_special_teams_value()`](https://fastRhockey.sportsdataverse.org/reference/nhl_special_teams_value.md)
+  :
+
+  **NHL power-play and penalty-kill value**
+
+- [`nhl_unit_ratings()`](https://fastRhockey.sportsdataverse.org/reference/nhl_unit_ratings.md)
+  :
+
+  **NHL line and defense-pair ratings**
+
+- [`nhl_shot_quality()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shot_quality.md)
+  :
+
+  **NHL all-situations expected goals and shot outcomes**
+
+- [`nhl_shot_features()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shot_features.md)
+  :
+
+  **NHL shot features for the all-situations xG model**
+
+- [`nhl_edge_skating_value()`](https://fastRhockey.sportsdataverse.org/reference/nhl_edge_skating_value.md)
+  :
+
+  **NHL EDGE skating value**
+
+### Microstat values
+
+Faceoffs, penalties, passing and zone entries, from the NHL’s own
+play-by-play feed (nhl_microstat_pbp)
+
+- [`nhl_microstat_pbp()`](https://fastRhockey.sportsdataverse.org/reference/nhl_microstat_pbp.md)
+  [`nhl_web_pbp_to_microstat()`](https://fastRhockey.sportsdataverse.org/reference/nhl_microstat_pbp.md)
+  :
+
+  **NHL play-by-play for the microstat values**
+
+- [`nhl_faceoff_value()`](https://fastRhockey.sportsdataverse.org/reference/nhl_faceoff_value.md)
+  :
+
+  **NHL faceoff value**
+
+- [`nhl_penalty_value()`](https://fastRhockey.sportsdataverse.org/reference/nhl_penalty_value.md)
+  :
+
+  **NHL penalty value**
+
+- [`nhl_expected_assists()`](https://fastRhockey.sportsdataverse.org/reference/nhl_expected_assists.md)
+  :
+
+  **NHL expected assists**
+
+- [`nhl_zone_transitions()`](https://fastRhockey.sportsdataverse.org/reference/nhl_zone_transitions.md)
+  :
+
+  **NHL zone entries and exits**
+
+## Ratings and Forecasts
+
+Team ratings, game predictions, live win probability and player
+projections, ported from sportsdataverse-py
+
+- [`nhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/nhl_team_ratings.md)
+  [`nhl_team_ratings_history()`](https://fastRhockey.sportsdataverse.org/reference/nhl_team_ratings.md)
+  :
+
+  **NHL team ratings**
+
+- [`nhl_predict_games()`](https://fastRhockey.sportsdataverse.org/reference/nhl_predict_games.md)
+  :
+
+  **NHL game predictions**
+
+- [`nhl_game_total()`](https://fastRhockey.sportsdataverse.org/reference/nhl_game_total.md)
+  :
+
+  **NHL expected total goals**
+
+- [`nhl_score_distribution()`](https://fastRhockey.sportsdataverse.org/reference/nhl_score_distribution.md)
+  [`nhl_total_goals_distribution()`](https://fastRhockey.sportsdataverse.org/reference/nhl_score_distribution.md)
+  :
+
+  **NHL final-score and total-goals chances**
+
+- [`nhl_in_game_win_prob()`](https://fastRhockey.sportsdataverse.org/reference/nhl_in_game_win_prob.md)
+  :
+
+  **NHL live win probability**
+
+- [`nhl_player_props()`](https://fastRhockey.sportsdataverse.org/reference/nhl_player_props.md)
+  :
+
+  **NHL skater shot and point projections**
+
+- [`nhl_goalie_saves()`](https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_saves.md)
+  :
+
+  **NHL goalie save projections**
+
 ## Included data
 
 Data included within the package

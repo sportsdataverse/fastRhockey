@@ -88,7 +88,7 @@ Other VHL Functions:
 # \donttest{
   try(vhl_player(player_id = 34526))
 #> ── VHL Player Information from vhlru.ru ─────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 03:18:01 UTC
+#> ℹ Data updated: 2026-12-27 04:02:51 UTC
 #> # A tibble: 1 × 10
 #>   player_id name         jersey position height_cm weight_kg born    age country
 #>       <int> <chr>         <int> <chr>        <int>     <int> <chr> <int> <chr>  

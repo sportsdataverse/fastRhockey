@@ -1,7 +1,9 @@
 # **Load NHL pregame game predictions from the SportsDataverse data repo**
 
 Loads pregame margin, win-probability and total predictions per game,
-sportsdataverse-py's `nhl_predict_games()` on each game date's
+sportsdataverse-py's
+[`nhl_predict_games()`](https://fastRhockey.sportsdataverse.org/reference/nhl_predict_games.md)
+on each game date's
 [`load_nhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_team_ratings.md)
 snapshot, from the `nhl_game_predictions` release tag. A season's first
 game date has no ratings, so its games have no row. A later game whose

@@ -239,10 +239,12 @@ returned. Code that upgrades from 1.0.0 may need to change.
   frame, a port of sportsdataverse-py’s
   [`nhl_goalie_gsax()`](https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_gsax.md)
   (the first of its Python-only player-impact analytics). Shots are
-  rescored with
-  [`helper_nhl_calculate_xg()`](https://fastRhockey.sportsdataverse.org/reference/helper_nhl_calculate_xg.md).
-  A parity test replays sportsdataverse-py’s output on six real 2025-26
-  games.
+  scored with
+  [`nhl_shot_quality()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shot_quality.md),
+  or with
+  [`helper_nhl_calculate_xg()`](https://fastRhockey.sportsdataverse.org/reference/helper_nhl_calculate_xg.md)
+  for `xg_model = "v1"`. Parity tests replay sportsdataverse-py’s output
+  on real 2025-26 games.
 
 - [`nhl_skater_rapm()`](https://fastRhockey.sportsdataverse.org/reference/nhl_skater_rapm.md)
   and
@@ -258,6 +260,50 @@ returned. Code that upgrades from 1.0.0 may need to change.
   matching sportsdataverse-py. A parity test replays its output on seven
   real 2025-26 games, and the whole 2025-26 season gives the same stints
   and ratings. Needs the Matrix package (Suggests).
+
+- The rest of sportsdataverse-py’s NHL value and forecasting functions,
+  each with a parity test that replays its output on real games (R 4.5
+  against sportsdataverse-py 09edbe956a96):
+
+  - [`nhl_shot_quality()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shot_quality.md)
+    and
+    [`nhl_shot_features()`](https://fastRhockey.sportsdataverse.org/reference/nhl_shot_features.md):
+    its second shot model, one model for every strength that also gives
+    the chance of a rebound, a freeze and each other way a shot can end.
+    It is the default of the player-impact functions, as in Python;
+    `xg_model = "v1"` keeps the first model and `xg_scored = TRUE` the
+    `xg` a frame already has.
+  - [`nhl_skater_war()`](https://fastRhockey.sportsdataverse.org/reference/nhl_skater_war.md),
+    [`nhl_special_teams_value()`](https://fastRhockey.sportsdataverse.org/reference/nhl_special_teams_value.md)
+    and
+    [`nhl_unit_ratings()`](https://fastRhockey.sportsdataverse.org/reference/nhl_unit_ratings.md):
+    goals and wins above replacement, power-play and penalty-kill value,
+    and forward lines and defense pairs.
+  - [`nhl_faceoff_value()`](https://fastRhockey.sportsdataverse.org/reference/nhl_faceoff_value.md),
+    [`nhl_penalty_value()`](https://fastRhockey.sportsdataverse.org/reference/nhl_penalty_value.md),
+    [`nhl_expected_assists()`](https://fastRhockey.sportsdataverse.org/reference/nhl_expected_assists.md)
+    and
+    [`nhl_zone_transitions()`](https://fastRhockey.sportsdataverse.org/reference/nhl_zone_transitions.md),
+    on the NHL’s own feed from
+    [`nhl_microstat_pbp()`](https://fastRhockey.sportsdataverse.org/reference/nhl_microstat_pbp.md)
+    (or
+    [`nhl_web_pbp_to_microstat()`](https://fastRhockey.sportsdataverse.org/reference/nhl_microstat_pbp.md)
+    for payloads already saved), and
+    [`nhl_edge_skating_value()`](https://fastRhockey.sportsdataverse.org/reference/nhl_edge_skating_value.md)
+    for EDGE tracking.
+  - [`nhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/nhl_team_ratings.md)
+    and
+    [`nhl_team_ratings_history()`](https://fastRhockey.sportsdataverse.org/reference/nhl_team_ratings.md),
+    [`nhl_predict_games()`](https://fastRhockey.sportsdataverse.org/reference/nhl_predict_games.md),
+    [`nhl_game_total()`](https://fastRhockey.sportsdataverse.org/reference/nhl_game_total.md),
+    [`nhl_score_distribution()`](https://fastRhockey.sportsdataverse.org/reference/nhl_score_distribution.md),
+    [`nhl_total_goals_distribution()`](https://fastRhockey.sportsdataverse.org/reference/nhl_score_distribution.md)
+    and
+    [`nhl_in_game_win_prob()`](https://fastRhockey.sportsdataverse.org/reference/nhl_in_game_win_prob.md).
+  - [`nhl_player_props()`](https://fastRhockey.sportsdataverse.org/reference/nhl_player_props.md)
+    and
+    [`nhl_goalie_saves()`](https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_saves.md):
+    shots, points and saves expected in each game.
 
 - ESPN college hockey follow-ups: the `espn_mch_*` / `espn_wch_*`
   wrappers take the sportsdataverse-py arguments the shared helpers used

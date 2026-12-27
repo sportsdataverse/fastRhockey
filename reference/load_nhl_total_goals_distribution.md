@@ -1,7 +1,9 @@
 # **Load NHL total-goals distributions from the SportsDataverse data repo**
 
 Loads the distribution of final total goals per game,
-sportsdataverse-py's `nhl_total_goals_distribution()` on the
+sportsdataverse-py's
+[`nhl_total_goals_distribution()`](https://fastRhockey.sportsdataverse.org/reference/nhl_score_distribution.md)
+on the
 [`load_nhl_game_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_game_predictions.md)
 rows, from the `nhl_total_goals_distribution` release tag.
 

@@ -53,8 +53,8 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_injuries())
 #> ── NHL Injuries data from ESPN.com ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 03:09:50 UTC
-#> # A tibble: 202 × 16
+#> ℹ Data updated: 2026-12-27 03:50:14 UTC
+#> # A tibble: 230 × 16
 #>    team_id team_display_name player_id player_display_name player_short_name
 #>    <chr>   <chr>             <chr>     <chr>               <chr>            
 #>  1 25      Anaheim Ducks     3942905   Troy Terry          T. Terry         
@@ -67,7 +67,7 @@ Saiem Gilani
 #>  8 1       Boston Bruins     4712036   Jeremy Swayman      J. Swayman       
 #>  9 1       Boston Bruins     3941946   Will Borgen         W. Borgen        
 #> 10 1       Boston Bruins     3941946   Will Borgen         W. Borgen        
-#> # ℹ 192 more rows
+#> # ℹ 220 more rows
 #> # ℹ 11 more variables: player_position <chr>, injury_id <chr>,
 #> #   injury_status <chr>, injury_date <chr>, injury_short_comment <chr>,
 #> #   injury_long_comment <chr>, injury_type <chr>, injury_abbreviation <chr>,

@@ -122,7 +122,7 @@ lists every function in this family.
 # \donttest{
   try(nl_player_box(game_id = 20261105000325))
 #> ── National League Player Box Score Information from nationalleague.ch ─────────
-#> ℹ Data updated: 2026-12-27 03:16:04 UTC
+#> ℹ Data updated: 2026-12-27 04:00:54 UTC
 #> # A tibble: 44 × 38
 #>    game_id team_side team_id player_id number first_name last_name   short_name 
 #>      <dbl> <chr>       <dbl>     <dbl> <chr>  <chr>      <chr>       <chr>      

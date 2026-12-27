@@ -155,7 +155,10 @@ weighted out-of-fold squared error wins. No random numbers are used.</p>
 <span>  lam <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  as_of <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  strength_states <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  lambda_grid <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">1000</span>, <span class="fl">5000</span>, <span class="fl">10000</span>, <span class="fl">20000</span>, <span class="fl">40000</span>, <span class="fl">80000</span><span class="op">)</span></span>
+<span>  lambda_grid <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">1000</span>, <span class="fl">5000</span>, <span class="fl">10000</span>, <span class="fl">20000</span>, <span class="fl">40000</span>, <span class="fl">80000</span><span class="op">)</span>,</span>
+<span>  xg_scored <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  xg_model <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  players <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -165,8 +168,9 @@ weighted out-of-fold squared error wins. No random numbers are used.</p>
 
 <dl><dt id="arg-pbp">pbp<a class="anchor" aria-label="anchor" href="#arg-pbp"></a></dt>
 <dd><p>A play-by-play frame shaped like <code><a href="load_nhl_pbp_full.html">load_nhl_pbp_full()</a></code> output.
-Its shots are rescored with <code><a href="helper_nhl_calculate_xg.html">helper_nhl_calculate_xg()</a></code> (needs
-<span class="pkg">xgboost</span> and the <code>nhl_xg_models</code> release).</p></dd>
+Its shots are scored with <code><a href="nhl_shot_quality.html">nhl_shot_quality()</a></code> unless <code>xg_model</code> or
+<code>xg_scored</code> says otherwise (needs <span class="pkg">xgboost</span> and the <code>nhl_xg_models</code>
+release).</p></dd>
 
 
 <dt id="arg-shifts">shifts<a class="anchor" aria-label="anchor" href="#arg-shifts"></a></dt>
@@ -192,6 +196,24 @@ Its shots are rescored with <code><a href="helper_nhl_calculate_xg.html">helper_
 The default is sportsdataverse-py's NHL grid. A full season at 5v5 picks
 40000 (2025-26). Not used when <code>lam</code> is given.</p></dd>
 
+
+<dt id="arg-xg-scored">xg_scored<a class="anchor" aria-label="anchor" href="#arg-xg-scored"></a></dt>
+<dd><p><code>TRUE</code> when <code>pbp</code> already carries the shot <code>xg</code> to use, such
+as the published play-by-play's: it is not scored again.</p></dd>
+
+
+<dt id="arg-xg-model">xg_model<a class="anchor" aria-label="anchor" href="#arg-xg-model"></a></dt>
+<dd><p><code>"v1"</code> scores the shots with <code><a href="helper_nhl_calculate_xg.html">helper_nhl_calculate_xg()</a></code>,
+<code>"v2"</code> with <code><a href="nhl_shot_quality.html">nhl_shot_quality()</a></code>. The league rates the values are measured
+against are that model's. <code>NULL</code> is <code>"v2"</code>, as in sportsdataverse-py; with
+<code>xg_scored = TRUE</code> it is read off <code>pbp</code>: <code>"v2"</code> when <code><a href="nhl_shot_quality.html">nhl_shot_quality()</a></code>
+scored it, else <code>"v1"</code> (the published play-by-play).</p></dd>
+
+
+<dt id="arg-players">players<a class="anchor" aria-label="anchor" href="#arg-players"></a></dt>
+<dd><p><code><a href="load_nhl_rosters.html">load_nhl_rosters()</a></code> rows for the <code>"v2"</code> model: the shooters'
+positions and shooting sides.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -209,18 +231,19 @@ The default is sportsdataverse-py's NHL grid. A full season at 5v5 picks
 <span class="r-in"><span>  <span class="va">shifts</span> <span class="op">&lt;-</span> <span class="fu"><a href="load_nhl_shifts.html">load_nhl_shifts</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="va">games</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">pbp</span><span class="op">$</span><span class="va">game_id</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">20</span><span class="op">]</span></span></span>
 <span class="r-in"><span>  <span class="va">rapm</span> <span class="op">&lt;-</span> <span class="fu">nhl_skater_rapm</span><span class="op">(</span><span class="va">pbp</span><span class="op">[</span><span class="va">pbp</span><span class="op">$</span><span class="va">game_id</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">games</span>, <span class="op">]</span>,</span></span>
-<span class="r-in"><span>                          <span class="va">shifts</span><span class="op">[</span><span class="va">shifts</span><span class="op">$</span><span class="va">game_id</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">games</span>, <span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span>                          <span class="va">shifts</span><span class="op">[</span><span class="va">shifts</span><span class="op">$</span><span class="va">game_id</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">games</span>, <span class="op">]</span>,</span></span>
+<span class="r-in"><span>                          players <span class="op">=</span> <span class="fu"><a href="load_nhl_rosters.html">load_nhl_rosters</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">rapm</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">rapm</span><span class="op">$</span><span class="va">xg_rapm</span><span class="op">)</span>, <span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 × 5</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   player_id xg_rapm_off xg_rapm_def xg_rapm toi_minutes</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>   8<span style="text-decoration: underline;">478</span>445       0.433      0.238    0.670        21.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>   8<span style="text-decoration: underline;">471</span>215       0.595     -<span style="color: #BB0000;">0.051</span><span style="color: #BB0000; text-decoration: underline;">1</span>   0.544        34.6</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>   8<span style="text-decoration: underline;">471</span>724       0.454      0.087<span style="text-decoration: underline;">1</span>   0.541        48.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>   8<span style="text-decoration: underline;">482</span>737       0.333      0.181    0.514        28.4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>   8<span style="text-decoration: underline;">478</span>402       0.366      0.145    0.511        26.4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span>   8<span style="text-decoration: underline;">477</span>934       0.363      0.145    0.508        24.7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>   8<span style="text-decoration: underline;">478</span>445       0.450      0.255    0.705        21.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>   8<span style="text-decoration: underline;">471</span>724       0.505      0.115    0.620        48.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>   8<span style="text-decoration: underline;">482</span>737       0.415      0.200    0.616        28.4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>   8<span style="text-decoration: underline;">471</span>215       0.610     -<span style="color: #BB0000;">0.044</span><span style="color: #BB0000; text-decoration: underline;">4</span>   0.566        34.6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>   8<span style="text-decoration: underline;">478</span>402       0.393      0.158    0.551        26.4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span>   8<span style="text-decoration: underline;">477</span>934       0.394      0.156    0.550        24.7</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

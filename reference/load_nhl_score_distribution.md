@@ -1,7 +1,8 @@
 # **Load NHL final-score distributions from the SportsDataverse data repo**
 
 Loads the most likely final scores per game, sportsdataverse-py's
-`nhl_score_distribution()` on the
+[`nhl_score_distribution()`](https://fastRhockey.sportsdataverse.org/reference/nhl_score_distribution.md)
+on the
 [`load_nhl_game_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_game_predictions.md)
 rows, from the `nhl_score_distribution` release tag.
 
