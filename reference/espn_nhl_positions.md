@@ -5,7 +5,7 @@
 ## Usage
 
 ``` r
-espn_nhl_positions(limit = 100, ...)
+espn_nhl_positions(limit = 100, follow_links = FALSE, ...)
 ```
 
 ## Arguments
@@ -14,6 +14,12 @@ espn_nhl_positions(limit = 100, ...)
 
   Maximum number of positions to return (default `100`). The NHL
   position catalog contains ~28 entries (positions + sub-positions).
+
+- follow_links:
+
+  ESPN lists only links here. `TRUE` also reads the record behind each
+  link (one more request for each distinct link, ten at a time) and adds
+  the columns below. `FALSE` (the default) returns the links alone.
 
 - ...:
 
@@ -31,6 +37,20 @@ A `fastRhockey_data` tibble with one row per position reference:
 | count       | integer   | Total positions in the collection.           |
 | page_count  | integer   | Total pages in the collection.               |
 
+## With `follow_links = TRUE`
+
+These columns are added after the others. A column ESPN sends for no row
+of the result is left out.
+
+|              |           |                                            |
+|--------------|-----------|--------------------------------------------|
+| col_name     | types     | description                                |
+| display_name | character | Display name.                              |
+| name         | character | Name.                                      |
+| abbreviation | character | Abbreviation.                              |
+| leaf         | logical   | Whether the position has no narrower ones. |
+| parent_ref   | character | `$ref` URL for the parent.                 |
+
 ## See also
 
 [family_espn_nhl](https://fastRhockey.sportsdataverse.org/reference/family_espn_nhl.md)
@@ -46,7 +66,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_positions())
 #> ── NHL Positions data from ESPN core-v2 ─────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 22:43:00 UTC
+#> ℹ Data updated: 2026-12-27 03:10:00 UTC
 #> # A tibble: 28 × 4
 #>    ref                                              position_id count page_count
 #>    <chr>                                            <chr>       <int>      <int>

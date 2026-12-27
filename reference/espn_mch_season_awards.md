@@ -5,9 +5,19 @@
 ## Usage
 
 ``` r
-espn_mch_season_awards(season = most_recent_nhl_season(), limit = 200, ...)
+espn_mch_season_awards(
+  season = most_recent_nhl_season(),
+  limit = 200,
+  follow_links = FALSE,
+  ...
+)
 
-espn_wch_season_awards(season = most_recent_nhl_season(), limit = 200, ...)
+espn_wch_season_awards(
+  season = most_recent_nhl_season(),
+  limit = 200,
+  follow_links = FALSE,
+  ...
+)
 ```
 
 ## Arguments
@@ -21,6 +31,12 @@ espn_wch_season_awards(season = most_recent_nhl_season(), limit = 200, ...)
 
   Maximum number of awards (ESPN `limit`; default `200`, as
   sportsdataverse-py).
+
+- follow_links:
+
+  ESPN lists only links here. `TRUE` also reads the record behind each
+  link (one more request for each distinct link, ten at a time) and adds
+  the columns below. `FALSE` (the default) returns the links alone.
 
 - ...:
 
@@ -51,6 +67,18 @@ League slug `mens-college-hockey`; `season` is the END year (`2026` =
 `espn_wch_season_awards()` is the same wrapper for women's college
 hockey (league slug `womens-college-hockey`): same arguments, same
 columns.
+
+## With `follow_links = TRUE`
+
+These columns are added after the others. A column ESPN sends for no row
+of the result is left out.
+
+|             |           |                            |
+|-------------|-----------|----------------------------|
+| col_name    | types     | description                |
+| name        | character | Name.                      |
+| description | character | Description.               |
+| season_ref  | character | `$ref` URL for the season. |
 
 ## See also
 

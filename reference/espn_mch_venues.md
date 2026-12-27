@@ -5,9 +5,9 @@
 ## Usage
 
 ``` r
-espn_mch_venues(limit = 1000, ...)
+espn_mch_venues(limit = 1000, follow_links = FALSE, ...)
 
-espn_wch_venues(limit = 1000, ...)
+espn_wch_venues(limit = 1000, follow_links = FALSE, ...)
 ```
 
 ## Arguments
@@ -16,6 +16,12 @@ espn_wch_venues(limit = 1000, ...)
 
   Maximum number of venues to return (default `1000`). The MCH venue
   catalog contains ~180 entries; `200` returns all in one request.
+
+- follow_links:
+
+  ESPN lists only links here. `TRUE` also reads the record behind each
+  link (one more request for each distinct link, ten at a time) and adds
+  the columns below. `FALSE` (the default) returns the links alone.
 
 - ...:
 
@@ -43,6 +49,24 @@ columns verified against a captured MCH body.
 `espn_wch_venues()` is the same wrapper for women's college hockey
 (league slug `womens-college-hockey`): same arguments, same columns.
 
+## With `follow_links = TRUE`
+
+These columns are added after the others. A column ESPN sends for no row
+of the result is left out.
+
+|                  |           |                               |
+|------------------|-----------|-------------------------------|
+| col_name         | types     | description                   |
+| full_name        | character | Full name.                    |
+| short_name       | character | Short name.                   |
+| address_city     | character | City.                         |
+| address_country  | character | Country.                      |
+| address_state    | character | State or province.            |
+| address_zip_code | character | Postal code.                  |
+| grass            | logical   | Whether the surface is grass. |
+| guid             | character | ESPN's global id.             |
+| indoor           | logical   | Whether it is indoors.        |
+
 ## See also
 
 [family_espn_mch](https://fastRhockey.sportsdataverse.org/reference/family_espn_mch.md)
@@ -58,7 +82,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_venues())
 #> ── MENS-COLLEGE-HOCKEY Venues data from ESPN core-v2 ────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 22:42:33 UTC
+#> ℹ Data updated: 2026-12-27 03:09:35 UTC
 #> # A tibble: 133 × 4
 #>    ref                                                 venue_id count page_count
 #>    <chr>                                               <chr>    <int>      <int>
@@ -77,7 +101,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_venues())
 #> ── WOMENS-COLLEGE-HOCKEY Venues data from ESPN core-v2 ──── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 22:42:33 UTC
+#> ℹ Data updated: 2026-12-27 03:09:36 UTC
 #> # A tibble: 58 × 4
 #>    ref                                                 venue_id count page_count
 #>    <chr>                                               <chr>    <int>      <int>

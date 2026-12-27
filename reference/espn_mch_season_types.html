@@ -110,9 +110,17 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">espn_mch_season_types</span><span class="op">(</span>season <span class="op">=</span> <span class="fu"><a href="most_recent_nhl_season.html">most_recent_nhl_season</a></span><span class="op">(</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">espn_mch_season_types</span><span class="op">(</span></span>
+<span>  season <span class="op">=</span> <span class="fu"><a href="most_recent_nhl_season.html">most_recent_nhl_season</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  follow_links <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">espn_wch_season_types</span><span class="op">(</span>season <span class="op">=</span> <span class="fu"><a href="most_recent_nhl_season.html">most_recent_nhl_season</a></span><span class="op">(</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">espn_wch_season_types</span><span class="op">(</span></span>
+<span>  season <span class="op">=</span> <span class="fu"><a href="most_recent_nhl_season.html">most_recent_nhl_season</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  follow_links <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -122,6 +130,10 @@
 <dl><dt id="arg-season">season<a class="anchor" aria-label="anchor" href="#arg-season"></a></dt>
 <dd><p>Season end-year (e.g. <code>2026</code>). Defaults to
 <code><a href="most_recent_nhl_season.html">most_recent_nhl_season()</a></code>.</p></dd>
+
+
+<dt id="arg-follow-links">follow_links<a class="anchor" aria-label="anchor" href="#arg-follow-links"></a></dt>
+<dd><p>ESPN lists only links here. <code>TRUE</code> also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. <code>FALSE</code> (the default) returns the links alone.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -139,6 +151,11 @@
 (league slug <code>womens-college-hockey</code>): same arguments, same columns.</p>
     </div>
     <div class="section level2">
+    <h2 id="with-follow-links-true">With <code>follow_links = TRUE</code><a class="anchor" aria-label="anchor" href="#with-follow-links-true"></a></h2>
+
+
+<p>These columns are added after the others. A column ESPN sends for no row of the result is left out.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>name</td><td>character</td><td>Name.</td></tr><tr><td>year</td><td>integer</td><td>Season end year.</td></tr><tr><td>abbreviation</td><td>character</td><td>Abbreviation.</td></tr><tr><td>end_date</td><td>character</td><td>Last day (ISO 8601).</td></tr><tr><td>has_groups</td><td>logical</td><td>Whether it has groups.</td></tr><tr><td>has_legs</td><td>logical</td><td>Whether it has legs.</td></tr><tr><td>has_standings</td><td>logical</td><td>Whether it has standings.</td></tr><tr><td>slug</td><td>character</td><td>Name as used in URLs.</td></tr><tr><td>start_date</td><td>character</td><td>First day (ISO 8601).</td></tr><tr><td>type</td><td>integer</td><td>Season type code.</td></tr><tr><td>week_end_date</td><td>character</td><td>Current week: last day (ISO 8601).</td></tr><tr><td>week_number</td><td>integer</td><td>Current week: week number.</td></tr><tr><td>week_start_date</td><td>character</td><td>Current week: first day (ISO 8601).</td></tr><tr><td>week_text</td><td>character</td><td>Current week: week label.</td></tr><tr><td>corrections_ref</td><td>character</td><td><code>$ref</code> URL for the corrections.</td></tr><tr><td>groups_ref</td><td>character</td><td><code>$ref</code> URL for the groups.</td></tr><tr><td>leaders_ref</td><td>character</td><td><code>$ref</code> URL for the leaders.</td></tr><tr><td>weeks_ref</td><td>character</td><td><code>$ref</code> URL for the weeks.</td></tr></table></div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><a href="family_espn_mch.html">family_espn_mch</a> lists every function in this family.</p></div>
     </div>
@@ -152,7 +169,7 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">espn_mch_season_types</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── MENS-COLLEGE-HOCKEY Season Types data from ESPN core-v2 ─────────────────────</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 22:42:24 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-27 03:09:25 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 2 × 3</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ref                                                      season_type_id season</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
@@ -162,7 +179,7 @@
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">espn_wch_season_types</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── WOMENS-COLLEGE-HOCKEY Season Types data from ESPN core-v2 ───────────────────</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 22:42:24 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-27 03:09:25 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 2 × 3</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ref                                                      season_type_id season</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>

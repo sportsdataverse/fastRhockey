@@ -115,6 +115,7 @@
 <span>  season_type <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  <span class="va">group_id</span>,</span>
 <span>  limit <span class="op">=</span> <span class="fl">500</span>,</span>
+<span>  follow_links <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -123,6 +124,7 @@
 <span>  season_type <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  <span class="va">group_id</span>,</span>
 <span>  limit <span class="op">=</span> <span class="fl">500</span>,</span>
+<span>  follow_links <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -150,6 +152,10 @@
 <dd><p>Maximum number of teams to return (default <code>500</code>).</p></dd>
 
 
+<dt id="arg-follow-links">follow_links<a class="anchor" aria-label="anchor" href="#arg-follow-links"></a></dt>
+<dd><p>ESPN lists only links here. <code>TRUE</code> also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. <code>FALSE</code> (the default) returns the links alone.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Reserved for forward compatibility.</p></dd>
 
@@ -163,6 +169,11 @@
 <p><code>espn_wch_season_group_teams()</code> is the same wrapper for women's college hockey
 (league slug <code>womens-college-hockey</code>): same arguments, same columns.</p>
     </div>
+    <div class="section level2">
+    <h2 id="with-follow-links-true">With <code>follow_links = TRUE</code><a class="anchor" aria-label="anchor" href="#with-follow-links-true"></a></h2>
+
+
+<p>These columns are added after the others. A column ESPN sends for no row of the result is left out.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>display_name</td><td>character</td><td>Display name.</td></tr><tr><td>name</td><td>character</td><td>Name.</td></tr><tr><td>nickname</td><td>character</td><td>Nickname.</td></tr><tr><td>short_display_name</td><td>character</td><td>Short display name.</td></tr><tr><td>abbreviation</td><td>character</td><td>Abbreviation.</td></tr><tr><td>alternate_color</td><td>character</td><td>Second color, hex without the <code>#</code>.</td></tr><tr><td>alternate_ids_sdr</td><td>character</td><td>Id in the league's own data feed.</td></tr><tr><td>color</td><td>character</td><td>Primary color, hex without the <code>#</code>.</td></tr><tr><td>guid</td><td>character</td><td>ESPN's global id.</td></tr><tr><td>is_active</td><td>logical</td><td>Whether it is active now.</td></tr><tr><td>is_all_star</td><td>logical</td><td>Whether it is an all-star team.</td></tr><tr><td>location</td><td>character</td><td>Location.</td></tr><tr><td>slug</td><td>character</td><td>Name as used in URLs.</td></tr><tr><td>uid</td><td>character</td><td>ESPN's unique id.</td></tr><tr><td>venue_address_city</td><td>character</td><td>Home venue: city.</td></tr><tr><td>venue_address_country</td><td>character</td><td>Home venue: country.</td></tr><tr><td>venue_address_state</td><td>character</td><td>Home venue: state or province.</td></tr><tr><td>venue_address_zip_code</td><td>character</td><td>Home venue: postal code.</td></tr><tr><td>venue_full_name</td><td>character</td><td>Home venue: full name.</td></tr><tr><td>venue_grass</td><td>logical</td><td>Home venue: whether the surface is grass.</td></tr><tr><td>venue_guid</td><td>character</td><td>Home venue: eSPN's global id.</td></tr><tr><td>venue_id</td><td>character</td><td>ESPN id of the home venue.</td></tr><tr><td>venue_indoor</td><td>logical</td><td>Home venue: whether it is indoors.</td></tr><tr><td>athletes_ref</td><td>character</td><td><code>$ref</code> URL for the athletes.</td></tr><tr><td>awards_ref</td><td>character</td><td><code>$ref</code> URL for the awards.</td></tr><tr><td>coaches_ref</td><td>character</td><td><code>$ref</code> URL for the coaches.</td></tr><tr><td>depth_charts_ref</td><td>character</td><td><code>$ref</code> URL for the depth charts.</td></tr><tr><td>events_ref</td><td>character</td><td><code>$ref</code> URL for the events.</td></tr><tr><td>franchise_ref</td><td>character</td><td><code>$ref</code> URL for the franchise.</td></tr><tr><td>groups_ref</td><td>character</td><td><code>$ref</code> URL for the groups.</td></tr><tr><td>injuries_ref</td><td>character</td><td><code>$ref</code> URL for the injuries.</td></tr><tr><td>leaders_ref</td><td>character</td><td><code>$ref</code> URL for the leaders.</td></tr><tr><td>record_ref</td><td>character</td><td><code>$ref</code> URL for the record.</td></tr><tr><td>statistics_ref</td><td>character</td><td><code>$ref</code> URL for the statistics.</td></tr><tr><td>transactions_ref</td><td>character</td><td><code>$ref</code> URL for the transactions.</td></tr><tr><td>venue_ref</td><td>character</td><td><code>$ref</code> URL for the venue.</td></tr></table></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><a href="family_espn_mch.html">family_espn_mch</a> lists every function in this family.</p></div>
@@ -181,7 +192,7 @@
 <span class="r-in"><span>                                 group_id <span class="op">=</span> <span class="va">grps</span><span class="op">$</span><span class="va">group_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="op">}</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── MENS-COLLEGE-HOCKEY Season Group Teams data from ESPN core-v2 ───────────────</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 22:42:21 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-27 03:09:22 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 11 × 5</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    ref                                       team_id season season_type group_id</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
@@ -203,10 +214,10 @@
 <span class="r-in"><span>    <span class="fu">espn_wch_season_group_teams</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2026</span>, season_type <span class="op">=</span> <span class="fl">2</span>,</span></span>
 <span class="r-in"><span>                                 group_id <span class="op">=</span> <span class="va">grps</span><span class="op">$</span><span class="va">group_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="op">}</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-26 22:42:21.741543: Invalid arguments or no ESPN womens-college-hockey season groups for 2026 type 2 available!</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-27 03:09:22.283078: Invalid arguments or no ESPN womens-college-hockey season groups for 2026 type 2 available!</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Args: league = "womens-college-hockey", season = 2026, season_type = 2</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Error: replacement has 1 row, data has 0</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-26 22:42:21.758784: Invalid arguments or no ESPN womens-college-hockey season group teams for 2026 type 2 group NULL available!</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-27 03:09:22.301559: Invalid arguments or no ESPN womens-college-hockey season group teams for 2026 type 2 group NULL available!</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Args: league = "womens-college-hockey", season = 2026, season_type = 2, group_id = NULL, limit = 500</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Error: `group_id` must be a single, non-missing ESPN id.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> data frame with 0 columns and 0 rows</span>

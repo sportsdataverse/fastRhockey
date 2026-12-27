@@ -5,9 +5,9 @@
 ## Usage
 
 ``` r
-espn_mch_positions(limit = 200, ...)
+espn_mch_positions(limit = 200, follow_links = FALSE, ...)
 
-espn_wch_positions(limit = 200, ...)
+espn_wch_positions(limit = 200, follow_links = FALSE, ...)
 ```
 
 ## Arguments
@@ -16,6 +16,12 @@ espn_wch_positions(limit = 200, ...)
 
   Maximum number of positions to return (default `200`). The MCH
   position catalog contains ~28 entries (positions + sub-positions).
+
+- follow_links:
+
+  ESPN lists only links here. `TRUE` also reads the record behind each
+  link (one more request for each distinct link, ten at a time) and adds
+  the columns below. `FALSE` (the default) returns the links alone.
 
 - ...:
 
@@ -43,6 +49,20 @@ League slug `mens-college-hockey`; `season` is the END year (`2026` =
 `espn_wch_positions()` is the same wrapper for women's college hockey
 (league slug `womens-college-hockey`): same arguments, same columns.
 
+## With `follow_links = TRUE`
+
+These columns are added after the others. A column ESPN sends for no row
+of the result is left out.
+
+|              |           |                                            |
+|--------------|-----------|--------------------------------------------|
+| col_name     | types     | description                                |
+| display_name | character | Display name.                              |
+| name         | character | Name.                                      |
+| abbreviation | character | Abbreviation.                              |
+| leaf         | logical   | Whether the position has no narrower ones. |
+| parent_ref   | character | `$ref` URL for the parent.                 |
+
 ## See also
 
 [family_espn_mch](https://fastRhockey.sportsdataverse.org/reference/family_espn_mch.md)
@@ -58,7 +78,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_positions())
 #> ── MENS-COLLEGE-HOCKEY Positions data from ESPN core-v2 ─── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 22:42:18 UTC
+#> ℹ Data updated: 2026-12-27 03:09:18 UTC
 #> # A tibble: 28 × 4
 #>    ref                                              position_id count page_count
 #>    <chr>                                            <chr>       <int>      <int>
@@ -77,7 +97,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_positions())
 #> ── WOMENS-COLLEGE-HOCKEY Positions data from ESPN core-v2 ──────────────────────
-#> ℹ Data updated: 2026-12-26 22:42:18 UTC
+#> ℹ Data updated: 2026-12-27 03:09:18 UTC
 #> # A tibble: 28 × 4
 #>    ref                                              position_id count page_count
 #>    <chr>                                            <chr>       <int>      <int>

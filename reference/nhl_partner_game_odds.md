@@ -27,7 +27,7 @@ try(nhl_partner_game_odds())
 #> [1] "2026-12-26"
 #> 
 #> $lastUpdatedUTC
-#> [1] "2026-12-26T22:30:38Z"
+#> [1] "2026-12-27T03:00:37Z"
 #> 
 #> $bettingPartner
 #> $bettingPartner$partnerId
@@ -80,18 +80,18 @@ try(nhl_partner_game_odds())
 #> 9            https://assets.nhle.com/logos/nhl/svg/CGY_light.svg
 #> 10           https://assets.nhle.com/logos/nhl/svg/LAK_light.svg
 #> 11           https://assets.nhle.com/logos/nhl/svg/SJS_light.svg
-#>                                                                                                                     homeTeam.odds
-#> 1     MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_2_WAY, 265, 155, 114, 225, -105, Draw, , O6.5, -1.5, 
-#> 2    PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, 185, -102, 265, 130, -130, -1.5, O6.5, Draw, , 
-#> 3    MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_2_WAY, 285, 170, -118, -205, 124, Draw, , O6.5, +1.5, 
-#> 4     OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, 110, 160, 295, -148, 110, O6.5, -1.5, Draw, , 
-#> 5    PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, 130, -110, -185, 310, 110, -1.5, , , Draw, O6.5
-#> 6  MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY, -185, -135, 350, -102, -375, , -1.5, Draw, O6.5, 
-#> 7     MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, OVER_UNDER, 280, 125, 180, -135, 114, Draw, , -1.5, , O6.5
-#> 8    OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, 110, 290, -120, 114, -218, O6.5, Draw, , -1.5, 
-#> 9    MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, 295, 136, -180, 100, -105, Draw, -1.5, , , O6.5
-#> 10    MONEY_LINE_2_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, 110, 110, -250, 275, 160, , O6.5, +1.5, Draw, 
-#> 11   OVER_UNDER, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, PUCK_LINE, -105, 140, 285, 205, -175, O6.5, , Draw, , +1.5
+#>                                                                                                                                                       homeTeam.odds
+#> 1    MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 11000, -425, -200, 130, -920, -3000, Draw, , O5.5, -3.5, , 
+#> 2    PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 250, 110, 10000, -575, -1300, -5000, -3.5, O5.5, Draw, , , 
+#> 3       MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 450, -450, 114, 124, -920, -3500, Draw, , O6.5, -2.5, , 
+#> 4      OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, -230, 110, 215, -475, -205, -1750, O4.5, -1.5, Draw, , , 
+#> 5  PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY_TNB, -145, -800, -1850, 700, -105, -10000, -2.5, , , Draw, O10.5, 
+#> 6       MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, -310, 150, 320, 130, -810, -2200, , -2.5, Draw, O7.5, , 
+#> 7      MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_2_WAY_TNB, 300, -350, 120, -850, 124, -20000, Draw, , -1.5, , O4.5, 
+#> 8         OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 200, 140, 125, 470, -180, -248, O5.5, Draw, , -1.5, , 
+#> 9                                      MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, 290, 136, -180, 100, -110, Draw, -1.5, , , O6.5
+#> 10                                      MONEY_LINE_2_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, 100, 110, -250, 285, 155, , O6.5, +1.5, Draw, 
+#> 11                                      OVER_UNDER, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, PUCK_LINE, 102, 140, 280, 210, -180, O6.5, , Draw, , +1.5
 #>    homeTeam.name.default awayTeam.id awayTeam.abbrev
 #> 1               Panthers          14             TBL
 #> 2                 Bruins           2             NYI
@@ -116,18 +116,18 @@ try(nhl_partner_game_odds())
 #> 9  https://assets.nhle.com/logos/nhl/svg/VAN_light.svg
 #> 10 https://assets.nhle.com/logos/nhl/svg/UTA_light.svg
 #> 11 https://assets.nhle.com/logos/nhl/svg/VGK_light.svg
-#>                                                                                                                    awayTeam.odds
-#> 1  MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_2_WAY, 265, 140, -135, -278, -115, Draw, , U6.5, +1.5, 
-#> 2   PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, -225, -118, 265, 170, 110, +1.5, U6.5, Draw, , 
-#> 3   MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_2_WAY, 285, 120, -102, 170, -148, Draw, , U6.5, -1.5, 
-#> 4   OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, -130, -192, 295, 124, 190, U6.5, +1.5, Draw, , 
-#> 5   PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, -155, 225, 154, 310, -130, +1.5, , , Draw, U6.5
-#> 6    MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY, 380, 114, 350, -118, 295, , +1.5, Draw, U6.5, 
-#> 7   MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, OVER_UNDER, 280, 170, -218, 114, -135, Draw, , +1.5, , U6.5
-#> 8   OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, -130, 290, 255, -135, 180, U6.5, Draw, , +1.5, 
-#> 9   MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, 295, -162, 150, 205, -115, Draw, +1.5, , , U6.5
-#> 10  MONEY_LINE_2_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, -130, -130, 205, 275, 130, , U6.5, -1.5, Draw, 
-#> 11  OVER_UNDER, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, PUCK_LINE, -115, -166, 285, 105, 145, U6.5, , Draw, , -1.5
+#>                                                                                                                                                     awayTeam.odds
+#> 1   MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 11000, 45000, 154, -166, 550, 1200, Draw, , U5.5, +3.5, , 
+#> 2  PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, -345, -140, 10000, 40000, 700, 1600, +3.5, U5.5, Draw, , , 
+#> 3     MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 450, 1800, -145, -160, 550, 1300, Draw, , U6.5, +2.5, , 
+#> 4       OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, 175, -140, 215, 325, 1400, 850, U4.5, +1.5, Draw, , , 
+#> 5     PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY_TNB, 114, 3000, 900, 700, -125, 2000, +2.5, , , Draw, U10.5, 
+#> 6     MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 1500, -195, 320, -166, 500, 1000, , +2.5, Draw, U7.5, , 
+#> 7     MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_2_WAY_TNB, 300, 4500, -154, 520, -160, 2500, Draw, , +1.5, , U4.5, 
+#> 8       OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, -270, 140, 370, -750, 140, 185, U5.5, Draw, , +1.5, , 
+#> 9                                    MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, 290, -162, 150, 205, -110, Draw, +1.5, , , U6.5
+#> 10                                   MONEY_LINE_2_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, -120, -130, 205, 285, 135, , U6.5, -1.5, Draw, 
+#> 11                                   OVER_UNDER, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, PUCK_LINE, -122, -166, 280, 100, 150, U6.5, , Draw, , -1.5
 #>    awayTeam.name.default
 #> 1              Lightning
 #> 2              Islanders

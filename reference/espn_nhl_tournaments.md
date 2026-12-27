@@ -5,7 +5,7 @@
 ## Usage
 
 ``` r
-espn_nhl_tournaments(limit = 100, ...)
+espn_nhl_tournaments(limit = 100, follow_links = FALSE, ...)
 ```
 
 ## Arguments
@@ -13,6 +13,12 @@ espn_nhl_tournaments(limit = 100, ...)
 - limit:
 
   Maximum number of tournaments to return (default `100`).
+
+- follow_links:
+
+  ESPN lists only links here. `TRUE` also reads the record behind each
+  link (one more request for each distinct link, ten at a time) and adds
+  the columns below. `FALSE` (the default) returns the links alone.
 
 - ...:
 
@@ -31,6 +37,18 @@ NHL tournaments endpoint is sparsely populated (typically 1 entry):
 | count         | integer   | Total tournaments in the collection.           |
 | page_count    | integer   | Total pages in the collection.                 |
 
+## With `follow_links = TRUE`
+
+These columns are added after the others. A column ESPN sends for no row
+of the result is left out.
+
+|                    |           |                             |
+|--------------------|-----------|-----------------------------|
+| col_name           | types     | description                 |
+| display_name       | character | Display name.               |
+| short_display_name | character | Short display name.         |
+| seasons_ref        | character | `$ref` URL for the seasons. |
+
 ## See also
 
 [family_espn_nhl](https://fastRhockey.sportsdataverse.org/reference/family_espn_nhl.md)
@@ -46,7 +64,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_tournaments())
 #> ── NHL Tournaments data from ESPN core-v2 ───────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 22:43:30 UTC
+#> ℹ Data updated: 2026-12-27 03:10:28 UTC
 #> # A tibble: 1 × 4
 #>   ref                                             tournament_id count page_count
 #>   <chr>                                           <chr>         <int>      <int>

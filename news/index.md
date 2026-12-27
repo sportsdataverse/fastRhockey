@@ -75,6 +75,21 @@ returned. Code that upgrades from 1.0.0 may need to change.
   ([\#103](https://github.com/sportsdataverse/fastRhockey/issues/103)).
   \### New features
 
+- `follow_links = TRUE` in ESPN’s NHL and college hockey lists. ESPN
+  lists venues, athletes, coaches, teams, seasons, groups, weeks, games,
+  awards, franchises, positions, providers and tournaments as links
+  only, so those 61 `espn_nhl_*()`, `espn_mch_*()` and `espn_wch_*()`
+  functions returned a link and an id, with no names. The argument reads
+  the record behind each link and adds its fields as columns, for
+  example `espn_nhl_venues(follow_links = TRUE)$full_name`. The six
+  `espn_*_leaders_core()` and `espn_*_season_type_leaders()` functions
+  add each leader’s id, name and team. It costs one more request for
+  each distinct link, ten at a time (100 players take a few seconds), so
+  the default is `FALSE` and returns what it did. A link that fails is
+  tried three times, then reported once and left `NA`. In a season’s
+  list a player’s team is that season’s last one; the number, age and
+  status are ESPN’s latest.
+
 - European hockey and ESPN college hockey (453 wrappers), at parity with
   sportsdataverse-py. Seasons are END years (2027 = 2026-27). Every
   request waits at least one second after the last one to the same host,
@@ -285,6 +300,14 @@ returned. Code that upgrades from 1.0.0 may need to change.
   ([\#88](https://github.com/sportsdataverse/fastRhockey/issues/88)).
 
 #### Bug fixes
+
+- [`espn_nhl_injuries()`](https://fastRhockey.sportsdataverse.org/reference/espn_nhl_injuries.md)
+  fills `player_id`, which was always `NA`: ESPN leaves the id out of
+  this payload, so it is read from the link to the player’s page.
+  [`espn_mch_injuries()`](https://fastRhockey.sportsdataverse.org/reference/espn_mch_injuries.md)
+  and
+  [`espn_wch_injuries()`](https://fastRhockey.sportsdataverse.org/reference/espn_mch_injuries.md)
+  share the fix.
 
 - `nhl_schedule(season = )` playoff games now carry the league’s date in
   `game_date`. It was the UTC date of the start, one day late for any
@@ -976,6 +999,7 @@ returned. Code that upgrades from 1.0.0 may need to change.
 
 #### Dependencies
 
+- `httr2 (>= 1.2.0)`, for the parallel requests of `follow_links`.
 - `xml2 (>= 1.3)` and `stats` moved from Suggests to Imports and `utils`
   is now listed in Imports
   ([\#83](https://github.com/sportsdataverse/fastRhockey/issues/83));

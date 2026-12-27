@@ -5,7 +5,11 @@
 ## Usage
 
 ``` r
-espn_nhl_season_awards(season = most_recent_nhl_season(), ...)
+espn_nhl_season_awards(
+  season = most_recent_nhl_season(),
+  follow_links = FALSE,
+  ...
+)
 ```
 
 ## Arguments
@@ -14,6 +18,12 @@ espn_nhl_season_awards(season = most_recent_nhl_season(), ...)
 
   Season end-year (e.g. `2026`). Defaults to
   [`most_recent_nhl_season()`](https://fastRhockey.sportsdataverse.org/reference/most_recent_nhl_season.md).
+
+- follow_links:
+
+  ESPN lists only links here. `TRUE` also reads the record behind each
+  link (one more request for each distinct link, ten at a time) and adds
+  the columns below. `FALSE` (the default) returns the links alone.
 
 - ...:
 
@@ -34,6 +44,18 @@ typically populated after the regular season ends:
 | count      | integer   | Total awards in the collection.           |
 | page_count | integer   | Total pages in the collection.            |
 
+## With `follow_links = TRUE`
+
+These columns are added after the others. A column ESPN sends for no row
+of the result is left out.
+
+|             |           |                            |
+|-------------|-----------|----------------------------|
+| col_name    | types     | description                |
+| name        | character | Name.                      |
+| description | character | Description.               |
+| season_ref  | character | `$ref` URL for the season. |
+
 ## See also
 
 [family_espn_nhl](https://fastRhockey.sportsdataverse.org/reference/family_espn_nhl.md)
@@ -49,7 +71,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_season_awards(season = 2025))
 #> ── NHL Season Awards data from ESPN core-v2 ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 22:43:01 UTC
+#> ℹ Data updated: 2026-12-27 03:10:02 UTC
 #> # A tibble: 17 × 5
 #>    ref                                          award_id season count page_count
 #>    <chr>                                        <chr>     <int> <int>      <int>

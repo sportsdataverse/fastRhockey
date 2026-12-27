@@ -114,6 +114,7 @@
 <span>  season <span class="op">=</span> <span class="fu"><a href="most_recent_nhl_season.html">most_recent_nhl_season</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  season_type <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  <span class="va">group_id</span>,</span>
+<span>  follow_links <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -138,6 +139,10 @@ conference-level <code>group_id</code> from <code><a href="espn_nhl_season_group
 its child divisions.</p></dd>
 
 
+<dt id="arg-follow-links">follow_links<a class="anchor" aria-label="anchor" href="#arg-follow-links"></a></dt>
+<dd><p>ESPN lists only links here. <code>TRUE</code> also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. <code>FALSE</code> (the default) returns the links alone.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Reserved for forward compatibility.</p></dd>
 
@@ -147,6 +152,11 @@ its child divisions.</p></dd>
     <p>A <code>fastRhockey_data</code> tibble with one row per child group (division
 under a conference). Conference-level groups typically have 2 division
 children each:</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>ref</td><td>character</td><td><code>$ref</code> URL for the child group object.</td></tr><tr><td>child_group_id</td><td>character</td><td>Child group id parsed from the <code>$ref</code> URL.</td></tr><tr><td>season</td><td>integer</td><td>Season year (echoed from arg).</td></tr><tr><td>season_type</td><td>integer</td><td>Season type code (echoed from arg).</td></tr><tr><td>group_id</td><td>integer</td><td>Parent group id (echoed from arg).</td></tr><tr><td>count</td><td>integer</td><td>Total children in the collection.</td></tr><tr><td>page_count</td><td>integer</td><td>Total pages in the collection.</td></tr></table></div>
+    <div class="section level2">
+    <h2 id="with-follow-links-true">With <code>follow_links = TRUE</code><a class="anchor" aria-label="anchor" href="#with-follow-links-true"></a></h2>
+
+
+<p>These columns are added after the others. A column ESPN sends for no row of the result is left out.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>name</td><td>character</td><td>Name.</td></tr><tr><td>abbreviation</td><td>character</td><td>Abbreviation.</td></tr><tr><td>is_conference</td><td>logical</td><td>Whether the group is a conference.</td></tr><tr><td>slug</td><td>character</td><td>Name as used in URLs.</td></tr><tr><td>uid</td><td>character</td><td>ESPN's unique id.</td></tr><tr><td>children_ref</td><td>character</td><td><code>$ref</code> URL for the children.</td></tr><tr><td>parent_ref</td><td>character</td><td><code>$ref</code> URL for the parent.</td></tr><tr><td>season_ref</td><td>character</td><td><code>$ref</code> URL for the season.</td></tr><tr><td>standings_ref</td><td>character</td><td><code>$ref</code> URL for the standings.</td></tr><tr><td>teams_ref</td><td>character</td><td><code>$ref</code> URL for the teams.</td></tr></table></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><a href="family_espn_nhl.html">family_espn_nhl</a> lists every function in this family.</p></div>
@@ -165,7 +175,7 @@ children each:</p><table class="table table"><tr><td>col_name</td><td>types</td>
 <span class="r-in"><span>                                    group_id <span class="op">=</span> <span class="va">grps</span><span class="op">$</span><span class="va">group_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="op">}</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── NHL Season Group Children data from ESPN core-v2 ─────── <span style="font-style: italic;">fastRhockey 1.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 22:43:02 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-27 03:10:03 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 2 × 7</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ref                child_group_id season season_type group_id count page_count</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>

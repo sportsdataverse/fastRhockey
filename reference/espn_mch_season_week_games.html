@@ -115,6 +115,7 @@
 <span>  season_type <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  <span class="va">week</span>,</span>
 <span>  limit <span class="op">=</span> <span class="fl">100</span>,</span>
+<span>  follow_links <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -123,6 +124,7 @@
 <span>  season_type <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  <span class="va">week</span>,</span>
 <span>  limit <span class="op">=</span> <span class="fl">100</span>,</span>
+<span>  follow_links <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -150,6 +152,10 @@
 <dd><p>Maximum number of events to return (default <code>100</code>).</p></dd>
 
 
+<dt id="arg-follow-links">follow_links<a class="anchor" aria-label="anchor" href="#arg-follow-links"></a></dt>
+<dd><p>ESPN lists only links here. <code>TRUE</code> also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. <code>FALSE</code> (the default) returns the links alone.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Reserved for forward compatibility.</p></dd>
 
@@ -165,6 +171,11 @@ does not use weeks in ESPN core-v2 - HTTP 404 is expected:</p><table class="tabl
 <p><code>espn_wch_season_week_games()</code> is the same wrapper for women's college hockey
 (league slug <code>womens-college-hockey</code>): same arguments, same columns.</p>
     </div>
+    <div class="section level2">
+    <h2 id="with-follow-links-true">With <code>follow_links = TRUE</code><a class="anchor" aria-label="anchor" href="#with-follow-links-true"></a></h2>
+
+
+<p>These columns are added after the others. A column ESPN sends for no row of the result is left out.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>name</td><td>character</td><td>Matchup, away team at home team.</td></tr><tr><td>short_name</td><td>character</td><td>Matchup in abbreviations.</td></tr><tr><td>date</td><td>character</td><td>Start time (ISO 8601, UTC).</td></tr><tr><td>time_valid</td><td>logical</td><td>Whether the start time is set.</td></tr><tr><td>uid</td><td>character</td><td>ESPN's unique id.</td></tr><tr><td>league_ref</td><td>character</td><td><code>$ref</code> URL for the league.</td></tr><tr><td>season_ref</td><td>character</td><td><code>$ref</code> URL for the season.</td></tr><tr><td>season_type_ref</td><td>character</td><td><code>$ref</code> URL for the season type.</td></tr></table></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><a href="family_espn_mch.html">family_espn_mch</a> lists every function in this family.</p></div>
@@ -186,7 +197,7 @@ does not use weeks in ESPN core-v2 - HTTP 404 is expected:</p><table class="tabl
 <span class="r-in"><span>  <span class="co"># NOTE: Returns empty tibble for NHL (ESPN does not use weeks for hockey)</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">espn_wch_season_week_games</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2026</span>, season_type <span class="op">=</span> <span class="fl">2</span>, week <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── WOMENS-COLLEGE-HOCKEY Season Week Games data from ESPN core-v2 ──────────────</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 22:42:24 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-27 03:09:26 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 8 × 7</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ref                         event_id season season_type  week count page_count</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>

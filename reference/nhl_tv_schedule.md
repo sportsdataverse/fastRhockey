@@ -39,95 +39,91 @@ A named list of data frames: `broadcasts`.
 # \donttest{
   try(nhl_tv_schedule())
 #> $date
-#> [1] "2026-12-26"
+#> [1] "2026-12-27"
 #> 
 #> $startDate
-#> [1] "2026-12-12"
+#> [1] "2026-12-13"
 #> 
 #> $endDate
 #> [1] "2027-01-09"
 #> 
 #> $broadcasts
 #>              startTime             endTime durationSeconds
-#> 1  2026-12-26T00:00:00 2026-12-26T01:00:00            3600
-#> 2  2026-12-26T01:00:00 2026-12-26T02:00:00            3600
-#> 3  2026-12-26T02:00:00 2026-12-26T03:00:00            3600
-#> 4  2026-12-26T03:00:00 2026-12-26T04:00:00            3600
-#> 5  2026-12-26T04:00:00 2026-12-26T05:00:00            3600
-#> 6  2026-12-26T05:00:00 2026-12-26T06:00:00            3600
-#> 7  2026-12-26T06:00:00 2026-12-26T07:00:00            3600
-#> 8  2026-12-26T07:00:00 2026-12-26T08:00:00            3600
-#> 9  2026-12-26T08:00:00 2026-12-26T09:00:00            3600
-#> 10 2026-12-26T09:00:00 2026-12-26T10:00:00            3600
-#> 11 2026-12-26T10:00:00 2026-12-26T11:00:00            3600
-#> 12 2026-12-26T11:00:00 2026-12-26T12:00:00            3600
-#> 13 2026-12-26T12:00:00 2026-12-26T12:30:00            1800
-#> 14 2026-12-26T12:30:00 2026-12-26T13:00:00            1800
-#> 15 2026-12-26T13:00:00 2026-12-26T15:30:00            9000
-#> 16 2026-12-26T15:30:00 2026-12-26T18:00:00            9000
-#> 17 2026-12-26T18:00:00 2026-12-26T20:30:00            9000
-#> 18 2026-12-26T20:30:00 2026-12-26T23:00:00            9000
-#> 19 2026-12-26T23:00:00 2026-12-27T00:00:00            3600
-#>                                                      title
-#> 1      NHL Tonight: 2027 World Junior Championship Preview
-#> 2       TSN Hockey: 2027 World Junior Championship Preview
-#> 3      NHL Tonight: 2027 World Junior Championship Preview
-#> 4       TSN Hockey: 2027 World Junior Championship Preview
-#> 5      NHL Tonight: 2027 World Junior Championship Preview
-#> 6       TSN Hockey: 2027 World Junior Championship Preview
-#> 7      NHL Tonight: 2027 World Junior Championship Preview
-#> 8       TSN Hockey: 2027 World Junior Championship Preview
-#> 9      NHL Tonight: 2027 World Junior Championship Preview
-#> 10      TSN Hockey: 2027 World Junior Championship Preview
-#> 11     NHL Tonight: 2027 World Junior Championship Preview
-#> 12     NHL Tonight: 2027 World Junior Championship Preview
-#> 13                              USHL: Players First - Ep 4
-#> 14 Breaking Down Barriers: S4 - Anthony Duclair Foundation
-#> 15                     IIHF World Junior Championship Game
-#> 16                     IIHF World Junior Championship Game
-#> 17                     IIHF World Junior Championship Game
-#> 18                          IIHF World Junior Championship
-#> 19                                              On The Fly
-#>                                                                                                                                                                                                                                                                                                                             description
-#> 1                                                                                                                                                                                                                                                                                   NHL Tonight: 2027 World Junior Championship Preview
-#> 2                                                                                                                                                                                                                                                                                    TSN Hockey: 2027 World Junior Championship Preview
-#> 3                                                                                                                                                                                                                                                                                   NHL Tonight: 2027 World Junior Championship Preview
-#> 4                                                                                                                                                                                                                                                                                    TSN Hockey: 2027 World Junior Championship Preview
-#> 5                                                                                                                                                                                                                                                                                   NHL Tonight: 2027 World Junior Championship Preview
-#> 6                                                                                                                                                                                                                                                                                    TSN Hockey: 2027 World Junior Championship Preview
-#> 7                                                                                                                                                                                                                                                                                   NHL Tonight: 2027 World Junior Championship Preview
-#> 8                                                                                                                                                                                                                                                                                    TSN Hockey: 2027 World Junior Championship Preview
-#> 9                                                                                                                                                                                                                                                                                   NHL Tonight: 2027 World Junior Championship Preview
-#> 10                                                                                                                                                                                                                                                                                   TSN Hockey: 2027 World Junior Championship Preview
-#> 11                                                                                                                                                                                                                                                                                  NHL Tonight: 2027 World Junior Championship Preview
-#> 12                                                                                                                                                                                                                                                                                  NHL Tonight: 2027 World Junior Championship Preview
-#> 13                                                                                                                                                                                                                                                                                                           USHL: Players First - Ep 4
-#> 14 The Anthony Duclair Foundation is making a lasting impact by funding a synthetic ice rink in Florida, creating year-round training opportunities for young athletes. Through this initiative, the foundation is expanding access to the game-especially in underserved communities-and inspiring a more inclusive future for hockey.
-#> 15                                                                                                                                                                                                                                                                                    Norway at Czechia on 12/26/2026 From Rogers Place
-#> 16                                                                                                                                                                                                                                                                                     Finland at Sweden on 12/26/2026 From WP Centrium
-#> 17                                                                                                                                                                                                                                                                                Switzerland at Canada on 12/26/2026 From Rogers Place
-#> 18                                                                                                                                                                                                                                                                              Germany at United States on 12/26/2026 From WP Centrium
-#> 19                                                                                                                                                                                                                                                                                                                           On The Fly
+#> 1  2026-12-27T00:00:00 2026-12-27T01:00:00            3600
+#> 2  2026-12-27T01:00:00 2026-12-27T02:00:00            3600
+#> 3  2026-12-27T02:00:00 2026-12-27T03:00:00            3600
+#> 4  2026-12-27T03:00:00 2026-12-27T04:00:00            3600
+#> 5  2026-12-27T04:00:00 2026-12-27T05:00:00            3600
+#> 6  2026-12-27T05:00:00 2026-12-27T06:00:00            3600
+#> 7  2026-12-27T06:00:00 2026-12-27T07:00:00            3600
+#> 8  2026-12-27T07:00:00 2026-12-27T08:00:00            3600
+#> 9  2026-12-27T08:00:00 2026-12-27T09:00:00            3600
+#> 10 2026-12-27T09:00:00 2026-12-27T10:00:00            3600
+#> 11 2026-12-27T10:00:00 2026-12-27T11:00:00            3600
+#> 12 2026-12-27T11:00:00 2026-12-27T12:00:00            3600
+#> 13 2026-12-27T12:00:00 2026-12-27T13:00:00            3600
+#> 14 2026-12-27T13:00:00 2026-12-27T15:30:00            9000
+#> 15 2026-12-27T15:30:00 2026-12-27T18:00:00            9000
+#> 16 2026-12-27T18:00:00 2026-12-27T20:30:00            9000
+#> 17 2026-12-27T20:30:00 2026-12-27T23:00:00            9000
+#> 18 2026-12-27T23:00:00 2026-12-28T00:00:00            3600
+#>                                  title
+#> 1       On The Fly With Bonus Coverage
+#> 2                           On The Fly
+#> 3                           On The Fly
+#> 4                           On The Fly
+#> 5                           On The Fly
+#> 6                           On The Fly
+#> 7                           On The Fly
+#> 8                           On The Fly
+#> 9                           On The Fly
+#> 10                          On The Fly
+#> 11                          On The Fly
+#> 12                          On The Fly
+#> 13                          On The Fly
+#> 14 IIHF World Junior Championship Game
+#> 15 IIHF World Junior Championship Game
+#> 16 IIHF World Junior Championship Game
+#> 17 IIHF World Junior Championship Game
+#> 18                          On The Fly
+#>                                                                                                                                                                                                                                  description
+#> 1  Missed the game? On The Fly conveniently recaps all games, every night. Post game interviews, highlights, expert analysis, and press conferences keep you in touch with the latest headlines after every game. (Live with bonus coverage)
+#> 2                                                                                                                                                                                                                                 On The Fly
+#> 3                                                                                                                                                                                                                                 On The Fly
+#> 4                                                                                                                                                                                                                                 On The Fly
+#> 5                                                                                                                                                                                                                                 On The Fly
+#> 6                                                                                                                                                                                                                                 On The Fly
+#> 7                                                                                                                                                                                                                                 On The Fly
+#> 8                                                                                                                                                                                                                                 On The Fly
+#> 9                                                                                                                                                                                                                                 On The Fly
+#> 10                                                                                                                                                                                                                                On The Fly
+#> 11                                                                                                                                                                                                                                On The Fly
+#> 12                                                                                                                                                                                                                                On The Fly
+#> 13                                                                                                                                                                                                                                On The Fly
+#> 14                                                                                                                                                                                         Czechia at Latvia on 12/27/2026 From Rogers Place
+#> 15                                                                                                                                                                                         Sweden at Slovakia on 12/27/2026 From WP Centrium
+#> 16                                                                                                                                                                                     Norway at Switzerland on 12/27/2026 From Rogers Place
+#> 17                                                                                                                                                                                         Finland at Germany on 12/27/2026 From WP Centrium
+#> 18                                                                                                                                                                                                                                On The Fly
 #>           houseNumber broadcastType broadcastStatus broadcastImageUrl
-#> 1   HNHLT27WJCPVIEWCC            HD                    nhltonight.png
-#> 2     HTSNWJCPRVW27CC            HD                    nhlnetwork.png
-#> 3   HNHLT27WJCPVIEWCC            HD                    nhltonight.png
-#> 4     HTSNWJCPRVW27CC            HD                    nhlnetwork.png
-#> 5   HNHLT27WJCPVIEWCC            HD                    nhltonight.png
-#> 6     HTSNWJCPRVW27CC            HD                    nhlnetwork.png
-#> 7   HNHLT27WJCPVIEWCC            HD                    nhltonight.png
-#> 8     HTSNWJCPRVW27CC            HD                    nhlnetwork.png
-#> 9   HNHLT27WJCPVIEWCC            HD                    nhltonight.png
-#> 10    HTSNWJCPRVW27CC            HD                    nhlnetwork.png
-#> 11  HNHLT27WJCPVIEWCC            HD                    nhltonight.png
-#> 12  HNHLT27WJCPVIEWCC            HD                    nhltonight.png
-#> 13       HNHLUSHLEP04            HD                    nhlnetwork.png
-#> 14      HTSNBDBS4EP02            HD                    nhlnetwork.png
-#> 15 H150NORCZE12262026            HD            LIVE    nhlnetwork.png
-#> 16 H150FINSWE12262026            HD            LIVE    nhlnetwork.png
-#> 17 H150SUICAN12262026            HD            LIVE    nhlnetwork.png
-#> 18 H150GERUSA12262026            HD            LIVE    nhlnetwork.png
-#> 19   HOTF27R122626LVA            HD            LIVE      onthefly.png
+#> 1   H60UTALAK12262026            HD            LIVE      onthefly.png
+#> 2    HOTF27R122626SOR            HD            LIVE      onthefly.png
+#> 3     HOTF27R122626CC            HD                      onthefly.png
+#> 4     HOTF27R122626CC            HD                      onthefly.png
+#> 5     HOTF27R122626CC            HD                      onthefly.png
+#> 6     HOTF27R122626CC            HD                      onthefly.png
+#> 7     HOTF27R122626CC            HD                      onthefly.png
+#> 8     HOTF27R122626CC            HD                      onthefly.png
+#> 9     HOTF27R122626CC            HD                      onthefly.png
+#> 10    HOTF27R122626CC            HD                      onthefly.png
+#> 11    HOTF27R122626CC            HD                      onthefly.png
+#> 12    HOTF27R122626CC            HD                      onthefly.png
+#> 13    HOTF27R122626CC            HD                      onthefly.png
+#> 14 H150CZELAT12272026            HD            LIVE    nhlnetwork.png
+#> 15 H150SWESVK12272026            HD            LIVE    nhlnetwork.png
+#> 16 H150NORSUI12272026            HD            LIVE    nhlnetwork.png
+#> 17 H150FINGER12272026            HD            LIVE    nhlnetwork.png
+#> 18   HOTF27R122726SOR            HD            LIVE      onthefly.png
 #> 
 # }
 ```

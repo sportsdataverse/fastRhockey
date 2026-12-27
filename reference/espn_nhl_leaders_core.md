@@ -5,10 +5,17 @@
 ## Usage
 
 ``` r
-espn_nhl_leaders_core(...)
+espn_nhl_leaders_core(follow_links = FALSE, ...)
 ```
 
 ## Arguments
+
+- follow_links:
+
+  ESPN lists only links here. `TRUE` also reads the player and the team
+  behind each row's links (one more request for each distinct link, ten
+  at a time) and adds the columns below. `FALSE` (the default) returns
+  the links alone.
 
 - ...:
 
@@ -35,6 +42,20 @@ use
 | athlete_ref | character | `$ref` URL for the athlete on core-v2. |
 | statistics_ref | character | `$ref` URL for the athlete statistics. |
 
+## With `follow_links = TRUE`
+
+These columns are added after the others. A column ESPN sends for no row
+of the result is left out.
+
+|                   |           |                                            |
+|-------------------|-----------|--------------------------------------------|
+| col_name          | types     | description                                |
+| athlete_id        | character | ESPN athlete id parsed from `athlete_ref`. |
+| athlete_name      | character | Player's name.                             |
+| team_abbreviation | character | Team's abbreviation.                       |
+| team_id           | character | ESPN team id parsed from `team_ref`.       |
+| team_name         | character | Team's display name.                       |
+
 ## See also
 
 [family_espn_nhl](https://fastRhockey.sportsdataverse.org/reference/family_espn_nhl.md)
@@ -50,7 +71,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_leaders_core())
 #> ── NHL Leaders (core-v2) data from ESPN.com ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 22:42:50 UTC
+#> ℹ Data updated: 2026-12-27 03:09:50 UTC
 #> # A tibble: 175 × 9
 #>    category_name category_display_name category_short_display_name
 #>    <chr>         <chr>                 <chr>                      

@@ -110,9 +110,19 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">espn_mch_season_coaches</span><span class="op">(</span>season <span class="op">=</span> <span class="fu"><a href="most_recent_nhl_season.html">most_recent_nhl_season</a></span><span class="op">(</span><span class="op">)</span>, limit <span class="op">=</span> <span class="fl">100</span>, <span class="va">...</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">espn_mch_season_coaches</span><span class="op">(</span></span>
+<span>  season <span class="op">=</span> <span class="fu"><a href="most_recent_nhl_season.html">most_recent_nhl_season</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  limit <span class="op">=</span> <span class="fl">100</span>,</span>
+<span>  follow_links <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">espn_wch_season_coaches</span><span class="op">(</span>season <span class="op">=</span> <span class="fu"><a href="most_recent_nhl_season.html">most_recent_nhl_season</a></span><span class="op">(</span><span class="op">)</span>, limit <span class="op">=</span> <span class="fl">100</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">espn_wch_season_coaches</span><span class="op">(</span></span>
+<span>  season <span class="op">=</span> <span class="fu"><a href="most_recent_nhl_season.html">most_recent_nhl_season</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  limit <span class="op">=</span> <span class="fl">100</span>,</span>
+<span>  follow_links <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -129,6 +139,10 @@
 typically lists ~30 head coaches per season.</p></dd>
 
 
+<dt id="arg-follow-links">follow_links<a class="anchor" aria-label="anchor" href="#arg-follow-links"></a></dt>
+<dd><p>ESPN lists only links here. <code>TRUE</code> also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. <code>FALSE</code> (the default) returns the links alone.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Reserved for forward compatibility.</p></dd>
 
@@ -142,6 +156,11 @@ typically lists ~30 head coaches per season.</p></dd>
 <p><code>espn_wch_season_coaches()</code> is the same wrapper for women's college hockey
 (league slug <code>womens-college-hockey</code>): same arguments, same columns.</p>
     </div>
+    <div class="section level2">
+    <h2 id="with-follow-links-true">With <code>follow_links = TRUE</code><a class="anchor" aria-label="anchor" href="#with-follow-links-true"></a></h2>
+
+
+<p>These columns are added after the others. A column ESPN sends for no row of the result is left out.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>first_name</td><td>character</td><td>First name.</td></tr><tr><td>last_name</td><td>character</td><td>Last name.</td></tr><tr><td>birth_place_city</td><td>character</td><td>City of birth.</td></tr><tr><td>birth_place_country</td><td>character</td><td>Country of birth.</td></tr><tr><td>birth_place_state</td><td>character</td><td>State or province of birth.</td></tr><tr><td>date_of_birth</td><td>character</td><td>Date of birth (ISO 8601).</td></tr><tr><td>experience</td><td>integer</td><td>Years of experience.</td></tr><tr><td>headshot_alt</td><td>character</td><td>Headshot alt text.</td></tr><tr><td>headshot_href</td><td>character</td><td>Headshot image URL.</td></tr><tr><td>uid</td><td>character</td><td>ESPN's unique id.</td></tr><tr><td>college_ref</td><td>character</td><td><code>$ref</code> URL for the college.</td></tr><tr><td>person_ref</td><td>character</td><td><code>$ref</code> URL for the person.</td></tr></table></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><a href="family_espn_mch.html">family_espn_mch</a> lists every function in this family.</p></div>

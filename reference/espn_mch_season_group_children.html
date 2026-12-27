@@ -114,6 +114,7 @@
 <span>  season <span class="op">=</span> <span class="fu"><a href="most_recent_nhl_season.html">most_recent_nhl_season</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  season_type <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  <span class="va">group_id</span>,</span>
+<span>  follow_links <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -121,6 +122,7 @@
 <span>  season <span class="op">=</span> <span class="fu"><a href="most_recent_nhl_season.html">most_recent_nhl_season</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  season_type <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  <span class="va">group_id</span>,</span>
+<span>  follow_links <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -145,6 +147,10 @@ conference-level <code>group_id</code> from <code><a href="espn_mch_season_group
 its child divisions.</p></dd>
 
 
+<dt id="arg-follow-links">follow_links<a class="anchor" aria-label="anchor" href="#arg-follow-links"></a></dt>
+<dd><p>ESPN lists only links here. <code>TRUE</code> also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. <code>FALSE</code> (the default) returns the links alone.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Reserved for forward compatibility.</p></dd>
 
@@ -160,6 +166,11 @@ children each:</p><table class="table table"><tr><td>col_name</td><td>types</td>
 <p><code>espn_wch_season_group_children()</code> is the same wrapper for women's college hockey
 (league slug <code>womens-college-hockey</code>): same arguments, same columns.</p>
     </div>
+    <div class="section level2">
+    <h2 id="with-follow-links-true">With <code>follow_links = TRUE</code><a class="anchor" aria-label="anchor" href="#with-follow-links-true"></a></h2>
+
+
+<p>These columns are added after the others. A column ESPN sends for no row of the result is left out.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>name</td><td>character</td><td>Name.</td></tr><tr><td>abbreviation</td><td>character</td><td>Abbreviation.</td></tr><tr><td>is_conference</td><td>logical</td><td>Whether the group is a conference.</td></tr><tr><td>slug</td><td>character</td><td>Name as used in URLs.</td></tr><tr><td>uid</td><td>character</td><td>ESPN's unique id.</td></tr><tr><td>children_ref</td><td>character</td><td><code>$ref</code> URL for the children.</td></tr><tr><td>parent_ref</td><td>character</td><td><code>$ref</code> URL for the parent.</td></tr><tr><td>season_ref</td><td>character</td><td><code>$ref</code> URL for the season.</td></tr><tr><td>standings_ref</td><td>character</td><td><code>$ref</code> URL for the standings.</td></tr><tr><td>teams_ref</td><td>character</td><td><code>$ref</code> URL for the teams.</td></tr></table></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><a href="family_espn_mch.html">family_espn_mch</a> lists every function in this family.</p></div>
@@ -186,10 +197,10 @@ children each:</p><table class="table table"><tr><td>col_name</td><td>types</td>
 <span class="r-in"><span>    <span class="fu">espn_wch_season_group_children</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2026</span>, season_type <span class="op">=</span> <span class="fl">2</span>,</span></span>
 <span class="r-in"><span>                                    group_id <span class="op">=</span> <span class="va">grps</span><span class="op">$</span><span class="va">group_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="op">}</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-26 22:42:21.521928: Invalid arguments or no ESPN womens-college-hockey season groups for 2026 type 2 available!</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-27 03:09:22.017769: Invalid arguments or no ESPN womens-college-hockey season groups for 2026 type 2 available!</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Args: league = "womens-college-hockey", season = 2026, season_type = 2</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Error: replacement has 1 row, data has 0</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-26 22:42:21.54092: Invalid arguments or no ESPN womens-college-hockey season group children for 2026 type 2 group NULL available!</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-27 03:09:22.038184: Invalid arguments or no ESPN womens-college-hockey season group children for 2026 type 2 group NULL available!</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Args: league = "womens-college-hockey", season = 2026, season_type = 2, group_id = NULL</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Error: `group_id` must be a single, non-missing ESPN id.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> data frame with 0 columns and 0 rows</span>

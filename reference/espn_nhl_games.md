@@ -5,7 +5,7 @@
 ## Usage
 
 ``` r
-espn_nhl_games(dates = NULL, limit = 100, ...)
+espn_nhl_games(dates = NULL, limit = 100, follow_links = FALSE, ...)
 ```
 
 ## Arguments
@@ -18,6 +18,12 @@ espn_nhl_games(dates = NULL, limit = 100, ...)
 - limit:
 
   Maximum number of events per page (default `100`).
+
+- follow_links:
+
+  ESPN lists only links here. `TRUE` also reads the record behind each
+  link (one more request for each distinct link, ten at a time) and adds
+  the columns below. `FALSE` (the default) returns the links alone.
 
 - ...:
 
@@ -36,6 +42,23 @@ A `fastRhockey_data` tibble with one row per game event reference:
 | page_count | integer   | Total pages in the collection.               |
 | dates      | character | Dates filter (echoed from arg, if supplied). |
 
+## With `follow_links = TRUE`
+
+These columns are added after the others. A column ESPN sends for no row
+of the result is left out.
+
+|                 |           |                                  |
+|-----------------|-----------|----------------------------------|
+| col_name        | types     | description                      |
+| name            | character | Matchup, away team at home team. |
+| short_name      | character | Matchup in abbreviations.        |
+| date            | character | Start time (ISO 8601, UTC).      |
+| time_valid      | logical   | Whether the start time is set.   |
+| uid             | character | ESPN's unique id.                |
+| league_ref      | character | `$ref` URL for the league.       |
+| season_ref      | character | `$ref` URL for the season.       |
+| season_type_ref | character | `$ref` URL for the season type.  |
+
 ## See also
 
 [family_espn_nhl](https://fastRhockey.sportsdataverse.org/reference/family_espn_nhl.md)
@@ -51,7 +74,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_games(limit = 10))
 #> ── NHL Games data from ESPN core-v2 ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 22:42:44 UTC
+#> ℹ Data updated: 2026-12-27 03:09:49 UTC
 #> # A tibble: 10 × 4
 #>    ref                                                 event_id count page_count
 #>    <chr>                                               <chr>    <int>      <int>

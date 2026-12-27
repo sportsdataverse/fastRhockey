@@ -8,12 +8,14 @@
 espn_mch_season_type_leaders(
   season = most_recent_nhl_season(),
   season_type = 2,
+  follow_links = FALSE,
   ...
 )
 
 espn_wch_season_type_leaders(
   season = most_recent_nhl_season(),
   season_type = 2,
+  follow_links = FALSE,
   ...
 )
 ```
@@ -29,6 +31,13 @@ espn_wch_season_type_leaders(
 
   Season type code: `1`=pre-season, `2`=regular season, `3`=post-season.
   Defaults to `2`.
+
+- follow_links:
+
+  ESPN lists only links here. `TRUE` also reads the player and the team
+  behind each row's links (one more request for each distinct link, ten
+  at a time) and adds the columns below. `FALSE` (the default) returns
+  the links alone.
 
 - ...:
 
@@ -67,6 +76,20 @@ League slug `mens-college-hockey`; `season` is the END year (`2026` =
 hockey (league slug `womens-college-hockey`): same arguments, same
 columns.
 
+## With `follow_links = TRUE`
+
+These columns are added after the others. A column ESPN sends for no row
+of the result is left out.
+
+|                   |           |                                            |
+|-------------------|-----------|--------------------------------------------|
+| col_name          | types     | description                                |
+| athlete_id        | character | ESPN athlete id parsed from `athlete_ref`. |
+| athlete_name      | character | Player's name.                             |
+| team_abbreviation | character | Team's abbreviation.                       |
+| team_id           | character | ESPN team id parsed from `team_ref`.       |
+| team_name         | character | Team's display name.                       |
+
 ## See also
 
 [family_espn_mch](https://fastRhockey.sportsdataverse.org/reference/family_espn_mch.md)
@@ -81,14 +104,14 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_mch_season_type_leaders(season = 2026, season_type = 2))
-#> ✖ 2026-12-26 22:42:24.104593: Invalid arguments or no ESPN mens-college-hockey season type leaders for 2026 type 2 available!
+#> ✖ 2026-12-27 03:09:25.09809: Invalid arguments or no ESPN mens-college-hockey season type leaders for 2026 type 2 available!
 #> ✖ Args: league = "mens-college-hockey", season = 2026, season_type = 2
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/seasons/2026/types/2/leaders
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(espn_wch_season_type_leaders(season = 2026, season_type = 2))
-#> ✖ 2026-12-26 22:42:24.124681: Invalid arguments or no ESPN womens-college-hockey season type leaders for 2026 type 2 available!
+#> ✖ 2026-12-27 03:09:25.119565: Invalid arguments or no ESPN womens-college-hockey season type leaders for 2026 type 2 available!
 #> ✖ Args: league = "womens-college-hockey", season = 2026, season_type = 2
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/seasons/2026/types/2/leaders
 #> data frame with 0 columns and 0 rows

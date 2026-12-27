@@ -51,7 +51,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_stats_seasons())
 #> ── NHL Stats Seasons ────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 22:48:45 UTC
+#> ℹ Data updated: 2026-12-27 03:15:55 UTC
 #> # A tibble: 109 × 23
 #>          id all_star_game_in_use conferences_in_use divisions_in_use end_date   
 #>       <int>                <int>              <int>            <int> <chr>      

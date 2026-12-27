@@ -5,7 +5,7 @@
 ## Usage
 
 ``` r
-espn_nhl_player_awards(athlete_id, ...)
+espn_nhl_player_awards(athlete_id, follow_links = FALSE, ...)
 ```
 
 ## Arguments
@@ -13,6 +13,12 @@ espn_nhl_player_awards(athlete_id, ...)
 - athlete_id:
 
   ESPN athlete identifier (character or numeric).
+
+- follow_links:
+
+  ESPN lists only links here. `TRUE` also reads the record behind each
+  link (one more request for each distinct link, ten at a time) and adds
+  the columns below. `FALSE` (the default) returns the links alone.
 
 - ...:
 
@@ -33,6 +39,18 @@ season-award object (e.g. Hart Trophy, Conn Smythe, etc.).
 | count      | integer   | Total award count.                   |
 | page_count | integer   | Total page count.                    |
 
+## With `follow_links = TRUE`
+
+These columns are added after the others. A column ESPN sends for no row
+of the result is left out.
+
+|             |           |                            |
+|-------------|-----------|----------------------------|
+| col_name    | types     | description                |
+| name        | character | Name.                      |
+| description | character | Description.               |
+| season_ref  | character | `$ref` URL for the season. |
+
 ## See also
 
 [family_espn_nhl](https://fastRhockey.sportsdataverse.org/reference/family_espn_nhl.md)
@@ -48,7 +66,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_player_awards(athlete_id = "3114"))
 #> ── NHL Player Awards data from ESPN core-v2 ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 22:42:51 UTC
+#> ℹ Data updated: 2026-12-27 03:09:52 UTC
 #> # A tibble: 21 × 5
 #>    ref                                      award_id athlete_id count page_count
 #>    <chr>                                    <chr>    <chr>      <int>      <int>

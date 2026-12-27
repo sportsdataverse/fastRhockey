@@ -24,19 +24,19 @@ A `fastRhockey_data` tibble (long): `team_id`, `season_type`,
 ``` r
  try(fox_nhl_team_gamelog("1")) 
 #> ── Fox Sports NHL gamelog ───────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 22:43:34 UTC
+#> ℹ Data updated: 2026-12-27 03:10:33 UTC
 #> # A tibble: 50 × 8
 #>    team_id season_type    category game_id game_date opponent stat       value
 #>    <chr>   <chr>          <chr>    <chr>   <chr>     <chr>    <chr>      <chr>
-#>  1 1       REGULAR SEASON overall  45144   12/22     @NYI     g          2    
-#>  2 1       REGULAR SEASON overall  45144   12/22     @NYI     a          3.0  
-#>  3 1       REGULAR SEASON overall  45144   12/22     @NYI     ga         5    
-#>  4 1       REGULAR SEASON overall  45144   12/22     @NYI     sa         24.0 
-#>  5 1       REGULAR SEASON overall  45144   12/22     @NYI     sv         19.0 
-#>  6 1       REGULAR SEASON overall  45144   12/22     @NYI     sv_percent .792 
-#>  7 1       REGULAR SEASON overall  45144   12/22     @NYI     g_2        1    
-#>  8 1       REGULAR SEASON overall  45144   12/22     @NYI     opp        2    
-#>  9 1       REGULAR SEASON overall  45144   12/22     @NYI     kpct       -    
-#> 10 1       REGULAR SEASON overall  45144   12/22     @NYI     fpwpct     43.1 
+#>  1 1       REGULAR SEASON overall  45158   12/26     NYI      g          5    
+#>  2 1       REGULAR SEASON overall  45158   12/26     NYI      a          8.0  
+#>  3 1       REGULAR SEASON overall  45158   12/26     NYI      ga         2    
+#>  4 1       REGULAR SEASON overall  45158   12/26     NYI      sa         26.0 
+#>  5 1       REGULAR SEASON overall  45158   12/26     NYI      sv         24.0 
+#>  6 1       REGULAR SEASON overall  45158   12/26     NYI      sv_percent .923 
+#>  7 1       REGULAR SEASON overall  45158   12/26     NYI      g_2        1    
+#>  8 1       REGULAR SEASON overall  45158   12/26     NYI      opp        2    
+#>  9 1       REGULAR SEASON overall  45158   12/26     NYI      kpct       -    
+#> 10 1       REGULAR SEASON overall  45158   12/26     NYI      fpwpct     40.7 
 #> # ℹ 40 more rows
 ```

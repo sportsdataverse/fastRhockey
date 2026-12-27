@@ -5,9 +5,19 @@
 ## Usage
 
 ``` r
-espn_mch_season_groups(season = most_recent_nhl_season(), season_type = 2, ...)
+espn_mch_season_groups(
+  season = most_recent_nhl_season(),
+  season_type = 2,
+  follow_links = FALSE,
+  ...
+)
 
-espn_wch_season_groups(season = most_recent_nhl_season(), season_type = 2, ...)
+espn_wch_season_groups(
+  season = most_recent_nhl_season(),
+  season_type = 2,
+  follow_links = FALSE,
+  ...
+)
 ```
 
 ## Arguments
@@ -21,6 +31,12 @@ espn_wch_season_groups(season = most_recent_nhl_season(), season_type = 2, ...)
 
   Season type code: `1`=pre-season, `2`=regular season, `3`=post-season,
   `4`=off-season. Defaults to `2`.
+
+- follow_links:
+
+  ESPN lists only links here. `TRUE` also reads the record behind each
+  link (one more request for each distinct link, ten at a time) and adds
+  the columns below. `FALSE` (the default) returns the links alone.
 
 - ...:
 
@@ -50,6 +66,25 @@ League slug `mens-college-hockey`; `season` is the END year (`2026` =
 hockey (league slug `womens-college-hockey`): same arguments, same
 columns.
 
+## With `follow_links = TRUE`
+
+These columns are added after the others. A column ESPN sends for no row
+of the result is left out.
+
+|               |           |                                    |
+|---------------|-----------|------------------------------------|
+| col_name      | types     | description                        |
+| name          | character | Name.                              |
+| abbreviation  | character | Abbreviation.                      |
+| is_conference | logical   | Whether the group is a conference. |
+| slug          | character | Name as used in URLs.              |
+| uid           | character | ESPN's unique id.                  |
+| children_ref  | character | `$ref` URL for the children.       |
+| parent_ref    | character | `$ref` URL for the parent.         |
+| season_ref    | character | `$ref` URL for the season.         |
+| standings_ref | character | `$ref` URL for the standings.      |
+| teams_ref     | character | `$ref` URL for the teams.          |
+
 ## See also
 
 [family_espn_mch](https://fastRhockey.sportsdataverse.org/reference/family_espn_mch.md)
@@ -65,7 +100,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_season_groups(season = 2026, season_type = 2))
 #> ── MENS-COLLEGE-HOCKEY Season Groups data from ESPN core-v2 ────────────────────
-#> ℹ Data updated: 2026-12-26 22:42:21 UTC
+#> ℹ Data updated: 2026-12-27 03:09:22 UTC
 #> # A tibble: 10 × 4
 #>    ref                                               group_id season season_type
 #>    <chr>                                                <int>  <int>       <int>
@@ -82,7 +117,7 @@ Saiem Gilani
 # }
 # \donttest{
   try(espn_wch_season_groups(season = 2026, season_type = 2))
-#> ✖ 2026-12-26 22:42:21.936969: Invalid arguments or no ESPN womens-college-hockey season groups for 2026 type 2 available!
+#> ✖ 2026-12-27 03:09:22.546921: Invalid arguments or no ESPN womens-college-hockey season groups for 2026 type 2 available!
 #> ✖ Args: league = "womens-college-hockey", season = 2026, season_type = 2
 #> ✖ Error: replacement has 1 row, data has 0
 #> data frame with 0 columns and 0 rows

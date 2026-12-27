@@ -5,12 +5,19 @@
 ## Usage
 
 ``` r
-espn_mch_leaders_core(...)
+espn_mch_leaders_core(follow_links = FALSE, ...)
 
-espn_wch_leaders_core(...)
+espn_wch_leaders_core(follow_links = FALSE, ...)
 ```
 
 ## Arguments
+
+- follow_links:
+
+  ESPN lists only links here. `TRUE` also reads the player and the team
+  behind each row's links (one more request for each distinct link, ten
+  at a time) and adds the columns below. `FALSE` (the default) returns
+  the links alone.
 
 - ...:
 
@@ -47,6 +54,20 @@ League slug `mens-college-hockey`; `season` is the END year (`2026` =
 `espn_wch_leaders_core()` is the same wrapper for women's college hockey
 (league slug `womens-college-hockey`): same arguments, same columns.
 
+## With `follow_links = TRUE`
+
+These columns are added after the others. A column ESPN sends for no row
+of the result is left out.
+
+|                   |           |                                            |
+|-------------------|-----------|--------------------------------------------|
+| col_name          | types     | description                                |
+| athlete_id        | character | ESPN athlete id parsed from `athlete_ref`. |
+| athlete_name      | character | Player's name.                             |
+| team_abbreviation | character | Team's abbreviation.                       |
+| team_id           | character | ESPN team id parsed from `team_ref`.       |
+| team_name         | character | Team's display name.                       |
+
 ## See also
 
 [family_espn_mch](https://fastRhockey.sportsdataverse.org/reference/family_espn_mch.md)
@@ -62,7 +83,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_leaders_core())
 #> ── MENS-COLLEGE-HOCKEY Leaders (core-v2) data from ESPN.com ────────────────────
-#> ℹ Data updated: 2026-12-26 22:42:12 UTC
+#> ℹ Data updated: 2026-12-27 03:09:11 UTC
 #> # A tibble: 7 × 9
 #>   category_name category_display_name category_short_display_name
 #>   <chr>         <chr>                 <chr>                      
@@ -79,7 +100,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_leaders_core())
 #> ── WOMENS-COLLEGE-HOCKEY Leaders (core-v2) data from ESPN.com ──────────────────
-#> ℹ Data updated: 2026-12-26 22:42:12 UTC
+#> ℹ Data updated: 2026-12-27 03:09:11 UTC
 #> # A tibble: 7 × 9
 #>   category_name category_display_name category_short_display_name
 #>   <chr>         <chr>                 <chr>                      
