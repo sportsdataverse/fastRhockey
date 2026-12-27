@@ -2,12 +2,20 @@
 # sportsdataverse-py's pwhl_team_ratings.py, pwhl_market.py and pwhl_player_props.py. The solver, the forecast and the
 # projection are the NHL functions' with the PWHL's constants, on PWHL inputs.
 
+# The league wrote the team's name without its accent in 2023-24 only; the team id never changed.
+.pwhl_one_spelling <- function(frame, columns) {
+  for (column in intersect(columns, names(frame))) {
+    frame[[column]][frame[[column]] %in% "Montreal"] <- "Montr\u00e9al"
+  }
+  frame
+}
+
 .pwhl_schedule_sides <- function(schedule, game_info, call = rlang::caller_env()) {
   .need_columns(schedule, c("game_id", "season", "game_type", "home_team_id", "home_team", "away_team_id",
                             "away_team"), "schedule", "Pass {.fn load_pwhl_schedule} output.", call = call)
   .need_columns(game_info, c("game_id", "game_date_iso"), "game_info", "Pass {.fn load_pwhl_game_info} output.",
                 call = call)
-  s <- as.data.frame(schedule)
+  s <- .pwhl_one_spelling(as.data.frame(schedule), c("home_team", "away_team"))
   # the schedule's own game_date has no year
   day <- as.Date(substr(as.character(game_info$game_date_iso), 1, 10), optional = TRUE)
   day <- day[match(.as_int_id(s$game_id), .as_int_id(game_info$game_id))]
@@ -63,7 +71,9 @@
 #'   [load_pwhl_game_info()] output for those seasons; `NULL` downloads them.
 #'
 #' @return `pwhl_team_ratings()`: a tibble, one row per season and team, with the
-#'   columns of [nhl_team_ratings()]. `net_z` is over all the rows.
+#'   columns of [nhl_team_ratings()]. `net_z` is over all the rows. The 2023-24
+#'   schedule spells Montreal without its accent; these functions give it the
+#'   accent in every season.
 #'   `pwhl_predict_games()` and `pwhl_game_total()`: the columns of
 #'   [nhl_predict_games()] and [nhl_game_total()].
 #'
@@ -122,13 +132,15 @@ pwhl_team_ratings <- function(seasons, as_of_date = NULL, xg_model = NULL, pbp =
 #'   `pwhl_team_ratings()` output for `ratings`.
 #' @export
 pwhl_predict_games <- function(games, ratings, odds = NULL) {
-  nhl_predict_games(games, ratings, odds = odds, league = "pwhl")
+  games <- .pwhl_one_spelling(games, c("home_team", "away_team"))
+  nhl_predict_games(games, .pwhl_one_spelling(ratings, "team"), odds = odds, league = "pwhl")
 }
 
 #' @rdname pwhl_team_ratings
 #' @export
 pwhl_game_total <- function(games, ratings) {
-  nhl_game_total(games, ratings, league = "pwhl")
+  games <- .pwhl_one_spelling(games, c("home_team", "away_team"))
+  nhl_game_total(games, .pwhl_one_spelling(ratings, "team"), league = "pwhl")
 }
 
 #' **PWHL live win probability**
@@ -205,6 +217,7 @@ pwhl_player_props <- function(seasons, as_of_date = NULL, stats = c("shots", "po
     team_abbrev = sides$team[at], shots_on_goal = as.integer(b$shots), points = as.integer(b$points)
   )[!is.na(at), ]
   .player_props(box, as_of_date, stats, .prediction_constants("pwhl"), function() {
-    ratings %||% pwhl_team_ratings(seasons, as_of_date = as_of_date, schedule = schedule, game_info = game_info)
+    if (!is.null(ratings)) return(.pwhl_one_spelling(ratings, "team"))
+    pwhl_team_ratings(seasons, as_of_date = as_of_date, schedule = schedule, game_info = game_info)
   })
 }

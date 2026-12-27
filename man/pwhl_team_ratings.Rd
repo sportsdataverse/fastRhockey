@@ -38,7 +38,9 @@ the shots before it.}
 }
 \value{
 \code{pwhl_team_ratings()}: a tibble, one row per season and team, with the
-columns of \code{\link[=nhl_team_ratings]{nhl_team_ratings()}}. \code{net_z} is over all the rows.
+columns of \code{\link[=nhl_team_ratings]{nhl_team_ratings()}}. \code{net_z} is over all the rows. The 2023-24
+schedule spells Montreal without its accent; these functions give it the
+accent in every season.
 \code{pwhl_predict_games()} and \code{pwhl_game_total()}: the columns of
 \code{\link[=nhl_predict_games]{nhl_predict_games()}} and \code{\link[=nhl_game_total]{nhl_game_total()}}.
 }
