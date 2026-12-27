@@ -218,7 +218,8 @@ pwhl_player_props <- function(seasons, as_of_date = NULL, stats = c("shots", "po
     team_abbrev = sides$team[at], shots_on_goal = as.integer(b$shots), points = as.integer(b$points)
   )[!is.na(at), ]
   .player_props(box, as_of_date, stats, .prediction_constants("pwhl"), function() {
-    if (!is.null(ratings)) return(.pwhl_one_spelling(ratings, "team"))
-    pwhl_team_ratings(seasons, as_of_date = as_of_date, schedule = schedule, game_info = game_info)
+    ratings <- ratings %||%
+      pwhl_team_ratings(seasons, as_of_date = as_of_date, schedule = schedule, game_info = game_info)
+    .pwhl_one_spelling(ratings, "team")
   })
 }

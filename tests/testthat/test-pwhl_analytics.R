@@ -179,6 +179,8 @@ test_that("Montreal has one name, however the schedule spells it", {
   props <- function(s, r) pwhl_player_props(2026, box = box, ratings = r, schedule = s, game_info = info)
   expect_gt(nrow(props(schedule, now)), 0)
   expect_equal(props(old, old_ratings), props(schedule, now))
+  local_mocked_bindings(load_pwhl_pbp = function(...) pbp) # without ratings it rates the teams itself
+  expect_equal(props(old, NULL), props(schedule, now))
 })
 
 test_that("the PWHL ratings and forecasts match sportsdataverse-py", {
