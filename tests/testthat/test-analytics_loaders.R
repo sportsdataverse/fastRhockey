@@ -1,8 +1,7 @@
-# The analytics loaders: offline against fixtures recorded from the producers'
-# dry-run builds (fixtures/analytics_loaders/README.md), live against the
-# release when its tag is published. The tags were not published when these
-# loaders were written, so the live tests accept a missing tag (an empty frame
-# with a warning) and check the columns only when rows come back.
+# The analytics loaders: offline against rows of the published releases
+# (fixtures/analytics_loaders/README.md), live against the releases themselves.
+# pwhl_special_teams_value has no release yet: its fixture is from a dry run,
+# and its live call returns an empty frame with a warning.
 
 analytics_fixture <- function(file) {
   testthat::test_path("fixtures", "analytics_loaders", file)
@@ -72,7 +71,6 @@ test_that("analytics loaders read {tag}/{tag}_{season}.rds with the documented c
       tag, "/", tag, "_", season, ".rds"
     ), label = tag)
     expect_s3_class(out, "fastRhockey_data")
-    if (tag == "nhl_special_teams_value") next # not in the dry run yet: URL only
     expect_gt(nrow(out), 0)
     expect_identical(col_types(out), analytics_types[[tag]], label = tag)
     # Every tag's season is the end year, as the loaders' seasons are.
@@ -80,14 +78,15 @@ test_that("analytics loaders read {tag}/{tag}_{season}.rds with the documented c
   }
 })
 
-test_that("game predictions keep sdv-py's NA rows: NaN home_win_prob, NA elsewhere", {
+test_that("game predictions are NA, not NaN, for a team that has not played yet", {
   for (tag in c("nhl_game_predictions", "pwhl_game_predictions")) {
     x <- readRDS(analytics_fixture(paste0(tag, "_", analytics_loaders[[tag]][[2]], ".rds")))
     na_rows <- is.na(x$exp_margin)
     expect_true(any(na_rows), label = paste(tag, "has NA rows"))
-    expect_true(all(is.nan(x$home_win_prob[na_rows])), label = tag)
-    expect_true(all(is.na(x$exp_total[na_rows]) & !is.nan(x$exp_total[na_rows])), label = tag)
-    expect_false(anyNA(x$home_win_prob[!na_rows]), label = tag)
+    for (column in c("home_win_prob", "exp_total")) {
+      expect_identical(is.na(x[[column]]), na_rows, label = paste(tag, column))
+      expect_false(any(is.nan(x[[column]])), label = paste(tag, column))
+    }
   }
 })
 
@@ -100,22 +99,18 @@ test_that("NHL analytics loaders read the published release", {
   skip_on_cran()
   skip_nhl_test()
   for (tag in grep("^nhl_", names(analytics_loaders), value = TRUE)) {
-    # An unpublished tag returns an empty frame with a warning; any error fails.
-    x <- suppressWarnings(analytics_loaders[[tag]][[1]](2024))
-    if (nrow(x) > 0) {
-      expect_identical(col_types(x), analytics_types[[tag]], label = tag)
-    }
+    x <- analytics_loaders[[tag]][[1]](2024)
+    expect_gt(nrow(x), 0)
+    expect_identical(col_types(x), analytics_types[[tag]], label = tag)
   }
 })
 
 test_that("PWHL analytics loaders read the published release", {
   skip_on_cran()
   skip_pwhl_test()
-  for (tag in grep("^pwhl_", names(analytics_loaders), value = TRUE)) {
-    # An unpublished tag returns an empty frame with a warning; any error fails.
-    x <- suppressWarnings(analytics_loaders[[tag]][[1]](2025))
-    if (nrow(x) > 0) {
-      expect_identical(col_types(x), analytics_types[[tag]], label = tag)
-    }
+  for (tag in c("pwhl_team_ratings", "pwhl_game_predictions")) {
+    x <- analytics_loaders[[tag]][[1]](2025)
+    expect_gt(nrow(x), 0)
+    expect_identical(col_types(x), analytics_types[[tag]], label = tag)
   }
 })

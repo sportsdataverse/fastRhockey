@@ -27,7 +27,7 @@ A \code{fastRhockey_data} tibble, one row per team and game date:\tabular{lll}{
    col_name \tab types \tab description \cr
    season \tab integer \tab Season end year. \cr
    as_of_date \tab Date \tab The game date the ratings are for (games before it only). \cr
-   team \tab character \tab Team name, as in \code{\link[=load_pwhl_schedule]{load_pwhl_schedule()}}. \cr
+   team \tab character \tab Team name, spelled the same in every season (the 2024 schedule leaves out Montreal's accent). \cr
    adj_xgf \tab double \tab Opponent-adjusted xG for per game, shrunk toward the league mean by games played. \cr
    adj_xga \tab double \tab Opponent-adjusted xG against per game, shrunk the same way. \cr
    adj_xg_net \tab double \tab \code{adj_xgf - adj_xga}. \cr
