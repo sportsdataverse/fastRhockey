@@ -243,6 +243,19 @@ reference:
       - "`pwhl_game_shifts`"
       - "`pwhl_player_toi`"
       - "`pwhl_game_corsi`"
+  - subtitle: PWHL Value and Forecasts
+    desc: >
+      Expected goals, player ratings, on-ice tables and forecasts computed from
+      the released PWHL play-by-play and shift charts, ported from
+      sportsdataverse-py
+    contents:
+      - "`pwhl_shot_xg`"
+      - "`pwhl_player_impact`"
+      - "`pwhl_shot_value`"
+      - "`pwhl_game_tables`"
+      - "`pwhl_team_ratings`"
+      - "`pwhl_in_game_win_prob`"
+      - "`pwhl_player_props`"
   - title: "AHL Data"
   - subtitle: AHL Endpoint Family
     desc: Live HockeyTech wrappers for the American Hockey League
@@ -670,6 +683,21 @@ reference:
       - "`nhl_shot_quality`"
       - "`nhl_shot_features`"
       - "`nhl_edge_skating_value`"
+      - "`nhl_shot_value`"
+      - "`nhl_shot_value_summary`"
+      - "`nhl_shooting_talent`"
+      - "`nhl_arena_adjusted_shots`"
+      - "`nhl_deserve_to_win`"
+  - subtitle: "On-ice, team and goalie tables"
+    desc: >
+      One row per player, line, team or goalie, game and situation, from the
+      released play-by-play and shift charts
+    contents:
+      - "`nhl_skater_games`"
+      - "`nhl_line_games`"
+      - "`nhl_team_games`"
+      - "`nhl_goalie_games`"
+      - "`nhl_shot_shift_context`"
   - subtitle: "Microstat values"
     desc: >
       Faceoffs, penalties, passing and zone entries, from the NHL's own
@@ -692,6 +720,8 @@ reference:
       - "`nhl_in_game_win_prob`"
       - "`nhl_player_props`"
       - "`nhl_goalie_saves`"
+      - "`nhl_starting_goalies`"
+      - "`nhl_player_projection`"
   - title: Included data
     desc: Data included within the package
     contents:

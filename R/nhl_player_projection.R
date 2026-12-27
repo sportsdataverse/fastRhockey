@@ -11,15 +11,20 @@
            blocked_shots = c(0.4, 0.3, 8))
 )
 .pp_toi <- list(F = c(0.1, 0.1, 3), D = c(0.1, 0.1, 5))
-# Share of the schedule played: intercept, then the shares of last season, two ago and three ago.
-.pp_games <- list(F = c(0.0757, 0.7586, 0.0856, -0.0660), D = c(0.0706, 0.7570, 0.1059, -0.0762))
+# Log odds of a game of the schedule being played: intercept, share of last season's and of the season before's
+# schedule, share of last season's final 30 days, ice time a game over the position's (latest season), whether they
+# played last season, and tens of years from 26 (also taken when an age is not known) and their square.
+.pp_games <- list(F = c(-5.177, 1.731, 0.698, 0.653, 2.628, 1.454, -1.223, 0.011),
+                  D = c(-5.258, 2.124, 0.785, 0.297, 2.641, 1.403, -1.198, 0.001))
+.pp_late_days <- 30
+.pp_age <- 26
 
 # Regular-season games a team plays.
 .scheduled_games <- function(season) {
   if (season == 2013L) 48 else if (season == 2021L) 56 else if (season >= 2027L) 84 else 82
 }
 
-# One row per skater and regular season: games, hours of ice time, share of the schedule, counts and position.
+# One row per skater and regular season: games, ice time, shares of the schedule and its end, counts, position.
 .skater_seasons <- function(box) {
   id <- .as_int_id(box$game_id)
   b <- box[(id %/% 10000L %% 100L) %in% 2L, , drop = FALSE]
@@ -31,6 +36,10 @@
   hours <- rep(NA_real_, nrow(b))
   hours[good] <- (as.numeric(sub(":.*$", "", toi[good])) * 60 + as.numeric(sub("^.*:", "", toi[good]))) / 3600
   key <- paste(season, player)
+  day <- as.Date(substr(as.character(b$game_date), 1, 10))
+  seasons <- unique(season)
+  final <- vapply(seasons, function(y) max(as.numeric(day[season == y]), na.rm = TRUE), numeric(1))
+  late <- (as.numeric(day) > final[match(season, seasons)] - .pp_late_days) %in% TRUE
   first <- !duplicated(key)
   last <- !duplicated(key, fromLast = TRUE)
   group <- match(key, key[first])
@@ -42,19 +51,23 @@
   gp <- total(rep(1, nrow(b)))
   out <- data.frame(
     season = season[first], player_id = player[first], player_name = latest(b$player_name),
-    team_abbrev = latest(b$team_abbrev), gp = gp, hours = total(hours)
+    team_abbrev = latest(b$team_abbrev), gp = gp, hours = total(hours), late = total(late)
   )
   known <- total(!is.na(b$position))
   out$position_group <- ifelse(known > 0 & total(b$position %in% "D") / known > 0.5, "D", "F")
   for (s in .pp_stats) out[[s]] <- total(b[[s]])
   # the mean over the league, because the season stopped at 68 to 71 games a team in 2019-20
-  sides <- unique(data.frame(season = season, game = .as_int_id(b$game_id), team = .as_int_id(b$team_id)))
-  seasons <- unique(season)
-  team_games <- vapply(seasons, function(y) {
-    of <- sides[sides$season == y, ]
-    nrow(of) / length(unique(of$team))
-  }, numeric(1))
-  out$share <- pmin(pmax(out$gp / team_games[match(out$season, seasons)], 0), 1)
+  sides <- data.frame(season = season, game = .as_int_id(b$game_id), team = .as_int_id(b$team_id))
+  share <- function(played, sides) {
+    sides <- unique(sides)
+    team_games <- vapply(seasons, function(y) {
+      of <- sides[sides$season == y, ]
+      nrow(of) / length(unique(of$team))
+    }, numeric(1))
+    pmin(pmax(played / team_games[match(out$season, seasons)], 0), 1)
+  }
+  out$share <- share(out$gp, sides)
+  out$late <- share(out$late, sides[late, ])
   out[order(out$season, out$player_id), ]
 }
 
@@ -76,11 +89,14 @@
     last_season = recent$season, prior_toi = as.numeric(tapply(history$hours, who, sum))
   )
   toi <- .pp_toi[[group]]
-  league_toi <- (hours / by_lag(history$gp))[[1]]
+  league_tois <- hours / by_lag(history$gp)
+  league_toi <- league_tois[[1]]
   out$toi_per_game <- 60 * (weighted(history$hours, toi) + toi[3] * league_toi) / (weighted(history$gp, toi) + toi[3])
-  coefficients <- .pp_games[[group]]
-  share <- as.numeric(tapply(history$share * coefficients[-1][at], who, sum)) + coefficients[1]
-  out$share <- pmin(pmax(share, 0), 1)
+  of_lag <- function(column, lag) as.numeric(tapply(ifelse(at == lag, history[[column]], 0), who, sum))
+  age <- (ifelse(is.na(recent$age), .pp_age, recent$age) - .pp_age) / 10
+  terms <- cbind(1, of_lag("share", 1), of_lag("share", 2), of_lag("late", 1),
+                 recent$hours / recent$gp / as.numeric(league_tois)[recent$lag], recent$lag == 1, age, age^2)
+  out$share <- stats::plogis(as.numeric(terms %*% .pp_games[[group]]))
   for (s in .pp_stats) {
     w <- .pp_rates[[group]][[s]]
     league <- by_lag(history[[s]]) / hours
@@ -91,6 +107,32 @@
   out
 }
 
+# Every skater of the seasons `first` to `last` in the NHL's bios report: player_id and birth_date, 100 a request.
+.skater_births <- function(first, last) {
+  # the host answers 400 unless the parameters and the season bounds come in this order
+  seasons <- sprintf("gameTypeId=2 and seasonId<=%d%d and seasonId>=%d%d", last - 1L, last, first - 1L, first)
+  sort <- "[{\"property\":\"playerId\",\"direction\":\"ASC\"}]"
+  pages <- list()
+  repeat {
+    url <- paste0("https://api.nhle.com/stats/rest/en/skater/bios?isAggregate=true&isGame=false&start=",
+                  100L * length(pages), "&limit=100&sort=", utils::URLencode(sort, reserved = TRUE), "&cayenneExp=",
+                  utils::URLencode(seasons, reserved = TRUE))
+    res <- .retry_request(url)
+    check_status(res)
+    d <- jsonlite::fromJSON(.resp_text(res))$data
+    pages[[length(pages) + 1L]] <- if (NROW(d)) data.frame(player_id = d$playerId, birth_date = as.character(d$birthDate))
+    if (NROW(d) < 100L) break
+  }
+  do.call(rbind, pages)
+}
+
+# Whole years on October 1 of the season that ends in `season`.
+.age_on_opening <- function(birth, season) {
+  birth <- as.POSIXlt(as.Date(as.character(birth)))
+  not_yet <- birth$mon > 9 | (birth$mon == 9 & birth$mday > 1)
+  as.integer(season - 1L - (birth$year + 1900L) - not_yet)
+}
+
 #' **NHL player projections**
 #'
 #' @description What every NHL skater should do next regular season, from the
@@ -98,16 +140,20 @@
 #'
 #'   Goals, assists, shots, hits and blocked shots per 60 minutes are averaged
 #'   over the three seasons, the latest counting most, and pulled toward the
-#'   league rate at the skater's position; games and ice time are projected the
-#'   same way. It is the simple forecast a better one has to beat: it does not
-#'   know a player's age, new team or injury, and runs high for players past 28.
-#'   Skaters with no NHL game in the three seasons have no row, and goalies are
-#'   not projected.
+#'   league rate at the skater's position; ice time a game is projected the same
+#'   way. Games come from how much they played in the last two seasons and in the
+#'   last month of the latest, their ice time a game and their age. It is the
+#'   simple forecast a better one has to beat: it does not know a new team, an
+#'   injury or a retirement, and its rates do not know a player's age, so they
+#'   run high past 28. Skaters with no NHL game in the three seasons have no
+#'   row, and goalies are not projected.
 #'
 #' @param season Season to project, as the year it ends in (2027 is 2026-27);
 #'   2013 or later.
 #' @param box [load_nhl_skater_boxscores()] output for the three seasons before
 #'   it; `NULL` downloads them.
+#' @param births `player_id` and `birth_date` of the skaters. `NULL` reads the
+#'   NHL's bios report, about 15 requests. A skater it lacks counts as 26.
 #' @param season_games Games a team plays that season; `NULL` is the NHL
 #'   schedule's length (84 from 2026-27, 82 before, 48 and 56 in the two
 #'   shortened seasons).
@@ -142,16 +188,16 @@
 #' @seealso [nhl_player_props()] for single games.
 #' @export
 #' @examplesIf interactive()
-#' # Downloads three seasons of skater box scores.
+#' # Downloads three seasons of skater box scores and the skaters' birth dates.
 #' try(head(nhl_player_projection(2027)[, c("player_name", "games", "goals", "assists", "points")]))
-nhl_player_projection <- function(season, box = NULL, season_games = NULL) {
+nhl_player_projection <- function(season, box = NULL, births = NULL, season_games = NULL) {
   season <- suppressWarnings(as.integer(season))
   if (length(season) != 1L || is.na(season) || season < 2013L) {
     cli::cli_abort("{.arg season} must be one season, 2013 or later: the box scores start in 2010 and three are read.")
   }
   box <- as.data.frame(box %||% load_nhl_skater_boxscores((season - 3L):(season - 1L)))
-  .need_columns(box, c("game_id", "season", "team_id", "team_abbrev", "player_id", "player_name", "position", "toi",
-                       .pp_stats), "box", "Pass {.fn load_nhl_skater_boxscores} output.")
+  .need_columns(box, c("game_id", "game_date", "season", "team_id", "team_abbrev", "player_id", "player_name",
+                       "position", "toi", .pp_stats), "box", "Pass {.fn load_nhl_skater_boxscores} output.")
   history <- .skater_seasons(box)
   if (!any(history$season == season - 1L)) {
     before <- season - 1L
@@ -159,6 +205,9 @@ nhl_player_projection <- function(season, box = NULL, season_games = NULL) {
   }
   history <- history[history$season >= season - 3L & history$season < season, ]
   history$lag <- season - history$season
+  births <- births %||% .skater_births(season - 3L, season - 1L)
+  .need_columns(births, c("player_id", "birth_date"), "births")
+  history$age <- .age_on_opening(births$birth_date, season)[match(history$player_id, .as_int_id(births$player_id))]
   # a skater is one position throughout: the latest season's
   recent <- history[order(history$lag), ]
   history$position_group <- recent$position_group[match(history$player_id, recent$player_id)]

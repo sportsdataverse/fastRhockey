@@ -152,7 +152,7 @@ Code that upgrades from 1.0.0 may need to change.
   Needs the Matrix package (Suggests).
 * The rest of sportsdataverse-py's NHL value and forecasting functions, each
   with a parity test that replays its output on real games (R 4.5 against
-  sportsdataverse-py 09edbe956a96):
+  sportsdataverse-py 94363edf):
   * `nhl_shot_quality()` and `nhl_shot_features()`: its second shot model, one
     model for every strength that also gives the chance of a rebound, a freeze
     and each other way a shot can end. It is the default of the player-impact
@@ -170,6 +170,25 @@ Code that upgrades from 1.0.0 may need to change.
     `nhl_total_goals_distribution()` and `nhl_in_game_win_prob()`.
   * `nhl_player_props()` and `nhl_goalie_saves()`: shots, points and saves
     expected in each game.
+  * `nhl_shot_value()`, `nhl_shot_value_summary()`, `nhl_shooting_talent()`,
+    `nhl_deserve_to_win()` and `nhl_arena_adjusted_shots()`: what each shot was
+    worth, who finishes better than average, how often a team wins a game with
+    those shots, and shot locations corrected for the arena's scorer.
+  * `nhl_skater_games()`, `nhl_skater_totals()`, `nhl_line_games()`,
+    `nhl_team_games()`, `nhl_goalie_games()` and `nhl_shot_shift_context()`:
+    ice time, on-ice and individual numbers per game and situation.
+  * `nhl_starting_goalies()`: the chance that each goalie starts. The model
+    ships with the package (245 KB).
+  * `nhl_player_projection()`: next season's games, goals, assists and shots.
+* The same analytics for the PWHL, with that league's own rates and expected
+  goals: `pwhl_shot_xg()` and `pwhl_fit_shot_xg()`, `pwhl_goalie_gsax()`,
+  `pwhl_skater_rapm()`, `pwhl_unit_ratings()`, `pwhl_special_teams_value()`,
+  `pwhl_skater_war()`, `pwhl_shot_value()`, `pwhl_shooting_talent()`,
+  `pwhl_arena_adjusted_shots()`, `pwhl_skater_games()`, `pwhl_line_games()`,
+  `pwhl_team_games()`, `pwhl_goalie_games()`, `pwhl_shot_shift_context()`,
+  `pwhl_team_ratings()`, `pwhl_predict_games()`, `pwhl_game_total()`,
+  `pwhl_in_game_win_prob()` and `pwhl_player_props()`. Every one is tested
+  against sportsdataverse-py on real games.
 * ESPN college hockey follow-ups: the `espn_mch_*` / `espn_wch_*` wrappers take
   the sportsdataverse-py arguments the shared helpers used to drop (scoreboard
   `week`, `season_type`, `groups`, `limit`; standings `group`,

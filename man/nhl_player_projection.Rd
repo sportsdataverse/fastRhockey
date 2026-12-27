@@ -4,7 +4,7 @@
 \alias{nhl_player_projection}
 \title{\strong{NHL player projections}}
 \usage{
-nhl_player_projection(season, box = NULL, season_games = NULL)
+nhl_player_projection(season, box = NULL, births = NULL, season_games = NULL)
 }
 \arguments{
 \item{season}{Season to project, as the year it ends in (2027 is 2026-27);
@@ -12,6 +12,9 @@ nhl_player_projection(season, box = NULL, season_games = NULL)
 
 \item{box}{\code{\link[=load_nhl_skater_boxscores]{load_nhl_skater_boxscores()}} output for the three seasons before
 it; \code{NULL} downloads them.}
+
+\item{births}{\code{player_id} and \code{birth_date} of the skaters. \code{NULL} reads the
+NHL's bios report, about 15 requests. A skater it lacks counts as 26.}
 
 \item{season_games}{Games a team plays that season; \code{NULL} is the NHL
 schedule's length (84 from 2026-27, 82 before, 48 and 56 in the two
@@ -50,15 +53,17 @@ last three. A port of sportsdataverse-py's \code{nhl_player_projection()}.
 
 Goals, assists, shots, hits and blocked shots per 60 minutes are averaged
 over the three seasons, the latest counting most, and pulled toward the
-league rate at the skater's position; games and ice time are projected the
-same way. It is the simple forecast a better one has to beat: it does not
-know a player's age, new team or injury, and runs high for players past 28.
-Skaters with no NHL game in the three seasons have no row, and goalies are
-not projected.
+league rate at the skater's position; ice time a game is projected the same
+way. Games come from how much they played in the last two seasons and in the
+last month of the latest, their ice time a game and their age. It is the
+simple forecast a better one has to beat: it does not know a new team, an
+injury or a retirement, and its rates do not know a player's age, so they
+run high past 28. Skaters with no NHL game in the three seasons have no
+row, and goalies are not projected.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-# Downloads three seasons of skater box scores.
+# Downloads three seasons of skater box scores and the skaters' birth dates.
 try(head(nhl_player_projection(2027)[, c("player_name", "games", "goals", "assists", "points")]))
 \dontshow{\}) # examplesIf}
 }

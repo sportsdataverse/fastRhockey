@@ -399,11 +399,11 @@ nhl_shot_quality <- function(pbp, players = NULL) {
 # penalties they were fitted at. A replacement level only means something beside the ratings of the same grid.
 .NHL_IMPACT <- list(
   v1 = list(
-    goals_per_win = 6.596, replacement_ev_off = 2.36, replacement_ev_def = 2.64, league_xg_rate_ev = 2.55,
+    goals_per_win = 6.081, replacement_ev_off = 2.36, replacement_ev_def = 2.64, league_xg_rate_ev = 2.55,
     league_xg_rate_pp = 4.98, league_xg_rate_pk = 4.98, penalty_goal_weight = 0.18, faceoff_goal_weight = 0.02
   ),
   v2 = list(
-    goals_per_win = 6.596, replacement_ev_off = 2.38, replacement_ev_def = 2.68, league_xg_rate_ev = 2.60,
+    goals_per_win = 6.081, replacement_ev_off = 2.38, replacement_ev_def = 2.68, league_xg_rate_ev = 2.60,
     league_xg_rate_pp = 5.00, league_xg_rate_pk = 5.00, penalty_goal_weight = 0.18, faceoff_goal_weight = 0.02
   )
 )
