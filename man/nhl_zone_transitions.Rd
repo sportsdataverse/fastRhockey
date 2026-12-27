@@ -33,7 +33,8 @@ worth in expected goals. A port of sportsdataverse-py's
 The feed does not record entries, so these are read off the plays that show
 who has the puck. A team's play in the offensive zone after one of its own
 in the neutral or defensive zone is an entry; one in the neutral zone after
-the defensive zone is an exit. An entry is controlled when the same team
+the defensive zone is an exit. A team's first such play of a period is
+neither. An entry is controlled when the same team
 also makes the very next such play within four seconds. Treat the
 controlled share as an approximation, or pass \code{tags}.
 }

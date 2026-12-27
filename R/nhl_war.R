@@ -80,23 +80,26 @@
 #' })
 nhl_skater_war <- function(pbp, shifts, xg_scored = FALSE, xg_model = NULL, players = NULL) {
   xg_model <- .impact_shot_model(pbp, xg_scored, xg_model)
-  empty <- .war_empty()
   if (NROW(pbp) == 0 || NROW(shifts) == 0) {
-    return(empty)
+    return(.war_empty())
   }
   .need_columns(pbp, c("event_type", "event_player_1_id", "event_player_2_id"), "pbp",
                 "Pass a frame shaped like {.fn load_nhl_pbp_full} output.")
+  .skater_war(.impact_score_shots(pbp, xg_scored, xg_model, players), shifts, .NHL_IMPACT[[xg_model]])
+}
+
+# The composite from plays that carry their `xg`, against the rates of `cfg`.
+.skater_war <- function(scored, shifts, cfg) {
   rlang::check_installed("Matrix", reason = "to fit the RAPM ridge.")
-  cfg <- .NHL_IMPACT[[xg_model]]
-  # both parts read the same intervals, so the shots are scored and the intervals built once
-  scored <- .impact_score_shots(pbp, xg_scored, xg_model, players)
+  empty <- .war_empty()
+  # both parts read the same intervals, so the intervals are built once
   stints <- nhl_build_stints(shifts, .by_event_idx(scored))
   rapm <- .rapm_fit(stints, lam = NULL, strength_states = "5v5", lambda_grid = .RAPM_GRID)
   if (nrow(rapm) == 0) {
     return(empty)
   }
   special <- .special_teams_from_stints(stints, cfg)
-  other <- .war_faceoffs_penalties(pbp, cfg)
+  other <- .war_faceoffs_penalties(scored, cfg)
   ids <- sort(unique(c(rapm$player_id, special$player_id, other$player_id)))
   of <- function(d, col) {
     v <- d[[col]][match(ids, d$player_id)]

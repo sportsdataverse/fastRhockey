@@ -62,21 +62,25 @@
 #' # Downloads the season's skater box scores and play-by-play.
 #' try(head(nhl_player_props(2026, stats = "shots")))
 nhl_player_props <- function(seasons, as_of_date = NULL, stats = c("shots", "points"), box = NULL, ratings = NULL) {
+  .player_props(box %||% load_nhl_skater_boxscores(seasons), as_of_date, stats, .prediction_constants(),
+                function() ratings %||% nhl_team_ratings(seasons, as_of_date = as_of_date))
+}
+
+.player_props <- function(box, as_of_date, stats, const, rate, call = rlang::caller_env()) {
   stat_column <- c(shots = "shots_on_goal", points = "points")
   if (!(is.character(stats) && length(stats) > 0 && all(stats %in% names(stat_column)))) {
-    cli::cli_abort("{.arg stats} must be {.val shots}, {.val points} or both.")
+    cli::cli_abort("{.arg stats} must be {.val shots}, {.val points} or both.", call = call)
   }
-  cutoff <- if (!is.null(as_of_date)) .as_day(as_of_date, "as_of_date")
-  box <- as.data.frame(box %||% load_nhl_skater_boxscores(seasons))
+  cutoff <- if (!is.null(as_of_date)) .as_day(as_of_date, "as_of_date", call = call)
+  box <- as.data.frame(box)
   .need_columns(box, c("game_id", "season", "game_date", "team_abbrev", "player_id", "position", stat_column[stats]),
-                "box", "Pass {.fn load_nhl_skater_boxscores} output.")
+                "box", "Pass {.fn load_nhl_skater_boxscores} output.", call = call)
   box$date <- as.Date(as.character(box$game_date))
   box <- box[!is.na(box$position) & box$position != "G", , drop = FALSE]
   if (!is.null(cutoff)) box <- box[!is.na(box$date) & box$date < cutoff, , drop = FALSE]
   if (nrow(box) == 0) {
     return(.props_empty())
   }
-  const <- .prediction_constants()
   box$game_id <- .as_int_id(box$game_id)
   box$player_id <- .as_int_id(box$player_id)
   box$team <- as.character(box$team_abbrev)
@@ -86,8 +90,8 @@ nhl_player_props <- function(seasons, as_of_date = NULL, stats = c("shots", "poi
   box$opp_team <- sides$team_opp[match(paste(box$game_id, box$team), paste(sides$game_id, sides$team))]
   box <- box[order(box$player_id, box$date, na.last = FALSE), , drop = FALSE]
 
-  ratings <- ratings %||% nhl_team_ratings(seasons, as_of_date = as_of_date)
-  .need_columns(ratings, c("team", "adj_xgf", "adj_xga"), "ratings", "Pass {.fn nhl_team_ratings} output.")
+  ratings <- rate()
+  .need_columns(ratings, c("team", "adj_xgf", "adj_xga"), "ratings", "Pass {.fn nhl_team_ratings} output.", call = call)
   own <- match(box$team, ratings$team)
   opp <- match(box$opp_team, ratings$team)
   avg_xga <- if (nrow(ratings) > 0) mean(ratings$adj_xga) else const$avg_xgf
