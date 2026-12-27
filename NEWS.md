@@ -250,6 +250,11 @@ Code that upgrades from 1.0.0 may need to change.
   `clock` was a minute low on a whole minute (3:00 played read 16:00, now
   17:00) and -1:00 at a period's end. `sec_from_start` restarted at the third
   overtime and on the rows of overtime goals.
+* `nhl_game_feed()` and `nhl_game_pbp()` count a shift the league's chart lists
+  twice as one shift. With another start or end on the second listing, the
+  player stayed on or off the ice in `home_on_*`, `away_on_*`, `home_goalie`
+  and `away_goalie` to the end of the game: in game 2023020504 the home skaters
+  matched the feed's own count on 171 of 326 plays, now on 321.
 * `nhl_game_shifts()` returns the overtime shifts of a regular-season game when
   the league's shiftcharts response is empty and it reads the time-on-ice
   reports instead. The reports label that period `OT`, and every shift in it

@@ -1055,7 +1055,7 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
     away_roster <- rosters %>%
         dplyr::filter(.data$team_abbr == away_abbr)
 
-    # For each player, detect on/off via cumsum of str_detect in ids_on/ids_off
+    # For each player, on/off is the cumsum of their listings in ids_on minus ids_off
     home_players <- unique(home_roster$player_id)
     away_players <- unique(away_roster$player_id)
 
@@ -1078,9 +1078,11 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
         colnames(onice) <- as.character(player_ids)
         for (i in seq_along(player_ids)) {
             pid <- as.character(player_ids[i])
-            on_detected <- as.integer(grepl(pid, ids_on_vec, fixed = TRUE))
-            off_detected <- as.integer(grepl(pid, ids_off_vec, fixed = TRUE))
-            onice[, i] <- cumsum(on_detected) - cumsum(off_detected)
+            # Count listings, not rows: the league's chart lists some shifts twice
+            # with another start or end, so one row can name a player twice.
+            on_count <- stringr::str_count(ids_on_vec, stringr::fixed(pid))
+            off_count <- stringr::str_count(ids_off_vec, stringr::fixed(pid))
+            onice[, i] <- cumsum(on_count) - cumsum(off_count)
         }
         # Clamp to 0/1
         onice[onice < 0] <- 0L

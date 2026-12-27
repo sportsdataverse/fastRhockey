@@ -72,3 +72,28 @@ test_that("NHL - nhl_game_pbp rotates the rink by homeTeamDefendingSide (offline
     expect_gt(nrow(blocked), 5)
     expect_lt(stats::median(blocked$shot_distance), 89)
 })
+
+test_that("NHL - nhl_game_pbp counts a shift the chart lists twice once (offline)", {
+    # Game 2023020504: the league's chart lists some shifts twice with another
+    # start or end, so one CHANGE row names the player twice and another once.
+    pbp_json <- readRDS(test_path("fixtures", "nhl", "pbp_2023020504.rds"))
+    shifts <- readRDS(test_path("fixtures", "nhl", "shifts_2023020504.rds"))
+    local_mocked_bindings(
+        .retry_request = function(...) NULL,
+        check_status = function(...) invisible(NULL),
+        .resp_text = function(...) pbp_json,
+        nhl_game_shifts = function(...) shifts,
+        # with xgboost installed, keep the xG model download out of an offline test
+        .load_xg_models = function() stop("no network in offline tests")
+    )
+    pbp <- suppressMessages(expect_xgboost_warning_if_absent(nhl_game_pbp(game_id = 2023020504)))
+    plays <- pbp[pbp$event_type != "CHANGE" & !is.na(pbp$home_skaters), ]
+    expect_equal(nrow(plays), 326L)
+    # The players on the ice agree with the feed's own skater count. Counting
+    # each CHANGE row once gave 171 and 320 plays.
+    agree <- vapply(c("home", "away"), function(side) {
+        on_ice <- rowSums(!is.na(plays[, paste0(side, "_on_", 1:7, "_id")]))
+        sum(on_ice == plays[[paste0(side, "_skaters")]])
+    }, integer(1))
+    expect_equal(agree, c(home = 321L, away = 320L))
+})
