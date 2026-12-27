@@ -201,7 +201,9 @@ Code that upgrades from 1.0.0 may need to change.
   `pwhl_team_games()`, `pwhl_goalie_games()`, `pwhl_shot_shift_context()`,
   `pwhl_team_ratings()`, `pwhl_predict_games()`, `pwhl_game_total()`,
   `pwhl_in_game_win_prob()` and `pwhl_player_props()`. Every one is tested
-  against sportsdataverse-py on real games.
+  against sportsdataverse-py on real games. The ratings, forecasts and
+  projections call Montréal by one name: the league's 2023-24 schedule leaves
+  out the accent.
 * ESPN college hockey follow-ups: the `espn_mch_*` / `espn_wch_*` wrappers take
   the sportsdataverse-py arguments the shared helpers used to drop (scoreboard
   `week`, `season_type`, `groups`, `limit`; standings `group`,

@@ -146,6 +146,43 @@ test_that("the PWHL functions take games with no plays, no clock or hardly a shi
   expect_identical(rows(still), c(380L, 71L, 20L, 8L, 0L))
 })
 
+test_that("Montreal has one name, however the schedule spells it", {
+  skip_tables_parity()
+  mock_released_constants()
+  pbp <- pwhl_games()$pbp
+  schedule <- as.data.frame(read_tables("pwhl_schedule"))
+  info <- read_tables("pwhl_info")
+  box <- read_tables("pwhl_box")
+  bare <- function(frame, columns) { # as the 2023-24 schedule writes it
+    frame[columns] <- lapply(frame[columns], function(v) sub("Montr\u00e9al", "Montreal", v, fixed = TRUE))
+    frame
+  }
+  old <- bare(schedule, c("home_team", "away_team"))
+  expect_true("Montreal" %in% c(old$home_team, old$away_team))
+  now <- pwhl_team_ratings(2026, pbp = pbp, schedule = schedule, game_info = info)
+  expect_true("Montr\u00e9al" %in% now$team)
+  expect_equal(pwhl_team_ratings(2026, pbp = pbp, schedule = old, game_info = info), now)
+  games <- function(s) cbind(s[c("game_id", "home_team", "away_team")], neutral_site = FALSE)
+  old_ratings <- bare(now, "team")
+  preds <- pwhl_predict_games(games(schedule), now)
+  expect_identical(nrow(preds), nrow(schedule))
+  expect_false(anyNA(preds$home_win_prob))
+  expect_equal(pwhl_predict_games(games(old), old_ratings), preds)
+  as_factors <- function(frame, columns) {
+    frame[columns] <- lapply(frame[columns], factor)
+    frame
+  }
+  expect_equal(
+    pwhl_predict_games(as_factors(games(old), c("home_team", "away_team")), as_factors(old_ratings, "team")), preds
+  )
+  expect_equal(pwhl_game_total(games(old), now), pwhl_game_total(games(schedule), old_ratings))
+  props <- function(s, r) pwhl_player_props(2026, box = box, ratings = r, schedule = s, game_info = info)
+  expect_gt(nrow(props(schedule, now)), 0)
+  expect_equal(props(old, old_ratings), props(schedule, now))
+  local_mocked_bindings(load_pwhl_pbp = function(...) pbp) # without ratings it rates the teams itself
+  expect_equal(props(old, NULL), props(schedule, now))
+})
+
 test_that("the PWHL ratings and forecasts match sportsdataverse-py", {
   skip_tables_parity()
   mock_released_constants()
