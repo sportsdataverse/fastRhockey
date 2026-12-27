@@ -49,8 +49,8 @@
 #'    |home_reg_win_prob  |double    |Chance the home side leads after 60 minutes. |
 #'    |reg_tie_prob       |double    |Chance of a tie after 60 minutes. |
 #'    |away_reg_win_prob  |double    |Chance the away side leads after 60 minutes. |
-#'    |exp_home_reg_goals |double    |Home side's mean goals in the 60-minute model. |
-#'    |exp_away_reg_goals |double    |Away side's mean goals in the 60-minute model. |
+#'    |exp_home_reg_goals |double    |Home side's mean goals in the 60-minute model, before ties are made likelier. |
+#'    |exp_away_reg_goals |double    |Away side's mean goals in the 60-minute model, before ties are made likelier. |
 #'
 #' @seealso [nhl_score_distribution()], [nhl_total_goals_distribution()] and
 #'   [load_nhl_game_predictions()] for the published forecasts.
@@ -293,7 +293,7 @@ nhl_score_distribution <- function(preds, top_n = 10, league = "nhl") {
   }
   s <- .final_scores(preds, league)
   n <- length(s$game_id)
-  k <- min(as.integer(top_n), ncol(s$final))
+  k <- as.integer(min(top_n, ncol(s$final)))
   # one column per game; ties keep the score order
   best <- vapply(seq_len(n), function(i) order(-s$final[i, ])[seq_len(k)], integer(k))
   best <- as.integer(best)

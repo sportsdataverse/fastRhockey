@@ -17,7 +17,8 @@ nhl_team_ratings_history(
 \arguments{
 \item{seasons}{Seasons by the year they end (2024 is 2023-24). Several
 seasons are pooled into one set of ratings by \code{nhl_team_ratings()}, labeled
-with the first; \code{nhl_team_ratings_history()} rates each on its own.}
+with the first that has games; \code{nhl_team_ratings_history()} rates each on
+its own.}
 
 \item{as_of_date}{Use only games before this date.}
 

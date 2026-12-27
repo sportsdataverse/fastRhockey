@@ -105,7 +105,8 @@
 #'
 #' @param seasons Seasons by the year they end (2024 is 2023-24). Several
 #'   seasons are pooled into one set of ratings by `nhl_team_ratings()`, labeled
-#'   with the first; `nhl_team_ratings_history()` rates each on its own.
+#'   with the first that has games; `nhl_team_ratings_history()` rates each on
+#'   its own.
 #' @param as_of_date Use only games before this date.
 #' @param as_of_dates The days to rate. `NULL` is every scheduled game day up to
 #'   the first one after the last game played.
