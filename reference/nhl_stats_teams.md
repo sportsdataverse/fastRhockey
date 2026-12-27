@@ -65,7 +65,7 @@ Returns a data frame with team statistics.
 ``` r
 # \donttest{
   try(nhl_stats_teams())
-#> 2026-12-27 17:40:38.617994: Error fetching team stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/team/summary: Unsupported request (SORT)
+#> 2026-12-27 19:08:44.974871: Error fetching team stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/team/summary: Unsupported request (SORT)
 #> NULL
 # }
 ```

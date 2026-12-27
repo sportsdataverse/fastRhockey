@@ -66,7 +66,7 @@ Returns a data frame with skater statistics.
 ``` r
 # \donttest{
   try(nhl_stats_skaters())
-#> 2026-12-27 17:40:37.882443: Error fetching skater stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/skater/summary: Unsupported request (SORT)
+#> 2026-12-27 19:08:44.337155: Error fetching skater stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/skater/summary: Unsupported request (SORT)
 #> NULL
 # }
 ```

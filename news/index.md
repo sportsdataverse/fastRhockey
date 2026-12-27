@@ -210,9 +210,8 @@ returned. Code that upgrades from 1.0.0 may need to change.
   [`load_pwhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_team_ratings.md)
   and
   [`load_pwhl_game_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_game_predictions.md).
-  Their `@return` tables and offline tests come from the producers’
-  dry-run builds; until a tag is published its loader returns an empty
-  frame with a warning.
+  All but `pwhl_special_teams_value` are published; until that one is,
+  its loader returns an empty frame with a warning.
 
 - [`nhl_pbp_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_pbp_game_story.md)
   reads its in-game win-probability model and home-ice prior from the

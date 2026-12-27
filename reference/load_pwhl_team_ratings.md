@@ -47,7 +47,7 @@ A `fastRhockey_data` tibble, one row per team and game date:
 | col_name | types | description |
 | season | integer | Season end year. |
 | as_of_date | Date | The game date the ratings are for (games before it only). |
-| team | character | Team name, as in [`load_pwhl_schedule()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_schedule.md). |
+| team | character | Team name, spelled the same in every season (the 2024 schedule leaves out Montreal's accent). |
 | adj_xgf | double | Opponent-adjusted xG for per game, shrunk toward the league mean by games played. |
 | adj_xga | double | Opponent-adjusted xG against per game, shrunk the same way. |
 | adj_xg_net | double | `adj_xgf - adj_xga`. |
@@ -70,15 +70,22 @@ Other PWHL Analytics Loaders:
 
 ``` r
 try(load_pwhl_team_ratings(2025))
-#> Warning: Failed to read
-#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/pwhl_team_ratings/pwhl_team_ratings_2025.rds>
-#> after 1 attempt.
-#> ! The result is incomplete: it is missing this file.
-#> ✖ cannot open the connection to
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/pwhl_team_ratings/pwhl_team_ratings_2025.rds';
-#>   cannot open URL
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/pwhl_team_ratings/pwhl_team_ratings_2025.rds':
-#>   HTTP status was '404 Not Found'
-#> ─────────────────────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> # A tibble: 0 × 0
+#> ── pwhl_team_ratings ────────────────────────────────────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-12-27 18:16:48 UTC
+#> # A tibble: 538 × 13
+#>    season as_of_date team      adj_xgf adj_xga adj_xg_net adj_gf adj_ga games
+#>     <int> <date>     <chr>       <dbl>   <dbl>      <dbl>  <dbl>  <dbl> <int>
+#>  1   2025 2024-12-01 Boston       1.61    1.63 -0.0112      2.42   2.42     1
+#>  2   2025 2024-12-01 Montréal     1.62    1.62 -0.0000772   2.41   2.43     1
+#>  3   2025 2024-12-01 Ottawa       1.62    1.62  0.0000772   2.43   2.41     1
+#>  4   2025 2024-12-01 Toronto      1.63    1.61  0.0112      2.42   2.42     1
+#>  5   2025 2024-12-03 Boston       1.61    1.63 -0.0139      2.42   2.42     1
+#>  6   2025 2024-12-03 Minnesota    1.63    1.61  0.0239      2.42   2.42     1
+#>  7   2025 2024-12-03 Montréal     1.62    1.62  0.000468    2.41   2.43     1
+#>  8   2025 2024-12-03 New York     1.61    1.63 -0.0239      2.42   2.42     1
+#>  9   2025 2024-12-03 Ottawa       1.62    1.62 -0.000468    2.43   2.41     1
+#> 10   2025 2024-12-03 Toronto      1.63    1.61  0.0139      2.42   2.42     1
+#> # ℹ 528 more rows
+#> # ℹ 4 more variables: off_rank <int>, def_rank <int>, net_rank <int>,
+#> #   net_z <dbl>
 ```

@@ -78,8 +78,8 @@ Saiem Gilani
     pls <- espn_mch_game_plays(event_id = eid)
     espn_mch_game_play_personnel(event_id = eid, play_id = pls$id[1])
   })
-#> ! 2026-12-27 17:25:49.880999: No plays returned for event 401715296.
-#> ✖ 2026-12-27 17:25:49.900494: Invalid arguments or no ESPN mens-college-hockey play personnel for event 401715296 / play NULL available!
+#> ! 2026-12-27 18:56:39.591867: No plays returned for event 401715296.
+#> ✖ 2026-12-27 18:56:39.607167: Invalid arguments or no ESPN mens-college-hockey play personnel for event 401715296 / play NULL available!
 #> ✖ Args: league = "mens-college-hockey", event_id = "401715296", cid = "401715296", play_id = NULL
 #> ✖ Error: `play_id` must be a single, non-missing ESPN id.
 #> data frame with 0 columns and 0 rows
@@ -91,8 +91,8 @@ Saiem Gilani
     pls <- espn_wch_game_plays(event_id = eid)
     espn_wch_game_play_personnel(event_id = eid, play_id = pls$id[1])
   })
-#> ! 2026-12-27 17:25:50.119241: No plays returned for event 401814005.
-#> ✖ 2026-12-27 17:25:50.137557: Invalid arguments or no ESPN womens-college-hockey play personnel for event 401814005 / play NULL available!
+#> ! 2026-12-27 18:56:39.760174: No plays returned for event 401814005.
+#> ✖ 2026-12-27 18:56:39.787147: Invalid arguments or no ESPN womens-college-hockey play personnel for event 401814005 / play NULL available!
 #> ✖ Args: league = "womens-college-hockey", event_id = "401814005", cid = "401814005", play_id = NULL
 #> ✖ Error: `play_id` must be a single, non-missing ESPN id.
 #> data frame with 0 columns and 0 rows

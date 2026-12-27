@@ -7,8 +7,9 @@ on each game date's
 [`load_pwhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_team_ratings.md)
 snapshot, from the `pwhl_game_predictions` release tag. A season's first
 game date has no ratings, so its games have no row. A later game whose
-home or away team has not played yet has a row with `NA` predictions
-(`home_win_prob` is `NaN` there, as sportsdataverse-py returns it).
+home or away team has not played yet has a row with `NA` predictions.
+Only played games are in the table. The win chances run from about 48%
+to 61%, so they say little beyond home ice.
 
 ## Usage
 
@@ -77,15 +78,23 @@ Other PWHL Analytics Loaders:
 
 ``` r
 try(load_pwhl_game_predictions(2025))
-#> Warning: Failed to read
-#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/pwhl_game_predictions/pwhl_game_predictions_2025.rds>
-#> after 1 attempt.
-#> ! The result is incomplete: it is missing this file.
-#> ✖ cannot open the connection to
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/pwhl_game_predictions/pwhl_game_predictions_2025.rds';
-#>   cannot open URL
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/pwhl_game_predictions/pwhl_game_predictions_2025.rds':
-#>   HTTP status was '404 Not Found'
-#> ─────────────────────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> # A tibble: 0 × 0
+#> ── pwhl_game_predictions ────────────────────────────────── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-12-27 18:16:48 UTC
+#> # A tibble: 100 × 16
+#>    season game_id game_date  as_of_date home_team away_team neutral_site
+#>     <int>   <int> <date>     <date>     <chr>     <chr>     <lgl>       
+#>  1   2025     107 2024-12-01 2024-12-01 Minnesota New York  FALSE       
+#>  2   2025     108 2024-12-03 2024-12-03 Ottawa    Toronto   FALSE       
+#>  3   2025     109 2024-12-04 2024-12-04 Boston    Minnesota FALSE       
+#>  4   2025     110 2024-12-04 2024-12-04 Montréal  New York  FALSE       
+#>  5   2025     172 2024-12-06 2024-12-06 Ottawa    Montréal  FALSE       
+#>  6   2025     111 2024-12-07 2024-12-07 Toronto   Minnesota FALSE       
+#>  7   2025     112 2024-12-08 2024-12-08 Boston    New York  FALSE       
+#>  8   2025     113 2024-12-17 2024-12-17 Boston    Ottawa    FALSE       
+#>  9   2025     114 2024-12-18 2024-12-18 New York  Toronto   FALSE       
+#> 10   2025     115 2024-12-19 2024-12-19 Minnesota Ottawa    FALSE       
+#> # ℹ 90 more rows
+#> # ℹ 9 more variables: exp_margin <dbl>, home_win_prob <dbl>, exp_total <dbl>,
+#> #   market_edge <dbl>, home_reg_win_prob <dbl>, reg_tie_prob <dbl>,
+#> #   away_reg_win_prob <dbl>, exp_home_reg_goals <dbl>, exp_away_reg_goals <dbl>
 ```

@@ -27,7 +27,7 @@ try(nhl_partner_game_odds())
 #> [1] "2026-12-27"
 #> 
 #> $lastUpdatedUTC
-#> [1] "2026-12-27T17:30:38Z"
+#> [1] "2026-12-27T19:00:38Z"
 #> 
 #> $bettingPartner
 #> $bettingPartner$partnerId
@@ -73,13 +73,13 @@ try(nhl_partner_game_odds())
 #> 6 https://assets.nhle.com/logos/nhl/svg/NYI_light.svg
 #> 7 https://assets.nhle.com/logos/nhl/svg/ANA_light.svg
 #>                                                                                                                   homeTeam.odds
-#> 1  PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_3_WAY, -218, 185, 120, -130, 270, +1.5, , , O5.5, Draw
-#> 2  OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, -135, -180, 205, 150, 285, O5.5, +1.5, , , Draw
-#> 3  OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, PUCK_LINE, -102, 125, 275, -135, 185, O6.5, , Draw, , -1.5
-#> 4  MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, 270, -102, 150, 102, -270, Draw, , , O5.5, +1.5
+#> 1  PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_3_WAY, -218, 190, 120, -130, 275, +1.5, , , O5.5, Draw
+#> 2   OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, 114, -180, 205, 150, 285, O6.5, +1.5, , , Draw
+#> 3  OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, PUCK_LINE, -102, 125, 280, -135, 185, O6.5, , Draw, , -1.5
+#> 4  MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, 260, -102, 155, 110, -270, Draw, , , O5.5, +1.5
 #> 5 MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, -110, -130, -198, 300, 124, , O6.5, , Draw, -1.5
-#> 6  OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, -118, -170, 285, 215, 164, O5.5, +1.5, Draw, , 
-#> 7  OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, -130, 215, 145, 310, -162, O6.5, , , Draw, +1.5
+#> 6  OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, -118, -170, 285, 210, 164, O5.5, +1.5, Draw, , 
+#> 7  OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, -130, 220, 145, 310, -162, O6.5, , , Draw, +1.5
 #>   homeTeam.name.default awayTeam.id awayTeam.abbrev
 #> 1            Blackhawks           4             PHI
 #> 2          Blue Jackets          22             EDM
@@ -97,10 +97,10 @@ try(nhl_partner_game_odds())
 #> 6 https://assets.nhle.com/logos/nhl/svg/OTT_light.svg
 #> 7 https://assets.nhle.com/logos/nhl/svg/COL_light.svg
 #>                                                                                                                  awayTeam.odds
-#> 1  PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_3_WAY, 180, 115, -142, 110, 270, -1.5, , , U5.5, Draw
-#> 2  OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, 114, 150, 100, -180, 285, U5.5, -1.5, , , Draw
-#> 3 OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, PUCK_LINE, -118, 170, 275, 114, -225, U6.5, , Draw, , +1.5
-#> 4 MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, 270, -118, 145, -122, 220, Draw, , , U5.5, -1.5
+#> 1  PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_3_WAY, 180, 115, -142, 110, 275, -1.5, , , U5.5, Draw
+#> 2 OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, -135, 150, 105, -180, 285, U6.5, -1.5, , , Draw
+#> 3 OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, PUCK_LINE, -118, 165, 280, 114, -225, U6.5, , Draw, , +1.5
+#> 4 MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, 260, -118, 145, -130, 220, Draw, , , U5.5, -1.5
 #> 5  MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, 225, 110, 164, 300, -148, , U6.5, , Draw, +1.5
 #> 6 OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, -102, 142, 285, 100, -198, U5.5, -1.5, Draw, , 
 #> 7 OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, PUCK_LINE, 110, -110, -175, 310, 136, U6.5, , , Draw, -1.5

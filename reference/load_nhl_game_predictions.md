@@ -7,8 +7,7 @@ on each game date's
 [`load_nhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_team_ratings.md)
 snapshot, from the `nhl_game_predictions` release tag. A season's first
 game date has no ratings, so its games have no row. A later game whose
-home or away team has not played yet has a row with `NA` predictions
-(`home_win_prob` is `NaN` there, as sportsdataverse-py returns it).
+home or away team has not played yet has a row with `NA` predictions.
 
 ## Usage
 

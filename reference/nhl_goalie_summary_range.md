@@ -72,9 +72,9 @@ A data frame (`fastRhockey_data`) with the following columns:
 ``` r
 # \donttest{
   try(nhl_goalie_summary_range(start_season = 2023, end_season = 2024))
-#> 2026-12-27 17:33:40.184309: Error fetching goalie summary for 20222023: No NHL goalie summary for 20222023 came back. 2026-12-27 17:33:40.183814: Error fetching goalie stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/goalie/summary: Unsupported request (SORT)
-#> 2026-12-27 17:33:40.237323: Error fetching goalie summary for 20232024: No NHL goalie summary for 20232024 came back. 2026-12-27 17:33:40.236856: Error fetching goalie stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/goalie/summary: Unsupported request (SORT)
-#> 2026-12-27 17:33:40.237859: No goalie summary data aggregated for 2023-2024
+#> 2026-12-27 19:03:21.374872: Error fetching goalie summary for 20222023: No NHL goalie summary for 20222023 came back. 2026-12-27 19:03:21.374369: Error fetching goalie stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/goalie/summary: Unsupported request (SORT)
+#> 2026-12-27 19:03:21.496438: Error fetching goalie summary for 20232024: No NHL goalie summary for 20232024 came back. 2026-12-27 19:03:21.495934: Error fetching goalie stats: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/goalie/summary: Unsupported request (SORT)
+#> 2026-12-27 19:03:21.496978: No goalie summary data aggregated for 2023-2024
 #> NULL
 # }
 ```

@@ -40,6 +40,6 @@ Other QMJHL Functions:
 ``` r
  try(qmjhl_game_shifts(game_id = 27225)) 
 #> ── QMJHL Game Shifts from HockeyTech ────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 17:43:26 UTC
+#> ℹ Data updated: 2026-12-27 19:10:55 UTC
 #> # A tibble: 0 × 0
 ```
