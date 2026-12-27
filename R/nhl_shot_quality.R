@@ -407,4 +407,9 @@ nhl_shot_quality <- function(pbp, players = NULL) {
     league_xg_rate_pp = 5.00, league_xg_rate_pk = 5.00, penalty_goal_weight = 0.18, faceoff_goal_weight = 0.02
   )
 )
+# The PWHL's own rates (sdv-py tools/fit_pwhl_impact_rates.py, 2024-25 and 2025-26), on its own shot model's scale.
+.PWHL_IMPACT <- list(
+  goals_per_win = 6, replacement_ev_off = 1.88, replacement_ev_def = 2.14, league_xg_rate_ev = 1.92,
+  league_xg_rate_pp = 5.90, league_xg_rate_pk = 5.90, penalty_goal_weight = 0.18, faceoff_goal_weight = 0.02
+)
 .RAPM_GRID <- c(100, 1000, 5000, 10000, 20000, 40000, 80000)
