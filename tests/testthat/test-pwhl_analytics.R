@@ -165,6 +165,20 @@ test_that("the PWHL ratings and forecasts match sportsdataverse-py", {
   props <- pwhl_player_props(2026, box = read_tables("pwhl_box"), ratings = now, schedule = schedule, game_info = info)
   expect_parity(props, read_tables("pwhl_props"), c("game_id", "player_id", "stat"), 1e-8)
   expect_identical(nrow(pwhl_team_ratings(2026, "2025-01-01", pbp = pbp, schedule = schedule, game_info = info)), 0L)
+  # games the schedule lists and nobody has played yet are not 0 to 0
+  some <- pbp[pbp$game_id != 210, ]
+  part <- pwhl_team_ratings(2026, pbp = some, schedule = schedule, game_info = info)
+  expect_equal(sum(part$games), sum(now$games) - 2)
+  known <- schedule[schedule$game_id != 210, ]
+  expect_equal(part, pwhl_team_ratings(2026, pbp = some, schedule = known, game_info = info))
+  expect_identical(nrow(pwhl_team_ratings(2026, pbp = pbp, schedule = schedule[0, ], game_info = info)), 0L)
+  # each game is read against its own season's ratings
+  other <- now
+  other$season <- 2025L
+  other$adj_xga <- rev(other$adj_xga)
+  both <- pwhl_player_props(2026, box = read_tables("pwhl_box"), ratings = rbind(other, now), schedule = schedule,
+                            game_info = info)
+  expect_equal(both, props)
 })
 
 test_that("pwhl_in_game_win_prob matches sportsdataverse-py", {

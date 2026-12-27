@@ -127,6 +127,8 @@
   last <- .lag_within(side, q$half)
   scored <- .lag_within(goal, q$half)
   gone <- !shot & (q$x_fixed * last < .BLUE_LINE_X) %in% TRUE
+  # the other team's shot ends it also without an xG, which it lacks when the feed gives no location
+  gone <- gone | (!shot & q$event_type %in% .shot_unblocked & q$attack != last) %in% TRUE
   breaks <- run(as.integer(q$seen_as %in% .sv_dead | gone), .run_sum)
   s <- q[shot, c("row", "half", "attack", "xg")]
   last <- last[shot]

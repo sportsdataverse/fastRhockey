@@ -31,7 +31,7 @@ never closed, a playoff game of two overtimes).
 | `nhl_skaters`, `nhl_totals`, `nhl_teams`, `nhl_goalies`, `nhl_context` | the game tables |
 | `nhl_lines` | the lines with 8477447 and 8482093 left out of the rosters |
 | `nhl_arena_shots`, `nhl_arena` | the shots of BOS, COL, MIN and STL games in 2022-23, and every 12th corrected one |
-| `goalie_box`, `goalie_schedule`, `starting_goalies` | goalie boxes of 2023-24 to December 2026 and the 2026-27 schedule (sportsdataverse-py `tests/fixtures/nhl_prediction`), and the forecast |
+| `goalie_box`, `goalie_schedule`, `starting_goalie_inputs`, `starting_goalies` | goalie boxes of 2023-24 to December 2026 and the 2026-27 schedule (sportsdataverse-py `tests/fixtures/nhl_prediction`), the inputs built from them, and the forecast |
 | `skater_box`, `births`, `projection` | every ninth skater's boxes of 2023-24 and 2025-26, birth dates of all but one (the NHL's bios report, 2026-12-27), and the projection of 2026-27 |
 | `pwhl_pbp`, `pwhl_shifts`, `pwhl_rosters`, `pwhl_schedule`, `pwhl_info`, `pwhl_box` | the eight games' inputs |
 | `pwhl_strength`, `pwhl_timeline`, `pwhl_state`, `pwhl_chart` | the replayed strength at each play and change, the game state of the win probability, the line changes |

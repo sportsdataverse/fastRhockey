@@ -28,7 +28,7 @@
 .skater_seasons <- function(box) {
   id <- .as_int_id(box$game_id)
   b <- box[(id %/% 10000L %% 100L) %in% 2L, , drop = FALSE]
-  b <- b[order(.as_int_id(b$game_id)), , drop = FALSE]
+  b <- b[order(as.Date(substr(as.character(b$game_date), 1, 10)), .as_int_id(b$game_id)), , drop = FALSE]
   season <- .as_int_id(b$season) %% 10000L
   player <- .as_int_id(b$player_id)
   toi <- as.character(b$toi)
@@ -101,7 +101,7 @@
     w <- .pp_rates[[group]][[s]]
     league <- by_lag(history[[s]]) / hours
     # a count over the league's rate that season is in hours of league-average play, so seasons can be added up
-    indexed <- history[[s]] / as.numeric(league)[at]
+    indexed <- ifelse(history[[s]] == 0, 0, history[[s]] / as.numeric(league)[at])
     out[[paste0(s, "_per_60")]] <- league[[1]] * (weighted(indexed, w) + w[3]) / (weighted(history$hours, w) + w[3])
   }
   out

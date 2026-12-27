@@ -121,7 +121,48 @@ test_that("line changes given apart are read as the plays' own", {
   game <- match(shifts$game_id, pbp$game_id)
   shifts$team_abbr <- ifelse(home, pbp$home_abbr[game], pbp$away_abbr[game])
   bare <- pbp[setdiff(names(pbp), c("ids_on", "ids_off"))]
-  expect_equal(nhl_team_games(bare, shots, shifts = shifts[!is.na(home), ]), nhl_team_games(pbp, shots))
+  shifts <- shifts[!is.na(home), ]
+  expect_equal(nhl_team_games(bare, shots, shifts = shifts), nhl_team_games(pbp, shots))
+  # plays that flag the goalies but don't list the skaters: who was on comes from the shifts
+  flagged <- pbp[!grepl("_on_[1-7]_id$", names(pbp))]
+  people <- read_tables("nhl_players")
+  skaters <- nhl_skater_games(flagged, shots, people, shifts = shifts)
+  full <- nhl_skater_games(pbp, shots, people)
+  expect_gt(sum(full$on_for_shot_attempts), 0)
+  expect_equal(sum(skaters$on_for_shot_attempts), sum(full$on_for_shot_attempts))
+  # and no clock on any play: the shifts say how long the games were, and who played how much
+  flagged$game_seconds <- NA_integer_
+  timeless <- expect_no_warning(nhl_skater_games(flagged, shots, people, shifts = shifts))
+  expect_identical(timeless$ice_time[timeless$situation == "all"], skaters$ice_time[skaters$situation == "all"])
+})
+
+test_that("a shot without a location or an xG still ends the other team's flurry", {
+  skip_tables_parity()
+  pbp <- tables_nhl()
+  shots <- shots_of()
+  second <- shots[which(duplicated(shots$flurry_id) & !is.na(shots$flurry_adjusted_xg))[1], ]
+  first <- shots[match(second$flurry_id, shots$flurry_id), ]
+  at <- function(shot) which(pbp$game_id == shot$game_id & pbp$event_id == shot$event_id)
+  between <- pbp[at(first), ]
+  between$event_id <- 9999L
+  between$event_type <- "SHOT"
+  between$event_team_abbr <- first$opponent_abbr
+  between$x_fixed <- between$y_fixed <- between$xg <- NA_real_
+  crossed <- nhl_shot_value(rbind(pbp[seq_len(at(first)), ], between, pbp[-seq_len(at(first)), ]), xg_scored = TRUE)
+  crossed <- crossed[crossed$game_id == second$game_id & crossed$event_id == second$event_id, ]
+  expect_lt(second$flurry_adjusted_xg, second$xg)
+  expect_equal(crossed$flurry_adjusted_xg, second$xg)
+})
+
+test_that("a shift that ends on a period's last second belongs to that period", {
+  skip_tables_parity()
+  play <- function(period, t) data.frame(game_id = 1L, period = period, game_seconds = t)
+  shift <- data.frame(game_id = 1L, player_id = 9L, home = TRUE, t1 = 1200L, z1 = 4L)
+  shot <- data.frame(game_id = 1L, period = 2L, game_seconds = 1203L, is_home = TRUE)
+  plays <- rbind(play(1L, 0L), play(2L, 1200L), play(2L, 1203L))
+  expect_identical(nrow(.oi_after_shifts(shift, plays, shot)), 0L)
+  shift$t1 <- 1201L
+  expect_identical(nrow(.oi_after_shifts(shift, plays, shot)), 1L)
 })
 
 test_that("the game tables say what is missing", {

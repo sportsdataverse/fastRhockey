@@ -8,7 +8,7 @@ input is real: release files, and the goalie boxes sportsdataverse-py keeps in `
 Outputs go to ``tests/testthat/fixtures/hockey_tables/`` (see its README). Run from the fastRhockey checkout::
 
     export SDV_PY_ROOT="<sportsdataverse-py checkout or export>" SDV_PY_SHA="<its commit>"
-    export SDV_NHL_DATA="<folder with the release parquet files, named {tag}_{asset}>"
+    export SDV_NHL_DATA="<folder with the release parquet files, named {tag}_{asset}; the PWHL ones {tag}_{year}>"
     export NHL_XG_MODEL_DIR="<folder with the nhl_xg_models release files>"
     python data-raw/parity_hockey_tables_oracle.py
 """
@@ -128,6 +128,8 @@ def nhl_forecasts() -> None:
         nhl.nhl_starting_goalies(2027, load_goalie_boxscores=lambda s: box, load_schedule=lambda s: schedule),
         "starting_goalies",
     )
+    starting = importlib.import_module("sportsdataverse.nhl.nhl_starting_goalies")
+    write(starting.starter_inputs(box, schedule, 2027), "starting_goalie_inputs")
     boxes = pl.concat([read(f"nhl_skater_boxscores_skater_box_{y}.parquet") for y in (2024, 2026)], how="diagonal_relaxed")
     sample = boxes["player_id"].drop_nulls().unique().sort().gather_every(9)
     columns = [

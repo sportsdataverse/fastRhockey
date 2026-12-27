@@ -16,14 +16,14 @@
       season = as.integer(s$season), game_id = .as_int_id(s$game_id), date = day, regular = s$game_type %in% "regular",
       team_id = .as_int_id(s[[paste0(us, "_team_id")]]), team = as.character(s[[paste0(us, "_team")]]),
       opp_team_id = .as_int_id(s[[paste0(them, "_team_id")]]), opp_team = as.character(s[[paste0(them, "_team")]]),
-      is_home = us == "home"
+      is_home = rep(us == "home", nrow(s))
     )
   }
   rbind(side("home", "away"), side("away", "home"))
 }
 
 # sdv-py pwhl_team_game_xg_rates(): one row per team and regular-season game, its even-strength expected and real goals
-# each way. A game without plays counts as 0 to 0, as there.
+# each way. `sides` holds the games that have plays: one without a shot at even strength counts as 0 to 0.
 .pwhl_game_rates <- function(shots, sides, model) {
   xg <- .px_predict(model, shots)
   key <- paste(.as_int_id(shots$game_id), .as_int_id(shots$team_id))
@@ -106,7 +106,8 @@ pwhl_team_ratings <- function(seasons, as_of_date = NULL, xg_model = NULL, pbp =
     model <- xg_model %||% .px_fit(mine)
     shots <- .px_context(mine)
     even <- !(shots$strength_state_valid %in% TRUE & !shots$strength_state %in% .px_even)
-    rates <- .pwhl_game_rates(shots[shots$event %in% "shot" & even, ], sides[sides$season == season, ], model)
+    played <- sides$season == season & sides$game_id %in% .as_int_id(mine$game_id) # the schedule lists games to come
+    rates <- .pwhl_game_rates(shots[shots$event %in% "shot" & even, ], sides[played, ], model)
     if (!is.null(cutoff)) rates <- rates[(rates$date < cutoff) %in% TRUE, ]
     if (nrow(rates)) .ratings_from_rates(rates, const, season)
   })

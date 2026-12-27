@@ -267,7 +267,7 @@
   change_rows <- rows(prep$changes)
   is_goalie <- paste(found$players$game_id, found$players$id) %in% prep$goalie_keys
   if (!is.null(prep$pos)) is_goalie <- is_goalie | prep$pos[as.character(found$players$id)] %in% "G"
-  look <- !prep$listed && !prep$flagged
+  look <- !prep$listed
   both_flags <- all(c("home_goalie_in", "away_goalie_in") %in% names(p))
   looks <- list()
   out <- lapply(seq_along(games), function(g) {
@@ -282,8 +282,10 @@
       ch <- ch[!is.na(ch$home_skaters), ]
       list(t = ch$game_seconds, home = ch$home_skaters, away = ch$away_skaters)
     }
+    clock <- p$game_seconds[plays]
+    if (all(is.na(clock))) clock <- ch$game_seconds # plays without a clock: the shifts say how long the game was
     chart <- .oi_chart(games[g], found$players[who, ], found$shifts[shift_rows[[g]], ], is_goalie[who],
-                       max(p$game_seconds[plays], na.rm = TRUE), seen, stated)
+                       max(clock, na.rm = TRUE), seen, stated)
     if (look) looks[[g]] <<- .oi_look(chart, plays, p$game_seconds[plays], p$event_type[plays])
     ask(chart)
   })
@@ -291,7 +293,7 @@
   if (look) {
     present <- data.table::rbindlist(lapply(looks, `[[`, "present"))
     nets <- as.data.frame(data.table::rbindlist(lapply(looks, `[[`, "nets")))
-    if (nrow(nets) && any(!is.na(nets$home_in))) {
+    if (!prep$flagged && nrow(nets) && any(!is.na(nets$home_in))) {
       p$home_goalie_in <- p$away_goalie_in <- NA_integer_
       for (side in c("home", "away")) {
         id <- paste0(side, "_goalie_id")
@@ -652,10 +654,12 @@ nhl_skater_games <- function(pbp, shots, positions = NULL, shifts = NULL) {
 .oi_after_shifts <- function(sh, p, a) {
   fly <- sh[sh$z1 == 4L, c("game_id", "player_id", "home", "t1")]
   half <- data.table::as.data.table(p[!is.na(p$game_seconds) & !is.na(p$period), c("game_id", "period", "game_seconds")])
+  if (nrow(half) == 0) return(data.frame(shot = integer(), player_id = integer(), mine = logical()))
   half <- half[, list(start = min(game_seconds)), by = c("game_id", "period")]
   data.table::setorderv(half, c("game_id", "start"))
   # the shift ended in the period its last second belongs to
-  fly$period <- half[fly, on = c("game_id", start = "t1"), roll = TRUE, mult = "last"]$period
+  fly$last <- fly$t1 - 1L
+  fly$period <- half[fly, on = c("game_id", start = "last"), roll = TRUE, mult = "last"]$period
   n <- nrow(fly)
   late <- data.table::as.data.table(fly[rep(seq_len(n), each = .AFTER_SHIFT), ])
   late$game_seconds <- late$t1 + rep(seq_len(.AFTER_SHIFT), n)
