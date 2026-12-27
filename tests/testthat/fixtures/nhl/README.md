@@ -11,6 +11,10 @@ play-by-play JSON text from `api-web.nhle.com/v1/gamecenter/2025021229/play-by-p
 and the `nhl_game_shifts()` output, captured on 2026-11-02. `test-nhl_game_pbp.R`
 mocks the two network calls with them to build the full PBP offline.
 
+`pbp_2023020504.rds` / `shifts_2023020504.rds`: the same pair for game 2023020504, captured on 2026-12-27. The
+league's shift chart lists one shift of player 8478178 twice, with two starts and the same end, so
+`test-nhl_game_pbp.R` checks with it that a doubled shift counts once.
+
 `xg_model_meta.json`: the `nhl_xg_models` release manifest as published on 2026-11-13 by
 `fastRhockey-nhl-data`'s `nhl_data_build.xg_publish` (version 2026-11-13, from commit `f21290b`): the
 penalty-shot constant, `version`, `trained_at` and the sha256 of each asset.
