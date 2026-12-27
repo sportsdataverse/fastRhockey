@@ -92,10 +92,11 @@ nhl_player_props <- function(seasons, as_of_date = NULL, stats = c("shots", "poi
 
   ratings <- rate()
   .need_columns(ratings, c("team", "adj_xgf", "adj_xga"), "ratings", "Pass {.fn nhl_team_ratings} output.", call = call)
-  # one rating a team, or with teams rated by season (the PWHL's) the one of the game's season
+  # one rating a team, or with teams rated by season (the PWHL's) the one of the game's season,
+  # known by its ending year: the NHL's box scores write both years
   by_season <- "season" %in% names(ratings) && anyDuplicated(ratings$team) > 0
-  rated <- if (by_season) .as_int_id(ratings$season) else rep(0L, nrow(ratings))
-  of <- if (by_season) .as_int_id(box$season) else rep(0L, nrow(box))
+  rated <- if (by_season) .as_int_id(ratings$season) %% 10000L else rep(0L, nrow(ratings))
+  of <- if (by_season) .as_int_id(box$season) %% 10000L else rep(0L, nrow(box))
   own <- match(paste(of, box$team), paste(rated, ratings$team))
   opp <- match(paste(of, box$opp_team), paste(rated, ratings$team))
   avg_xga <- tapply(ratings$adj_xga, rated, mean)[as.character(of)]
