@@ -83,7 +83,7 @@ load_pwhl_special_teams_value <- function(seasons = most_recent_pwhl_season(), .
 #'    |:----------|:---------|:-----------|
 #'    |season     |integer   |Season end year. |
 #'    |as_of_date |Date      |The game date the ratings are for (games before it only). |
-#'    |team       |character |Team name, as in [load_pwhl_schedule()]. |
+#'    |team       |character |Team name, spelled the same in every season (the 2024 schedule leaves out Montreal's accent). |
 #'    |adj_xgf    |double    |Opponent-adjusted xG for per game, shrunk toward the league mean by games played. |
 #'    |adj_xga    |double    |Opponent-adjusted xG against per game, shrunk the same way. |
 #'    |adj_xg_net |double    |`adj_xgf - adj_xga`. |
@@ -111,8 +111,9 @@ load_pwhl_team_ratings <- function(seasons = most_recent_pwhl_season(), ...,
 #'   date's [load_pwhl_team_ratings()] snapshot, from the
 #'   `pwhl_game_predictions` release tag. A season's first game date has no
 #'   ratings, so its games have no row. A later game whose home or away team
-#'   has not played yet has a row with `NA` predictions (`home_win_prob` is
-#'   `NaN` there, as sportsdataverse-py returns it).
+#'   has not played yet has a row with `NA` predictions. Only played games are
+#'   in the table. The win chances run from about 48% to 61%, so they say
+#'   little beyond home ice.
 #' @inheritParams load_pwhl_special_teams_value
 #' @return A `fastRhockey_data` tibble, one row per game:
 #'
