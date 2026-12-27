@@ -98,7 +98,7 @@ Saiem Gilani
                                     group_id = grps$group_id[1])
   })
 #> ── NHL Season Group Children data from ESPN core-v2 ─────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 05:37:41 UTC
+#> ℹ Data updated: 2026-12-27 15:36:51 UTC
 #> # A tibble: 2 × 7
 #>   ref                child_group_id season season_type group_id count page_count
 #>   <chr>              <chr>           <int>       <int>    <int> <int>      <int>

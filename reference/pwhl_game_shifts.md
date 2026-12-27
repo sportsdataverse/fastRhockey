@@ -55,7 +55,7 @@ Saiem Gilani
 # \donttest{
   try(pwhl_game_shifts(game_id = 42))
 #> ── PWHL Game Shifts data from HockeyTech ────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 05:48:09 UTC
+#> ℹ Data updated: 2026-12-27 15:47:25 UTC
 #> # A tibble: 730 × 14
 #>    game_id player_id first_name last_name jersey_number  home period start_time
 #>      <int>     <int> <chr>      <chr>     <chr>         <int>  <int> <chr>     

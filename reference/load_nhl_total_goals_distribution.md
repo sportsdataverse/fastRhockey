@@ -68,7 +68,7 @@ Other NHL Analytics Loaders:
 ``` r
 try(load_nhl_total_goals_distribution(2024))
 #> ── nhl_total_goals_distribution ─────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 06:24:03 UTC
+#> ℹ Data updated: 2026-12-27 05:21:58 UTC
 #> # A tibble: 45,573 × 5
 #>    season    game_id total_goals   prob prob_over
 #>     <int>      <int>       <int>  <dbl>     <dbl>

@@ -44,7 +44,7 @@ Other WHL Functions:
 ``` r
  try(whl_teams()) 
 #> ── WHL Teams from HockeyTech ────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 05:50:38 UTC
+#> ℹ Data updated: 2026-12-27 15:49:53 UTC
 #> # A tibble: 23 × 7
 #>    team_name       team_id team_code team_nickname team_label division team_logo
 #>    <chr>             <int> <chr>     <chr>         <chr>      <chr>    <chr>    

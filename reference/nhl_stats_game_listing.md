@@ -55,7 +55,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 ``` r
 # \donttest{
   try(nhl_stats_game_listing())
-#> 2026-12-27 05:47:06.643939: Error fetching game listing: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/game: Invalid filter
+#> 2026-12-27 15:46:20.832898: Error fetching game listing: HTTP 400 Bad Request from https://api.nhle.com/stats/rest/en/game: Invalid filter
 #> NULL
 # }
 ```

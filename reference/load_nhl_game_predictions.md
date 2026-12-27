@@ -81,7 +81,7 @@ Other NHL Analytics Loaders:
 ``` r
 try(load_nhl_game_predictions(2024))
 #> ── nhl_game_predictions ─────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 06:24:03 UTC
+#> ℹ Data updated: 2026-12-27 05:21:58 UTC
 #> # A tibble: 1,397 × 16
 #>    season    game_id game_date  as_of_date home_team away_team neutral_site
 #>     <int>      <int> <date>     <date>     <chr>     <chr>     <lgl>       

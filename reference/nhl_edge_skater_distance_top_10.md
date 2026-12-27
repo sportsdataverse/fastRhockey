@@ -137,8 +137,8 @@ Returns `NULL` on failure / empty response.
       sort_by = "total"
   ))
 #> ── NHL Edge Skater Distance Top 10 ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 05:41:32 UTC
-#> # A tibble: 10 × 47
+#> ℹ Data updated: 2026-12-27 15:40:59 UTC
+#> # A tibble: 10 × 46
 #>    player_slug             player_headshot player_position player_sweater_number
 #>    <chr>                   <chr>           <chr>                           <int>
 #>  1 connor-mcdavid-8478402  https://assets… C                                  97
@@ -149,14 +149,14 @@ Returns `NULL` on failure / empty response.
 #>  6 jack-eichel-8478403     https://assets… C                                   9
 #>  7 auston-matthews-8479318 https://assets… C                                  34
 #>  8 leon-draisaitl-8477934  https://assets… C                                  29
-#>  9 tim-stützle-8482116     https://assets… C                                  18
-#> 10 matt-boldy-8481557      https://assets… L                                  12
-#> # ℹ 43 more variables: player_first_name_default <chr>,
+#>  9 matt-boldy-8481557      https://assets… L                                  12
+#> 10 kirill-kaprizov-8478864 https://assets… L                                  97
+#> # ℹ 42 more variables: player_first_name_default <chr>,
 #> #   player_last_name_default <chr>, player_team_abbrev <chr>,
 #> #   player_team_slug <chr>, player_team_common_name_default <chr>,
-#> #   player_team_common_name_fr <chr>,
 #> #   player_team_place_name_with_preposition_default <chr>,
 #> #   player_team_place_name_with_preposition_fr <chr>,
-#> #   player_team_team_logo_light <chr>, player_team_team_logo_dark <chr>, …
+#> #   player_team_team_logo_light <chr>, player_team_team_logo_dark <chr>,
+#> #   distance_total_imperial <dbl>, distance_total_metric <dbl>, …
 # }
 ```

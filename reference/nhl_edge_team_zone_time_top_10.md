@@ -60,20 +60,20 @@ A data frame (`fastRhockey_data`) with the following columns:
     sort_by = "offensive"
   ))
 #> ── NHL Edge Team Zone Time Top 10 ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 05:41:39 UTC
+#> ℹ Data updated: 2026-12-27 15:41:09 UTC
 #> # A tibble: 10 × 11
 #>    offensive_zone_time neutral_zone_time defensive_zone_time team_abbrev
 #>                  <dbl>             <dbl>               <dbl> <chr>      
-#>  1               0.459             0.180               0.362 CAR        
-#>  2               0.430             0.176               0.394 FLA        
+#>  1               0.459             0.180               0.361 CAR        
+#>  2               0.431             0.176               0.393 FLA        
 #>  3               0.427             0.176               0.396 OTT        
 #>  4               0.423             0.175               0.402 MIN        
 #>  5               0.423             0.181               0.396 COL        
 #>  6               0.420             0.173               0.407 EDM        
 #>  7               0.419             0.181               0.400 VGK        
-#>  8               0.418             0.181               0.402 TBL        
+#>  8               0.416             0.180               0.404 TBL        
 #>  9               0.416             0.175               0.409 DAL        
-#> 10               0.416             0.179               0.405 PIT        
+#> 10               0.414             0.179               0.406 PIT        
 #> # ℹ 7 more variables: team_slug <chr>, team_common_name_default <chr>,
 #> #   team_common_name_fr <chr>, team_place_name_with_preposition_default <chr>,
 #> #   team_place_name_with_preposition_fr <chr>, team_team_logo_light <chr>,

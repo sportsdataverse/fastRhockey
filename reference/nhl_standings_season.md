@@ -32,7 +32,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_standings_season())
 #> ── NHL Standings Season ─────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 05:47:02 UTC
+#> ℹ Data updated: 2026-12-27 15:46:14 UTC
 #> # A tibble: 109 × 10
 #>          id conferences_in_use divisions_in_use point_for_o_tloss_in_use
 #>       <int> <lgl>              <lgl>            <lgl>                   

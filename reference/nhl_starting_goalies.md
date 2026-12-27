@@ -71,19 +71,19 @@ try({
   goalies <- nhl_starting_goalies(2027)
   goalies[is.na(goalies$started), ] # each team's next game
 })
-#> # A tibble: 94 × 10
-#>    season    game_id game_date  team  opp_team is_home player_id player_name   
-#>     <int>      <int> <date>     <chr> <chr>    <lgl>       <int> <chr>         
-#>  1   2027 2026020601 2026-12-26 TBL   FLA      FALSE     8476883 A. Vasilevskiy
-#>  2   2027 2026020601 2026-12-26 TBL   FLA      FALSE     8483710 D. Hildeby    
-#>  3   2027 2026020601 2026-12-26 TBL   FLA      FALSE     8481544 M. Sogaard    
-#>  4   2027 2026020601 2026-12-26 FLA   TBL      TRUE      8474593 J. Markstrom  
-#>  5   2027 2026020601 2026-12-26 FLA   TBL      TRUE      8481033 A. Schmid     
-#>  6   2027 2026020601 2026-12-26 FLA   TBL      TRUE      8484900 C. Black      
-#>  7   2027 2026020602 2026-12-26 NYI   BOS      FALSE     8473575 S. Varlamov   
-#>  8   2027 2026020602 2026-12-26 NYI   BOS      FALSE     8478009 I. Sorokin    
-#>  9   2027 2026020602 2026-12-26 NYI   BOS      FALSE     8486136 J. Kotai      
-#> 10   2027 2026020602 2026-12-26 BOS   NYI      TRUE      8480022 M. DiPietro   
-#> # ℹ 84 more rows
+#> # A tibble: 93 × 10
+#>    season    game_id game_date  team  opp_team is_home player_id player_name 
+#>     <int>      <int> <date>     <chr> <chr>    <lgl>       <int> <chr>       
+#>  1   2027 2026020612 2026-12-27 PHI   CHI      FALSE     8479361 J. Woll     
+#>  2   2027 2026020612 2026-12-27 PHI   CHI      FALSE     8482783 A. Kolosov  
+#>  3   2027 2026020612 2026-12-27 PHI   CHI      FALSE     8478435 D. Vladar   
+#>  4   2027 2026020612 2026-12-27 PHI   CHI      FALSE     8481707 E. Portillo 
+#>  5   2027 2026020612 2026-12-27 CHI   PHI      TRUE      8482123 D. Commesso 
+#>  6   2027 2026020612 2026-12-27 CHI   PHI      TRUE      8481519 S. Knight   
+#>  7   2027 2026020612 2026-12-27 CHI   PHI      TRUE      8477484 S. Martin   
+#>  8   2027 2026020612 2026-12-27 CHI   PHI      TRUE      8482821 A. Soderblom
+#>  9   2027 2026020613 2026-12-27 EDM   CBJ      FALSE     8482221 D. Levi     
+#> 10   2027 2026020613 2026-12-27 EDM   CBJ      FALSE     8477465 T. Jarry    
+#> # ℹ 83 more rows
 #> # ℹ 2 more variables: start_prob <dbl>, started <lgl>
 ```

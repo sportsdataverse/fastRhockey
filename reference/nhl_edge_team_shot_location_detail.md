@@ -50,24 +50,24 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_edge_team_shot_location_detail(team_id = 10))
 #> ── NHL Edge Team Shot Location Detail ───────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 05:41:36 UTC
+#> ℹ Data updated: 2026-12-27 15:41:06 UTC
 #> # A tibble: 17 × 7
 #>    area           sog sog_rank goals goals_rank shooting_pctg shooting_pctg_rank
 #>    <chr>        <int>    <int> <int>      <int>         <dbl>              <int>
-#>  1 Behind the …     7       21     0         13       NA                      NA
-#>  2 Beyond Red …    35        8     2         10        0.0571                 14
-#>  3 Center Point    87        8     3         18        0.0345                 24
-#>  4 Crease          25       31     3         29        0.12                   29
-#>  5 High Slot      115        6    16         15        0.139                  22
-#>  6 L Circle       103       15    10         16        0.0971                 17
-#>  7 L Corner         2        9     1          1        0.5                     1
+#>  1 Behind the …     8       21     0         13       NA                      NA
+#>  2 Beyond Red …    37        6     2         10        0.0541                 16
+#>  3 Center Point    88       10     3         19        0.0341                 24
+#>  4 Crease          29       26     4         29        0.138                  29
+#>  5 High Slot      120        5    16         17        0.133                  24
+#>  6 L Circle       107       13    10         17        0.0935                 19
+#>  7 L Corner         2       10     1          1        0.5                     1
 #>  8 L Net Side      15       30     2         18        0.133                  12
-#>  9 L Point         58       22     2         16        0.0345                 17
-#> 10 Low Slot       268       10    52         10        0.194                  14
-#> 11 Offensive N…    19       21     1         11        0.0526                 13
-#> 12 Outside L       48       26     2         15        0.0417                 16
-#> 13 Outside R       57       14     3          7        0.0526                 11
-#> 14 R Circle        97       17     6         29        0.0619                 30
+#>  9 L Point         59       23     2         16        0.0339                 17
+#> 10 Low Slot       277       10    53          9        0.191                  15
+#> 11 Offensive N…    19       21     1         12        0.0526                 13
+#> 12 Outside L       50       23     2         15        0.04                   17
+#> 13 Outside R       57       15     3          7        0.0526                 11
+#> 14 R Circle       100       16     6         29        0.06                   30
 #> 15 R Corner         1       15     0          4       NA                      NA
 #> 16 R Net Side      33        4     3         10        0.0909                 18
 #> 17 R Point         71       12     2          9        0.0282                 13

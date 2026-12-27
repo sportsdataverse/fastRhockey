@@ -70,16 +70,16 @@ Other NHL Analytics Loaders:
 ``` r
 try(load_nhl_goalie_gsax(2024))
 #> ── nhl_goalie_gsax ──────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 10:50:01 UTC
+#> ℹ Data updated: 2026-12-27 05:55:29 UTC
 #> # A tibble: 98 × 8
 #>    season player_id goalie            shots   xga    ga  gsax gsax_per_60
 #>     <int>     <int> <chr>             <int> <dbl> <int> <dbl>       <dbl>
-#>  1   2024   8480280 Jeremy Swayman     2451 156.    133  22.9       0.419
+#>  1   2024   8480280 Jeremy Swayman     2451 156.    133  22.9       0.418
 #>  2   2024   8478048 Igor Shesterkin    3112 198.    180  18.4       0.257
 #>  3   2024   8476412 Jordan Binnington  2573 172.    156  16.0       0.290
-#>  4   2024   8475883 Frederik Andersen  1019  71.2    56  15.2       0.601
+#>  4   2024   8475883 Frederik Andersen  1019  71.2    56  15.2       0.585
 #>  5   2024   8479496 David Rittich       968  68.8    54  14.8       0.597
-#>  6   2024   8474593 Jacob Markstrom    2009 146.    131  14.8       0.313
+#>  6   2024   8474593 Jacob Markstrom    2009 146.    131  14.8       0.312
 #>  7   2024   8476932 Anthony Stolarz    1052  68.0    54  14.0       0.540
 #>  8   2024   8476999 Linus Ullmark      1823 122.    108  13.6       0.329
 #>  9   2024   8477967 Thatcher Demko     2130 138.    125  13.0       0.253
