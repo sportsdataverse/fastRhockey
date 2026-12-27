@@ -11,7 +11,8 @@ sportsdataverse-py's), `nhl_skater_rapm()` and `nhl_build_stints()` (how much
 each skater moves the expected goals), 21 more NHL value and forecasting
 functions ported from sportsdataverse-py (such as `nhl_skater_war()`,
 `nhl_team_ratings()` and `nhl_predict_games()`), nine loaders for the NHL and PWHL
-analytics releases, a `season` argument for the ESPN injury functions, and several fixes; six
+analytics releases, a `season` argument for the ESPN injury functions, a `follow_links` argument for
+ESPN's lists of links, and several fixes; six
 changes to returned output are listed under "Breaking changes" in NEWS.md.
 
 ## Test environments

@@ -76,6 +76,7 @@ NULL
 #' @author Saiem Gilani
 #' @param limit Maximum number of venues to return (default `200`). The NHL
 #'   venue catalog contains ~180 entries; `200` returns all in one request.
+#' @eval .follow_links_rd("venue")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per venue reference:
 #'
@@ -94,8 +95,9 @@ NULL
 #' \donttest{
 #'   try(espn_nhl_venues())
 #' }
-espn_nhl_venues <- function(limit = 200, ...) {
-  .espn_hockey_venues(league = "nhl", limit = limit, ...)
+espn_nhl_venues <- function(limit = 200, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_venues(league = "nhl", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_venues", ...)
 }
 
 
@@ -244,6 +246,7 @@ NULL
 #' @author Saiem Gilani
 #' @param limit Maximum number of franchises to return (default `100`). The
 #'   NHL has 32 active franchises; `100` returns all in one request.
+#' @eval .follow_links_rd("franchise")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per franchise reference:
 #'
@@ -262,8 +265,9 @@ NULL
 #' \donttest{
 #'   try(espn_nhl_franchises())
 #' }
-espn_nhl_franchises <- function(limit = 100, ...) {
-  .espn_hockey_franchises(league = "nhl", limit = limit, ...)
+espn_nhl_franchises <- function(limit = 100, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_franchises(league = "nhl", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_franchises", ...)
 }
 
 
@@ -425,6 +429,7 @@ NULL
 #' @author Saiem Gilani
 #' @param limit Maximum number of positions to return (default `100`). The
 #'   NHL position catalog contains ~28 entries (positions + sub-positions).
+#' @eval .follow_links_rd("position")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per position reference:
 #'
@@ -443,8 +448,9 @@ NULL
 #' \donttest{
 #'   try(espn_nhl_positions())
 #' }
-espn_nhl_positions <- function(limit = 100, ...) {
-  .espn_hockey_positions(league = "nhl", limit = limit, ...)
+espn_nhl_positions <- function(limit = 100, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_positions(league = "nhl", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_positions", ...)
 }
 
 
@@ -610,6 +616,7 @@ NULL
 #' @param limit Maximum number of coaches to return per page (default `100`).
 #'   The NHL typically lists ~30 head coaches per season.
 #' @param page Page number (1-indexed, default `1`).
+#' @eval .follow_links_rd("coach")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per coach reference:
 #'
@@ -633,9 +640,11 @@ NULL
 espn_nhl_coaches <- function(season = most_recent_nhl_season(),
                                limit  = 100,
                                page   = 1,
+                               follow_links = FALSE,
                                ...) {
-  .espn_hockey_coaches(league = "nhl", season = season,
-                        limit = limit, page = page, ...)
+  tbl <- .espn_hockey_coaches(league = "nhl", season = season,
+                               limit = limit, page = page, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_coaches", ...)
 }
 
 
@@ -963,6 +972,7 @@ NULL
 #' @author Saiem Gilani
 #' @param limit Maximum number of providers to return (default `100`). The
 #'   NHL provider catalog contains ~33 entries; `100` returns all in one request.
+#' @eval .follow_links_rd("provider")
 #' @param ... Reserved for forward compatibility.
 #' @return A `fastRhockey_data` tibble with one row per odds provider reference:
 #'
@@ -981,6 +991,7 @@ NULL
 #' \donttest{
 #'   try(espn_nhl_providers())
 #' }
-espn_nhl_providers <- function(limit = 100, ...) {
-  .espn_hockey_providers(league = "nhl", limit = limit, ...)
+espn_nhl_providers <- function(limit = 100, follow_links = FALSE, ...) {
+  tbl <- .espn_hockey_providers(league = "nhl", limit = limit, ...)
+  .espn_follow_links(tbl, follow_links, "espn_nhl_providers", ...)
 }

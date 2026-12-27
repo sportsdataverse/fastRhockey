@@ -9,6 +9,7 @@ espn_mch_season_group_children(
   season = most_recent_nhl_season(),
   season_type = 2,
   group_id,
+  follow_links = FALSE,
   ...
 )
 
@@ -16,6 +17,7 @@ espn_wch_season_group_children(
   season = most_recent_nhl_season(),
   season_type = 2,
   group_id,
+  follow_links = FALSE,
   ...
 )
 }
@@ -29,6 +31,8 @@ espn_wch_season_group_children(
 \item{group_id}{ESPN group identifier (integer or character). Pass a
 conference-level \code{group_id} from \code{espn_mch_season_groups()} to retrieve
 its child divisions.}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -55,6 +59,23 @@ League slug \code{mens-college-hockey}; \code{season} is the END year (\code{202
 \code{espn_wch_season_group_children()} is the same wrapper for women's college hockey
 (league slug \code{womens-college-hockey}): same arguments, same columns.
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   name \tab character \tab Name. \cr
+   abbreviation \tab character \tab Abbreviation. \cr
+   is_conference \tab logical \tab Whether the group is a conference. \cr
+   slug \tab character \tab Name as used in URLs. \cr
+   uid \tab character \tab ESPN's unique id. \cr
+   children_ref \tab character \tab \verb{$ref} URL for the children. \cr
+   parent_ref \tab character \tab \verb{$ref} URL for the parent. \cr
+   season_ref \tab character \tab \verb{$ref} URL for the season. \cr
+   standings_ref \tab character \tab \verb{$ref} URL for the standings. \cr
+   teams_ref \tab character \tab \verb{$ref} URL for the teams. \cr
+}
+}
+
 \examples{
 \donttest{
   try({

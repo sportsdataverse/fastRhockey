@@ -4,11 +4,13 @@
 \alias{espn_nhl_franchises}
 \title{\strong{Get ESPN NHL Franchises (core-v2)}}
 \usage{
-espn_nhl_franchises(limit = 100, ...)
+espn_nhl_franchises(limit = 100, follow_links = FALSE, ...)
 }
 \arguments{
 \item{limit}{Maximum number of franchises to return (default \code{100}). The
 NHL has 32 active franchises; \code{100} returns all in one request.}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -24,6 +26,34 @@ A \code{fastRhockey_data} tibble with one row per franchise reference:\tabular{l
 \description{
 \strong{Get ESPN NHL Franchises (core-v2)}
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   display_name \tab character \tab Display name. \cr
+   name \tab character \tab Name. \cr
+   nickname \tab character \tab Nickname. \cr
+   short_display_name \tab character \tab Short display name. \cr
+   abbreviation \tab character \tab Abbreviation. \cr
+   color \tab character \tab Primary color, hex without the \verb{#}. \cr
+   is_active \tab logical \tab Whether it is active now. \cr
+   location \tab character \tab Location. \cr
+   slug \tab character \tab Name as used in URLs. \cr
+   uid \tab character \tab ESPN's unique id. \cr
+   venue_address_city \tab character \tab Home venue: city. \cr
+   venue_address_country \tab character \tab Home venue: country. \cr
+   venue_address_state \tab character \tab Home venue: state or province. \cr
+   venue_address_zip_code \tab character \tab Home venue: postal code. \cr
+   venue_full_name \tab character \tab Home venue: full name. \cr
+   venue_grass \tab logical \tab Home venue: whether the surface is grass. \cr
+   venue_guid \tab character \tab Home venue: eSPN's global id. \cr
+   venue_id \tab character \tab ESPN id of the home venue. \cr
+   venue_indoor \tab logical \tab Home venue: whether it is indoors. \cr
+   team_ref \tab character \tab \verb{$ref} URL for the team. \cr
+   venue_ref \tab character \tab \verb{$ref} URL for the venue. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_nhl_franchises())

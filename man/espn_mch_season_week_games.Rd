@@ -10,6 +10,7 @@ espn_mch_season_week_games(
   season_type = 2,
   week,
   limit = 100,
+  follow_links = FALSE,
   ...
 )
 
@@ -18,6 +19,7 @@ espn_wch_season_week_games(
   season_type = 2,
   week,
   limit = 100,
+  follow_links = FALSE,
   ...
 )
 }
@@ -32,6 +34,8 @@ espn_wch_season_week_games(
 \code{espn_mch_season_weeks()}.}
 
 \item{limit}{Maximum number of events to return (default \code{100}).}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -58,6 +62,21 @@ League slug \code{mens-college-hockey}; \code{season} is the END year (\code{202
 \code{espn_wch_season_week_games()} is the same wrapper for women's college hockey
 (league slug \code{womens-college-hockey}): same arguments, same columns.
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   name \tab character \tab Matchup, away team at home team. \cr
+   short_name \tab character \tab Matchup in abbreviations. \cr
+   date \tab character \tab Start time (ISO 8601, UTC). \cr
+   time_valid \tab logical \tab Whether the start time is set. \cr
+   uid \tab character \tab ESPN's unique id. \cr
+   league_ref \tab character \tab \verb{$ref} URL for the league. \cr
+   season_ref \tab character \tab \verb{$ref} URL for the season. \cr
+   season_type_ref \tab character \tab \verb{$ref} URL for the season type. \cr
+}
+}
+
 \examples{
 \donttest{
   # NOTE: Returns empty tibble for NHL (ESPN does not use weeks for hockey)

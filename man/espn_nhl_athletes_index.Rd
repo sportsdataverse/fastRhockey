@@ -4,7 +4,13 @@
 \alias{espn_nhl_athletes_index}
 \title{\strong{Get ESPN NHL Athletes Index (core-v2)}}
 \usage{
-espn_nhl_athletes_index(active = TRUE, limit = 100, page = 1, ...)
+espn_nhl_athletes_index(
+  active = TRUE,
+  limit = 100,
+  page = 1,
+  follow_links = FALSE,
+  ...
+)
 }
 \arguments{
 \item{active}{Filter by active status. \code{TRUE} (default) = active players only;
@@ -14,6 +20,8 @@ espn_nhl_athletes_index(active = TRUE, limit = 100, page = 1, ...)
 
 \item{page}{Page number (default \code{1}). Use \code{page_count} from the result
 to determine the total number of pages.}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -32,6 +40,70 @@ page. Surface \code{count} and \code{page_count} to manage pagination.\tabular{l
 \description{
 \strong{Get ESPN NHL Athletes Index (core-v2)}
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   display_name \tab character \tab Display name. \cr
+   first_name \tab character \tab First name. \cr
+   full_name \tab character \tab Full name. \cr
+   last_name \tab character \tab Last name. \cr
+   short_name \tab character \tab Short name. \cr
+   active \tab logical \tab Whether the player is active now. \cr
+   age \tab integer \tab Age now. \cr
+   alternate_id \tab character \tab Id in the league's own data feed. \cr
+   alternate_ids_sdr \tab character \tab Id in the league's own data feed. \cr
+   athlete_active \tab logical \tab Whether the player is active now (\code{active} echoes the argument). \cr
+   birth_country_abbreviation \tab character \tab Country of birth, abbreviated. \cr
+   birth_place_city \tab character \tab City of birth. \cr
+   birth_place_country \tab character \tab Country of birth. \cr
+   birth_place_state \tab character \tab State or province of birth. \cr
+   citizenship \tab character \tab Citizenship. \cr
+   date_of_birth \tab character \tab Date of birth (ISO 8601). \cr
+   date_of_death \tab character \tab Date of death (ISO 8601). \cr
+   debut_year \tab integer \tab Year of the league debut. \cr
+   display_height \tab character \tab Height as text. \cr
+   display_weight \tab character \tab Weight as text. \cr
+   draft_display_text \tab character \tab Draft year, round and pick as text. \cr
+   draft_round \tab integer \tab Draft round. \cr
+   draft_selection \tab integer \tab Overall pick. \cr
+   draft_year \tab integer \tab Draft year. \cr
+   experience_years \tab integer \tab Years of experience, as of now. \cr
+   guid \tab character \tab ESPN's global id. \cr
+   hand_abbreviation \tab character \tab Shooting or catching hand, abbreviated. \cr
+   hand_display_value \tab character \tab Shooting or catching hand, for display. \cr
+   hand_type \tab character \tab Shooting or catching hand. \cr
+   headshot_alt \tab character \tab Headshot alt text. \cr
+   headshot_href \tab character \tab Headshot image URL. \cr
+   height \tab numeric \tab Height in inches. \cr
+   jersey \tab character \tab Jersey number, the latest one. \cr
+   linked \tab logical \tab Whether ESPN has a page for the player. \cr
+   position_abbreviation \tab character \tab Position abbreviation. \cr
+   position_display_name \tab character \tab Position display name. \cr
+   position_id \tab character \tab Position id. \cr
+   position_leaf \tab logical \tab Whether the position has no narrower ones. \cr
+   position_name \tab character \tab Position name. \cr
+   slug \tab character \tab Name as used in URLs. \cr
+   status_abbreviation \tab character \tab Roster status, abbreviated. \cr
+   status_id \tab character \tab Roster status id, as of now. \cr
+   status_name \tab character \tab Roster status, as of now. \cr
+   status_type \tab character \tab Roster status code, as of now. \cr
+   type \tab character \tab Kind of record. \cr
+   uid \tab character \tab ESPN's unique id. \cr
+   weight \tab numeric \tab Weight in pounds. \cr
+   college_ref \tab character \tab \verb{$ref} URL for the college. \cr
+   contracts_ref \tab character \tab \verb{$ref} URL for the contracts. \cr
+   draft_team_ref \tab character \tab \verb{$ref} URL for the draft team. \cr
+   event_log_ref \tab character \tab \verb{$ref} URL for the event log. \cr
+   notes_ref \tab character \tab \verb{$ref} URL for the notes. \cr
+   position_parent_ref \tab character \tab \verb{$ref} URL for the position parent. \cr
+   position_ref \tab character \tab \verb{$ref} URL for the position. \cr
+   statistics_ref \tab character \tab \verb{$ref} URL for the statistics. \cr
+   statisticslog_ref \tab character \tab \verb{$ref} URL for the statisticslog. \cr
+   team_ref \tab character \tab \verb{$ref} URL for the team. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_nhl_athletes_index(active = TRUE, limit = 10, page = 1))

@@ -5,13 +5,15 @@
 \alias{espn_wch_positions}
 \title{\strong{Get ESPN MCH / WCH Positions (core-v2)}}
 \usage{
-espn_mch_positions(limit = 200, ...)
+espn_mch_positions(limit = 200, follow_links = FALSE, ...)
 
-espn_wch_positions(limit = 200, ...)
+espn_wch_positions(limit = 200, follow_links = FALSE, ...)
 }
 \arguments{
 \item{limit}{Maximum number of positions to return (default \code{200}). The
 MCH position catalog contains ~28 entries (positions + sub-positions).}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -33,6 +35,18 @@ League slug \code{mens-college-hockey}; \code{season} is the END year (\code{202
 \code{espn_wch_positions()} is the same wrapper for women's college hockey
 (league slug \code{womens-college-hockey}): same arguments, same columns.
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   display_name \tab character \tab Display name. \cr
+   name \tab character \tab Name. \cr
+   abbreviation \tab character \tab Abbreviation. \cr
+   leaf \tab logical \tab Whether the position has no narrower ones. \cr
+   parent_ref \tab character \tab \verb{$ref} URL for the parent. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_mch_positions())

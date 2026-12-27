@@ -5,13 +5,15 @@
 \alias{espn_wch_venues}
 \title{\strong{Get ESPN MCH / WCH Venues (core-v2)}}
 \usage{
-espn_mch_venues(limit = 1000, ...)
+espn_mch_venues(limit = 1000, follow_links = FALSE, ...)
 
-espn_wch_venues(limit = 1000, ...)
+espn_wch_venues(limit = 1000, follow_links = FALSE, ...)
 }
 \arguments{
 \item{limit}{Maximum number of venues to return (default \code{1000}). The MCH
 venue catalog contains ~180 entries; \code{200} returns all in one request.}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -33,6 +35,22 @@ League slug \code{mens-college-hockey}; \code{season} is the END year (\code{202
 \code{espn_wch_venues()} is the same wrapper for women's college hockey
 (league slug \code{womens-college-hockey}): same arguments, same columns.
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   full_name \tab character \tab Full name. \cr
+   short_name \tab character \tab Short name. \cr
+   address_city \tab character \tab City. \cr
+   address_country \tab character \tab Country. \cr
+   address_state \tab character \tab State or province. \cr
+   address_zip_code \tab character \tab Postal code. \cr
+   grass \tab logical \tab Whether the surface is grass. \cr
+   guid \tab character \tab ESPN's global id. \cr
+   indoor \tab logical \tab Whether it is indoors. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_mch_venues())

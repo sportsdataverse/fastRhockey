@@ -4,11 +4,13 @@
 \alias{espn_nhl_providers}
 \title{\strong{Get ESPN NHL Providers (core-v2)}}
 \usage{
-espn_nhl_providers(limit = 100, ...)
+espn_nhl_providers(limit = 100, follow_links = FALSE, ...)
 }
 \arguments{
 \item{limit}{Maximum number of providers to return (default \code{100}). The
 NHL provider catalog contains ~33 entries; \code{100} returns all in one request.}
+
+\item{follow_links}{ESPN lists only links here. \code{TRUE} also reads the record behind each link (one more request for each distinct link, ten at a time) and adds the columns below. \code{FALSE} (the default) returns the links alone.}
 
 \item{...}{Reserved for forward compatibility.}
 }
@@ -24,6 +26,15 @@ A \code{fastRhockey_data} tibble with one row per odds provider reference:\tabul
 \description{
 \strong{Get ESPN NHL Providers (core-v2)}
 }
+\section{With \code{follow_links = TRUE}}{
+
+These columns are added after the others. A column ESPN sends for no row of the result is left out.\tabular{lll}{
+   col_name \tab types \tab description \cr
+   name \tab character \tab Name. \cr
+   priority \tab integer \tab ESPN's display order. \cr
+}
+}
+
 \examples{
 \donttest{
   try(espn_nhl_providers())
