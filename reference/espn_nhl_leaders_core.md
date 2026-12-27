@@ -71,7 +71,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_leaders_core())
 #> ── NHL Leaders (core-v2) data from ESPN.com ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 18:57:30 UTC
+#> ℹ Data updated: 2026-12-27 19:20:39 UTC
 #> # A tibble: 175 × 9
 #>    category_name category_display_name category_short_display_name
 #>    <chr>         <chr>                 <chr>                      

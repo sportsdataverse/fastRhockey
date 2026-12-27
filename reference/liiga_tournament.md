@@ -44,7 +44,7 @@ lists every function in this family.
 # \donttest{
   try(liiga_tournament())
 #> ── Liiga tournament Information from liiga.fi ───────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 19:00:34 UTC
+#> ℹ Data updated: 2026-12-27 19:23:02 UTC
 #> # A tibble: 1 × 3
 #>   cachebust game_week max_game_week
 #>   <lgl>         <int>         <int>

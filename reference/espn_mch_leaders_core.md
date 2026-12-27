@@ -83,7 +83,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_leaders_core())
 #> ── MENS-COLLEGE-HOCKEY Leaders (core-v2) data from ESPN.com ────────────────────
-#> ℹ Data updated: 2026-12-27 18:56:49 UTC
+#> ℹ Data updated: 2026-12-27 19:19:57 UTC
 #> # A tibble: 7 × 9
 #>   category_name category_display_name category_short_display_name
 #>   <chr>         <chr>                 <chr>                      
@@ -100,7 +100,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_leaders_core())
 #> ── WOMENS-COLLEGE-HOCKEY Leaders (core-v2) data from ESPN.com ──────────────────
-#> ℹ Data updated: 2026-12-27 18:56:49 UTC
+#> ℹ Data updated: 2026-12-27 19:19:57 UTC
 #> # A tibble: 7 × 9
 #>   category_name category_display_name category_short_display_name
 #>   <chr>         <chr>                 <chr>                      
