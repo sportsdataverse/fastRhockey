@@ -13,7 +13,8 @@ history.}
 \item{starters}{Games still to play, one row per projected starter:
 \code{game_id}, \code{game_date}, \code{team}, \code{is_home} and \code{player_id}, both teams of
 every game. Only these are returned. A game already in the box scores is
-projected without its own result.}
+projected without its own result, and none of the games listed counts in
+another's history: ask for past days one at a time.}
 
 \item{coverage}{The chance the range should hold, between 0 and 1.}
 

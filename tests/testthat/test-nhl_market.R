@@ -127,3 +127,42 @@ test_that("nhl_goalie_saves matches sportsdataverse-py", {
   expect_error(nhl_goalie_saves(2026, coverage = 1, box = box), "coverage")
   expect_named(nhl_goalie_saves(2026, starters = starters[0, ], box = box), names(out))
 })
+
+test_that("games keep their rows before anybody is rated", {
+  skip_analytics_parity()
+  mock_released_constants()
+  ratings <- read_analytics("team_ratings", "as_of")
+  games <- data.frame(game_id = 2025020001:2025020002, home_team = ratings$team[1:2], away_team = ratings$team[3:4],
+                      neutral_site = FALSE)
+  out <- nhl_predict_games(games, ratings[0, ])
+  expect_identical(out$game_id, games$game_id)
+  expect_true(all(is.na(out$home_win_prob) & is.na(out$exp_total) & is.na(out$home_reg_win_prob)))
+  expect_identical(nhl_game_total(games, ratings[0, ])$game_id, games$game_id)
+  expect_identical(nrow(nhl_predict_games(games[0, ], ratings)), 0L)
+})
+
+test_that("pooled ratings carry the first season asked for, whatever order the schedule is in", {
+  skip_analytics_parity()
+  mock_released_constants()
+  pbp <- read_analytics("ratings_pbp")
+  schedule <- read_analytics("schedule")
+  # the same games again as the season before, listed after it
+  last <- schedule
+  last$game_id <- last$game_id - 1000000L
+  last$season <- last$season - 1L
+  before <- pbp
+  before$game_id <- before$game_id - 1000000L
+  out <- nhl_team_ratings(c(2025, 2026), pbp = rbind(pbp, before), schedule = rbind(schedule, last))
+  expect_identical(unique(out$season), 2025L)
+})
+
+test_that("goalies named as starters are projected before anyone has played", {
+  skip_analytics_parity()
+  mock_released_constants()
+  box <- read_analytics("goalie_box")
+  starters <- read_analytics("starters")
+  out <- nhl_goalie_saves(2026, starters = starters, box = box[0, ])
+  expect_identical(nrow(out), nrow(starters))
+  expect_false(anyNA(out$exp_saves))
+  expect_identical(nrow(nhl_goalie_saves(2026, box = box[0, ])), 0L)
+})

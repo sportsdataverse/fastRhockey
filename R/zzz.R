@@ -352,6 +352,11 @@ refresh_xg_models <- function() {
              conditionMessage(e), call. = FALSE)
     })
     unlink(backup, recursive = TRUE)
+    # the second model checks every file against the release each time it loads, so loading it again refreshes it
+    if (!is.null(.v2_env$models) || file.exists(file.path(cache_dir, .v2_manifest_name))) {
+        .v2_env$models <- NULL
+        .load_shot_quality_models()
+    }
     message("xG models reloaded successfully.")
     invisible(NULL)
 }
