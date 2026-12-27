@@ -17,9 +17,9 @@
       },
       "major_penalty_value": 0.359,
       "pp_goal_value": 0.144,
-      "zone_entry_value_controlled": 0.1101,
-      "zone_entry_value_dump": 0.0543,
-      "zone_exit_value": 0.007
+      "zone_entry_value_controlled": 0.1103,
+      "zone_entry_value_dump": 0.0533,
+      "zone_exit_value": 0.0077
     },
     "pwhl": {
       "controlled_window_s": 4.0,
@@ -38,9 +38,9 @@
       },
       "major_penalty_value": 0.359,
       "pp_goal_value": 0.144,
-      "zone_entry_value_controlled": 0.1101,
-      "zone_entry_value_dump": 0.0543,
-      "zone_exit_value": 0.007
+      "zone_entry_value_controlled": 0.1103,
+      "zone_entry_value_dump": 0.0533,
+      "zone_exit_value": 0.0077
     }
   },
   "module": "sportsdataverse.nhl.nhl_microstat_constants"

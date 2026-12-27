@@ -88,6 +88,9 @@ test_that("nhl_pbp_game_story and pwhl_game_story match sdv-py on every frame, r
   oracle <- lapply(stats::setNames(gs_frames, gs_frames), function(f) {
     gs_read(paste0("game_story_", f, "_oracle.parquet"))
   })
+  # sportsdataverse-py's shared summary marks football games whose plays stop early; no hockey game sets it
+  expect_true(all(oracle$summary$pbp_partial %in% FALSE))
+  oracle$summary$pbp_partial <- NULL
   want <- list(nhl = c("as_released", "null_game_id", "tie", "nan_xg"), pwhl = c("as_released", "null_game_id", "no_xg"))
   for (league in names(want)) {
     inputs <- gs_inputs(league)
@@ -164,7 +167,7 @@ test_that("the in-game win probability matches the model's constants", {
   prior <- fastRhockey:::.nhl_gs_prior(model)
   wp <- function(p) fastRhockey:::.nhl_gs_win_prob(p, prior, model)
   # the home-ice prior, Phi(hfa / margin_sd)
-  expect_equal(prior, stats::pnorm(0.0298 / 0.5109), tolerance = 1e-15)
+  expect_equal(prior, stats::pnorm(0.0296 / 0.5077), tolerance = 1e-15)
   one <- data.frame(
     period = 3L, home_score = 1L, away_score = 0L, game_seconds_remaining = 600L, home_skaters = 5L,
     away_skaters = 4L, home_goalie_in = NA_integer_, away_goalie_in = 0L

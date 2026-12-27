@@ -2,19 +2,19 @@
 
 Inputs and oracles for `test-nhl_game_tables.R`, `test-nhl_player_forecasts.R` and `test-pwhl_analytics.R`, written by
 `data-raw/parity_hockey_tables_oracle.py` (see its docstring for the run command) on 2026-12-27 from sportsdataverse-py
-94363edf (polars 2.2.0, numpy 2.5.5, scikit-learn 1.10.0, xgboost 3.5.0). The folder is not in the source package
+a47ea574 (polars 2.2.0, numpy 2.5.5, scikit-learn 1.10.0, xgboost 3.5.0). The folder is not in the source package
 (`.Rbuildignore`), so the tests that read it skip there.
 
 Every input is real. The release files, from sportsdataverse-data, with the first 16 digits of their sha256:
 
 | File | Release asset | sha256 |
 |---|---|---|
-| NHL plays, 2025-26 | `nhl_pbp_full/play_by_play_2026.parquet` | `e9881e82fd235f48` |
-| NHL plays, 2022-23 (arenas) | `nhl_pbp_full/play_by_play_2023.parquet` | `9c98b236208c3e3a` |
+| NHL plays, 2025-26 | `nhl_pbp_full/play_by_play_2026.parquet` | `c56339fb9bac2c27` |
+| NHL plays, 2022-23 (arenas) | `nhl_pbp_full/play_by_play_2023.parquet` | `f36d88a400c3001c` |
 | NHL rosters, 2025-26 | `nhl_rosters/rosters_2026.parquet` | `6e5d04342aafcb78` |
 | NHL skater boxes | `nhl_skater_boxscores/skater_box_{2024,2026}.parquet` | `5120fa16c1d004d7`, `781c2bc6611cdce4` |
-| PWHL plays, 2025-26 and 2024-25 (arenas) | `pwhl_pbp/play_by_play_{2026,2025}.parquet` | `125112386ce54aec`, `f00d362c99c03a14` |
-| PWHL shifts, 2025-26 | `pwhl_shifts/shifts_2026.parquet` | `bf0e2be34025877d` |
+| PWHL plays, 2025-26 and 2024-25 (arenas) | `pwhl_pbp/play_by_play_{2026,2025}.parquet` | `d4965d402fe3b531`, `f00d362c99c03a14` |
+| PWHL shifts, 2025-26 | `pwhl_shifts/shifts_2026.parquet` | `6686c29bda654c61` |
 | PWHL schedule, game info, boxes, rosters, 2025-26 | `pwhl_schedules`, `pwhl_game_info`, `pwhl_skater_boxscores`, `pwhl_rosters` | `b6f92a9b931c1d00`, `51ea772364a751e8`, `3838915c934af087`, `2464e99d815f4668` |
 | NHL shot model | `nhl_xg_models/xg_v2_*`, version 2026-12-24 | in `xg_v2_meta.json` |
 
