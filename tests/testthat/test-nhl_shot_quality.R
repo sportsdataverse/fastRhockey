@@ -102,7 +102,12 @@ test_that("the second model's files are cached as one checked set", {
   # offline, the cached set; with none, the cause
   .v2_env$models <- NULL
   online <- FALSE
-  expect_identical(.load_shot_quality_models()$version, "b")
+  expect_silent(offline <- .load_shot_quality_models())
+  expect_identical(offline$version, "b")
+  .v2_env$models <- NULL
+  # asked for the released files, it says that it kept the cached ones
+  expect_warning(offline <- .load_shot_quality_models(refresh = TRUE), "could not be downloaded.*no network")
+  expect_identical(offline$version, "b")
   .v2_env$models <- NULL
   unlink(file.path(cache, .v2_files[1]))
   expect_error(.load_shot_quality_models(), "no network")

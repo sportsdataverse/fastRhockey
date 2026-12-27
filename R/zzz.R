@@ -299,7 +299,9 @@
 #'   the sportsdataverse-data `nhl_xg_models` release and reloads them. The
 #'   models normally load on first use and a stale cached copy is replaced
 #'   automatically, so this is only needed to repair a cache by hand. If the
-#'   download fails, the previous cache is restored.
+#'   download fails, the previous cache is restored. The second model
+#'   ([nhl_shot_quality()]) is refreshed too where it has been used, with a
+#'   warning if its cached copy had to be kept.
 #'
 #' @return Invisible NULL. Models are reloaded into the package namespace.
 #'
@@ -355,7 +357,7 @@ refresh_xg_models <- function() {
     # the second model checks every file against the release each time it loads, so loading it again refreshes it
     if (!is.null(.v2_env$models) || file.exists(file.path(cache_dir, .v2_manifest_name))) {
         .v2_env$models <- NULL
-        .load_shot_quality_models()
+        .load_shot_quality_models(refresh = TRUE)
     }
     message("xG models reloaded successfully.")
     invisible(NULL)

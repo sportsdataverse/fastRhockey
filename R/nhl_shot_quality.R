@@ -234,10 +234,10 @@ nhl_shot_features <- function(pbp, players = NULL) {
 #' @return `list(ps, boosters)`, `boosters` named `goal_early`, ...
 #' @keywords internal
 #' @noRd
-.load_shot_quality_models <- function() {
+.load_shot_quality_models <- function(refresh = FALSE) {
   if (!is.null(.v2_env$models)) return(.v2_env$models)
   cache_dir <- .xg_cache_dir()
-  synced <- .v2_sync(cache_dir)
+  synced <- .v2_sync(cache_dir, refresh)
   boosters <- lapply(stats::setNames(.v2_files, sub("^xg_v2_(.*)\\.json$", "\\1", .v2_files)), function(f) {
     .xg_load_booster(.xg_verified_bytes(f, synced$files[[f]], cache_dir))
   })
@@ -245,7 +245,8 @@ nhl_shot_features <- function(pbp, players = NULL) {
   .v2_env$models
 }
 
-.v2_sync <- function(cache_dir) {
+# `refresh`: the caller asked for the released files, so keeping the cached ones is worth a warning.
+.v2_sync <- function(cache_dir, refresh = FALSE) {
   dir.create(cache_dir, recursive = TRUE, showWarnings = FALSE)
   dest <- file.path(cache_dir, .v2_manifest_name)
   tmp <- tempfile("xg_v2_meta-", tmpdir = cache_dir)
@@ -269,6 +270,10 @@ nhl_shot_features <- function(pbp, players = NULL) {
     ok <- !is.null(m) && all(vapply(.v2_files, function(f) .xg_hash_is(file.path(cache_dir, f), m$files[[f]]),
                                     logical(1)))
     if (!ok) stop(e)
+    if (refresh) {
+      cli::cli_warn("The second shot model could not be downloaded; the cached one ({m$version}) stays in use.",
+                    parent = e)
+    }
     m
   })
 }

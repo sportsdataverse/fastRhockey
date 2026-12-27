@@ -313,8 +313,8 @@ test_that("refresh_xg_models() loads the second shot model again when it is in u
     env <- new.env(); env$files <- rel
     local_mocked_bindings(download.file = mock_release(env), .package = "utils")
     asked <- 0L
-    local_mocked_bindings(.xg_cache_dir = function() cache, .load_shot_quality_models = function() {
-        asked <<- asked + 1L
+    local_mocked_bindings(.xg_cache_dir = function() cache, .load_shot_quality_models = function(refresh) {
+        asked <<- asked + refresh
         .v2_env$models
     })
     local_fake_xgboost()
