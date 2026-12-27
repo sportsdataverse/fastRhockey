@@ -664,6 +664,34 @@ reference:
       - "`nhl_goalie_gsax`"
       - "`nhl_skater_rapm`"
       - "`nhl_build_stints`"
+      - "`nhl_skater_war`"
+      - "`nhl_special_teams_value`"
+      - "`nhl_unit_ratings`"
+      - "`nhl_shot_quality`"
+      - "`nhl_shot_features`"
+      - "`nhl_edge_skating_value`"
+  - subtitle: "Microstat values"
+    desc: >
+      Faceoffs, penalties, passing and zone entries, from the NHL's own
+      play-by-play feed (nhl_microstat_pbp)
+    contents:
+      - "`nhl_microstat_pbp`"
+      - "`nhl_faceoff_value`"
+      - "`nhl_penalty_value`"
+      - "`nhl_expected_assists`"
+      - "`nhl_zone_transitions`"
+  - title: "Ratings and Forecasts"
+    desc: >
+      Team ratings, game predictions, live win probability and player
+      projections, ported from sportsdataverse-py
+    contents:
+      - "`nhl_team_ratings`"
+      - "`nhl_predict_games`"
+      - "`nhl_game_total`"
+      - "`nhl_score_distribution`"
+      - "`nhl_in_game_win_prob`"
+      - "`nhl_player_props`"
+      - "`nhl_goalie_saves`"
   - title: Included data
     desc: Data included within the package
     contents:

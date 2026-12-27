@@ -8,7 +8,9 @@ ESPN's), `nhl_pbp_game_story()` and `pwhl_game_story()` (how the winner won
 a game, from the released play-by-play and box scores; `arrow` and `bit64`
 join Suggests), `nhl_goalie_gsax()` (goals saved above expected, a port of
 sportsdataverse-py's), `nhl_skater_rapm()` and `nhl_build_stints()` (how much
-each skater moves the expected goals), nine loaders for the NHL and PWHL
+each skater moves the expected goals), 21 more NHL value and forecasting
+functions ported from sportsdataverse-py (such as `nhl_skater_war()`,
+`nhl_team_ratings()` and `nhl_predict_games()`), nine loaders for the NHL and PWHL
 analytics releases, a `season` argument for the ESPN injury functions, a `follow_links` argument for
 ESPN's lists of links, and several fixes; six
 changes to returned output are listed under "Breaking changes" in NEWS.md.
@@ -119,8 +121,12 @@ There is one INFO:
     their examples load a full season of play-by-play, schedules and box
     scores first, and took 11.9 s of CPU together (one help page) in the
     2026-12-11 local check on 9ac7d8891.
-  * `nhl_skater_rapm()` and `nhl_build_stints()`: their examples load a season
-    of play-by-play and shifts and the xG models first.
+  * `nhl_skater_rapm()`, `nhl_build_stints()`, `nhl_skater_war()`,
+    `nhl_special_teams_value()`, `nhl_unit_ratings()`, `nhl_shot_quality()`,
+    `nhl_shot_features()`, `nhl_team_ratings()`, `nhl_predict_games()`,
+    `nhl_game_total()`, `nhl_in_game_win_prob()`, `nhl_player_props()` and
+    `nhl_goalie_saves()`: their examples load a season of play-by-play, box
+    scores or ratings first, and some the xG models.
   * The nine NHL and PWHL analytics loaders (`load_nhl_goalie_gsax()` and
     the others listed in NEWS.md) and `nhl_goalie_gsax()`, which downloads
     a full season of play-by-play and the xG models.
@@ -150,14 +156,17 @@ manifest; a cached file that does not match it is replaced, and offline the
 last manifest seen is used. A failed download makes
 `helper_nhl_calculate_xg()` raise an informative error; `nhl_game_pbp()` /
 `nhl_game_feed()` catch it, give a message and return `xg = NA`.
-`nhl_goalie_gsax()` rescores shots with the same models.
+`nhl_shot_quality()`, and through it the player-impact functions, reads a
+second set of six model files (about 11 MB) with its own manifest
+(`xg_v2_meta.json`) from the same release, the same way.
 
-`nhl_pbp_game_story()` reads its in-game win-probability model and
-league constants the same way: two of four small JSON files that sync as
+`nhl_pbp_game_story()`, the microstat values and the ratings and forecasts
+read their model constants the same way: four small JSON files that sync as
 one set under their own manifest (`nhl_model_constants_meta.json`) from the
 same release, cached with the xG models (so in `tempdir()` under R CMD
-check). When neither the release nor a complete cached set can be used, it
-uses the constants bundled in the package and says so in a message.
+check). When neither the release nor a complete cached set can be used, the
+game story and `nhl_in_game_win_prob()` use the constants bundled in the
+package and say so in a message; the others raise the error.
 
 ## Defunct PHF functions
 

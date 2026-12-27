@@ -152,8 +152,9 @@ Code that upgrades from 1.0.0 may need to change.
 * `nhl_goalie_gsax()`: goals saved above expected per goalie over a
   `load_nhl_pbp_full()` frame, a port of sportsdataverse-py's
   `nhl_goalie_gsax()` (the first of its Python-only player-impact analytics).
-  Shots are rescored with `helper_nhl_calculate_xg()`. A parity test replays
-  sportsdataverse-py's output on six real 2025-26 games.
+  Shots are scored with `nhl_shot_quality()`, or with
+  `helper_nhl_calculate_xg()` for `xg_model = "v1"`. Parity tests replay
+  sportsdataverse-py's output on real 2025-26 games.
 * `nhl_skater_rapm()` and `nhl_build_stints()`: per-skater xG RAPM (offense,
   defense and total per 60) from `load_nhl_pbp_full()` and `load_nhl_shifts()`
   frames, ports of sportsdataverse-py's `nhl_skater_rapm()` and
@@ -162,6 +163,26 @@ Code that upgrades from 1.0.0 may need to change.
   sportsdataverse-py. A parity test replays its output on seven real 2025-26
   games, and the whole 2025-26 season gives the same stints and ratings.
   Needs the Matrix package (Suggests).
+* The rest of sportsdataverse-py's NHL value and forecasting functions, each
+  with a parity test that replays its output on real games (R 4.5 against
+  sportsdataverse-py 09edbe956a96):
+  * `nhl_shot_quality()` and `nhl_shot_features()`: its second shot model, one
+    model for every strength that also gives the chance of a rebound, a freeze
+    and each other way a shot can end. It is the default of the player-impact
+    functions, as in Python; `xg_model = "v1"` keeps the first model and
+    `xg_scored = TRUE` the `xg` a frame already has.
+  * `nhl_skater_war()`, `nhl_special_teams_value()` and `nhl_unit_ratings()`:
+    goals and wins above replacement, power-play and penalty-kill value, and
+    forward lines and defense pairs.
+  * `nhl_faceoff_value()`, `nhl_penalty_value()`, `nhl_expected_assists()` and
+    `nhl_zone_transitions()`, on the NHL's own feed from
+    `nhl_microstat_pbp()` (or `nhl_web_pbp_to_microstat()` for payloads
+    already saved), and `nhl_edge_skating_value()` for EDGE tracking.
+  * `nhl_team_ratings()` and `nhl_team_ratings_history()`,
+    `nhl_predict_games()`, `nhl_game_total()`, `nhl_score_distribution()`,
+    `nhl_total_goals_distribution()` and `nhl_in_game_win_prob()`.
+  * `nhl_player_props()` and `nhl_goalie_saves()`: shots, points and saves
+    expected in each game.
 * ESPN college hockey follow-ups: the `espn_mch_*` / `espn_wch_*` wrappers take
   the sportsdataverse-py arguments the shared helpers used to drop (scoreboard
   `week`, `season_type`, `groups`, `limit`; standings `group`,

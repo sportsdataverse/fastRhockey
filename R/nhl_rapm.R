@@ -339,6 +339,7 @@ nhl_build_stints <- function(shifts, scored, as_of = NULL) {
   "Los Angeles Kings" = "LAK",
   "Minnesota Wild" = "MIN",
   "Montreal Canadiens" = "MTL",
+  "Canadiens Montreal" = "MTL", # 82 games of 2009-10
   "Nashville Predators" = "NSH",
   "New Jersey Devils" = "NJD",
   "New York Islanders" = "NYI",
@@ -389,8 +390,9 @@ nhl_build_stints <- function(shifts, scored, as_of = NULL) {
 #'   weighted out-of-fold squared error wins. No random numbers are used.
 #'
 #' @param pbp A play-by-play frame shaped like [load_nhl_pbp_full()] output.
-#'   Its shots are rescored with [helper_nhl_calculate_xg()] (needs
-#'   \pkg{xgboost} and the `nhl_xg_models` release).
+#'   Its shots are scored with [nhl_shot_quality()] unless `xg_model` or
+#'   `xg_scored` says otherwise (needs \pkg{xgboost} and the `nhl_xg_models`
+#'   release).
 #' @param shifts The same games' [load_nhl_shifts()] rows.
 #' @param lam Optional ridge penalty; `NULL` selects it by cross-validation.
 #' @param as_of Optional `game_seconds` cutoff, passed to
@@ -400,6 +402,7 @@ nhl_build_stints <- function(shifts, scored, as_of = NULL) {
 #' @param lambda_grid Candidate penalties for the cross-validation, in order.
 #'   The default is sportsdataverse-py's NHL grid. A full season at 5v5 picks
 #'   40000 (2025-26). Not used when `lam` is given.
+#' @inheritParams nhl_special_teams_value
 #'
 #' @return A tibble, one row per skater, by `player_id`:
 #'
@@ -420,23 +423,22 @@ nhl_build_stints <- function(shifts, scored, as_of = NULL) {
 #'   shifts <- load_nhl_shifts(2026)
 #'   games <- unique(pbp$game_id)[1:20]
 #'   rapm <- nhl_skater_rapm(pbp[pbp$game_id %in% games, ],
-#'                           shifts[shifts$game_id %in% games, ])
+#'                           shifts[shifts$game_id %in% games, ],
+#'                           players = load_nhl_rosters(2026))
 #'   head(rapm[order(-rapm$xg_rapm), ])
 #' })
 nhl_skater_rapm <- function(pbp, shifts, lam = NULL, as_of = NULL,
                             strength_states = NULL,
-                            lambda_grid = c(100, 1000, 5000, 10000, 20000, 40000, 80000)) {
+                            lambda_grid = c(100, 1000, 5000, 10000, 20000, 40000, 80000),
+                            xg_scored = FALSE, xg_model = NULL, players = NULL) {
+  xg_model <- .impact_shot_model(pbp, xg_scored, xg_model)
   empty <- .rapm_empty()
   if (is.null(pbp) || is.null(shifts) || nrow(pbp) == 0 || nrow(shifts) == 0) {
     return(empty)
   }
   rlang::check_installed("Matrix", reason = "to fit the RAPM ridge.")
-  pbp <- as.data.frame(pbp)
-  scored <- helper_nhl_calculate_xg(pbp)
-  if ("event_idx" %in% names(scored)) {
-    scored <- scored[order(scored$event_idx, na.last = FALSE, method = "radix"), , drop = FALSE]
-  }
-  stints <- nhl_build_stints(shifts, scored, as_of = as_of)
+  scored <- .impact_score_shots(pbp, xg_scored, xg_model, players)
+  stints <- nhl_build_stints(shifts, .by_event_idx(scored), as_of = as_of)
   .rapm_fit(stints, lam = lam, strength_states = strength_states, lambda_grid = lambda_grid)
 }
 

@@ -16,7 +16,9 @@ Must contain columns needed by \code{helper_nhl_prepare_xg_data()}: \code{event_
 \code{strength_state}, \code{game_id}, \code{event_id}, \code{season}.
 
 \code{pbp} may hold more than one game: predictions are matched back by
-\code{game_id} and \code{event_id}. An existing \code{xg} column is replaced.}
+\code{game_id} and \code{event_id}. An existing \code{xg} column is replaced, and
+\code{\link[=nhl_shot_quality]{nhl_shot_quality()}}'s outcome chances, which go with its own \code{xg}, are
+dropped.}
 }
 \value{
 The original \code{pbp} data frame, same rows in the same order, with an

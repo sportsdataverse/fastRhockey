@@ -3,25 +3,24 @@
 #' @description Per-goalie goals saved above expected over the games in `pbp`,
 #'   a port of sportsdataverse-py's `nhl_goalie_gsax()`. Every unblocked
 #'   attempt (`SHOT`, `MISSED_SHOT`, `GOAL`) with an xG value is credited to
-#'   the defending team's on-ice goalie, then
+#'   the defending team's on-ice goalie (the one the league names on the shot,
+#'   in `event_goalie_id`, when `pbp` has that column), then
 #'   `gsax = xga - ga`, where `xga` is the sum of the attempts' xG and `ga`
 #'   the goals among them. An attempt with no defending goalie (an empty net)
 #'   counts for nobody.
 #'
-#'   The shots are rescored with [helper_nhl_calculate_xg()] first, so any
-#'   `xg` column already on `pbp` is replaced, as sportsdataverse-py does.
-#'   That needs the \pkg{xgboost} package and the `nhl_xg_models` release
-#'   (downloaded once and cached). Without \pkg{xgboost} every `xg` is `NA`,
-#'   so the result is empty (the helper warns once per session). When the
-#'   models cannot be downloaded and none are cached, it stops with the
-#'   helper's error.
+#'   The shots are scored with [nhl_shot_quality()] first, so any `xg` column
+#'   already on `pbp` is replaced, as sportsdataverse-py does. That needs the
+#'   \pkg{xgboost} package and the `nhl_xg_models` release (downloaded once and
+#'   cached). `xg_model = "v1"` scores with [helper_nhl_calculate_xg()], the
+#'   model behind the published play-by-play's `xg`, and `xg_scored = TRUE`
+#'   keeps the `xg` that `pbp` carries, which needs neither.
 #'
 #'   It stops when `pbp` is not a data frame or lacks a column listed under
 #'   `pbp`; sportsdataverse-py fails on those too, with polars' own error.
 #'
 #'   sportsdataverse-py's `league` and `model_dir` arguments are not ported:
-#'   this is the NHL function, and the model cache is managed by
-#'   [refresh_xg_models()].
+#'   this is the NHL function, and fastRhockey manages the model cache.
 #'
 #' @param pbp A play-by-play frame shaped like [load_nhl_pbp_full()] output:
 #'   it needs `game_id`, `event_id`, `event_type`, `event_team_abbr`,
@@ -29,6 +28,7 @@
 #'   `away_goalie` and `game_seconds`, plus the columns the xG model reads.
 #' @param shifts Accepted for the same signature as the other
 #'   player-impact functions and sportsdataverse-py; not used.
+#' @inheritParams nhl_special_teams_value
 #'
 #' @details Time on ice is the span between a goalie's first and last event
 #'   in each game (`max(game_seconds) - min(game_seconds)` over the rows
@@ -54,17 +54,17 @@
 #'    |gsax        |double    |Goals saved above expected, `xga - ga`. |
 #'    |gsax_per_60 |double    |`gsax` per 60 minutes of the time on ice in Details. |
 #'
-#' @seealso [load_nhl_pbp_full()] for the input and [helper_nhl_calculate_xg()]
-#'   for the xG model.
+#' @seealso [load_nhl_pbp_full()] for the input, [nhl_shot_quality()] for the
+#'   xG model and [load_nhl_goalie_gsax()] for the published seasons.
 #' @export
 #' @examplesIf interactive()
-#' # Downloads a season of play-by-play and the xG models.
+#' # Downloads a season of play-by-play and rosters, and the xG models.
 #' try({
 #'   pbp <- load_nhl_pbp_full(2026)
 #'   pbp <- pbp[pbp$game_id %in% unique(pbp$game_id)[1:20], ]
-#'   head(nhl_goalie_gsax(pbp))
+#'   head(nhl_goalie_gsax(pbp, players = load_nhl_rosters(2026)))
 #' })
-nhl_goalie_gsax <- function(pbp, shifts = NULL) {
+nhl_goalie_gsax <- function(pbp, shifts = NULL, xg_scored = FALSE, xg_model = NULL, players = NULL) {
   empty <- .gsax_empty()
   if (is.null(pbp)) {
     return(empty)
@@ -87,8 +87,9 @@ nhl_goalie_gsax <- function(pbp, shifts = NULL) {
       "i" = "Pass a frame shaped like {.fn load_nhl_pbp_full} output."
     ))
   }
+  xg_model <- .impact_shot_model(pbp, xg_scored, xg_model)
   pbp <- as.data.frame(pbp)
-  scored <- helper_nhl_calculate_xg(pbp)
+  scored <- .impact_score_shots(pbp, xg_scored, xg_model, players)
   agg <- .gsax_aggregate(scored)
   if (nrow(agg) == 0) {
     return(empty)
@@ -112,10 +113,36 @@ nhl_goalie_gsax <- function(pbp, shifts = NULL) {
   )
 }
 
+# sdv-py _named_goalies(): the goalie columns come from the shift chart, which misses a goalie on up to one shot in a
+# hundred. `event_goalie_id` is the league's own answer for a shot on that net. The shootout is left alone.
+.gsax_named_goalies <- function(pbp) {
+  if (!"event_goalie_id" %in% names(pbp)) return(pbp)
+  faced <- pbp$event_type %in% c("SHOT", "MISSED_SHOT", "GOAL")
+  if ("period_type" %in% names(pbp)) faced <- faced & !pbp$period_type %in% "SHOOTOUT"
+  by_home <- as.character(pbp$event_team_abbr) == as.character(pbp$home_abbr)
+  named <- .as_num_id(pbp$event_goalie_id)
+  for (side in c("home", "away")) {
+    shot <- faced & !is.na(by_home) & by_home == (side == "away") & !is.na(named)
+    id <- paste0(side, "_goalie_id")
+    chart <- .as_num_id(pbp[[id]])
+    if ("event_goalie_name" %in% names(pbp)) {
+      name <- paste0(side, "_goalie")
+      who <- as.character(pbp$event_goalie_name)
+      use <- shot & !is.na(who) & (is.na(chart) | chart != named | is.na(pbp[[name]]))
+      pbp[[name]] <- as.character(pbp[[name]])
+      pbp[[name]][use] <- who[use]
+    }
+    chart[shot] <- named[shot]
+    pbp[[id]] <- as.integer(chart)
+  }
+  pbp
+}
+
 # Credit each attempt to the defending team's goalie. A missing
 # event_team_abbr or home_abbr is not "home shooting", so the attempt goes to
 # the home goalie, as polars' when(null).otherwise() does in sdv-py.
 .gsax_attribute <- function(scored) {
+  scored <- .gsax_named_goalies(scored)
   home_shooting <- !is.na(scored$event_team_abbr) & !is.na(scored$home_abbr) &
     scored$event_team_abbr == scored$home_abbr
   scored$defending_goalie_id <- .as_int_id(ifelse(
@@ -187,6 +214,7 @@ nhl_goalie_gsax <- function(pbp, shifts = NULL) {
 
 # Ids arrive as integer, double or bit64::integer64 depending on the reader.
 .as_num_id <- function(x) {
+  if (is.factor(x)) x <- as.character(x) # its labels, not its level codes
   if (inherits(x, "integer64")) as.numeric(as.character(x)) else as.numeric(x)
 }
 .as_int_id <- function(x) as.integer(.as_num_id(x))

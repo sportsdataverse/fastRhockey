@@ -304,3 +304,35 @@ test_that("a rollback that cannot restore a file keeps its backup and says so", 
     expect_error(.load_xg_models(), "could not restore")
     expect_gte(length(list.files(cache, pattern = "[.]bak-")), 1L)  # the previous copies are kept
 })
+
+test_that("refresh_xg_models() loads the second shot model again when it is in use", {
+    local_xgboost_present()
+    src <- withr::local_tempdir(); cache <- withr::local_tempdir()
+    rel <- fake_assets(src, "new")
+    cache_set(rel, cache)
+    env <- new.env(); env$files <- rel
+    local_mocked_bindings(download.file = mock_release(env), .package = "utils")
+    asked <- 0L
+    local_mocked_bindings(.xg_cache_dir = function() cache, .load_shot_quality_models = function(refresh) {
+        asked <<- asked + refresh
+        .v2_env$models
+    })
+    local_fake_xgboost()
+    old <- .v2_env$models
+    withr::defer(.v2_env$models <- old)
+    .v2_env$models <- NULL
+    suppressMessages(refresh_xg_models())
+    expect_identical(asked, 0L)  # never used: nothing to fetch
+    file.create(file.path(cache, .v2_manifest_name))
+    suppressMessages(refresh_xg_models())
+    expect_identical(asked, 1L)
+    .v2_env$models <- "loaded"
+    suppressMessages(refresh_xg_models())
+    expect_identical(asked, 2L)
+    expect_null(.v2_env$models)
+    # one that can be neither fetched nor read from the cache leaves the loaded one in use
+    local_mocked_bindings(.load_shot_quality_models = function(refresh) stop("no network"))
+    .v2_env$models <- "loaded"
+    expect_error(suppressMessages(refresh_xg_models()), "second could not be: no network")
+    expect_identical(.v2_env$models, "loaded")
+})
