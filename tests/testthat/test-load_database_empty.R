@@ -23,3 +23,15 @@ test_that("no release loader writes to a database when it read no file", {
   }
   expect_identical(DBI::dbListTables(con), character())
 })
+
+test_that("a PWHL loader and a group loader write the rows they read", {
+  skip_if_not_installed("RSQLite")
+  con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  withr::defer(DBI::dbDisconnect(con))
+  row <- function(...) data.table::data.table(season = 2025L, team_id = "3", group_id = "nhl:metropolitan")
+  local_mocked_bindings(csv_from_url = row, rds_from_url = row, .release_asset_exists = function(url) TRUE)
+  expect_null(load_pwhl_team_box(2025, dbConnection = con, tablename = "box"))
+  expect_null(load_nhl_groups(dbConnection = con, tablename = "groups"))
+  expect_identical(DBI::dbReadTable(con, "box")$team_id, 3L)
+  expect_identical(DBI::dbReadTable(con, "groups")$group_id, "nhl:metropolitan")
+})
