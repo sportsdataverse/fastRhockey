@@ -282,7 +282,7 @@ load_nhl_skater_rapm <- function(seasons = most_recent_nhl_season(), ...,
 #'    |on_ice_xga     |double    |Expected goals against in those minutes. |
 #'    |on_ice_xgf_pct |double    |`on_ice_xgf / (on_ice_xgf + on_ice_xga)`, from 0 to 1. |
 #'    |summed_rapm    |double    |Sum of the players' `xg_rapm` in [load_nhl_skater_rapm()]. A player without a rating counts as 0. |
-#'    |unit_value     |double    |`summed_rapm` pulled toward the team's average, more so for units with little ice time. |
+#'    |unit_value     |double    |`summed_rapm` pulled toward the average of the team's units of the same type (its forward lines or its defense pairs), more so for units with little ice time. |
 #'
 #' @family NHL Analytics Loaders
 #' @export

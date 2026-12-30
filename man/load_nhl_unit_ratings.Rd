@@ -35,7 +35,7 @@ A \code{fastRhockey_data} tibble, one row per unit, team and season:\tabular{lll
    on_ice_xga \tab double \tab Expected goals against in those minutes. \cr
    on_ice_xgf_pct \tab double \tab \code{on_ice_xgf / (on_ice_xgf + on_ice_xga)}, from 0 to 1. \cr
    summed_rapm \tab double \tab Sum of the players' \code{xg_rapm} in \code{\link[=load_nhl_skater_rapm]{load_nhl_skater_rapm()}}. A player without a rating counts as 0. \cr
-   unit_value \tab double \tab \code{summed_rapm} pulled toward the team's average, more so for units with little ice time. \cr
+   unit_value \tab double \tab \code{summed_rapm} pulled toward the average of the team's units of the same type (its forward lines or its defense pairs), more so for units with little ice time. \cr
 }
 }
 \description{

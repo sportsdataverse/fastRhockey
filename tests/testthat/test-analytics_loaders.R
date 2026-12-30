@@ -119,9 +119,23 @@ test_that("skater WAR, unit and projection columns add up as documented", {
   expect_equal(units$on_ice_xgf_pct, units$on_ice_xgf / (units$on_ice_xgf + units$on_ice_xga))
   expect_identical(lengths(strsplit(units$unit_ids, "-")),
                    ifelse(units$unit_type == "forward_line", 3L, 2L))
+  # unit_value = w * summed_rapm + (1 - w) * average, with w = minutes / (minutes + 30).
+  # Solved for the average: one per team and unit type, not one per team.
+  w <- units$toi_minutes / (units$toi_minutes + .UNIT_SHRINK_MINUTES)
+  average <- (units$unit_value - w * units$summed_rapm) / (1 - w)
+  by_type <- split(average, paste(units$team, units$unit_type))
+  for (type in names(by_type)) expect_equal(diff(range(by_type[[type]])), 0, label = type)
+  expect_gt(abs(by_type[["EDM forward_line"]][1] - by_type[["EDM defense_pair"]][1]), 0.01)
   props <- readRDS(analytics_fixture("nhl_player_props_2024.rds"))
   expect_equal(props$proj_sd, sqrt(props$proj_mean))
   expect_true(all(is.na(props$p_over) & is.na(props$line)))
+})
+
+test_that("the unit rating help says which average unit_value is pulled toward", {
+  rd <- test_path("..", "..", "man", "load_nhl_unit_ratings.Rd")
+  skip_if_not(file.exists(rd), "no man/ outside the source tree")
+  expect_match(paste(readLines(rd), collapse = " "),
+               "average of the team's units of the same type", fixed = TRUE)
 })
 
 test_that("analytics loaders reject seasons before the first one", {

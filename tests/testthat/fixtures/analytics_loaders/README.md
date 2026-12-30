@@ -3,7 +3,8 @@
 Inputs for `test-analytics_loaders.R`, written by `data-raw/analytics_loader_fixtures.py` (see its docstring for the
 run command).
 
-Each file is the first three and last two rows of one season file of a sportsdataverse-data release, checked against the
+Each file is the first three and last two rows of one season file of a sportsdataverse-data release (and, in
+`nhl_unit_ratings`, two defense pairs of the first row's team), checked against the
 sha256 in the release's `{tag}_manifest.json` and rewritten as `.rds` with sportsdataverse-py's `write_rds()`, the writer
 behind the published `.rds` files. So the test checks the column names and R types each loader returns.
 

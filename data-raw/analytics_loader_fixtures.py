@@ -1,10 +1,11 @@
 """Record the fixtures behind ``test-analytics_loaders.R`` from the published analytics releases.
 
 Each fixture is the first three and last two rows of one season file of a sportsdataverse-data tag (the first rows of a
-pregame table are the season's earliest games, some with NA predictions). The script reads the release's ``.parquet``,
-checks it against the sha256 in the tag's ``{tag}_manifest.json``, and writes the rows as ``.rds`` with
-sportsdataverse-py's own ``write_rds()``, the writer behind the published ``.rds`` files, so the R test reads the column
-types the release carries. ``manifests.csv`` gets a row per tag, from the manifest.
+pregame table are the season's earliest games, some with NA predictions). ``nhl_unit_ratings`` also gets two defense
+pairs of its first team, to show that a unit is compared with its team's units of the same type. The script reads the
+release's ``.parquet``, checks it against the sha256 in the tag's ``{tag}_manifest.json``, and writes the rows as
+``.rds`` with sportsdataverse-py's own ``write_rds()``, the writer behind the published ``.rds`` files, so the R test
+reads the column types the release carries. ``manifests.csv`` gets a row per tag, from the manifest.
 
 ``pwhl_special_teams_value`` has no release yet: its fixture is from a dry run of 2026-11-30, and the script keeps the
 file and its row in ``manifests.csv``. Add the tag to ``TAGS`` once it is published.
@@ -64,7 +65,11 @@ def main() -> None:
         if hashlib.sha256(raw).hexdigest() != info["files"][name]:
             raise ValueError(f"{name} is not the file its manifest names")
         full = pl.read_parquet(io.BytesIO(raw))
-        samples[f"{tag}_{season}.rds"] = pl.concat([full.head(3), full.tail(2)])
+        picked = [full.head(3), full.tail(2)]
+        if tag == "nhl_unit_ratings":
+            same_team = (pl.col("team") == full["team"][0]) & (pl.col("unit_type") == "defense_pair")
+            picked.append(full.filter(same_team).head(2))
+        samples[f"{tag}_{season}.rds"] = pl.concat(picked)
         rows.append(
             {
                 "tag": tag,
