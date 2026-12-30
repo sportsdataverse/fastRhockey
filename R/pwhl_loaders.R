@@ -234,6 +234,12 @@ NULL
 #'    |second_start                |integer   |Second the event started.                    |
 #'    |clock                       |character |Game clock string.                           |
 #'    |sec_from_start              |integer   |Seconds elapsed from the start of the game.  |
+#'    |home_win_prob               |numeric   |Home win probability after the play (0-1).    |
+#'    |away_win_prob               |numeric   |Away win probability after the play (0-1).    |
+#'
+#'    The win probabilities come from the in-game model of sportsdataverse-py. Every
+#'    game starts at the same home-ice number, whoever plays. A shootout row counts
+#'    as tied overtime, so a shootout game doesn't end at 0 or 1.
 #' @export
 #' @examples
 #' \donttest{

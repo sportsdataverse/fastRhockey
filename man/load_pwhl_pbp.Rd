@@ -120,7 +120,14 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    second_start \tab integer \tab Second the event started. \cr
    clock \tab character \tab Game clock string. \cr
    sec_from_start \tab integer \tab Seconds elapsed from the start of the game. \cr
+   home_win_prob \tab numeric \tab Home win probability after the play (0-1). \cr
+   away_win_prob \tab numeric \tab Away win probability after the play (0-1). \cr
 }
+
+
+The win probabilities come from the in-game model of sportsdataverse-py. Every
+game starts at the same home-ice number, whoever plays. A shootout row counts
+as tied overtime, so a shootout game doesn't end at 0 or 1.
 }
 \description{
 Helper that loads multiple seasons of pre-scraped PWHL
