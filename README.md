@@ -21,7 +21,7 @@ package for accessing hockey data via public web APIs: the **NHL**
 (National Hockey League), the **PWHL** (Professional Women’s Hockey
 League), the AHL and the three Canadian major-junior leagues (OHL, WHL,
 QMJHL), thirteen European leagues, and NCAA men’s and women’s college
-hockey through ESPN. It exports 880 functions that return structured
+hockey through ESPN. It exports 953 functions that return structured
 data frames of play-by-play, schedule, standings, roster, draft, player
 stats, and team data. The package also includes integrated **expected
 goals (xG)** models trained via XGBoost.
@@ -35,7 +35,7 @@ R/Python packages for sports analytics.
     schedules, standings, rosters, draft picks, player/team stats,
     playoffs, and broadcast information via `api-web.nhle.com` and
     `api.nhle.com/stats`
-  - **NHL Edge Analytics** (35 functions, including the two `/cat/edge`
+  - **NHL Edge Analytics** (36 functions, including the two `/cat/edge`
     detail wrappers `nhl_cat_edge_skater_detail()` and
     `nhl_cat_edge_goalie_detail()`) – Skater, goalie, and team advanced
     metrics from `api-web.nhle.com/v1/edge/...` covering shot location,
