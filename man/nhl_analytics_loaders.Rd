@@ -22,23 +22,31 @@ checks, progress bar, database option and default-season fallback.
    \code{\link[=load_nhl_game_predictions]{load_nhl_game_predictions()}} \tab \code{nhl_game_predictions} \tab game (pregame) \tab \code{nhl_predict_games()} \cr
    \code{\link[=load_nhl_score_distribution]{load_nhl_score_distribution()}} \tab \code{nhl_score_distribution} \tab game and final score \tab \code{nhl_score_distribution()} \cr
    \code{\link[=load_nhl_total_goals_distribution]{load_nhl_total_goals_distribution()}} \tab \code{nhl_total_goals_distribution} \tab game and total goals \tab \code{nhl_total_goals_distribution()} \cr
+   \code{\link[=load_nhl_skater_rapm]{load_nhl_skater_rapm()}} \tab \code{nhl_skater_rapm} \tab skater-season \tab \code{nhl_skater_rapm()} \cr
+   \code{\link[=load_nhl_unit_ratings]{load_nhl_unit_ratings()}} \tab \code{nhl_unit_ratings} \tab forward line or defense pair, team and season \tab \code{nhl_unit_ratings()} \cr
+   \code{\link[=load_nhl_skater_war]{load_nhl_skater_war()}} \tab \code{nhl_skater_war} \tab skater-season \tab \code{nhl_skater_war()} \cr
+   \code{\link[=load_nhl_player_props]{load_nhl_player_props()}} \tab \code{nhl_player_props} \tab player, game and statistic (pregame) \tab \code{nhl_player_props()} \cr
 }
 
 
 The pregame tables are as of each game date: the ratings for date \code{d} use
 only games before \code{d}, and that date's predictions use only those ratings.
 A season's first game date has no ratings, so its games have no prediction
-rows.
+rows. A player projection uses only that player's earlier games.
 }
 }
 \seealso{
 Other NHL Analytics Loaders:
 \code{\link[=load_nhl_game_predictions]{load_nhl_game_predictions()}},
 \code{\link[=load_nhl_goalie_gsax]{load_nhl_goalie_gsax()}},
+\code{\link[=load_nhl_player_props]{load_nhl_player_props()}},
 \code{\link[=load_nhl_score_distribution]{load_nhl_score_distribution()}},
+\code{\link[=load_nhl_skater_rapm]{load_nhl_skater_rapm()}},
+\code{\link[=load_nhl_skater_war]{load_nhl_skater_war()}},
 \code{\link[=load_nhl_special_teams_value]{load_nhl_special_teams_value()}},
 \code{\link[=load_nhl_team_ratings]{load_nhl_team_ratings()}},
-\code{\link[=load_nhl_total_goals_distribution]{load_nhl_total_goals_distribution()}}
+\code{\link[=load_nhl_total_goals_distribution]{load_nhl_total_goals_distribution()}},
+\code{\link[=load_nhl_unit_ratings]{load_nhl_unit_ratings()}}
 }
 \concept{NHL Analytics Loaders}
 \keyword{Loaders}

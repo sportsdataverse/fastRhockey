@@ -77,7 +77,7 @@
   out <- lapply(urls, progressively(read_one, p))
   out <- data.table::rbindlist(out, use.names = TRUE, fill = TRUE)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out) > 0) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     return(invisible(NULL))
   }
   make_fastRhockey_data(out, description, Sys.time())

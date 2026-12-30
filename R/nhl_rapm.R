@@ -414,7 +414,8 @@ nhl_build_stints <- function(shifts, scored, as_of = NULL) {
 #'    |xg_rapm     |double  |`xg_rapm_off + xg_rapm_def`. |
 #'    |toi_minutes |double  |Minutes in the stints the fit saw. |
 #'
-#' @seealso [nhl_build_stints()].
+#' @seealso [nhl_build_stints()], and [load_nhl_skater_rapm()] for the
+#'   published seasons.
 #' @export
 #' @examplesIf interactive()
 #' # Downloads a season of play-by-play, shifts and the xG models.

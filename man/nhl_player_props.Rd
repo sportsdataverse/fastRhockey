@@ -66,5 +66,6 @@ try(head(nhl_player_props(2026, stats = "shots")))
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-\code{\link[=nhl_goalie_saves]{nhl_goalie_saves()}} and \code{\link[=load_nhl_skater_boxscores]{load_nhl_skater_boxscores()}}.
+\code{\link[=nhl_goalie_saves]{nhl_goalie_saves()}}, \code{\link[=load_nhl_skater_boxscores]{load_nhl_skater_boxscores()}}, and
+\code{\link[=load_nhl_player_props]{load_nhl_player_props()}} for the published seasons.
 }

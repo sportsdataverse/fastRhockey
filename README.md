@@ -21,7 +21,7 @@ package for accessing hockey data via public web APIs: the **NHL**
 (National Hockey League), the **PWHL** (Professional Women’s Hockey
 League), the AHL and the three Canadian major-junior leagues (OHL, WHL,
 QMJHL), thirteen European leagues, and NCAA men’s and women’s college
-hockey through ESPN. It exports 880 functions that return structured
+hockey through ESPN. It exports 953 functions that return structured
 data frames of play-by-play, schedule, standings, roster, draft, player
 stats, and team data. The package also includes integrated **expected
 goals (xG)** models trained via XGBoost.
@@ -35,7 +35,7 @@ R/Python packages for sports analytics.
     schedules, standings, rosters, draft picks, player/team stats,
     playoffs, and broadcast information via `api-web.nhle.com` and
     `api.nhle.com/stats`
-  - **NHL Edge Analytics** (35 functions, including the two `/cat/edge`
+  - **NHL Edge Analytics** (36 functions, including the two `/cat/edge`
     detail wrappers `nhl_cat_edge_skater_detail()` and
     `nhl_cat_edge_goalie_detail()`) – Skater, goalie, and team advanced
     metrics from `api-web.nhle.com/v1/edge/...` covering shot location,
@@ -107,11 +107,12 @@ R/Python packages for sports analytics.
     `nhl_skater_summary_range()`, `nhl_goalie_summary_range()`
   - **[Full Season
     Loaders](https://fastRhockey.sportsdataverse.org/reference/index.html#nhl-data-loaders)**
-    – Twenty-three NHL loaders covering play-by-play (full + lite),
-    schedules, season + per-game rosters, player/skater/goalie/team
-    boxscores, game info, scoring & penalty summaries, three stars,
-    scratches, linescores, shifts, officials, shots-by-period,
-    shootouts, and conference / division reference tables
+    – 34 NHL loaders covering play-by-play (full + lite), schedules,
+    season + per-game rosters, player/skater/goalie/team boxscores, game
+    info, scoring & penalty summaries, three stars, scratches,
+    linescores, shifts, officials, shots-by-period, shootouts, player
+    and team ratings, game predictions, player projections, and
+    conference / division / team-name reference tables
     (`load_nhl_pbp()`, `load_nhl_pbp_lite()`, `load_nhl_schedule()`,
     `load_nhl_rosters()`, `load_nhl_game_rosters()`,
     `load_nhl_team_box()`, `load_nhl_player_box()`,
@@ -120,23 +121,31 @@ R/Python packages for sports analytics.
     `load_nhl_penalties()`, `load_nhl_three_stars()`,
     `load_nhl_scratches()`, `load_nhl_linescore()`, `load_nhl_shifts()`,
     `load_nhl_officials()`, `load_nhl_shots_by_period()`,
-    `load_nhl_shootout()`, `load_nhl_groups()`,
-    `load_nhl_group_seasons()`, `load_nhl_group_aliases()`,
-    `load_nhl_team_group_seasons()`); for the
+    `load_nhl_shootout()`, `load_nhl_goalie_gsax()`,
+    `load_nhl_special_teams_value()`, `load_nhl_skater_rapm()`,
+    `load_nhl_unit_ratings()`, `load_nhl_skater_war()`,
+    `load_nhl_team_ratings()`, `load_nhl_game_predictions()`,
+    `load_nhl_score_distribution()`,
+    `load_nhl_total_goals_distribution()`, `load_nhl_player_props()`,
+    `load_nhl_groups()`, `load_nhl_group_seasons()`,
+    `load_nhl_group_aliases()`, `load_nhl_team_group_seasons()`,
+    `load_nhl_team_aliases()`); for the
     [PWHL](https://fastRhockey.sportsdataverse.org/reference/index.html#pwhl-data-loaders),
-    seventeen loaders covering play-by-play (plain and xG-enriched),
-    schedules, season + per-game rosters, player/skater/goalie/team
-    boxscores, game info, scoring & penalty summaries, three stars,
-    officials, shots-by-period, shootouts, and shifts
-    (`load_pwhl_pbp()`, `load_pwhl_xg_pbp()`, `load_pwhl_schedule()`,
-    `load_pwhl_rosters()`, `load_pwhl_game_rosters()`,
-    `load_pwhl_player_box()`, `load_pwhl_skater_box()`,
-    `load_pwhl_goalie_box()`, `load_pwhl_team_box()`,
-    `load_pwhl_game_info()`, `load_pwhl_scoring_summary()`,
-    `load_pwhl_penalty_summary()`, `load_pwhl_three_stars()`,
-    `load_pwhl_officials()`, `load_pwhl_shots_by_period()`,
-    `load_pwhl_shootout()`, `load_pwhl_shifts()`). Both families also
-    export aliases named to match
+    20 loaders covering play-by-play (plain and xG-enriched), schedules,
+    season + per-game rosters, player/skater/goalie/team boxscores, game
+    info, scoring & penalty summaries, three stars, officials,
+    shots-by-period, shootouts, shifts, special-teams value, team
+    ratings, and game predictions (`load_pwhl_pbp()`,
+    `load_pwhl_xg_pbp()`, `load_pwhl_schedule()`, `load_pwhl_rosters()`,
+    `load_pwhl_game_rosters()`, `load_pwhl_player_box()`,
+    `load_pwhl_skater_box()`, `load_pwhl_goalie_box()`,
+    `load_pwhl_team_box()`, `load_pwhl_game_info()`,
+    `load_pwhl_scoring_summary()`, `load_pwhl_penalty_summary()`,
+    `load_pwhl_three_stars()`, `load_pwhl_officials()`,
+    `load_pwhl_shots_by_period()`, `load_pwhl_shootout()`,
+    `load_pwhl_shifts()`, `load_pwhl_special_teams_value()`,
+    `load_pwhl_team_ratings()`, `load_pwhl_game_predictions()`). Both
+    families also export aliases named to match
     [sportsdataverse-py](https://py.sportsdataverse.org/)
     (`load_nhl_schedules()`, `load_pwhl_team_boxscores()`, …).
 

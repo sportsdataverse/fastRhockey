@@ -81,5 +81,6 @@ try({
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-\code{\link[=nhl_skater_rapm]{nhl_skater_rapm()}}, \code{\link[=nhl_build_stints]{nhl_build_stints()}}.
+\code{\link[=nhl_skater_rapm]{nhl_skater_rapm()}}, \code{\link[=nhl_build_stints]{nhl_build_stints()}}, and
+\code{\link[=load_nhl_unit_ratings]{load_nhl_unit_ratings()}} for the published seasons.
 }

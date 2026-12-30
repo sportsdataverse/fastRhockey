@@ -115,7 +115,8 @@ NULL
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE)
+    # With no file read there are no columns, and dbWriteTable() would stop.
+    if (ncol(out) > 0) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE)
     out <- NULL
   } else {
     class(out) <- c("fastRhockey_data", "tbl_df", "tbl", "data.frame")

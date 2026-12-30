@@ -69,7 +69,8 @@
 #'    |war       |double  |`gar` divided by the goals a win is worth. |
 #'
 #' @seealso [nhl_skater_rapm()], [nhl_special_teams_value()],
-#'   [nhl_goalie_gsax()] for goalies.
+#'   [nhl_goalie_gsax()] for goalies, and [load_nhl_skater_war()] for the
+#'   published seasons.
 #' @export
 #' @examplesIf interactive()
 #' # Downloads a season of play-by-play, shifts and rosters, and the shot models.

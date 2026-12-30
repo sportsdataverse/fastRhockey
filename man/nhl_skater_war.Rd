@@ -73,5 +73,6 @@ try({
 }
 \seealso{
 \code{\link[=nhl_skater_rapm]{nhl_skater_rapm()}}, \code{\link[=nhl_special_teams_value]{nhl_special_teams_value()}},
-\code{\link[=nhl_goalie_gsax]{nhl_goalie_gsax()}} for goalies.
+\code{\link[=nhl_goalie_gsax]{nhl_goalie_gsax()}} for goalies, and \code{\link[=load_nhl_skater_war]{load_nhl_skater_war()}} for the
+published seasons.
 }
