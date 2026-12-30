@@ -138,6 +138,19 @@ test_that("the unit rating help says which average unit_value is pulled toward",
                "average of the team's units of the same type", fixed = TRUE)
 })
 
+test_that("an NHL season that cannot be read writes nothing to the database", {
+  skip_if_not_installed("RSQLite")
+  con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  withr::defer(DBI::dbDisconnect(con))
+  local_mocked_bindings(rds_from_url = function(url) data.table::data.table())
+  expect_null(load_nhl_goalie_gsax(2024, dbConnection = con, tablename = "gsax"))
+  expect_false(DBI::dbExistsTable(con, "gsax"))
+  released <- readRDS(analytics_fixture("nhl_goalie_gsax_2024.rds"))
+  local_mocked_bindings(rds_from_url = function(url) data.table::as.data.table(released))
+  expect_null(load_nhl_goalie_gsax(2024, dbConnection = con, tablename = "gsax"))
+  expect_identical(DBI::dbReadTable(con, "gsax")$player_id, released$player_id)
+})
+
 test_that("analytics loaders reject seasons before the first one", {
   expect_error(load_nhl_goalie_gsax(2009), "2010")
   expect_error(load_pwhl_team_ratings(2023), "2024")
