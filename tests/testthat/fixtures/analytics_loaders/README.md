@@ -12,8 +12,8 @@ producer commits, the parquet sha256 and the build time, all copied from the man
 
 | Tag | Season | Built from |
 |---|---|---|
-| `nhl_goalie_gsax`, `nhl_special_teams_value`, `nhl_team_ratings`, `nhl_game_predictions`, `nhl_score_distribution`, `nhl_total_goals_distribution` | 2024 | the release, sportsdataverse-py `3c102cacabc` |
+| `nhl_goalie_gsax`, `nhl_special_teams_value`, `nhl_team_ratings`, `nhl_game_predictions`, `nhl_score_distribution`, `nhl_total_goals_distribution`, `nhl_skater_rapm`, `nhl_unit_ratings`, `nhl_skater_war`, `nhl_player_props` | 2024 | the release, sportsdataverse-py `3c102cacabc` |
 | `pwhl_team_ratings`, `pwhl_game_predictions` | 2025 | the release, sportsdataverse-py `1020915df24` |
 | `pwhl_special_teams_value` | 2025 | a dry run of 2026-11-30, sportsdataverse-py `e9fbb9c8d29`: this tag has no release yet |
 
-Recorded 2026-12-27. When `pwhl_special_teams_value` is published, add it to `TAGS` in the script and run it again.
+Recorded 2026-12-27, `nhl_skater_rapm`, `nhl_unit_ratings`, `nhl_skater_war` and `nhl_player_props` on 2026-12-30. When `pwhl_special_teams_value` is published, add it to `TAGS` in the script and run it again.

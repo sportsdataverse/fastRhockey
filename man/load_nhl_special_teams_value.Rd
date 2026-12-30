@@ -48,9 +48,13 @@ try(load_nhl_special_teams_value(2024))
 Other NHL Analytics Loaders:
 \code{\link[=load_nhl_game_predictions]{load_nhl_game_predictions()}},
 \code{\link[=load_nhl_goalie_gsax]{load_nhl_goalie_gsax()}},
+\code{\link[=load_nhl_player_props]{load_nhl_player_props()}},
 \code{\link[=load_nhl_score_distribution]{load_nhl_score_distribution()}},
+\code{\link[=load_nhl_skater_rapm]{load_nhl_skater_rapm()}},
+\code{\link[=load_nhl_skater_war]{load_nhl_skater_war()}},
 \code{\link[=load_nhl_team_ratings]{load_nhl_team_ratings()}},
 \code{\link[=load_nhl_total_goals_distribution]{load_nhl_total_goals_distribution()}},
+\code{\link[=load_nhl_unit_ratings]{load_nhl_unit_ratings()}},
 \code{\link{nhl_analytics_loaders}}
 }
 \concept{NHL Analytics Loaders}

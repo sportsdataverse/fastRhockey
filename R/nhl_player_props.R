@@ -56,7 +56,8 @@
 #'   For a line of 2.5 shots, the chance of the over is
 #'   `ppois(2, proj_mean, lower.tail = FALSE)`.
 #'
-#' @seealso [nhl_goalie_saves()] and [load_nhl_skater_boxscores()].
+#' @seealso [nhl_goalie_saves()], [load_nhl_skater_boxscores()], and
+#'   [load_nhl_player_props()] for the published seasons.
 #' @export
 #' @examplesIf interactive()
 #' # Downloads the season's skater box scores and play-by-play.

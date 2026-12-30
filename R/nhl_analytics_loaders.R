@@ -23,11 +23,15 @@
 #' | [load_nhl_game_predictions()]         | `nhl_game_predictions`         | game (pregame) | `nhl_predict_games()` |
 #' | [load_nhl_score_distribution()]       | `nhl_score_distribution`       | game and final score | `nhl_score_distribution()` |
 #' | [load_nhl_total_goals_distribution()] | `nhl_total_goals_distribution` | game and total goals | `nhl_total_goals_distribution()` |
+#' | [load_nhl_skater_rapm()]              | `nhl_skater_rapm`              | skater-season | `nhl_skater_rapm()` |
+#' | [load_nhl_unit_ratings()]             | `nhl_unit_ratings`             | forward line or defense pair, team and season | `nhl_unit_ratings()` |
+#' | [load_nhl_skater_war()]               | `nhl_skater_war`               | skater-season | `nhl_skater_war()` |
+#' | [load_nhl_player_props()]             | `nhl_player_props`             | player, game and statistic (pregame) | `nhl_player_props()` |
 #'
 #' The pregame tables are as of each game date: the ratings for date `d` use
 #' only games before `d`, and that date's predictions use only those ratings.
 #' A season's first game date has no ratings, so its games have no prediction
-#' rows.
+#' rows. A player projection uses only that player's earlier games.
 #'
 #' @keywords NHL Loaders
 #' @family NHL Analytics Loaders
@@ -229,4 +233,124 @@ load_nhl_score_distribution <- function(seasons = most_recent_nhl_season(), ...,
 load_nhl_total_goals_distribution <- function(seasons = most_recent_nhl_season(), ...,
                                               dbConnection = NULL, tablename = NULL) {
   .nhl_analytics_loader("nhl_total_goals_distribution", seasons, missing(seasons), dbConnection, tablename)
+}
+
+#' **Load NHL skater RAPM from the SportsDataverse data repo**
+#'
+#' @description Loads regularized adjusted plus-minus per skater, in expected
+#'   goals per 60 minutes at 5v5, sportsdataverse-py's `nhl_skater_rapm()` over
+#'   the season's play-by-play and shifts, from the `nhl_skater_rapm` release
+#'   tag.
+#' @inheritParams load_nhl_goalie_gsax
+#' @return A `fastRhockey_data` tibble, one row per skater-season:
+#'
+#'    |col_name    |types   |description |
+#'    |:-----------|:-------|:-----------|
+#'    |season      |integer |Season end year. |
+#'    |player_id   |integer |The skater's NHL player id. |
+#'    |xg_rapm_off |double  |Effect on the skater's own team's expected goals per 60 minutes at 5v5, with teammates and opponents held fixed. Higher is better. |
+#'    |xg_rapm_def |double  |Effect on the opponent's expected goals per 60 minutes, with the sign turned round: positive means fewer allowed. |
+#'    |xg_rapm     |double  |`xg_rapm_off + xg_rapm_def`. |
+#'    |toi_minutes |double  |The skater's 5v5 minutes in the season. |
+#'
+#' @family NHL Analytics Loaders
+#' @export
+#' @examplesIf interactive()
+#' try(load_nhl_skater_rapm(2024))
+load_nhl_skater_rapm <- function(seasons = most_recent_nhl_season(), ...,
+                                 dbConnection = NULL, tablename = NULL) {
+  .nhl_analytics_loader("nhl_skater_rapm", seasons, missing(seasons), dbConnection, tablename)
+}
+
+#' **Load NHL forward line and defense pair ratings from the SportsDataverse data repo**
+#'
+#' @description Loads a rating for every forward line and defense pair with at
+#'   least 20 minutes together at 5v5, sportsdataverse-py's
+#'   `nhl_unit_ratings()`, from the `nhl_unit_ratings` release tag.
+#' @inheritParams load_nhl_goalie_gsax
+#' @return A `fastRhockey_data` tibble, one row per unit, team and season:
+#'
+#'    |col_name       |types     |description |
+#'    |:--------------|:---------|:-----------|
+#'    |season         |integer   |Season end year. |
+#'    |unit_type      |character |`forward_line` (three forwards) or `defense_pair` (two defensemen). |
+#'    |team           |character |Abbreviation of the team the unit played for. |
+#'    |unit_ids       |character |The players' NHL ids, sorted and joined with hyphens. |
+#'    |unit_players   |character |The players' last names in the order of `unit_ids`, joined with hyphens. |
+#'    |toi_minutes    |double    |Minutes the unit was on the ice together at 5v5. |
+#'    |on_ice_xgf     |double    |Expected goals for in those minutes. |
+#'    |on_ice_xga     |double    |Expected goals against in those minutes. |
+#'    |on_ice_xgf_pct |double    |`on_ice_xgf / (on_ice_xgf + on_ice_xga)`, from 0 to 1. |
+#'    |summed_rapm    |double    |Sum of the players' `xg_rapm` in [load_nhl_skater_rapm()]. A player without a rating counts as 0. |
+#'    |unit_value     |double    |`summed_rapm` pulled toward the team's average, more so for units with little ice time. |
+#'
+#' @family NHL Analytics Loaders
+#' @export
+#' @examplesIf interactive()
+#' try(load_nhl_unit_ratings(2024))
+load_nhl_unit_ratings <- function(seasons = most_recent_nhl_season(), ...,
+                                  dbConnection = NULL, tablename = NULL) {
+  .nhl_analytics_loader("nhl_unit_ratings", seasons, missing(seasons), dbConnection, tablename)
+}
+
+#' **Load NHL skater goals and wins above replacement from the SportsDataverse data repo**
+#'
+#' @description Loads goals and wins above replacement per skater, split by
+#'   where they came from, sportsdataverse-py's `nhl_skater_war()`, from the
+#'   `nhl_skater_war` release tag.
+#' @inheritParams load_nhl_goalie_gsax
+#' @return A `fastRhockey_data` tibble, one row per skater-season:
+#'
+#'    |col_name  |types   |description |
+#'    |:---------|:-------|:-----------|
+#'    |season    |integer |Season end year. |
+#'    |player_id |integer |The skater's NHL player id. |
+#'    |ev_off    |double  |Goals above replacement from even-strength offense. Read it with `ev_def`: their sum is more certain than the split. |
+#'    |ev_def    |double  |Goals above replacement from even-strength defense. |
+#'    |pp        |double  |Goals above replacement on the power play. |
+#'    |pk        |double  |Goals above replacement on the penalty kill. |
+#'    |pens      |double  |Goals above replacement from penalties drawn less penalties taken. |
+#'    |faceoffs  |double  |Goals above replacement from faceoffs. |
+#'    |gar       |double  |Goals above replacement, the sum of the six columns before it. |
+#'    |war       |double  |Wins above replacement: `gar` divided by goals per win. |
+#'
+#' @family NHL Analytics Loaders
+#' @export
+#' @examplesIf interactive()
+#' try(load_nhl_skater_war(2024))
+load_nhl_skater_war <- function(seasons = most_recent_nhl_season(), ...,
+                                dbConnection = NULL, tablename = NULL) {
+  .nhl_analytics_loader("nhl_skater_war", seasons, missing(seasons), dbConnection, tablename)
+}
+
+#' **Load NHL player projections from the SportsDataverse data repo**
+#'
+#' @description Loads pregame projections of each player's shots on goal and
+#'   points, sportsdataverse-py's `nhl_player_props()`, from the
+#'   `nhl_player_props` release tag. No betting line is attached, so `p_over`
+#'   and `line` are always `NA`.
+#' @inheritParams load_nhl_goalie_gsax
+#' @return A `fastRhockey_data` tibble, one row per player, game and statistic:
+#'
+#'    |col_name  |types     |description |
+#'    |:---------|:---------|:-----------|
+#'    |season    |integer   |Season end year. |
+#'    |game_id   |integer   |NHL game id. |
+#'    |player_id |integer   |The player's NHL player id. |
+#'    |team      |character |The player's team. |
+#'    |opp_team  |character |The opponent. |
+#'    |stat      |character |`shots` (shots on goal) or `points`. |
+#'    |proj_mean |double    |Projected count, from the player's earlier games, the opponent's defense and the team's expected scoring. |
+#'    |proj_sd   |double    |Standard deviation of the projection, `sqrt(proj_mean)` (a Poisson count). |
+#'    |p_over    |double    |Probability of going over `line`. Always `NA`. |
+#'    |line      |double    |Betting line. Always `NA`. |
+#'    |game_date |Date      |Date of the game. |
+#'
+#' @family NHL Analytics Loaders
+#' @export
+#' @examplesIf interactive()
+#' try(load_nhl_player_props(2024))
+load_nhl_player_props <- function(seasons = most_recent_nhl_season(), ...,
+                                  dbConnection = NULL, tablename = NULL) {
+  .nhl_analytics_loader("nhl_player_props", seasons, missing(seasons), dbConnection, tablename)
 }

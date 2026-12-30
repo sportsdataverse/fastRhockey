@@ -118,7 +118,8 @@
 #'    |summed_rapm    |double    |Sum of the members' `xg_rapm`. |
 #'    |unit_value     |double    |`summed_rapm` shrunk toward the mean of the team's listed units. |
 #'
-#' @seealso [nhl_skater_rapm()], [nhl_build_stints()].
+#' @seealso [nhl_skater_rapm()], [nhl_build_stints()], and
+#'   [load_nhl_unit_ratings()] for the published seasons.
 #' @export
 #' @examplesIf interactive()
 #' # Downloads a season of play-by-play, shifts and rosters, and the shot models.

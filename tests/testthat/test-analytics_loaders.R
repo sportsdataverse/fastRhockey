@@ -33,7 +33,21 @@ analytics_types <- list(
                              prob = "double", prob_beyond_regulation = "double"),
   nhl_total_goals_distribution = c(season = "integer", game_id = "integer",
                                    total_goals = "integer", prob = "double",
-                                   prob_over = "double")
+                                   prob_over = "double"),
+  nhl_skater_rapm = c(season = "integer", player_id = "integer", xg_rapm_off = "double",
+                      xg_rapm_def = "double", xg_rapm = "double", toi_minutes = "double"),
+  nhl_unit_ratings = c(season = "integer", unit_type = "character", team = "character",
+                       unit_ids = "character", unit_players = "character",
+                       toi_minutes = "double", on_ice_xgf = "double", on_ice_xga = "double",
+                       on_ice_xgf_pct = "double", summed_rapm = "double",
+                       unit_value = "double"),
+  nhl_skater_war = c(season = "integer", player_id = "integer", ev_off = "double",
+                     ev_def = "double", pp = "double", pk = "double", pens = "double",
+                     faceoffs = "double", gar = "double", war = "double"),
+  nhl_player_props = c(season = "integer", game_id = "integer", player_id = "integer",
+                       team = "character", opp_team = "character", stat = "character",
+                       proj_mean = "double", proj_sd = "double", p_over = "double",
+                       line = "double", game_date = "Date")
 )
 analytics_types$pwhl_special_teams_value <- analytics_types$nhl_special_teams_value
 analytics_types$pwhl_team_ratings <- analytics_types$nhl_team_ratings
@@ -50,6 +64,10 @@ analytics_loaders <- list(
   nhl_game_predictions = list(load_nhl_game_predictions, 2024),
   nhl_score_distribution = list(load_nhl_score_distribution, 2024),
   nhl_total_goals_distribution = list(load_nhl_total_goals_distribution, 2024),
+  nhl_skater_rapm = list(load_nhl_skater_rapm, 2024),
+  nhl_unit_ratings = list(load_nhl_unit_ratings, 2024),
+  nhl_skater_war = list(load_nhl_skater_war, 2024),
+  nhl_player_props = list(load_nhl_player_props, 2024),
   pwhl_special_teams_value = list(load_pwhl_special_teams_value, 2025),
   pwhl_team_ratings = list(load_pwhl_team_ratings, 2025),
   pwhl_game_predictions = list(load_pwhl_game_predictions, 2025)
@@ -88,6 +106,22 @@ test_that("game predictions are NA, not NaN, for a team that has not played yet"
       expect_false(any(is.nan(x[[column]])), label = paste(tag, column))
     }
   }
+})
+
+test_that("skater WAR, unit and projection columns add up as documented", {
+  war <- readRDS(analytics_fixture("nhl_skater_war_2024.rds"))
+  parts <- c("ev_off", "ev_def", "pp", "pk", "pens", "faceoffs")
+  expect_equal(war$gar, rowSums(as.data.frame(war)[parts]))
+  rapm <- readRDS(analytics_fixture("nhl_skater_rapm_2024.rds"))
+  expect_equal(rapm$xg_rapm, rapm$xg_rapm_off + rapm$xg_rapm_def)
+  units <- readRDS(analytics_fixture("nhl_unit_ratings_2024.rds"))
+  expect_true(all(units$toi_minutes >= 20))
+  expect_equal(units$on_ice_xgf_pct, units$on_ice_xgf / (units$on_ice_xgf + units$on_ice_xga))
+  expect_identical(lengths(strsplit(units$unit_ids, "-")),
+                   ifelse(units$unit_type == "forward_line", 3L, 2L))
+  props <- readRDS(analytics_fixture("nhl_player_props_2024.rds"))
+  expect_equal(props$proj_sd, sqrt(props$proj_mean))
+  expect_true(all(is.na(props$p_over) & is.na(props$line)))
 })
 
 test_that("analytics loaders reject seasons before the first one", {

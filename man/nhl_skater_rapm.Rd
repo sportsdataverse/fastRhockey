@@ -90,5 +90,6 @@ try({
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-\code{\link[=nhl_build_stints]{nhl_build_stints()}}.
+\code{\link[=nhl_build_stints]{nhl_build_stints()}}, and \code{\link[=load_nhl_skater_rapm]{load_nhl_skater_rapm()}} for the
+published seasons.
 }

@@ -12,7 +12,9 @@ file and its row in ``manifests.csv``. Add the tag to ``TAGS`` once it is publis
 Run from the fastRhockey checkout (needs the network)::
 
     export SDV_PY_ROOT="<sdv-py checkout>"
-    "$SDV_PY_ROOT/.venv/bin/python" data-raw/analytics_loader_fixtures.py
+    "$SDV_PY_ROOT/.venv/bin/python" data-raw/analytics_loader_fixtures.py [tag ...]
+
+Name tags to record only those; the other fixtures and their rows in ``manifests.csv`` stay as they are.
 """
 
 import hashlib
@@ -36,6 +38,10 @@ TAGS = {
     "nhl_game_predictions": 2024,
     "nhl_score_distribution": 2024,
     "nhl_total_goals_distribution": 2024,
+    "nhl_skater_rapm": 2024,
+    "nhl_unit_ratings": 2024,
+    "nhl_skater_war": 2024,
+    "nhl_player_props": 2024,
     "pwhl_team_ratings": 2025,
     "pwhl_game_predictions": 2025,
 }
@@ -47,9 +53,10 @@ def download(tag: str, name: str) -> bytes:
 
 
 def main() -> None:
-    kept = pl.read_csv(OUT / "manifests.csv").filter(~pl.col("tag").is_in(list(TAGS)))
+    tags = {tag: TAGS[tag] for tag in sys.argv[1:] or TAGS}
+    kept = pl.read_csv(OUT / "manifests.csv").filter(~pl.col("tag").is_in(list(tags)))
     rows, samples = [], {}
-    for tag, season in TAGS.items():
+    for tag, season in tags.items():
         manifest = json.loads(download(tag, f"{tag}_manifest.json"))
         info = manifest["seasons"][str(season)]
         name = f"{tag}_{season}.parquet"
