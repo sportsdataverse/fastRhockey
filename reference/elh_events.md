@@ -71,7 +71,7 @@ Other ELH Functions:
 # \donttest{
   try(elh_events(match_id = 2928321))
 #> ── ELH Events Information from hokej.cz ─────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 08:28:00 UTC
+#> ℹ Data updated: 2026-12-30 09:38:41 UTC
 #> # A tibble: 120 × 7
 #>    start_date       team_side team_name    team_score minute shots shots_on_goal
 #>    <chr>            <chr>     <chr>             <int>  <int> <int>         <int>

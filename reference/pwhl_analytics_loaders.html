@@ -132,10 +132,11 @@ through the same helper as <code><a href="load_pwhl_pbp.html">load_pwhl_pbp()</a
 
 <div class="section">
 <h3 id="loader-catalog"><strong>Loader catalog</strong><a class="anchor" aria-label="anchor" href="#loader-catalog"></a></h3>
-<table class="table table"><tr><td>Function</td><td>Release tag</td><td>One row per</td><td>sportsdataverse-py</td></tr><tr><td><code><a href="load_pwhl_special_teams_value.html">load_pwhl_special_teams_value()</a></code></td><td><code>pwhl_special_teams_value</code></td><td>skater-season</td><td><code><a href="pwhl_player_impact.html">pwhl_special_teams_value()</a></code></td></tr><tr><td><code><a href="load_pwhl_team_ratings.html">load_pwhl_team_ratings()</a></code></td><td><code>pwhl_team_ratings</code></td><td>team and game date (as of that date)</td><td><code><a href="pwhl_team_ratings.html">pwhl_team_ratings()</a></code></td></tr><tr><td><code><a href="load_pwhl_game_predictions.html">load_pwhl_game_predictions()</a></code></td><td><code>pwhl_game_predictions</code></td><td>game (pregame)</td><td><code><a href="pwhl_team_ratings.html">pwhl_predict_games()</a></code></td></tr></table><p>The pregame tables are as of each game date: the ratings for date <code>d</code> use
+<table class="table table"><tr><td>Function</td><td>Release tag</td><td>One row per</td><td>sportsdataverse-py</td></tr><tr><td><code><a href="load_pwhl_special_teams_value.html">load_pwhl_special_teams_value()</a></code></td><td><code>pwhl_special_teams_value</code></td><td>skater-season</td><td><code><a href="pwhl_player_impact.html">pwhl_special_teams_value()</a></code></td></tr><tr><td><code><a href="load_pwhl_team_ratings.html">load_pwhl_team_ratings()</a></code></td><td><code>pwhl_team_ratings</code></td><td>team and game date (as of that date)</td><td><code><a href="pwhl_team_ratings.html">pwhl_team_ratings()</a></code></td></tr><tr><td><code><a href="load_pwhl_game_predictions.html">load_pwhl_game_predictions()</a></code></td><td><code>pwhl_game_predictions</code></td><td>game (pregame)</td><td><code><a href="pwhl_team_ratings.html">pwhl_predict_games()</a></code></td></tr><tr><td><code><a href="load_pwhl_upcoming_predictions.html">load_pwhl_upcoming_predictions()</a></code></td><td><code>pwhl_upcoming_predictions</code></td><td>game still to be played</td><td><code>pwhl_upcoming_predictions()</code></td></tr></table><p>The pregame tables are as of each game date: the ratings for date <code>d</code> use
 only games before <code>d</code>, and that date's predictions use only those ratings.
 A season's first game date has no ratings, so its games have no
-prediction rows. The PWHL has no xG model of its own: its ratings rest on
+prediction rows. The upcoming forecasts use the ratings of the day the file
+was built. The PWHL has no xG model of its own: its ratings rest on
 sportsdataverse-py's on-demand PWHL shot-quality fit.</p>
 </div>
 
@@ -145,7 +146,8 @@ sportsdataverse-py's on-demand PWHL shot-quality fit.</p>
     <div class="dont-index"><p>Other PWHL Analytics Loaders:
 <code><a href="load_pwhl_game_predictions.html">load_pwhl_game_predictions()</a></code>,
 <code><a href="load_pwhl_special_teams_value.html">load_pwhl_special_teams_value()</a></code>,
-<code><a href="load_pwhl_team_ratings.html">load_pwhl_team_ratings()</a></code></p></div>
+<code><a href="load_pwhl_team_ratings.html">load_pwhl_team_ratings()</a></code>,
+<code><a href="load_pwhl_upcoming_predictions.html">load_pwhl_upcoming_predictions()</a></code></p></div>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

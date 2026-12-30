@@ -8,8 +8,10 @@ on each game date's
 snapshot, from the `pwhl_game_predictions` release tag. A season's first
 game date has no ratings, so its games have no row. A later game whose
 home or away team has not played yet has a row with `NA` predictions.
-Only played games are in the table. The win chances run from about 48%
-to 61%, so they say little beyond home ice.
+Only played games are in the table;
+[`load_pwhl_upcoming_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_upcoming_predictions.md)
+has the ones still to come. The win chances run from about 48% to 61%,
+so they say little beyond home ice.
 
 ## Usage
 
@@ -72,6 +74,7 @@ A `fastRhockey_data` tibble, one row per game:
 Other PWHL Analytics Loaders:
 [`load_pwhl_special_teams_value()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_special_teams_value.md),
 [`load_pwhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_team_ratings.md),
+[`load_pwhl_upcoming_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_upcoming_predictions.md),
 [`pwhl_analytics_loaders`](https://fastRhockey.sportsdataverse.org/reference/pwhl_analytics_loaders.md)
 
 ## Examples

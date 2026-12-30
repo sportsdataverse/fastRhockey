@@ -151,11 +151,11 @@ R/Python packages for sports analytics.
   [`load_nhl_team_aliases()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_team_aliases.md));
   for the
   [PWHL](https://fastRhockey.sportsdataverse.org/reference/index.html#pwhl-data-loaders),
-  20 loaders covering play-by-play (plain and xG-enriched), schedules,
+  21 loaders covering play-by-play (plain and xG-enriched), schedules,
   season + per-game rosters, player/skater/goalie/team boxscores, game
   info, scoring & penalty summaries, three stars, officials,
   shots-by-period, shootouts, shifts, special-teams value, team ratings,
-  and game predictions
+  game predictions, and forecasts of upcoming games
   ([`load_pwhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_pbp.md),
   [`load_pwhl_xg_pbp()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_xg_pbp.md),
   [`load_pwhl_schedule()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_schedule.md),
@@ -175,7 +175,8 @@ R/Python packages for sports analytics.
   [`load_pwhl_shifts()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_shifts.md),
   [`load_pwhl_special_teams_value()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_special_teams_value.md),
   [`load_pwhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_team_ratings.md),
-  [`load_pwhl_game_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_game_predictions.md)).
+  [`load_pwhl_game_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_game_predictions.md),
+  [`load_pwhl_upcoming_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_upcoming_predictions.md)).
   Both families also export aliases named to match
   [sportsdataverse-py](https://py.sportsdataverse.org/)
   ([`load_nhl_schedules()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_schedules.md),
@@ -1093,6 +1094,12 @@ release tag per analytic)
   :
 
   **Load PWHL pregame game predictions from the SportsDataverse data
+  repo**
+
+- [`load_pwhl_upcoming_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_upcoming_predictions.md)
+  :
+
+  **Load forecasts of upcoming PWHL games from the SportsDataverse data
   repo**
 
 ### Naming-parity Aliases (sportsdataverse-py)

@@ -68,7 +68,7 @@ Other Ligue Magnus Functions:
 # \donttest{
   try(magnus_shootout(game_id = 77779))
 #> ── Ligue Magnus Shootout Information from liguemagnus.com ──────────────────────
-#> ℹ Data updated: 2026-12-30 08:33:34 UTC
+#> ℹ Data updated: 2026-12-30 09:44:02 UTC
 #> # A tibble: 10 × 10
 #>    game_id attempt_id shootout_round team_id team_abbreviation shooter_player_id
 #>      <int>      <int>          <int>   <int> <chr>                         <int>

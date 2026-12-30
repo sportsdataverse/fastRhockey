@@ -132,7 +132,7 @@ Other Metal Ligaen eSports functions:
 # \donttest{
   try(metal_goalie_box(match_id = 575))
 #> ── Metal Ligaen goalie_box from the eSports hokejovyzapis bucket ───────────────
-#> ℹ Data updated: 2026-12-30 08:33:39 UTC
+#> ℹ Data updated: 2026-12-30 09:44:07 UTC
 #> # A tibble: 4 × 60
 #>   player_id name     surname    photo birthdate  team_id team_name team_shortcut
 #>       <int> <chr>    <chr>      <chr> <chr>        <int> <chr>     <chr>        

@@ -69,7 +69,7 @@ Saiem Gilani
     espn_nhl_game_competition(event_id = sb$game_id[1])
   })
 #> ── NHL Game Competition data from ESPN core-v2 ──────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 08:29:03 UTC
+#> ℹ Data updated: 2026-12-30 09:39:49 UTC
 #> # A tibble: 1 × 20
 #>   event_id  cid       id    guid  uid   date  attendance neutral_site time_valid
 #>   <chr>     <chr>     <chr> <chr> <chr> <chr>      <int> <lgl>        <lgl>     

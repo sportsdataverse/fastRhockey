@@ -59,7 +59,7 @@ Saiem Gilani
     espn_nhl_game(event_id = sb$game_id[1])
   })
 #> ── NHL Game data from ESPN core-v2 ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 08:29:01 UTC
+#> ℹ Data updated: 2026-12-30 09:39:47 UTC
 #> # A tibble: 1 × 14
 #>   event_id  id        uid       date  name  short_name time_valid competition_id
 #>   <chr>     <chr>     <chr>     <chr> <chr> <chr>      <lgl>      <chr>         

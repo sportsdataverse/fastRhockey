@@ -222,10 +222,12 @@ returned. Code that upgrades from 1.0.0 may need to change.
   (pregame projections of shots on goal and points, with no betting
   line),
   [`load_pwhl_special_teams_value()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_special_teams_value.md),
-  [`load_pwhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_team_ratings.md)
+  [`load_pwhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_team_ratings.md),
+  [`load_pwhl_game_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_game_predictions.md)
   and
-  [`load_pwhl_game_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_game_predictions.md).
-  The NHL tables start in 2010. All but `pwhl_special_teams_value` are
+  [`load_pwhl_upcoming_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_upcoming_predictions.md)
+  (the season’s games still to be played, forecast again every day). The
+  NHL tables start in 2010. All but `pwhl_special_teams_value` are
   published; until that one is, its loader returns an empty frame with a
   warning.
 

@@ -628,6 +628,12 @@ release tag per analytic)
   **Load PWHL pregame game predictions from the SportsDataverse data
   repo**
 
+- [`load_pwhl_upcoming_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_upcoming_predictions.md)
+  :
+
+  **Load forecasts of upcoming PWHL games from the SportsDataverse data
+  repo**
+
 ### Naming-parity Aliases (sportsdataverse-py)
 
 Aliases of the canonical PWHL loaders, named to match
