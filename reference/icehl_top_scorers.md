@@ -95,7 +95,7 @@ Other ICE Hockey League eSports functions:
 # \donttest{
   try(icehl_top_scorers(season = 2027, league_id = 1))
 #> ── ICE Hockey League top_scorers from the eSports hokejovyzapis bucket ─────────
-#> ℹ Data updated: 2026-12-30 09:41:28 UTC
+#> ℹ Data updated: 2026-12-30 18:07:14 UTC
 #> # A tibble: 454 × 13
 #>    player_id name  surname photo birthdate team_id team_name team_shortcut goals
 #>        <int> <chr> <chr>   <chr> <chr>       <int> <chr>     <chr>         <int>

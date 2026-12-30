@@ -120,7 +120,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 | minus_player_five_position | character | On-ice minus player five position. |
 | penalty_length | character | Penalty length in minutes. |
 | game_date | character | Game date. |
-| game_season | integer | Season (concluding year, YYYY). |
+| game_season | integer | Calendar year of the game, not the season. |
 | game_season_id | integer | HockeyTech season identifier. |
 | home_team_id | integer | Home team identifier. |
 | home_team | character | Home team name. |
@@ -140,6 +140,12 @@ A data frame (`fastRhockey_data`) with the following columns:
 | second_start | integer | Second the event started. |
 | clock | character | Game clock string. |
 | sec_from_start | integer | Seconds elapsed from the start of the game. |
+| home_win_prob | numeric | Home win probability after the play (0-1). |
+| away_win_prob | numeric | Away win probability after the play (0-1). |
+
+The win probabilities come from the in-game model of sportsdataverse-py.
+Every game starts at the same home-ice number, whoever plays. A shootout
+row counts as tied overtime, so a shootout game doesn't end at 0 or 1.
 
 ## Examples
 
@@ -147,8 +153,8 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(load_pwhl_pbp(2024))
 #> ── PWHL play-by-play data ───────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-26 17:05:35 UTC
-#> # A tibble: 14,246 × 107
+#> ℹ Data updated: 2026-12-30 16:58:31 UTC
+#> # A tibble: 14,246 × 109
 #>    game_id event team_id period_of_game time_of_period x_coord y_coord player_id
 #>      <int> <chr>   <int> <chr>          <chr>            <dbl>   <dbl>     <int>
 #>  1       2 goal…       6 1              0:00              NA     NA           NA
@@ -162,7 +168,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 #>  9       2 face…      NA 1              5:18              52.3   28.6         73
 #> 10       2 shot        4 1              6:42              58     12.8         38
 #> # ℹ 14,236 more rows
-#> # ℹ 99 more variables: player_name_first <chr>, player_name_last <chr>,
+#> # ℹ 101 more variables: player_name_first <chr>, player_name_last <chr>,
 #> #   player_position <chr>, goal <lgl>, goalie_id <int>, goalie_first <chr>,
 #> #   goalie_last <chr>, goalie_out_id <int>, goalie_out_first <chr>,
 #> #   goalie_out_last <chr>, home_win <chr>, player_two_id <int>,

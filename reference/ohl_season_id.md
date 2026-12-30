@@ -37,7 +37,7 @@ Other OHL Functions:
 ``` r
  try(ohl_season_id()) 
 #> ── OHL Season IDs from HockeyTech ───────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 09:54:07 UTC
+#> ℹ Data updated: 2026-12-30 18:20:33 UTC
 #> # A tibble: 73 × 9
 #>    season_id season_name         season_short career playoff start_date end_date
 #>        <int> <chr>               <chr>        <chr>  <chr>   <chr>      <chr>   

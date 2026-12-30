@@ -72,25 +72,9 @@ Other Ligue Magnus Functions:
 ``` r
 # \donttest{
   try(magnus_standings(phase_id = 714))
-#> ── Ligue Magnus Standings Information from liguemagnus.com ─────────────────────
-#> ℹ Data updated: 2026-12-30 09:44:03 UTC
-#> # A tibble: 12 × 17
-#>     rank team_id team   team_abbreviation team_participant_id games_played  wins
-#>    <int>   <int> <chr>  <chr>                           <int>        <int> <int>
-#>  1     1     253 ROUEN  ROU                              9127           27    18
-#>  2     2     327 GRENO… GRE                              9125           25    20
-#>  3     3     553 ANGERS ANG                              9130           27    14
-#>  4     4     611 CHAMO… CHA                              9123           26    12
-#>  5     5    3095 MARSE… MAR                              9129           26    11
-#>  6     6    1671 BORDE… BOR                              9121           24    11
-#>  7     7     472 NICE   NIC                              9126           25    10
-#>  8     8     345 CERGY… CER                              9122           25     6
-#>  9     9     103 AMIENS AMI                              9120           25     6
-#> 10    10    3409 BRIAN… BRI                              9131           25     7
-#> 11    11     366 GAP    GAP                              9124           25     5
-#> 12    12      75 ANGLET HOR                              9128           24     3
-#> # ℹ 10 more variables: ot_wins <int>, ot_losses <int>, losses <int>,
-#> #   ties <int>, points <int>, goals_for <int>, goals_against <int>,
-#> #   penalty_minutes <int>, last_results <chr>, standings_id <int>
+#> Error in .euro_check_status(resp) : 
+#>   liguemagnus.com/wp-admin/admin-ajax.php answered HTTP 403:
+#> <html><body><h1>403 Forbidden</h1> Request forbidden by administrative rules.
+#> Interdiction d'acceder a cette ressource </body></html>
 # }
 ```

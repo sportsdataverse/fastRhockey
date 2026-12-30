@@ -68,7 +68,7 @@ lists every function in this family.
 # \donttest{
   try(shl_team_stats(game_uuid = "bdhvuc5tex"))
 #> ── SHL Team Stats Information from www.shl.se ───────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 09:56:08 UTC
+#> ℹ Data updated: 2026-12-30 18:22:44 UTC
 #> # A tibble: 8 × 30
 #>   team_side game_source_id   game_id place score team_id team_name     team_code
 #>   <chr>     <chr>              <int> <chr> <int> <chr>   <chr>         <chr>    

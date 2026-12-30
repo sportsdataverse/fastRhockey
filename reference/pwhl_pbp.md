@@ -99,7 +99,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 | minus_player_five_last | character | On-ice minus player five last name. |
 | minus_player_five_position | character | On-ice minus player five position. |
 | game_date | character | Game date. |
-| game_season | numeric | Season (concluding year, YYYY). |
+| game_season | numeric | Calendar year of the game, not the season. |
 | game_season_id | integer | Season identifier. |
 | home_team_id | integer | Home team unique identifier. |
 | home_team | character | Home team name. |
@@ -144,7 +144,7 @@ attempt has no `goal` row.
 # \donttest{
 try(pwhl_pbp(game_id = 27))
 #> ── PWHL Play-by-Play data from HockeyTech ───────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 09:54:32 UTC
+#> ℹ Data updated: 2026-12-30 18:21:01 UTC
 #> # A tibble: 114 × 107
 #>    game_id event team_id period_of_game time_of_period x_coord y_coord player_id
 #>      <int> <chr>   <int> <chr>          <chr>            <dbl>   <dbl>     <int>

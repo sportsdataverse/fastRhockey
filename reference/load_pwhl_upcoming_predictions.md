@@ -80,7 +80,7 @@ Other PWHL Analytics Loaders:
 ``` r
 try(load_pwhl_upcoming_predictions())
 #> ── pwhl_upcoming_predictions ────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 08:02:52 UTC
+#> ℹ Data updated: 2026-12-30 16:57:14 UTC
 #> # A tibble: 143 × 16
 #>    season game_id game_date  as_of_date home_team away_team neutral_site
 #>     <int>   <int> <date>     <date>     <chr>     <chr>     <lgl>       

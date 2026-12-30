@@ -47,21 +47,21 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(pwhl_scorebar(days_back = 7, days_ahead = 7))
 #> ── PWHL Scorebar ────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 09:55:17 UTC
-#> # A tibble: 28 × 15
+#> ℹ Data updated: 2026-12-30 18:21:51 UTC
+#> # A tibble: 27 × 15
 #>    game_id season_id date       game_date   status home_team        home_team_id
 #>      <int>     <int> <chr>      <chr>       <chr>  <chr>                   <int>
-#>  1     386        11 2026-12-19 Sat, Dec 19 4      Detroit Clutch             10
-#>  2     387        11 2026-12-19 Sat, Dec 19 4      New York Sirens             4
-#>  3     388        11 2026-12-20 Sun, Dec 20 4      Minnesota Frost             2
-#>  4     544        11 2026-12-20 Sun, Dec 20 4      Toronto Sceptres            6
-#>  5     376        11 2026-12-20 Sun, Dec 20 4      Seattle Torrent             8
-#>  6     389        11 2026-12-22 Tue, Dec 22 4      Toronto Sceptres            6
-#>  7     390        11 2026-12-22 Tue, Dec 22 4      Vancouver Golde…            9
-#>  8     391        11 2026-12-23 Wed, Dec 23 4      Ottawa Charge               5
-#>  9     392        11 2026-12-23 Wed, Dec 23 4      Seattle Torrent             8
-#> 10     393        11 2026-12-26 Sat, Dec 26 4      Montréal Victoi…            3
-#> # ℹ 18 more rows
+#>  1     388        11 2026-12-20 Sun, Dec 20 4      Minnesota Frost             2
+#>  2     544        11 2026-12-20 Sun, Dec 20 4      Toronto Sceptres            6
+#>  3     376        11 2026-12-20 Sun, Dec 20 4      Seattle Torrent             8
+#>  4     389        11 2026-12-22 Tue, Dec 22 4      Toronto Sceptres            6
+#>  5     390        11 2026-12-22 Tue, Dec 22 4      Vancouver Golde…            9
+#>  6     391        11 2026-12-23 Wed, Dec 23 4      Ottawa Charge               5
+#>  7     392        11 2026-12-23 Wed, Dec 23 4      Seattle Torrent             8
+#>  8     393        11 2026-12-26 Sat, Dec 26 4      Montréal Victoi…            3
+#>  9     394        11 2026-12-26 Sat, Dec 26 4      Hamilton Havoc             11
+#> 10     395        11 2026-12-26 Sat, Dec 26 4      Vegas Vanguards            12
+#> # ℹ 17 more rows
 #> # ℹ 8 more variables: home_team_code <chr>, home_score <chr>, away_team <chr>,
 #> #   away_team_id <int>, away_team_code <chr>, away_score <chr>, period <chr>,
 #> #   clock <chr>

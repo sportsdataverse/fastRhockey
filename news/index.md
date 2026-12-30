@@ -75,6 +75,11 @@ returned. Code that upgrades from 1.0.0 may need to change.
   ([\#103](https://github.com/sportsdataverse/fastRhockey/issues/103)).
   \### New features
 
+- [`load_pwhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_pbp.md)
+  has `home_win_prob` and `away_win_prob`, the win probability after
+  each play, for every season (2024 on). The release data changed, so
+  every fastRhockey version reads them.
+
 - [`nhl_game_pbp()`](https://fastRhockey.sportsdataverse.org/reference/nhl_game_pbp.md)
   and
   [`nhl_game_feed()`](https://fastRhockey.sportsdataverse.org/reference/nhl_game_feed.md)
