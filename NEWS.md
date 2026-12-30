@@ -146,6 +146,13 @@ Code that upgrades from 1.0.0 may need to change.
   forecast again every day). The NHL tables start in 2010. All but
   `pwhl_special_teams_value` are published; until that one is, its loader
   returns an empty frame with a warning.
+* Five loaders for NHL releases that only the Python package could read. NHL
+  EDGE tracking by season, from 2021-22 on: `load_nhl_edge_skater_season()`,
+  `load_nhl_edge_goalie_season()`, `load_nhl_edge_team_season()` and
+  `load_nhl_edge_skating_value()` (one skating score per skater).
+  `load_nhl_pregame_snapshots()` reads the starting goalies and injuries known
+  before each game, from 2026-11-25 on; its files are Parquet only, so it needs
+  the 'arrow' package. The Python twins have the same names.
 * `nhl_pbp_game_story()` reads its in-game win-probability model and home-ice
   prior from the sportsdataverse-data `nhl_xg_models` release instead of
   coefficients copied into the package, so a refit in sportsdataverse-py

@@ -120,18 +120,18 @@ Responses go through `janitor::clean_names()`.
 
 ## Loaders & xG
 
-- `load_nhl_*` (42: 34 canonical + 8 parity aliases). The 19 season loaders
-  and the 8 aliases share `.nhl_release_loader()` in `nhl_loaders.R` (RDS
-  assets); the 10 analytics loaders (`_goalie_gsax()`, `_team_ratings()`, ...)
+- `load_nhl_*` (47: 39 canonical + 8 parity aliases). The 19 season loaders,
+  the 8 aliases and the 5 in `nhl_edge_loaders.R` share `.nhl_release_loader()` in `nhl_loaders.R` (RDS
+  assets; `ext = "parquet"` for a tag with no RDS, which needs 'arrow'); the 10 analytics loaders (`_goalie_gsax()`, `_team_ratings()`, ...)
   use `.nhl_analytics_loader()` in `nhl_analytics_loaders.R`; the 5 conference/division and alias loaders (`load_nhl_groups()`,
   `_group_seasons()`, `_group_aliases()`, `_team_group_seasons()`,
   `_team_aliases()`) use
   `.groups_release_loader()` in `nhl_group_loaders.R` (CSV assets from the
   `nhl_groups` release). `load_pwhl_*` (26: 21 canonical + 5 aliases, incl. `load_pwhl_shifts` +
   `load_pwhl_xg_pbp`) share `.pwhl_release_loader()` in
-  `pwhl_loaders.R`. Every hockey tag on the sportsdataverse-data releases
-  has a loader (verified 2026-08-25); `nhl_xg_models` is model artifacts,
-  not a dataset. Both validate seasons, build release URLs from a
+  `pwhl_loaders.R`. No loader yet for the `espn_nhl_*` daily tags,
+  `ncaa_{m,w}hockey_groups` and `source_{nhl,pwhl}_pbp` (checked 2026-12-30);
+  `nhl_xg_models` is model artifacts, not a dataset. Both validate seasons, build release URLs from a
   `(release_tag, file_prefix)` catalog row, download in parallel (optional
   `progressr`), optionally write to a `DBIConnection`, and tag output
   `fastRhockey_data`. Add a dataset = one catalog row + a thin wrapper.

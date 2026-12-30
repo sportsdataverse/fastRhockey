@@ -37,6 +37,9 @@
 #' | [load_nhl_shots_by_period()] | `nhl_shots_by_period`    | `shots_by_period`    |
 #' | [load_nhl_shootout()]        | `nhl_shootout`           | `shootout_summary`   |
 #'
+#' The NHL EDGE season tables (`load_nhl_edge_*()`) and
+#' [load_nhl_pregame_snapshots()] have the release tag as their file prefix.
+#'
 #' ## **DB helpers**
 #'
 #' | Function | Purpose |
@@ -93,16 +96,19 @@ NULL
 .nhl_release_loader <- function(seasons, release_tag, file_prefix,
                                 min_season = 2010,
                                 dbConnection = NULL, tablename = NULL,
-                                default = FALSE) {
+                                default = FALSE, ext = "rds") {
+  if (ext == "parquet") {
+    rlang::check_installed("arrow", reason = "to read the Parquet release files.")
+  }
   old <- options(list(stringsAsFactors = FALSE, scipen = 999))
   on.exit(options(old))
 
-  loader <- rds_from_url
+  loader <- if (ext == "parquet") parquet_from_url else rds_from_url
   in_db <- !is.null(dbConnection) && !is.null(tablename)
 
   url_for <- function(s) paste0(
     "https://github.com/sportsdataverse/sportsdataverse-data/",
-    "releases/download/", release_tag, "/", file_prefix, "_", s, ".rds"
+    "releases/download/", release_tag, "/", file_prefix, "_", s, ".", ext
   )
   seasons <- .loader_seasons(seasons, min_season, most_recent_nhl_season(),
                              what = release_tag, url_for = url_for,

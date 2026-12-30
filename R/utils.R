@@ -206,6 +206,24 @@ rds_from_url <- function(url) {
   return(load)
 }
 
+# The Parquet twin of rds_from_url(), for releases that have no .rds file. The
+# caller checks that 'arrow' is installed.
+parquet_from_url <- function(url) {
+  load <- .read_release_asset(url, .read_parquet_url)
+  if (inherits(load, "try-error")) return(data.table::data.table())
+
+  data.table::setDT(load)
+  return(load)
+}
+
+.read_parquet_url <- function(url) {
+  dest <- tempfile(fileext = ".parquet")
+  on.exit(unlink(dest))
+  .download_url(url, dest)
+  # mmap = FALSE: Windows cannot delete a file that is still mapped
+  as.data.frame(arrow::read_parquet(dest, mmap = FALSE))
+}
+
 # Read one release asset with `read(url)`, retrying a failed read.
 #
 # A slow asset used to hit R's default 60 s `timeout`, and the loader dropped

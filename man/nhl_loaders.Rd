@@ -38,6 +38,9 @@ the catalog table below.
    \code{\link[=load_nhl_shootout]{load_nhl_shootout()}} \tab \code{nhl_shootout} \tab \code{shootout_summary} \cr
 }
 
+
+The NHL EDGE season tables (\verb{load_nhl_edge_*()}) and
+\code{\link[=load_nhl_pregame_snapshots]{load_nhl_pregame_snapshots()}} have the release tag as their file prefix.
 }
 
 \subsection{\strong{DB helpers}}{\tabular{ll}{

@@ -16,13 +16,15 @@ test_that("make_fastRhockey_data() output supports head()/tail()/print()", {
 test_that("every exported load_*() result supports head()/tail() (offline)", {
   fake <- function(...) data.table::data.table(a = 1:10, b = letters[1:10])
   local_mocked_bindings(
-    rds_from_url = fake, csv_from_url = fake,
+    rds_from_url = fake, csv_from_url = fake, parquet_from_url = fake,
     # the default-season HEAD check on the newest release file
     .release_asset_exists = function(...) TRUE
   )
 
   # load_phf_*() are defunct (lifecycle::deprecate_stop(), the PHF folded)
   loaders <- grep("^load_(?!phf_)", getNamespaceExports("fastRhockey"), value = TRUE, perl = TRUE)
+  # it reads Parquet, so it stops without 'arrow' (a suggested package)
+  if (!rlang::is_installed("arrow")) loaders <- setdiff(loaders, "load_nhl_pregame_snapshots")
   expect_gt(length(loaders), 50)
   for (f in loaders) {
     x <- suppressMessages(getExportedValue("fastRhockey", f)())
