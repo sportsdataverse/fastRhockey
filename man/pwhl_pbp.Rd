@@ -90,7 +90,7 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    minus_player_five_last \tab character \tab On-ice minus player five last name. \cr
    minus_player_five_position \tab character \tab On-ice minus player five position. \cr
    game_date \tab character \tab Game date. \cr
-   game_season \tab numeric \tab Season (concluding year, YYYY). \cr
+   game_season \tab numeric \tab Calendar year of the game, not the season. \cr
    game_season_id \tab integer \tab Season identifier. \cr
    home_team_id \tab integer \tab Home team unique identifier. \cr
    home_team \tab character \tab Home team name. \cr

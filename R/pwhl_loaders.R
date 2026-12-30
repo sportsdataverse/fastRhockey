@@ -214,7 +214,7 @@ NULL
 #'    |minus_player_five_position  |character |On-ice minus player five position.           |
 #'    |penalty_length              |character |Penalty length in minutes.                   |
 #'    |game_date                   |character |Game date.                                   |
-#'    |game_season                 |integer   |Season (concluding year, YYYY).              |
+#'    |game_season                 |integer   |Calendar year of the game, not the season.   |
 #'    |game_season_id              |integer   |HockeyTech season identifier.                |
 #'    |home_team_id                |integer   |Home team identifier.                        |
 #'    |home_team                   |character |Home team name.                              |
