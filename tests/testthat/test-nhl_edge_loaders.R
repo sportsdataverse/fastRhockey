@@ -92,6 +92,7 @@ test_that("the EDGE and pregame loaders write to a database", {
 
 test_that("seasons before the first one are refused", {
   for (fn in edge_loaders) expect_error(fn(2021), "2022")
+  skip_if_not_installed("arrow")
   expect_error(load_nhl_pregame_snapshots(2026), "2027")
 })
 

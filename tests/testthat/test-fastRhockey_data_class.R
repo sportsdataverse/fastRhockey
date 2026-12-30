@@ -23,6 +23,8 @@ test_that("every exported load_*() result supports head()/tail() (offline)", {
 
   # load_phf_*() are defunct (lifecycle::deprecate_stop(), the PHF folded)
   loaders <- grep("^load_(?!phf_)", getNamespaceExports("fastRhockey"), value = TRUE, perl = TRUE)
+  # it reads Parquet, so it stops without 'arrow' (a suggested package)
+  if (!rlang::is_installed("arrow")) loaders <- setdiff(loaders, "load_nhl_pregame_snapshots")
   expect_gt(length(loaders), 50)
   for (f in loaders) {
     x <- suppressMessages(getExportedValue("fastRhockey", f)())
