@@ -6,7 +6,12 @@ given NHL game. Uses the new NHL API at api-web.nhle.com.
 ## Usage
 
 ``` r
-nhl_game_feed(game_id, include_shifts = TRUE, raw = FALSE)
+nhl_game_feed(
+  game_id,
+  include_shifts = TRUE,
+  raw = FALSE,
+  include_source_event_id = FALSE
+)
 ```
 
 ## Arguments
@@ -24,6 +29,13 @@ nhl_game_feed(game_id, include_shifts = TRUE, raw = FALSE)
 
   Logical; if TRUE, return the unprocessed API response as a list
   instead of parsed/enriched data. Default FALSE.
+
+- include_source_event_id:
+
+  Logical; if TRUE, keep the league's own play id (`eventId` in the
+  feed) as `source_event_id` in `pbp`, right after `event_id`, which
+  counts rows. It is unique within a game and `NA` on the shift changes.
+  A feed with a missing or repeated id is an error. Default FALSE.
 
 ## Value
 
@@ -6397,7 +6409,7 @@ the same one-row-per-event data frame.
   try(nhl_game_feed(game_id = 2024020001))
 #> $pbp
 #> ── NHL Game PBP from NHL.com ────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 07:14:24 UTC
+#> ℹ Data updated: 2026-12-30 08:35:01 UTC
 #> # A tibble: 850 × 93
 #>    event_type   event secondary_type event_team_abbr event_team_type description
 #>    <chr>        <chr> <chr>          <chr>           <chr>           <glue>     

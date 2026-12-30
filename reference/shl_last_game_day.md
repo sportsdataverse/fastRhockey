@@ -99,7 +99,7 @@ lists every function in this family.
 # \donttest{
   try(shl_last_game_day())
 #> ── SHL Last Game Day Information from www.shl.se ────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 07:24:54 UTC
+#> ℹ Data updated: 2026-12-30 08:44:11 UTC
 #> # A tibble: 6 × 39
 #>   game_uuid  start_date_time  state overtime shootout ssgt_uuid home_team_status
 #>   <chr>      <chr>            <chr> <lgl>    <lgl>    <chr>     <chr>           

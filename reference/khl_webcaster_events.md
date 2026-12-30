@@ -164,7 +164,7 @@ lists every function in this family.
 # \donttest{
   try(khl_webcaster_events(season = 2026))
 #> ── KHL Webcaster Events from khl.api.webcaster.pro ──────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 07:10:56 UTC
+#> ℹ Data updated: 2026-12-30 08:31:27 UTC
 #> # A tibble: 16 × 54
 #>    game_state_key period hd        id stage_id type_id commentator likes_enabled
 #>    <chr>           <int> <lgl>  <int>    <int>   <int> <lgl>       <lgl>        

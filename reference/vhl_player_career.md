@@ -117,7 +117,7 @@ Other VHL Functions:
 # \donttest{
   try(vhl_player_career(player_id = 34526))
 #> ── VHL Player Career Information from vhlru.ru ──────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 07:26:03 UTC
+#> ℹ Data updated: 2026-12-30 08:45:19 UTC
 #> # A tibble: 5 × 39
 #>   player_id season stage      tn team_season_id team   jersey games_played goals
 #>       <int>  <int> <chr>   <int>          <int> <chr>   <int>        <int> <int>

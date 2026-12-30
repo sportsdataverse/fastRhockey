@@ -60,7 +60,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_player_game_log(player_id = 8478402))
 #> ── NHL Player Game Log ──────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 07:15:41 UTC
+#> ℹ Data updated: 2026-12-30 08:36:12 UTC
 #> # A tibble: 41 × 23
 #>     game_id team_abbrev home_road_flag game_date goals assists points plus_minus
 #>       <int> <chr>       <chr>          <chr>     <int>   <int>  <int>      <int>

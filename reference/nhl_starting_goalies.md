@@ -74,16 +74,16 @@ try({
 #> # A tibble: 93 × 10
 #>    season    game_id game_date  team  opp_team is_home player_id player_name 
 #>     <int>      <int> <date>     <chr> <chr>    <lgl>       <int> <chr>       
-#>  1   2027 2026020626 2026-12-29 CBJ   MTL      FALSE     8482982 J. Greaves  
-#>  2   2027 2026020626 2026-12-29 CBJ   MTL      FALSE     8475660 C. Talbot   
-#>  3   2027 2026020626 2026-12-29 MTL   CBJ      TRUE      8482487 J. Dobes    
-#>  4   2027 2026020626 2026-12-29 MTL   CBJ      TRUE      8484170 J. Fowler   
-#>  5   2027 2026020627 2026-12-29 DAL   OTT      FALSE     8479979 J. Oettinger
-#>  6   2027 2026020627 2026-12-29 DAL   OTT      FALSE     8479193 C. DeSmith  
-#>  7   2027 2026020627 2026-12-29 DAL   OTT      FALSE     8477990 B. Halverson
-#>  8   2027 2026020627 2026-12-29 OTT   DAL      TRUE      8476999 L. Ullmark  
-#>  9   2027 2026020627 2026-12-29 OTT   DAL      TRUE      8481035 S. Ersson   
-#> 10   2027 2026020627 2026-12-29 OTT   DAL      TRUE      8477992 J. Johansson
+#>  1   2027 2026020637 2026-12-30 WSH   NYI      FALSE     8480313 L. Thompson 
+#>  2   2027 2026020637 2026-12-30 WSH   NYI      FALSE     8479292 C. Lindgren 
+#>  3   2027 2026020637 2026-12-30 WSH   NYI      FALSE     8483532 C. Stevenson
+#>  4   2027 2026020637 2026-12-30 NYI   WSH      TRUE      8473575 S. Varlamov 
+#>  5   2027 2026020637 2026-12-30 NYI   WSH      TRUE      8478009 I. Sorokin  
+#>  6   2027 2026020637 2026-12-30 NYI   WSH      TRUE      8486136 J. Kotai    
+#>  7   2027 2026020638 2026-12-30 BUF   FLA      FALSE     8479312 A. Lyon     
+#>  8   2027 2026020638 2026-12-30 BUF   FLA      FALSE     8481551 C. Ellis    
+#>  9   2027 2026020638 2026-12-30 BUF   FLA      FALSE     8480045 U. Luukkonen
+#> 10   2027 2026020638 2026-12-30 FLA   BUF      TRUE      8474593 J. Markstrom
 #> # ℹ 83 more rows
 #> # ℹ 2 more variables: start_prob <dbl>, started <lgl>
 ```

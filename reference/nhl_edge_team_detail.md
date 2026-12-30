@@ -44,7 +44,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_edge_team_detail(team_id = 10))
 #> ── NHL Edge Team Detail ─────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 07:14:15 UTC
+#> ℹ Data updated: 2026-12-30 08:34:51 UTC
 #> # A tibble: 6 × 2
 #>         id game_types
 #>      <int> <list>    

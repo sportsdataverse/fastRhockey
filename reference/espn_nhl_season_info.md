@@ -55,7 +55,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_season_info(season = 2026))
 #> ── NHL Season Info data from ESPN core-v2 ───────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 07:08:36 UTC
+#> ℹ Data updated: 2026-12-30 08:29:28 UTC
 #> # A tibble: 1 × 13
 #>   season start_date        end_date   display_name season_ref types_ref type_ref
 #>    <int> <chr>             <chr>      <chr>        <chr>      <chr>     <chr>   

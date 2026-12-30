@@ -113,7 +113,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 | home_abbr | character | Home team abbreviation. |
 | away_abbr | character | Away team abbreviation. |
 | event_idx | integer | Sequential event index within the game. |
-| event_id | integer | NHL event identifier. |
+| event_id | integer | The row's number in the game, from 0 (the same as `event_idx`). |
 | away_goalie_in | integer | Whether the away goalie is in net (1/0). |
 | home_goalie_in | integer | Whether the home goalie is in net (1/0). |
 | reason | character | Reason for the event (e.g. stoppage reason). |

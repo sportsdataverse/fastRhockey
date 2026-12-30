@@ -8,7 +8,12 @@ api-web.nhle.com.
 ## Usage
 
 ``` r
-nhl_game_pbp(game_id, include_shifts = TRUE, raw = FALSE)
+nhl_game_pbp(
+  game_id,
+  include_shifts = TRUE,
+  raw = FALSE,
+  include_source_event_id = FALSE
+)
 ```
 
 ## Arguments
@@ -26,6 +31,13 @@ nhl_game_pbp(game_id, include_shifts = TRUE, raw = FALSE)
 
   Logical; if TRUE, return the unprocessed API response as a list
   instead of the parsed data frame. Default FALSE.
+
+- include_source_event_id:
+
+  Logical; if TRUE, keep the league's own play id (`eventId` in the
+  feed) as `source_event_id`, right after `event_id`, which counts rows.
+  It is unique within a game and `NA` on the shift changes. A feed with
+  a missing or repeated id is an error. Default FALSE.
 
 ## Value
 
@@ -103,7 +115,8 @@ following columns (or the raw API response list when `raw = TRUE`):
 | home_abbr | character | Home team abbreviation. |
 | away_abbr | character | Away team abbreviation. |
 | event_idx | integer | Sequential event index within the game. |
-| event_id | integer | Event identifier. |
+| event_id | integer | The row's number in the game, from 0 (the same as `event_idx`). |
+| source_event_id | integer | The league's own play id, only with `include_source_event_id = TRUE`. |
 | pptReplayUrl | character | URL to the play replay, if available. |
 | away_goalie_in | integer | Whether the away goalie is on the ice (1/0). |
 | home_goalie_in | integer | Whether the home goalie is on the ice (1/0). |
@@ -6474,7 +6487,7 @@ and the attempts from
 # \donttest{
   try(nhl_game_pbp(game_id = 2024020001))
 #> ── NHL Game PBP from NHL.com ────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 07:14:26 UTC
+#> ℹ Data updated: 2026-12-30 08:35:02 UTC
 #> # A tibble: 850 × 93
 #>    event_type   event secondary_type event_team_abbr event_team_type description
 #>    <chr>        <chr> <chr>          <chr>           <chr>           <glue>     
