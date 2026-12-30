@@ -98,6 +98,7 @@ following columns (or the raw API response list when \code{raw = TRUE}):\tabular
    away_abbr \tab character \tab Away team abbreviation. \cr
    event_idx \tab integer \tab Sequential event index within the game. \cr
    event_id \tab integer \tab The row's number in the game, from 0 (the same as \code{event_idx}). \cr
+   source_event_id \tab integer \tab The league's own play id, only with \code{include_source_event_id = TRUE}. \cr
    pptReplayUrl \tab character \tab URL to the play replay, if available. \cr
    away_goalie_in \tab integer \tab Whether the away goalie is on the ice (1/0). \cr
    home_goalie_in \tab integer \tab Whether the home goalie is on the ice (1/0). \cr

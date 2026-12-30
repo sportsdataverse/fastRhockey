@@ -112,6 +112,8 @@ test_that("NHL - nhl_game_pbp keeps the league's play id on request (offline)", 
     game <- function(...) suppressMessages(expect_xgboost_warning_if_absent(nhl_game_pbp(2025021229, ...)))
     plain <- game()
     pbp <- game(include_source_event_id = TRUE)
+    expect_s3_class(pbp, "data.frame")
+    expect_s3_class(pbp, "fastRhockey_data")
     expect_false("source_event_id" %in% names(plain))
     expect_equal(match("source_event_id", names(pbp)), match("event_id", names(pbp)) + 1L)
     rest <- setdiff(names(pbp), "source_event_id")

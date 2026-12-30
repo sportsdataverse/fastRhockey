@@ -100,6 +100,7 @@
 #'    |away_abbr                |character |Away team abbreviation.                             |
 #'    |event_idx                |integer   |Sequential event index within the game.             |
 #'    |event_id                 |integer   |The row's number in the game, from 0 (the same as `event_idx`). |
+#'    |source_event_id          |integer   |The league's own play id, only with `include_source_event_id = TRUE`. |
 #'    |pptReplayUrl             |character |URL to the play replay, if available.               |
 #'    |away_goalie_in           |integer   |Whether the away goalie is on the ice (1/0).        |
 #'    |home_goalie_in           |integer   |Whether the home goalie is on the ice (1/0).        |
@@ -292,7 +293,7 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE, include_s
     x[idx]
 }
 
-#' The league's play ids, as sportsdataverse-py's `nhl_game_pbp()` checks them
+#' The league's play ids: whole, positive and on one play each, as sportsdataverse-py's `nhl_game_pbp()` requires
 #' @noRd
 .source_event_ids <- function(plays, game_id) {
     ids <- plays[["eventId"]]
