@@ -214,7 +214,7 @@ NULL
 #'    |minus_player_five_position  |character |On-ice minus player five position.           |
 #'    |penalty_length              |character |Penalty length in minutes.                   |
 #'    |game_date                   |character |Game date.                                   |
-#'    |game_season                 |integer   |Season (concluding year, YYYY).              |
+#'    |game_season                 |integer   |Calendar year of the game, not the season.   |
 #'    |game_season_id              |integer   |HockeyTech season identifier.                |
 #'    |home_team_id                |integer   |Home team identifier.                        |
 #'    |home_team                   |character |Home team name.                              |
@@ -234,6 +234,12 @@ NULL
 #'    |second_start                |integer   |Second the event started.                    |
 #'    |clock                       |character |Game clock string.                           |
 #'    |sec_from_start              |integer   |Seconds elapsed from the start of the game.  |
+#'    |home_win_prob               |numeric   |Home win probability after the play (0-1).    |
+#'    |away_win_prob               |numeric   |Away win probability after the play (0-1).    |
+#'
+#'    The win probabilities come from the in-game model of sportsdataverse-py. Every
+#'    game starts at the same home-ice number, whoever plays. A shootout row counts
+#'    as tied overtime, so a shootout game doesn't end at 0 or 1.
 #' @export
 #' @examples
 #' \donttest{

@@ -100,7 +100,7 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    minus_player_five_position \tab character \tab On-ice minus player five position. \cr
    penalty_length \tab character \tab Penalty length in minutes. \cr
    game_date \tab character \tab Game date. \cr
-   game_season \tab integer \tab Season (concluding year, YYYY). \cr
+   game_season \tab integer \tab Calendar year of the game, not the season. \cr
    game_season_id \tab integer \tab HockeyTech season identifier. \cr
    home_team_id \tab integer \tab Home team identifier. \cr
    home_team \tab character \tab Home team name. \cr
@@ -120,7 +120,14 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    second_start \tab integer \tab Second the event started. \cr
    clock \tab character \tab Game clock string. \cr
    sec_from_start \tab integer \tab Seconds elapsed from the start of the game. \cr
+   home_win_prob \tab numeric \tab Home win probability after the play (0-1). \cr
+   away_win_prob \tab numeric \tab Away win probability after the play (0-1). \cr
 }
+
+
+The win probabilities come from the in-game model of sportsdataverse-py. Every
+game starts at the same home-ice number, whoever plays. A shootout row counts
+as tied overtime, so a shootout game doesn't end at 0 or 1.
 }
 \description{
 Helper that loads multiple seasons of pre-scraped PWHL

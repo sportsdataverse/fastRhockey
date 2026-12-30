@@ -45,6 +45,9 @@ Code that upgrades from 1.0.0 may need to change.
   (#103).
 ### New features
 
+* `load_pwhl_pbp()` has `home_win_prob` and `away_win_prob`, the win
+  probability after each play, for every season (2024 on). The release data
+  changed, so every fastRhockey version reads them.
 * `nhl_game_pbp()` and `nhl_game_feed()` have `include_source_event_id = TRUE`,
   which keeps the league's own play id as `source_event_id`, as in
   sportsdataverse-py. It is unique within a game and `NA` on shift changes.

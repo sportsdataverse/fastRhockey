@@ -93,7 +93,7 @@
 #'    |minus_player_five_last     |character |On-ice minus player five last name.                                |
 #'    |minus_player_five_position |character |On-ice minus player five position.                                 |
 #'    |game_date                  |character |Game date.                                                         |
-#'    |game_season                |numeric   |Season (concluding year, YYYY).                                    |
+#'    |game_season                |numeric   |Calendar year of the game, not the season.                         |
 #'    |game_season_id             |integer   |Season identifier.                                                 |
 #'    |home_team_id               |integer   |Home team unique identifier.                                       |
 #'    |home_team                  |character |Home team name.                                                    |
