@@ -50,7 +50,8 @@ date's \code{\link[=load_pwhl_team_ratings]{load_pwhl_team_ratings()}} snapshot,
 \code{pwhl_game_predictions} release tag. A season's first game date has no
 ratings, so its games have no row. A later game whose home or away team
 has not played yet has a row with \code{NA} predictions. Only played games are
-in the table. The win chances run from about 48\% to 61\%, so they say
+in the table; \code{\link[=load_pwhl_upcoming_predictions]{load_pwhl_upcoming_predictions()}} has the ones still to
+come. The win chances run from about 48\% to 61\%, so they say
 little beyond home ice.
 }
 \examples{
@@ -62,6 +63,7 @@ try(load_pwhl_game_predictions(2025))
 Other PWHL Analytics Loaders:
 \code{\link[=load_pwhl_special_teams_value]{load_pwhl_special_teams_value()}},
 \code{\link[=load_pwhl_team_ratings]{load_pwhl_team_ratings()}},
+\code{\link[=load_pwhl_upcoming_predictions]{load_pwhl_upcoming_predictions()}},
 \code{\link{pwhl_analytics_loaders}}
 }
 \concept{PWHL Analytics Loaders}

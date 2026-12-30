@@ -316,6 +316,7 @@ reference:
       - "`load_pwhl_special_teams_value`"
       - "`load_pwhl_team_ratings`"
       - "`load_pwhl_game_predictions`"
+      - "`load_pwhl_upcoming_predictions`"
   - subtitle: "Naming-parity Aliases (sportsdataverse-py)"
     desc: Aliases of the canonical PWHL loaders, named to match sportsdataverse-py.
     contents:

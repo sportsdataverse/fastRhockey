@@ -56,6 +56,7 @@ try(load_pwhl_team_ratings(2025))
 Other PWHL Analytics Loaders:
 \code{\link[=load_pwhl_game_predictions]{load_pwhl_game_predictions()}},
 \code{\link[=load_pwhl_special_teams_value]{load_pwhl_special_teams_value()}},
+\code{\link[=load_pwhl_upcoming_predictions]{load_pwhl_upcoming_predictions()}},
 \code{\link{pwhl_analytics_loaders}}
 }
 \concept{PWHL Analytics Loaders}

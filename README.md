@@ -131,11 +131,12 @@ R/Python packages for sports analytics.
     `load_nhl_group_aliases()`, `load_nhl_team_group_seasons()`,
     `load_nhl_team_aliases()`); for the
     [PWHL](https://fastRhockey.sportsdataverse.org/reference/index.html#pwhl-data-loaders),
-    20 loaders covering play-by-play (plain and xG-enriched), schedules,
+    21 loaders covering play-by-play (plain and xG-enriched), schedules,
     season + per-game rosters, player/skater/goalie/team boxscores, game
     info, scoring & penalty summaries, three stars, officials,
     shots-by-period, shootouts, shifts, special-teams value, team
-    ratings, and game predictions (`load_pwhl_pbp()`,
+    ratings, game predictions, and forecasts of upcoming games
+    (`load_pwhl_pbp()`,
     `load_pwhl_xg_pbp()`, `load_pwhl_schedule()`, `load_pwhl_rosters()`,
     `load_pwhl_game_rosters()`, `load_pwhl_player_box()`,
     `load_pwhl_skater_box()`, `load_pwhl_goalie_box()`,
@@ -144,7 +145,8 @@ R/Python packages for sports analytics.
     `load_pwhl_three_stars()`, `load_pwhl_officials()`,
     `load_pwhl_shots_by_period()`, `load_pwhl_shootout()`,
     `load_pwhl_shifts()`, `load_pwhl_special_teams_value()`,
-    `load_pwhl_team_ratings()`, `load_pwhl_game_predictions()`). Both
+    `load_pwhl_team_ratings()`, `load_pwhl_game_predictions()`,
+    `load_pwhl_upcoming_predictions()`). Both
     families also export aliases named to match
     [sportsdataverse-py](https://py.sportsdataverse.org/)
     (`load_nhl_schedules()`, `load_pwhl_team_boxscores()`, …).

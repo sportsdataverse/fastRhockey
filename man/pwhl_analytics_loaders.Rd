@@ -18,13 +18,15 @@ through the same helper as \code{\link[=load_pwhl_pbp]{load_pwhl_pbp()}}.
    \code{\link[=load_pwhl_special_teams_value]{load_pwhl_special_teams_value()}} \tab \code{pwhl_special_teams_value} \tab skater-season \tab \code{pwhl_special_teams_value()} \cr
    \code{\link[=load_pwhl_team_ratings]{load_pwhl_team_ratings()}} \tab \code{pwhl_team_ratings} \tab team and game date (as of that date) \tab \code{pwhl_team_ratings()} \cr
    \code{\link[=load_pwhl_game_predictions]{load_pwhl_game_predictions()}} \tab \code{pwhl_game_predictions} \tab game (pregame) \tab \code{pwhl_predict_games()} \cr
+   \code{\link[=load_pwhl_upcoming_predictions]{load_pwhl_upcoming_predictions()}} \tab \code{pwhl_upcoming_predictions} \tab game still to be played \tab \code{pwhl_upcoming_predictions()} \cr
 }
 
 
 The pregame tables are as of each game date: the ratings for date \code{d} use
 only games before \code{d}, and that date's predictions use only those ratings.
 A season's first game date has no ratings, so its games have no
-prediction rows. The PWHL has no xG model of its own: its ratings rest on
+prediction rows. The upcoming forecasts use the ratings of the day the file
+was built. The PWHL has no xG model of its own: its ratings rest on
 sportsdataverse-py's on-demand PWHL shot-quality fit.
 }
 }
@@ -32,7 +34,8 @@ sportsdataverse-py's on-demand PWHL shot-quality fit.
 Other PWHL Analytics Loaders:
 \code{\link[=load_pwhl_game_predictions]{load_pwhl_game_predictions()}},
 \code{\link[=load_pwhl_special_teams_value]{load_pwhl_special_teams_value()}},
-\code{\link[=load_pwhl_team_ratings]{load_pwhl_team_ratings()}}
+\code{\link[=load_pwhl_team_ratings]{load_pwhl_team_ratings()}},
+\code{\link[=load_pwhl_upcoming_predictions]{load_pwhl_upcoming_predictions()}}
 }
 \concept{PWHL Analytics Loaders}
 \keyword{Loaders}

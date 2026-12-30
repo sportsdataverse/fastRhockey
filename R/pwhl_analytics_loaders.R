@@ -19,19 +19,21 @@
 #' | [load_pwhl_special_teams_value()] | `pwhl_special_teams_value` | skater-season | `pwhl_special_teams_value()` |
 #' | [load_pwhl_team_ratings()]        | `pwhl_team_ratings`        | team and game date (as of that date) | `pwhl_team_ratings()` |
 #' | [load_pwhl_game_predictions()]    | `pwhl_game_predictions`    | game (pregame) | `pwhl_predict_games()` |
+#' | [load_pwhl_upcoming_predictions()] | `pwhl_upcoming_predictions` | game still to be played | `pwhl_upcoming_predictions()` |
 #'
 #' The pregame tables are as of each game date: the ratings for date `d` use
 #' only games before `d`, and that date's predictions use only those ratings.
 #' A season's first game date has no ratings, so its games have no
-#' prediction rows. The PWHL has no xG model of its own: its ratings rest on
+#' prediction rows. The upcoming forecasts use the ratings of the day the file
+#' was built. The PWHL has no xG model of its own: its ratings rest on
 #' sportsdataverse-py's on-demand PWHL shot-quality fit.
 #'
 #' @keywords PWHL Loaders
 #' @family PWHL Analytics Loaders
 NULL
 
-.pwhl_analytics_loader <- function(tag, seasons, default, dbConnection, tablename) {
-  .pwhl_release_loader(seasons, default = default,
+.pwhl_analytics_loader <- function(tag, seasons, default, dbConnection, tablename, first = 2024) {
+  .pwhl_release_loader(seasons, default = default, first = first,
     release_tag = tag, file_prefix = tag,
     dbConnection = dbConnection, tablename = tablename
   )
@@ -112,7 +114,8 @@ load_pwhl_team_ratings <- function(seasons = most_recent_pwhl_season(), ...,
 #'   `pwhl_game_predictions` release tag. A season's first game date has no
 #'   ratings, so its games have no row. A later game whose home or away team
 #'   has not played yet has a row with `NA` predictions. Only played games are
-#'   in the table. The win chances run from about 48% to 61%, so they say
+#'   in the table; [load_pwhl_upcoming_predictions()] has the ones still to
+#'   come. The win chances run from about 48% to 61%, so they say
 #'   little beyond home ice.
 #' @inheritParams load_pwhl_special_teams_value
 #' @return A `fastRhockey_data` tibble, one row per game:
@@ -143,4 +146,49 @@ load_pwhl_team_ratings <- function(seasons = most_recent_pwhl_season(), ...,
 load_pwhl_game_predictions <- function(seasons = most_recent_pwhl_season(), ...,
                                        dbConnection = NULL, tablename = NULL) {
   .pwhl_analytics_loader("pwhl_game_predictions", seasons, missing(seasons), dbConnection, tablename)
+}
+
+#' **Load forecasts of upcoming PWHL games from the SportsDataverse data repo**
+#'
+#' @description Loads the forecasts of the season's games still to be played,
+#'   sportsdataverse-py's `pwhl_upcoming_predictions()`, from the
+#'   `pwhl_upcoming_predictions` release tag. The file is built again after
+#'   each daily PWHL build, and every game in it uses the ratings of that day
+#'   (`as_of_date`), however far off it is. A game that has been played leaves
+#'   the table and is then in [load_pwhl_game_predictions()]. A game of a team
+#'   that has not played yet this season has `NA` predictions. When the season
+#'   is over the table has no rows. Only the current file is kept, so read
+#'   `as_of_date` to see how fresh it is.
+#' @inheritParams load_pwhl_special_teams_value
+#' @param seasons A vector of 4-digit season-ending years (2027 onward), or
+#'   `TRUE` for every published season.
+#' @return A `fastRhockey_data` tibble, one row per game still to be played:
+#'
+#'    |col_name           |types     |description |
+#'    |:------------------|:---------|:-----------|
+#'    |season             |integer   |Season end year. |
+#'    |game_id            |integer   |HockeyTech game id. |
+#'    |game_date          |Date      |Game date. |
+#'    |as_of_date         |Date      |The day the file was built: the forecast uses only games before it. |
+#'    |home_team          |character |Home team name. |
+#'    |away_team          |character |Away team name. |
+#'    |neutral_site       |logical   |Always `FALSE`: the league does not mark neutral-site games. |
+#'    |exp_margin         |double    |Expected home-minus-away goal margin. |
+#'    |home_win_prob      |double    |Home win probability (overtime and shootout included). |
+#'    |exp_total          |double    |Expected total goals. |
+#'    |market_edge        |double    |Model minus market; `NA` without a market line (always, in the release). |
+#'    |home_reg_win_prob  |double    |Home win probability after 60 minutes. |
+#'    |reg_tie_prob       |double    |Probability of a tie after 60 minutes. |
+#'    |away_reg_win_prob  |double    |Away win probability after 60 minutes. |
+#'    |exp_home_reg_goals |double    |Expected home goals in regulation. |
+#'    |exp_away_reg_goals |double    |Expected away goals in regulation. |
+#'
+#' @family PWHL Analytics Loaders
+#' @export
+#' @examplesIf interactive()
+#' try(load_pwhl_upcoming_predictions())
+load_pwhl_upcoming_predictions <- function(seasons = most_recent_pwhl_season(), ...,
+                                           dbConnection = NULL, tablename = NULL) {
+  .pwhl_analytics_loader("pwhl_upcoming_predictions", seasons, missing(seasons), dbConnection, tablename,
+                         first = 2027)
 }
