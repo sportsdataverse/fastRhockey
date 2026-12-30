@@ -4,7 +4,12 @@
 \alias{nhl_game_pbp}
 \title{\strong{NHL Game Play-by-Play}}
 \usage{
-nhl_game_pbp(game_id, include_shifts = TRUE, raw = FALSE)
+nhl_game_pbp(
+  game_id,
+  include_shifts = TRUE,
+  raw = FALSE,
+  include_source_event_id = FALSE
+)
 }
 \arguments{
 \item{game_id}{Game unique ID (e.g. 2024020001)}
@@ -14,6 +19,11 @@ player tracking. Default TRUE.}
 
 \item{raw}{Logical; if TRUE, return the unprocessed API response as a list
 instead of the parsed data frame. Default FALSE.}
+
+\item{include_source_event_id}{Logical; if TRUE, keep the league's own play id
+(\code{eventId} in the feed) as \code{source_event_id}, right after \code{event_id}, which
+counts rows. It is unique within a game and \code{NA} on the shift changes. A feed
+with a missing or repeated id is an error. Default FALSE.}
 }
 \value{
 A data frame (\code{fastRhockey_data}) with one row per event and the
@@ -87,7 +97,8 @@ following columns (or the raw API response list when \code{raw = TRUE}):\tabular
    home_abbr \tab character \tab Home team abbreviation. \cr
    away_abbr \tab character \tab Away team abbreviation. \cr
    event_idx \tab integer \tab Sequential event index within the game. \cr
-   event_id \tab integer \tab Event identifier. \cr
+   event_id \tab integer \tab The row's number in the game, from 0 (the same as \code{event_idx}). \cr
+   source_event_id \tab integer \tab The league's own play id, only with \code{include_source_event_id = TRUE}. \cr
    pptReplayUrl \tab character \tab URL to the play replay, if available. \cr
    away_goalie_in \tab integer \tab Whether the away goalie is on the ice (1/0). \cr
    home_goalie_in \tab integer \tab Whether the home goalie is on the ice (1/0). \cr
