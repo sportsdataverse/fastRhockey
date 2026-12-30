@@ -110,7 +110,7 @@ NULL
   # the player boxes): one type, so the releases join each other and pwhl_*()
   out <- .hockeytech_ids(rbindlist_with_attrs(out))
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE)
+    if (ncol(out) > 0) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE)
     out <- NULL
   } else {
     class(out) <- c("fastRhockey_data", "tbl_df", "tbl", "data.frame")

@@ -292,7 +292,7 @@ Code that upgrades from 1.0.0 may need to change.
   with stringr 1.6.0, "`pattern` can not contain NAs") and keeps player names
   whole ("Babstock" came back as "Babsck"). `phf_pbp()` and `phf_game_all()`
   are still retired and stop with an error.
-* `load_nhl_*()` season loaders with `dbConnection`: when no season file could
+* `load_nhl_*()` and `load_pwhl_*()` loaders with `dbConnection`: when no file could
   be read, they warn and leave the database alone. They stopped with a database
   error ("`x` must be character or SQL") that hid the failed download.
 * `update_nhl_db()` now includes the 2009-10 season, as its documentation said:
