@@ -86,7 +86,7 @@ NULL
 # the `fastRhockey_data` S3 class.
 .pwhl_release_loader <- function(seasons, release_tag, file_prefix,
                                  dbConnection = NULL, tablename = NULL,
-                                 default = FALSE) {
+                                 default = FALSE, first = 2024) {
   old <- options(list(stringsAsFactors = FALSE, scipen = 999))
   on.exit(options(old))
 
@@ -97,7 +97,7 @@ NULL
     "https://github.com/sportsdataverse/sportsdataverse-data/",
     "releases/download/", release_tag, "/", file_prefix, "_", s, ".rds"
   )
-  seasons <- .loader_seasons(seasons, 2024, most_recent_pwhl_season(),
+  seasons <- .loader_seasons(seasons, first, most_recent_pwhl_season(),
                              what = release_tag, url_for = url_for,
                              default = default)
   urls <- url_for(seasons)

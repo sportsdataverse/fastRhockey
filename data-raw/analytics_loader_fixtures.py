@@ -45,6 +45,7 @@ TAGS = {
     "nhl_player_props": 2024,
     "pwhl_team_ratings": 2025,
     "pwhl_game_predictions": 2025,
+    "pwhl_upcoming_predictions": 2027,
 }
 
 

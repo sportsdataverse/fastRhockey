@@ -52,6 +52,7 @@ analytics_types <- list(
 analytics_types$pwhl_special_teams_value <- analytics_types$nhl_special_teams_value
 analytics_types$pwhl_team_ratings <- analytics_types$nhl_team_ratings
 analytics_types$pwhl_game_predictions <- analytics_types$nhl_game_predictions
+analytics_types$pwhl_upcoming_predictions <- analytics_types$nhl_game_predictions
 
 col_types <- function(df) {
   vapply(df, function(x) if (inherits(x, "Date")) "Date" else typeof(x), character(1))
@@ -70,7 +71,8 @@ analytics_loaders <- list(
   nhl_player_props = list(load_nhl_player_props, 2024),
   pwhl_special_teams_value = list(load_pwhl_special_teams_value, 2025),
   pwhl_team_ratings = list(load_pwhl_team_ratings, 2025),
-  pwhl_game_predictions = list(load_pwhl_game_predictions, 2025)
+  pwhl_game_predictions = list(load_pwhl_game_predictions, 2025),
+  pwhl_upcoming_predictions = list(load_pwhl_upcoming_predictions, 2027)
 )
 
 test_that("analytics loaders read {tag}/{tag}_{season}.rds with the documented columns", {
@@ -154,6 +156,7 @@ test_that("an NHL season that cannot be read writes nothing to the database", {
 test_that("analytics loaders reject seasons before the first one", {
   expect_error(load_nhl_goalie_gsax(2009), "2010")
   expect_error(load_pwhl_team_ratings(2023), "2024")
+  expect_error(load_pwhl_upcoming_predictions(2026), "2027")
 })
 
 test_that("NHL analytics loaders read the published release", {
@@ -174,4 +177,6 @@ test_that("PWHL analytics loaders read the published release", {
     expect_gt(nrow(x), 0)
     expect_identical(col_types(x), analytics_types[[tag]], label = tag)
   }
+  # Empty once the season is over, with the same columns.
+  expect_identical(col_types(load_pwhl_upcoming_predictions(2027)), analytics_types$pwhl_upcoming_predictions)
 })

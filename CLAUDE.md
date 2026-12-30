@@ -127,7 +127,7 @@ Responses go through `janitor::clean_names()`.
   `_group_seasons()`, `_group_aliases()`, `_team_group_seasons()`,
   `_team_aliases()`) use
   `.groups_release_loader()` in `nhl_group_loaders.R` (CSV assets from the
-  `nhl_groups` release). `load_pwhl_*` (22: 17 canonical + 5 aliases, incl. `load_pwhl_shifts` +
+  `nhl_groups` release). `load_pwhl_*` (26: 21 canonical + 5 aliases, incl. `load_pwhl_shifts` +
   `load_pwhl_xg_pbp`) share `.pwhl_release_loader()` in
   `pwhl_loaders.R`. Every hockey tag on the sportsdataverse-data releases
   has a loader (verified 2026-08-25); `nhl_xg_models` is model artifacts,
