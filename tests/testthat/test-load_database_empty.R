@@ -7,6 +7,7 @@ test_that("no release loader writes to a database when it read no file", {
   nothing <- function(...) data.table::data.table()
   # a CSV that cannot be downloaded raises, and the group loaders fall back to typed, empty columns
   local_mocked_bindings(csv_from_url = function(...) stop("no file"), rds_from_url = nothing,
+                        parquet_from_url = nothing,
                         .release_asset_exists = function(url) TRUE)
   ns <- asNamespace("fastRhockey")
   loaders <- Filter(function(fn) {

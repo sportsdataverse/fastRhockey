@@ -371,6 +371,14 @@ reference:
       - "`load_nhl_unit_ratings`"
       - "`load_nhl_skater_war`"
       - "`load_nhl_player_props`"
+  - subtitle: NHL EDGE and Pregame Snapshots
+    desc: Season tables of NHL EDGE tracking, and the starting goalies and injuries known before each game
+    contents:
+      - "`load_nhl_edge_skater_season`"
+      - "`load_nhl_edge_goalie_season`"
+      - "`load_nhl_edge_team_season`"
+      - "`load_nhl_edge_skating_value`"
+      - "`load_nhl_pregame_snapshots`"
   - subtitle: NHL Conference and Division Reference
     desc: Functions exported by fastRhockey which load season-by-season NHL conference and division memberships from the nhl_groups release
     contents:

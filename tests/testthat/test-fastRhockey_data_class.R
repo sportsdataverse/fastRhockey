@@ -16,7 +16,7 @@ test_that("make_fastRhockey_data() output supports head()/tail()/print()", {
 test_that("every exported load_*() result supports head()/tail() (offline)", {
   fake <- function(...) data.table::data.table(a = 1:10, b = letters[1:10])
   local_mocked_bindings(
-    rds_from_url = fake, csv_from_url = fake,
+    rds_from_url = fake, csv_from_url = fake, parquet_from_url = fake,
     # the default-season HEAD check on the newest release file
     .release_asset_exists = function(...) TRUE
   )
