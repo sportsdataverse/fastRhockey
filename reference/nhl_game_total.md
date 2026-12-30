@@ -51,5 +51,5 @@ try({
 #> # A tibble: 1 × 2
 #>   game_id exp_total
 #>     <int>     <dbl>
-#> 1       1      5.80
+#> 1       1      5.56
 ```

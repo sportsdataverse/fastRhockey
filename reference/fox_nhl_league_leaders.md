@@ -32,19 +32,19 @@ columns).
 ``` r
  try(fox_nhl_league_leaders("scoring")) 
 #> ── Fox Sports NHL league_leaders ────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 19:21:19 UTC
+#> ℹ Data updated: 2026-12-30 07:09:14 UTC
 #> # A tibble: 100 × 7
-#>    players v2           gp    entity_id g     a     p    
-#>    <chr>   <chr>        <chr> <chr>     <chr> <chr> <chr>
-#>  1 1       D. Orlov     41    3393      NA    NA    NA   
-#>  2 2       W. Smith     41    7501      NA    NA    NA   
-#>  3 3       M. Scheifele 40    3394      NA    NA    NA   
-#>  4 4       T. Toffoli   40    3448      NA    NA    NA   
-#>  5 5       A. Lee       40    3473      NA    NA    NA   
-#>  6 6       R. Hartman   40    3642      NA    NA    NA   
-#>  7 7       B. Goodrow   40    3744      NA    NA    NA   
-#>  8 8       D. Nurse     40    3792      NA    NA    NA   
-#>  9 9       V. Trocheck  40    3817      NA    NA    NA   
-#> 10 10      M. Weegar    40    3820      NA    NA    NA   
+#>    players v2            gp    entity_id g     a     p    
+#>    <chr>   <chr>         <chr> <chr>     <chr> <chr> <chr>
+#>  1 1       D. Orlov      43    3393      NA    NA    NA   
+#>  2 2       W. Smith      43    7501      NA    NA    NA   
+#>  3 3       T. Toffoli    42    3448      NA    NA    NA   
+#>  4 4       B. Goodrow    42    3744      NA    NA    NA   
+#>  5 5       D. Nurse      42    3792      NA    NA    NA   
+#>  6 6       M. Kesselring 42    6931      NA    NA    NA   
+#>  7 7       I. Stenberg   42    8772      NA    NA    NA   
+#>  8 8       C. Fowler     41    3109      NA    NA    NA   
+#>  9 9       B. McNabb     41    3271      NA    NA    NA   
+#> 10 10      S. Couturier  41    3364      NA    NA    NA   
 #> # ℹ 90 more rows
 ```

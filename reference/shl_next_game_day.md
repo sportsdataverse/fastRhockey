@@ -99,16 +99,17 @@ lists every function in this family.
 # \donttest{
   try(shl_next_game_day())
 #> ── SHL Next Game Day Information from www.shl.se ────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 19:33:21 UTC
-#> # A tibble: 6 × 39
+#> ℹ Data updated: 2026-12-30 07:24:56 UTC
+#> # A tibble: 7 × 39
 #>   game_uuid  start_date_time  state overtime shootout ssgt_uuid home_team_status
 #>   <chr>      <chr>            <chr> <lgl>    <lgl>    <chr>     <chr>           
-#> 1 cmhztdfp6a 2026-12-28T18:0… pre-… FALSE    FALSE    qa98unlb… N/A             
-#> 2 gofxw5am9j 2026-12-28T18:0… pre-… FALSE    FALSE    qa98unlb… N/A             
-#> 3 q8r10nmm9v 2026-12-28T18:0… pre-… FALSE    FALSE    qa98unlb… N/A             
-#> 4 qw9duyj67d 2026-12-28T18:0… pre-… FALSE    FALSE    qa98unlb… N/A             
-#> 5 tguf8forci 2026-12-28T18:0… pre-… FALSE    FALSE    qa98unlb… N/A             
-#> 6 z24lvphze4 2026-12-28T18:0… pre-… FALSE    FALSE    qa98unlb… N/A             
+#> 1 aaf1l7xudr 2027-01-02T14:1… pre-… FALSE    FALSE    qa98unlb… N/A             
+#> 2 uacneb8k0t 2027-01-02T14:1… pre-… FALSE    FALSE    qa98unlb… N/A             
+#> 3 wr3bpc57de 2027-01-02T14:1… pre-… FALSE    FALSE    qa98unlb… N/A             
+#> 4 aa04v1gady 2027-01-02T17:0… pre-… FALSE    FALSE    qa98unlb… N/A             
+#> 5 dgedxnoe9y 2027-01-02T17:0… pre-… FALSE    FALSE    qa98unlb… N/A             
+#> 6 e7nsc6vwcs 2027-01-02T17:0… pre-… FALSE    FALSE    qa98unlb… N/A             
+#> 7 jz2dxkn44r 2027-01-02T17:0… pre-… FALSE    FALSE    qa98unlb… N/A             
 #> # ℹ 32 more variables: home_team_uuid <chr>, home_team_owner_instance_id <chr>,
 #> #   home_team_code <chr>, home_team_names_code <chr>,
 #> #   home_team_names_short <chr>, home_team_names_long <chr>,

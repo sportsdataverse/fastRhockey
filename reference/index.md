@@ -828,6 +828,28 @@ release tag per analytic)
   **Load NHL total-goals distributions from the SportsDataverse data
   repo**
 
+- [`load_nhl_skater_rapm()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_rapm.md)
+  :
+
+  **Load NHL skater RAPM from the SportsDataverse data repo**
+
+- [`load_nhl_unit_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_unit_ratings.md)
+  :
+
+  **Load NHL forward line and defense pair ratings from the
+  SportsDataverse data repo**
+
+- [`load_nhl_skater_war()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_war.md)
+  :
+
+  **Load NHL skater goals and wins above replacement from the
+  SportsDataverse data repo**
+
+- [`load_nhl_player_props()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_player_props.md)
+  :
+
+  **Load NHL player projections from the SportsDataverse data repo**
+
 ### NHL Conference and Division Reference
 
 Functions exported by fastRhockey which load season-by-season NHL

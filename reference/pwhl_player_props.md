@@ -64,10 +64,10 @@ try(head(pwhl_player_props(2026, stats = "shots")))
 #> # A tibble: 6 × 10
 #>   season game_id player_id team   opp_team  stat  proj_mean proj_sd p_over  line
 #>    <int>   <int>     <int> <chr>  <chr>     <chr>     <dbl>   <dbl>  <dbl> <dbl>
-#> 1   2026     213         1 Boston Montréal  shots      1.86    1.36     NA    NA
-#> 2   2026     218         1 Boston Toronto   shots      1.74    1.32     NA    NA
-#> 3   2026     220         1 Boston Vancouver shots      1.63    1.28     NA    NA
-#> 4   2026     225         1 Boston Minnesota shots      1.53    1.24     NA    NA
-#> 5   2026     228         1 Boston New York  shots      1.53    1.24     NA    NA
+#> 1   2026     213         1 Boston Montréal  shots      1.80    1.34     NA    NA
+#> 2   2026     218         1 Boston Toronto   shots      1.72    1.31     NA    NA
+#> 3   2026     220         1 Boston Vancouver shots      1.64    1.28     NA    NA
+#> 4   2026     225         1 Boston Minnesota shots      1.52    1.23     NA    NA
+#> 5   2026     228         1 Boston New York  shots      1.51    1.23     NA    NA
 #> 6   2026     230         1 Boston Minnesota shots      1.44    1.20     NA    NA
 ```

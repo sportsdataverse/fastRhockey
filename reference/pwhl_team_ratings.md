@@ -92,7 +92,7 @@ try({
 #> # A tibble: 1 × 13
 #>   game_id home_team away_team neutral_site exp_margin home_win_prob exp_total
 #>     <int> <chr>     <chr>     <lgl>             <dbl>         <dbl>     <dbl>
-#> 1       1 Boston    Minnesota FALSE             0.163         0.554      5.12
+#> 1       1 Boston    Minnesota FALSE             0.163         0.554      4.76
 #> # ℹ 6 more variables: market_edge <dbl>, home_reg_win_prob <dbl>,
 #> #   reg_tie_prob <dbl>, away_reg_win_prob <dbl>, exp_home_reg_goals <dbl>,
 #> #   exp_away_reg_goals <dbl>

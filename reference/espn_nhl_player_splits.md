@@ -69,7 +69,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_player_splits(athlete_id = "5149125", season = 2025))
 #> ── NHL Player Splits data from ESPN.com ─────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 19:20:47 UTC
+#> ℹ Data updated: 2026-12-30 07:08:30 UTC
 #> # A tibble: 62 × 21
 #>    athlete_id season split_category split_category_display split_display_name   
 #>    <chr>       <int> <chr>          <chr>                  <chr>                
@@ -78,7 +78,7 @@ Saiem Gilani
 #>  3 5149125      2025 split          split                  Away                 
 #>  4 5149125      2025 split          split                  Day                  
 #>  5 5149125      2025 split          split                  Night                
-#>  6 5149125      2025 byOpponent     Opponent               Boston Bruins        
+#>  6 5149125      2025 byOpponent     Opponent               vs Boston Bruins     
 #>  7 5149125      2025 byOpponent     Opponent               vs Buffalo Sabres    
 #>  8 5149125      2025 byOpponent     Opponent               vs Detroit Red Wings 
 #>  9 5149125      2025 byOpponent     Opponent               vs Florida Panthers  

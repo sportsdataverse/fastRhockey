@@ -74,16 +74,19 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_games(limit = 10))
 #> ── NHL Games data from ESPN core-v2 ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 19:20:37 UTC
-#> # A tibble: 7 × 4
-#>   ref                                                  event_id count page_count
-#>   <chr>                                                <chr>    <int>      <int>
-#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018930…     7          1
-#> 2 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018930…     7          1
-#> 3 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018930…     7          1
-#> 4 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018930…     7          1
-#> 5 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018930…     7          1
-#> 6 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018930…     7          1
-#> 7 http://sports.core.api.espn.com/v2/sports/hockey/le… 4018930…     7          1
+#> ℹ Data updated: 2026-12-30 07:08:17 UTC
+#> # A tibble: 10 × 4
+#>    ref                                                 event_id count page_count
+#>    <chr>                                               <chr>    <int>      <int>
+#>  1 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018930…    11          2
+#>  2 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018930…    11          2
+#>  3 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018930…    11          2
+#>  4 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018930…    11          2
+#>  5 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018930…    11          2
+#>  6 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018930…    11          2
+#>  7 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018930…    11          2
+#>  8 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018930…    11          2
+#>  9 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018930…    11          2
+#> 10 http://sports.core.api.espn.com/v2/sports/hockey/l… 4018930…    11          2
 # }
 ```

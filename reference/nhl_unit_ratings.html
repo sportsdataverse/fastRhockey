@@ -196,7 +196,8 @@ scored it, else <code>"v1"</code> (the published play-by-play).</p></dd>
     <p>A tibble, one row per team and unit, in decreasing <code>unit_value</code>:</p><table class="table table"><tr><td>col_name</td><td>type</td><td>description</td></tr><tr><td>team</td><td>character</td><td>Team abbreviation.</td></tr><tr><td>unit_ids</td><td>character</td><td>The members' ids, ascending, joined by <code>-</code>.</td></tr><tr><td>unit_players</td><td>character</td><td>Their last names in that order; the id where <code>players</code> has none.</td></tr><tr><td>toi_minutes</td><td>double</td><td>Minutes together.</td></tr><tr><td>on_ice_xgf</td><td>double</td><td>Expected goals for while on the ice.</td></tr><tr><td>on_ice_xga</td><td>double</td><td>Expected goals against while on the ice.</td></tr><tr><td>on_ice_xgf_pct</td><td>double</td><td><code>on_ice_xgf</code> as a share of both.</td></tr><tr><td>summed_rapm</td><td>double</td><td>Sum of the members' <code>xg_rapm</code>.</td></tr><tr><td>unit_value</td><td>double</td><td><code>summed_rapm</code> shrunk toward the mean of the team's listed units.</td></tr></table></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="nhl_skater_rapm.html">nhl_skater_rapm()</a></code>, <code><a href="nhl_build_stints.html">nhl_build_stints()</a></code>.</p></div>
+    <div class="dont-index"><p><code><a href="nhl_skater_rapm.html">nhl_skater_rapm()</a></code>, <code><a href="nhl_build_stints.html">nhl_build_stints()</a></code>, and
+<code><a href="load_nhl_unit_ratings.html">load_nhl_unit_ratings()</a></code> for the published seasons.</p></div>
     </div>
 
     <div class="section level2">

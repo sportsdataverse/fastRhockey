@@ -126,7 +126,7 @@ lists every function in this family.
 # \donttest{
   try(liiga_game_players_stats(game_id = 1, season = 2026))
 #> ── Liiga game player stats Information from liiga.fi ────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 19:22:33 UTC
+#> ℹ Data updated: 2026-12-30 07:11:08 UTC
 #> # A tibble: 42 × 96
 #>    season game_id side  player_id  team_id team_slug team_name  line
 #>     <int>   <int> <chr>     <int>    <int> <chr>     <chr>     <int>

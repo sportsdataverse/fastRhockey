@@ -206,12 +206,20 @@ returned. Code that upgrades from 1.0.0 may need to change.
   [`load_nhl_game_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_game_predictions.md),
   [`load_nhl_score_distribution()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_score_distribution.md),
   [`load_nhl_total_goals_distribution()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_total_goals_distribution.md),
+  [`load_nhl_skater_rapm()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_rapm.md),
+  [`load_nhl_unit_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_unit_ratings.md)
+  (forward lines and defense pairs),
+  [`load_nhl_skater_war()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_war.md),
+  [`load_nhl_player_props()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_player_props.md)
+  (pregame projections of shots on goal and points, with no betting
+  line),
   [`load_pwhl_special_teams_value()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_special_teams_value.md),
   [`load_pwhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_team_ratings.md)
   and
   [`load_pwhl_game_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_game_predictions.md).
-  All but `pwhl_special_teams_value` are published; until that one is,
-  its loader returns an empty frame with a warning.
+  The NHL tables start in 2010. All but `pwhl_special_teams_value` are
+  published; until that one is, its loader returns an empty frame with a
+  warning.
 
 - [`nhl_pbp_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_pbp_game_story.md)
   reads its in-game win-probability model and home-ice prior from the
@@ -500,6 +508,11 @@ returned. Code that upgrades from 1.0.0 may need to change.
   and
   [`phf_game_all()`](https://fastRhockey.sportsdataverse.org/reference/phf_game_all.md)
   are still retired and stop with an error.
+
+- `load_nhl_*()` and `load_pwhl_*()` loaders with `dbConnection`: when
+  no file could be read, they warn and leave the database alone. They
+  stopped with a database error (“`x` must be character or SQL”) that
+  hid the failed download.
 
 - [`update_nhl_db()`](https://fastRhockey.sportsdataverse.org/reference/update_nhl_db.md)
   now includes the 2009-10 season, as its documentation said: it started

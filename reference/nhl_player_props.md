@@ -76,9 +76,11 @@ is small, but for a backtest pass `ratings` from before the games.
 
 ## See also
 
-[`nhl_goalie_saves()`](https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_saves.md)
+[`nhl_goalie_saves()`](https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_saves.md),
+[`load_nhl_skater_boxscores()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_boxscores.md),
 and
-[`load_nhl_skater_boxscores()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_boxscores.md).
+[`load_nhl_player_props()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_player_props.md)
+for the published seasons.
 
 ## Examples
 
@@ -91,7 +93,7 @@ try(head(nhl_player_props(2026, stats = "shots")))
 #> 1 20252026  2.03e9   8470613 COL   LAK      shots      1.08    1.04     NA    NA
 #> 2 20252026  2.03e9   8470613 COL   UTA      shots      1.62    1.27     NA    NA
 #> 3 20252026  2.03e9   8470613 COL   DAL      shots      1.79    1.34     NA    NA
-#> 4 20252026  2.03e9   8470613 COL   BUF      shots      2.09    1.44     NA    NA
+#> 4 20252026  2.03e9   8470613 COL   BUF      shots      2.09    1.45     NA    NA
 #> 5 20252026  2.03e9   8470613 COL   CBJ      shots      1.95    1.40     NA    NA
 #> 6 20252026  2.03e9   8470613 COL   BOS      shots      2.07    1.44     NA    NA
 ```

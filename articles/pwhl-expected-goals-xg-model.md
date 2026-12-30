@@ -82,7 +82,7 @@ glimpse(pwhl_xg)
 #> $ empty_net      <chr> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "0", NA, NA, NA…
 #> $ penalty_shot   <chr> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "0", NA, NA, NA…
 #> $ goal           <lgl> FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE,…
-#> $ xg             <dbl> 0.03448749, 0.10413265, 0.01734369, 0.15581139, 0.07010…
+#> $ xg             <dbl> 0.03486984, 0.10476331, 0.01730849, 0.15221682, 0.06974…
 #> $ season         <int> 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2…
 ```
 
@@ -187,12 +187,12 @@ pub_eval
 #> # A tibble: 3 × 7
 #>   season shots goals sum_xg goals_per_xg log_loss rank_auc
 #>    <int> <int> <int>  <dbl>        <dbl>    <dbl>    <dbl>
-#> 1   2024  4922   385   400.        0.962    0.242    0.727
+#> 1   2024  4922   385   400         0.963    0.242    0.727
 #> 2   2025  5671   499   463.        1.08     0.266    0.730
-#> 3   2026  7438   601   624.        0.963    0.243    0.752
+#> 3   2026  7438   601   625.        0.961    0.244    0.751
 ```
 
-Across all 18,031 published shots the in-sample rank AUC is 0.7378.
+Across all 18,031 published shots the in-sample rank AUC is 0.7377.
 
 ``` r
 
@@ -267,16 +267,16 @@ pwhl_xg %>%
 #> # A tibble: 10 × 5
 #>    player_id shots goals    xg   gax
 #>        <int> <int> <int> <dbl> <dbl>
-#>  1        72   120    18 12.2   5.82
-#>  2        32   141    10 11.9  -1.9 
-#>  3        20    84    13 10.6   2.38
-#>  4        15    84     5 10.3  -5.34
-#>  5        58    97    12 10.0   1.95
-#>  6        23    71    17  9.82  7.18
+#>  1        72   120    18 12.2   5.85
+#>  2        32   141    10 11.9  -1.93
+#>  3        20    84    13 10.6   2.4 
+#>  4        15    84     5 10.3  -5.31
+#>  5        58    97    12 10.0   1.97
+#>  6        23    71    17  9.83  7.17
 #>  7       205   104     9  9.79 -0.79
-#>  8        25    99    14  9.62  4.38
-#>  9        36    95    14  9.36  4.64
-#> 10       245    80    11  9.11  1.89
+#>  8        25    99    14  9.63  4.37
+#>  9        36    95    14  9.38  4.62
+#> 10       245    80    11  9.08  1.92
 ```
 
 Join `player_id` to

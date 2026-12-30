@@ -140,15 +140,15 @@ Other ICE Hockey League eSports functions:
 # \donttest{
   try(icehl_team_player_stats(season = 2027, team_id = 4, league_id = 1))
 #> ── ICE Hockey League team_player_stats from the eSports hokejovyzapis bucket ───
-#> ℹ Data updated: 2026-12-27 19:21:50 UTC
+#> ℹ Data updated: 2026-12-30 07:10:25 UTC
 #> # A tibble: 26 × 80
 #>    player_id name        firstname surname photo birthdate active position stick
 #>        <int> <chr>       <chr>     <chr>   <chr> <chr>     <lgl>  <chr>    <chr>
 #>  1      4700 Carter Sav… Carter    Savoie  http… 2002-01-… TRUE   FW       left 
 #>  2      4701 David Silye David     Silye   http… 1999-03-… TRUE   FW       right
 #>  3      4108 Topi Rönni  Topi      Rönni   http… 2004-05-… TRUE   FW       left 
-#>  4      4121 Ferenc Las… Ferenc    Laskawy http… 2006-02-… TRUE   FW       right
-#>  5      4119 Rasmus Ben… Rasmus    Bengts… http… 1993-05-… TRUE   DE       left 
+#>  4      4119 Rasmus Ben… Rasmus    Bengts… http… 1993-05-… TRUE   DE       left 
+#>  5      4121 Ferenc Las… Ferenc    Laskawy http… 2006-02-… TRUE   FW       right
 #>  6      4705 Rasmus Hel… Rasmus    Heljan… http… 2000-02-… TRUE   FW       right
 #>  7      4112 Jussi Tamm… Jussi     Tammela http… 1999-06-… TRUE   FW       right
 #>  8      4703 Bendegúz D… Bendegúz  Dobos   http… 2004-05-… TRUE   FW       left 

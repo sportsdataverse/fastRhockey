@@ -74,16 +74,16 @@ try({
 #> # A tibble: 93 × 10
 #>    season    game_id game_date  team  opp_team is_home player_id player_name 
 #>     <int>      <int> <date>     <chr> <chr>    <lgl>       <int> <chr>       
-#>  1   2027 2026020612 2026-12-27 PHI   CHI      FALSE     8479361 J. Woll     
-#>  2   2027 2026020612 2026-12-27 PHI   CHI      FALSE     8482783 A. Kolosov  
-#>  3   2027 2026020612 2026-12-27 PHI   CHI      FALSE     8478435 D. Vladar   
-#>  4   2027 2026020612 2026-12-27 PHI   CHI      FALSE     8481707 E. Portillo 
-#>  5   2027 2026020612 2026-12-27 CHI   PHI      TRUE      8482123 D. Commesso 
-#>  6   2027 2026020612 2026-12-27 CHI   PHI      TRUE      8481519 S. Knight   
-#>  7   2027 2026020612 2026-12-27 CHI   PHI      TRUE      8477484 S. Martin   
-#>  8   2027 2026020612 2026-12-27 CHI   PHI      TRUE      8482821 A. Soderblom
-#>  9   2027 2026020613 2026-12-27 EDM   CBJ      FALSE     8482221 D. Levi     
-#> 10   2027 2026020613 2026-12-27 EDM   CBJ      FALSE     8477465 T. Jarry    
+#>  1   2027 2026020626 2026-12-29 CBJ   MTL      FALSE     8482982 J. Greaves  
+#>  2   2027 2026020626 2026-12-29 CBJ   MTL      FALSE     8475660 C. Talbot   
+#>  3   2027 2026020626 2026-12-29 MTL   CBJ      TRUE      8482487 J. Dobes    
+#>  4   2027 2026020626 2026-12-29 MTL   CBJ      TRUE      8484170 J. Fowler   
+#>  5   2027 2026020627 2026-12-29 DAL   OTT      FALSE     8479979 J. Oettinger
+#>  6   2027 2026020627 2026-12-29 DAL   OTT      FALSE     8479193 C. DeSmith  
+#>  7   2027 2026020627 2026-12-29 DAL   OTT      FALSE     8477990 B. Halverson
+#>  8   2027 2026020627 2026-12-29 OTT   DAL      TRUE      8476999 L. Ullmark  
+#>  9   2027 2026020627 2026-12-29 OTT   DAL      TRUE      8481035 S. Ersson   
+#> 10   2027 2026020627 2026-12-29 OTT   DAL      TRUE      8477992 J. Johansson
 #> # ℹ 83 more rows
 #> # ℹ 2 more variables: start_prob <dbl>, started <lgl>
 ```

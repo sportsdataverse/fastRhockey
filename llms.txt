@@ -5,7 +5,7 @@ package for accessing hockey data via public web APIs: the **NHL**
 (National Hockey League), the **PWHL** (Professional Women’s Hockey
 League), the AHL and the three Canadian major-junior leagues (OHL, WHL,
 QMJHL), thirteen European leagues, and NCAA men’s and women’s college
-hockey through ESPN. It exports 880 functions that return structured
+hockey through ESPN. It exports 953 functions that return structured
 data frames of play-by-play, schedule, standings, roster, draft, player
 stats, and team data. The package also includes integrated **expected
 goals (xG)** models trained via XGBoost.
@@ -19,7 +19,7 @@ R/Python packages for sports analytics.
   schedules, standings, rosters, draft picks, player/team stats,
   playoffs, and broadcast information via `api-web.nhle.com` and
   `api.nhle.com/stats`
-- **NHL Edge Analytics** (35 functions, including the two `/cat/edge`
+- **NHL Edge Analytics** (36 functions, including the two `/cat/edge`
   detail wrappers
   [`nhl_cat_edge_skater_detail()`](https://fastRhockey.sportsdataverse.org/reference/nhl_cat_edge_skater_detail.md)
   and
@@ -109,11 +109,12 @@ R/Python packages for sports analytics.
   [`nhl_goalie_summary_range()`](https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_summary_range.md)
 - **[Full Season
   Loaders](https://fastRhockey.sportsdataverse.org/reference/index.html#nhl-data-loaders)**
-  – Twenty-three NHL loaders covering play-by-play (full + lite),
-  schedules, season + per-game rosters, player/skater/goalie/team
-  boxscores, game info, scoring & penalty summaries, three stars,
-  scratches, linescores, shifts, officials, shots-by-period, shootouts,
-  and conference / division reference tables
+  – 34 NHL loaders covering play-by-play (full + lite), schedules,
+  season + per-game rosters, player/skater/goalie/team boxscores, game
+  info, scoring & penalty summaries, three stars, scratches, linescores,
+  shifts, officials, shots-by-period, shootouts, player and team
+  ratings, game predictions, player projections, and conference /
+  division / team-name reference tables
   ([`load_nhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_pbp.md),
   [`load_nhl_pbp_lite()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_pbp_lite.md),
   [`load_nhl_schedule()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_schedule.md),
@@ -133,16 +134,28 @@ R/Python packages for sports analytics.
   [`load_nhl_officials()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_officials.md),
   [`load_nhl_shots_by_period()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_shots_by_period.md),
   [`load_nhl_shootout()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_shootout.md),
+  [`load_nhl_goalie_gsax()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_goalie_gsax.md),
+  [`load_nhl_special_teams_value()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_special_teams_value.md),
+  [`load_nhl_skater_rapm()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_rapm.md),
+  [`load_nhl_unit_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_unit_ratings.md),
+  [`load_nhl_skater_war()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_war.md),
+  [`load_nhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_team_ratings.md),
+  [`load_nhl_game_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_game_predictions.md),
+  [`load_nhl_score_distribution()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_score_distribution.md),
+  [`load_nhl_total_goals_distribution()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_total_goals_distribution.md),
+  [`load_nhl_player_props()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_player_props.md),
   [`load_nhl_groups()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_groups.md),
   [`load_nhl_group_seasons()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_group_seasons.md),
   [`load_nhl_group_aliases()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_group_aliases.md),
-  [`load_nhl_team_group_seasons()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_team_group_seasons.md));
+  [`load_nhl_team_group_seasons()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_team_group_seasons.md),
+  [`load_nhl_team_aliases()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_team_aliases.md));
   for the
   [PWHL](https://fastRhockey.sportsdataverse.org/reference/index.html#pwhl-data-loaders),
-  seventeen loaders covering play-by-play (plain and xG-enriched),
-  schedules, season + per-game rosters, player/skater/goalie/team
-  boxscores, game info, scoring & penalty summaries, three stars,
-  officials, shots-by-period, shootouts, and shifts
+  20 loaders covering play-by-play (plain and xG-enriched), schedules,
+  season + per-game rosters, player/skater/goalie/team boxscores, game
+  info, scoring & penalty summaries, three stars, officials,
+  shots-by-period, shootouts, shifts, special-teams value, team ratings,
+  and game predictions
   ([`load_pwhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_pbp.md),
   [`load_pwhl_xg_pbp()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_xg_pbp.md),
   [`load_pwhl_schedule()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_schedule.md),
@@ -159,7 +172,10 @@ R/Python packages for sports analytics.
   [`load_pwhl_officials()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_officials.md),
   [`load_pwhl_shots_by_period()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_shots_by_period.md),
   [`load_pwhl_shootout()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_shootout.md),
-  [`load_pwhl_shifts()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_shifts.md)).
+  [`load_pwhl_shifts()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_shifts.md),
+  [`load_pwhl_special_teams_value()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_special_teams_value.md),
+  [`load_pwhl_team_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_team_ratings.md),
+  [`load_pwhl_game_predictions()`](https://fastRhockey.sportsdataverse.org/reference/load_pwhl_game_predictions.md)).
   Both families also export aliases named to match
   [sportsdataverse-py](https://py.sportsdataverse.org/)
   ([`load_nhl_schedules()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_schedules.md),
@@ -1278,6 +1294,28 @@ release tag per analytic)
 
   **Load NHL total-goals distributions from the SportsDataverse data
   repo**
+
+- [`load_nhl_skater_rapm()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_rapm.md)
+  :
+
+  **Load NHL skater RAPM from the SportsDataverse data repo**
+
+- [`load_nhl_unit_ratings()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_unit_ratings.md)
+  :
+
+  **Load NHL forward line and defense pair ratings from the
+  SportsDataverse data repo**
+
+- [`load_nhl_skater_war()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_war.md)
+  :
+
+  **Load NHL skater goals and wins above replacement from the
+  SportsDataverse data repo**
+
+- [`load_nhl_player_props()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_player_props.md)
+  :
+
+  **Load NHL player projections from the SportsDataverse data repo**
 
 ### NHL Conference and Division Reference
 

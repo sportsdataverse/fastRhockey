@@ -53,18 +53,18 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_injuries())
 #> ── NHL Injuries data from ESPN.com ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 19:20:38 UTC
+#> ℹ Data updated: 2026-12-30 07:08:17 UTC
 #> # A tibble: 208 × 16
 #>    team_id team_display_name player_id player_display_name player_short_name
 #>    <chr>   <chr>             <chr>     <chr>               <chr>            
-#>  1 25      Anaheim Ducks     3942905   Troy Terry          T. Terry         
-#>  2 25      Anaheim Ducks     3942905   Troy Terry          T. Terry         
-#>  3 25      Anaheim Ducks     4895214   Jeff Malott         J. Malott        
-#>  4 25      Anaheim Ducks     4895214   Jeff Malott         J. Malott        
-#>  5 25      Anaheim Ducks     4996085   Tim Washe           T. Washe         
-#>  6 25      Anaheim Ducks     4996085   Tim Washe           T. Washe         
-#>  7 1       Boston Bruins     4712036   Jeremy Swayman      J. Swayman       
-#>  8 1       Boston Bruins     4712036   Jeremy Swayman      J. Swayman       
+#>  1 25      Anaheim Ducks     3151137   Ville Husso         V. Husso         
+#>  2 25      Anaheim Ducks     3151137   Ville Husso         V. Husso         
+#>  3 25      Anaheim Ducks     3942905   Troy Terry          T. Terry         
+#>  4 25      Anaheim Ducks     3942905   Troy Terry          T. Terry         
+#>  5 25      Anaheim Ducks     4895214   Jeff Malott         J. Malott        
+#>  6 25      Anaheim Ducks     4895214   Jeff Malott         J. Malott        
+#>  7 25      Anaheim Ducks     4996085   Tim Washe           T. Washe         
+#>  8 25      Anaheim Ducks     4996085   Tim Washe           T. Washe         
 #>  9 1       Boston Bruins     3941946   Will Borgen         W. Borgen        
 #> 10 1       Boston Bruins     3941946   Will Borgen         W. Borgen        
 #> # ℹ 198 more rows

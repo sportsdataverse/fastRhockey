@@ -71,11 +71,11 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_skater_stats_leaders())
 #> ── NHL Skater Stats Leaders ─────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 19:28:36 UTC
-#> # A tibble: 45 × 14
+#> ℹ Data updated: 2026-12-30 07:18:41 UTC
+#> # A tibble: 45 × 18
 #>         id sweater_number headshot          team_abbrev team_logo position value
 #>      <int>          <int> <chr>             <chr>       <chr>     <chr>    <dbl>
-#>  1 8475913             61 https://assets.n… VGK         https://… R            3
+#>  1 8475913             61 https://assets.n… VGK         https://… R            4
 #>  2 8480459             22 https://assets.n… STL         https://… C            2
 #>  3 8483678             25 https://assets.n… VAN         https://… D            2
 #>  4 8482116             18 https://assets.n… OTT         https://… C            2
@@ -83,11 +83,12 @@ A data frame (`fastRhockey_data`) with the following columns:
 #>  6 8478402             97 https://assets.n… EDM         https://… C           40
 #>  7 8480803              2 https://assets.n… EDM         https://… D           34
 #>  8 8477934             29 https://assets.n… EDM         https://… C           32
-#>  9 8475218             14 https://assets.n… EDM         https://… D           30
-#> 10 8484145              6 https://assets.n… BUF         https://… L           28
+#>  9 8475218             14 https://assets.n… EDM         https://… D           31
+#> 10 8480336             26 https://assets.n… CAR         https://… D           29
 #> # ℹ 35 more rows
-#> # ℹ 7 more variables: first_name_default <chr>, last_name_default <chr>,
+#> # ℹ 11 more variables: first_name_default <chr>, last_name_default <chr>,
 #> #   team_name_default <chr>, team_name_fr <chr>, category <chr>,
-#> #   first_name_cs <chr>, first_name_sk <chr>
+#> #   first_name_cs <chr>, first_name_de <chr>, first_name_es <chr>,
+#> #   first_name_fi <chr>, first_name_sk <chr>, first_name_sv <chr>
 # }
 ```

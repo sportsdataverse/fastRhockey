@@ -95,21 +95,21 @@ Other ICE Hockey League eSports functions:
 # \donttest{
   try(icehl_top_scorers(season = 2027, league_id = 1))
 #> ── ICE Hockey League top_scorers from the eSports hokejovyzapis bucket ─────────
-#> ℹ Data updated: 2026-12-27 19:21:51 UTC
-#> # A tibble: 452 × 13
+#> ℹ Data updated: 2026-12-30 07:10:26 UTC
+#> # A tibble: 454 × 13
 #>    player_id name  surname photo birthdate team_id team_name team_shortcut goals
 #>        <int> <chr> <chr>   <chr> <chr>       <int> <chr>     <chr>         <int>
-#>  1      4024 Nick  Swaney  http… 1997-09-…       9 Moser Me… G99              21
-#>  2      4700 Cart… Savoie  http… 2002-01-…       4 FTC-Tele… FTC              18
+#>  1      4700 Cart… Savoie  http… 2002-01-…       4 FTC-Tele… FTC              19
+#>  2      4024 Nick  Swaney  http… 1997-09-…       9 Moser Me… G99              21
 #>  3      4795 Josh… Lawren… http… 2002-01-…      10 Olimpija… OLL              22
-#>  4      2861 Nico… Meyer   http… 1993-07-…      10 Olimpija… OLL              18
-#>  5      2999 Brad  McClure http… 1993-08-…       7 HCB Südt… HCB              27
-#>  6      4716 Brady Shaw    http… 1992-10-…      13 Steinbac… BWL              19
-#>  7      4701 David Silye   http… 1999-03-…       4 FTC-Tele… FTC              17
-#>  8      3499 Cole  Schnei… http… 1990-08-…       7 HCB Südt… HCB               9
+#>  4      3499 Cole  Schnei… http… 1990-08-…       7 HCB Südt… HCB              11
+#>  5      4701 David Silye   http… 1999-03-…       4 FTC-Tele… FTC              18
+#>  6      2861 Nico… Meyer   http… 1993-07-…      10 Olimpija… OLL              18
+#>  7      2999 Brad  McClure http… 1993-08-…       7 HCB Südt… HCB              27
+#>  8      4716 Brady Shaw    http… 1992-10-…      13 Steinbac… BWL              19
 #>  9      3016 Guus  van Nes http… 1997-02-…      11 Pioneers… PIV              16
-#> 10      2979 Grah… Knott   http… 1997-01-…      13 Steinbac… BWL              11
-#> # ℹ 442 more rows
+#> 10      3494 Lind… Vey     http… 1991-07-…      12 Vienna C… VIC               8
+#> # ℹ 444 more rows
 #> # ℹ 4 more variables: assists <int>, points <int>, shots <int>,
 #> #   penalty_minutes <int>
 # }

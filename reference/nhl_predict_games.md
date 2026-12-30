@@ -90,20 +90,20 @@ try({
 #> # A tibble: 14 × 13
 #>      game_id home_team away_team neutral_site exp_margin home_win_prob exp_total
 #>        <int> <chr>     <chr>     <lgl>             <dbl>         <dbl>     <dbl>
-#>  1    2.03e9 BOS       NYR       FALSE          -0.00654         0.495      5.80
-#>  2    2.03e9 PIT       CGY       FALSE           0.123           0.595      6.47
-#>  3    2.03e9 COL       CBJ       FALSE           0.303           0.724      7.07
-#>  4    2.03e9 SJS       DAL       FALSE          -0.132           0.398      6.31
-#>  5    2.03e9 BUF       ANA       FALSE           0.0520          0.541      6.65
-#>  6    2.03e9 TOR       VAN       FALSE           0.126           0.598      6.40
-#>  7    2.03e9 MTL       DET       FALSE           0.115           0.589      6.46
-#>  8    2.03e9 OTT       FLA       FALSE           0.0641          0.550      6.00
-#>  9    2.03e9 PHI       TBL       FALSE          -0.0801          0.438      6.07
-#> 10    2.03e9 CAR       SEA       FALSE           0.337           0.745      6.59
-#> 11    2.03e9 NSH       CHI       FALSE           0.133           0.603      6.40
-#> 12    2.03e9 MIN       NYI       FALSE           0.0624          0.549      6.45
-#> 13    2.03e9 EDM       LAK       FALSE          -0.0589          0.454      6.35
-#> 14    2.03e9 VGK       STL       FALSE           0.162           0.625      6.25
+#>  1    2.03e9 BOS       NYR       FALSE          -0.00674         0.495      5.56
+#>  2    2.03e9 PIT       CGY       FALSE           0.123           0.596      6.28
+#>  3    2.03e9 COL       CBJ       FALSE           0.303           0.725      6.91
+#>  4    2.03e9 SJS       DAL       FALSE          -0.132           0.398      6.10
+#>  5    2.03e9 BUF       ANA       FALSE           0.0518          0.541      6.46
+#>  6    2.03e9 TOR       VAN       FALSE           0.126           0.598      6.20
+#>  7    2.03e9 MTL       DET       FALSE           0.114           0.589      6.26
+#>  8    2.03e9 OTT       FLA       FALSE           0.0639          0.550      5.77
+#>  9    2.03e9 PHI       TBL       FALSE          -0.0803          0.437      5.84
+#> 10    2.03e9 CAR       SEA       FALSE           0.337           0.746      6.40
+#> 11    2.03e9 NSH       CHI       FALSE           0.133           0.603      6.20
+#> 12    2.03e9 MIN       NYI       FALSE           0.0622          0.549      6.25
+#> 13    2.03e9 EDM       LAK       FALSE          -0.0591          0.454      6.15
+#> 14    2.03e9 VGK       STL       FALSE           0.162           0.625      6.04
 #> # ℹ 6 more variables: market_edge <dbl>, home_reg_win_prob <dbl>,
 #> #   reg_tie_prob <dbl>, away_reg_win_prob <dbl>, exp_home_reg_goals <dbl>,
 #> #   exp_away_reg_goals <dbl>

@@ -86,17 +86,22 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_games(limit = 10))
 #> ── MENS-COLLEGE-HOCKEY Games data from ESPN core-v2 ─────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 19:19:57 UTC
-#> # A tibble: 2 × 4
+#> ℹ Data updated: 2026-12-30 07:07:33 UTC
+#> # A tibble: 7 × 4
 #>   ref                                                  event_id count page_count
 #>   <chr>                                                <chr>    <int>      <int>
-#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019124…     2          1
-#> 2 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019143…     2          1
+#> 1 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019465…     7          1
+#> 2 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019222…     7          1
+#> 3 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019045…     7          1
+#> 4 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019157…     7          1
+#> 5 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019222…     7          1
+#> 6 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019465…     7          1
+#> 7 http://sports.core.api.espn.com/v2/sports/hockey/le… 4019157…     7          1
 # }
 # \donttest{
   try(espn_wch_games(limit = 10))
 #> ── WOMENS-COLLEGE-HOCKEY Games data from ESPN core-v2 ───── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 19:19:57 UTC
+#> ℹ Data updated: 2026-12-30 07:07:33 UTC
 #> # A tibble: 1 × 4
 #>   ref                                                  event_id count page_count
 #>   <chr>                                                <chr>    <int>      <int>

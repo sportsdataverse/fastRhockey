@@ -425,6 +425,7 @@
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_player_box.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_player_boxscore.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_player_boxscores.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_player_props.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_rosters.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_schedule.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_schedules.html</loc></url>
@@ -436,6 +437,8 @@
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_shots_by_period.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_box.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_boxscores.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_rapm.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_war.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_special_teams_value.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_team_aliases.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_team_box.html</loc></url>
@@ -445,6 +448,7 @@
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_team_ratings.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_three_stars.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_total_goals_distribution.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_unit_ratings.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_phf_pbp.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_phf_player_box.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_phf_rosters.html</loc></url>

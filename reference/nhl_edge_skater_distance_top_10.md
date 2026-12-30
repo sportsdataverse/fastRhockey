@@ -136,27 +136,7 @@ Returns `NULL` on failure / empty response.
       strength = "all",
       sort_by = "total"
   ))
-#> ── NHL Edge Skater Distance Top 10 ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-27 19:25:00 UTC
-#> # A tibble: 10 × 46
-#>    player_slug             player_headshot player_position player_sweater_number
-#>    <chr>                   <chr>           <chr>                           <int>
-#>  1 connor-mcdavid-8478402  https://assets… C                                  97
-#>  2 kyle-connor-8478398     https://assets… L                                  81
-#>  3 macklin-celebrini-8484… https://assets… C                                  71
-#>  4 mark-scheifele-8476460  https://assets… C                                  55
-#>  5 jack-hughes-8481559     https://assets… C                                  86
-#>  6 jack-eichel-8478403     https://assets… C                                   9
-#>  7 auston-matthews-8479318 https://assets… C                                  34
-#>  8 leon-draisaitl-8477934  https://assets… C                                  29
-#>  9 matt-boldy-8481557      https://assets… L                                  12
-#> 10 kirill-kaprizov-8478864 https://assets… L                                  97
-#> # ℹ 42 more variables: player_first_name_default <chr>,
-#> #   player_last_name_default <chr>, player_team_abbrev <chr>,
-#> #   player_team_slug <chr>, player_team_common_name_default <chr>,
-#> #   player_team_place_name_with_preposition_default <chr>,
-#> #   player_team_place_name_with_preposition_fr <chr>,
-#> #   player_team_team_logo_light <chr>, player_team_team_logo_dark <chr>,
-#> #   distance_total_imperial <dbl>, distance_total_metric <dbl>, …
+#> 2026-12-30 07:14:09.786607: No NHL Edge skating-distance top-10 data returned for F/all/total
+#> NULL
 # }
 ```

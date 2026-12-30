@@ -92,7 +92,9 @@ Ratings from a few games are mostly the ridge's prior: use a season.
 [`nhl_skater_rapm()`](https://fastRhockey.sportsdataverse.org/reference/nhl_skater_rapm.md),
 [`nhl_special_teams_value()`](https://fastRhockey.sportsdataverse.org/reference/nhl_special_teams_value.md),
 [`nhl_goalie_gsax()`](https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_gsax.md)
-for goalies.
+for goalies, and
+[`load_nhl_skater_war()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_war.md)
+for the published seasons.
 
 ## Examples
 

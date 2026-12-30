@@ -107,7 +107,10 @@ A tibble, one row per skater, by `player_id`:
 
 ## See also
 
-[`nhl_build_stints()`](https://fastRhockey.sportsdataverse.org/reference/nhl_build_stints.md).
+[`nhl_build_stints()`](https://fastRhockey.sportsdataverse.org/reference/nhl_build_stints.md),
+and
+[`load_nhl_skater_rapm()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_skater_rapm.md)
+for the published seasons.
 
 ## Examples
 
