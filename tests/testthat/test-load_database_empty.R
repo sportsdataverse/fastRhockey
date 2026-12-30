@@ -1,11 +1,13 @@
 # A loader given a database writes a table only when it read a file. With no file
-# read there are no columns: dbWriteTable() would stop, or leave an empty table.
+# read there are no rows: dbWriteTable() would stop, or leave an empty table.
 test_that("no release loader writes to a database when it read no file", {
   skip_if_not_installed("RSQLite")
   con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
   withr::defer(DBI::dbDisconnect(con))
   nothing <- function(...) data.table::data.table()
-  local_mocked_bindings(csv_from_url = nothing, rds_from_url = nothing)
+  # a CSV that cannot be downloaded raises, and the group loaders fall back to typed, empty columns
+  local_mocked_bindings(csv_from_url = function(...) stop("no file"), rds_from_url = nothing,
+                        .release_asset_exists = function(url) TRUE)
   ns <- asNamespace("fastRhockey")
   loaders <- Filter(function(fn) {
     f <- get(fn, envir = ns)
