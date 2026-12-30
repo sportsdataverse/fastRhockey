@@ -407,6 +407,10 @@
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/liiga_teams.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/liiga_teams_history.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/liiga_tournament.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_goalie_season.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_skater_season.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_skating_value.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_team_season.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_game_info.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_game_predictions.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_game_rosters.html</loc></url>
@@ -426,6 +430,7 @@
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_player_boxscore.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_player_boxscores.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_player_props.html</loc></url>
+<url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_pregame_snapshots.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_rosters.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_schedule.html</loc></url>
 <url><loc>https://fastRhockey.sportsdataverse.org/reference/load_nhl_schedules.html</loc></url>

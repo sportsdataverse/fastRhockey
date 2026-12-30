@@ -114,7 +114,7 @@ lists every function in this family.
 # \donttest{
   try(nl_playoffs(season = 2026))
 #> ── National League Playoffs Information from nationalleague.ch ─────────────────
-#> ℹ Data updated: 2026-12-30 18:20:17 UTC
+#> ℹ Data updated: 2026-12-30 23:15:33 UTC
 #> # A tibble: 46 × 39
 #>    series_group series_home_team_short_name series_away_team_short_name
 #>           <int> <chr>                       <chr>                      

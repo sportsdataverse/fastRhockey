@@ -93,21 +93,21 @@ Other EIHL eSports functions:
 # \donttest{
   try(eihl_top_scorers(season = 2027, league_id = 3))
 #> ── EIHL top_scorers from the eSports hokejovyzapis bucket ──────────────────────
-#> ℹ Data updated: 2026-12-30 18:03:34 UTC
-#> # A tibble: 269 × 16
+#> ℹ Data updated: 2026-12-30 23:00:12 UTC
+#> # A tibble: 270 × 16
 #>    player_id name     surname   jersey birthdate team_id team_name team_shortcut
 #>        <int> <chr>    <chr>      <int> <chr>       <int> <chr>     <chr>        
 #>  1      5105 Kyle     Maksimov…      9 1998-03-…      98 Manchest… MAN          
-#>  2      4291 David    Goodwin       64 1992-02-…      91 Belfast … BEL          
-#>  3      4843 Josh     MacDonald     92 1994-03-…      92 Cardiff … CAR          
-#>  4      4373 JJ       Piccinich     12 1996-06-…      91 Belfast … BEL          
-#>  5      4879 Kristoff Kontos        27 1993-12-…      92 Cardiff … CAR          
-#>  6      4973 Brandon  Cutler        29 2000-01-…      98 Manchest… MAN          
-#>  7      4913 Mike     Lee           23 1996-04-…      91 Belfast … BEL          
-#>  8      4757 Mitchell Balmas        92 1998-03-…     100 Sheffiel… SHE          
+#>  2      4879 Kristoff Kontos        27 1993-12-…      92 Cardiff … CAR          
+#>  3      4291 David    Goodwin       64 1992-02-…      91 Belfast … BEL          
+#>  4      4913 Mike     Lee           23 1996-04-…      91 Belfast … BEL          
+#>  5      4757 Mitchell Balmas        92 1998-03-…     100 Sheffiel… SHE          
+#>  6      4843 Josh     MacDonald     92 1994-03-…      92 Cardiff … CAR          
+#>  7      4373 JJ       Piccinich     12 1996-06-…      91 Belfast … BEL          
+#>  8      4973 Brandon  Cutler        29 2000-01-…      98 Manchest… MAN          
 #>  9      5008 Mathieu  Gosselin      63 1999-05-…      97 Guildfor… GUI          
 #> 10      4104 Joshua   Waller        91 1999-06-…      97 Guildfor… GUI          
-#> # ℹ 259 more rows
+#> # ℹ 260 more rows
 #> # ℹ 8 more variables: matches <int>, goals <int>, assists <int>, points <int>,
 #> #   shots <int>, positives <int>, negatives <int>, positives_negatives <int>
 # }

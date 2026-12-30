@@ -856,6 +856,40 @@ release tag per analytic)
 
   **Load NHL player projections from the SportsDataverse data repo**
 
+### NHL EDGE and Pregame Snapshots
+
+Season tables of NHL EDGE tracking, and the starting goalies and
+injuries known before each game
+
+- [`load_nhl_edge_skater_season()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_skater_season.md)
+  :
+
+  **Load NHL EDGE skater tracking by season from the SportsDataverse
+  data repo**
+
+- [`load_nhl_edge_goalie_season()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_goalie_season.md)
+  :
+
+  **Load NHL EDGE goalie tracking by season from the SportsDataverse
+  data repo**
+
+- [`load_nhl_edge_team_season()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_team_season.md)
+  :
+
+  **Load NHL EDGE team tracking by season from the SportsDataverse data
+  repo**
+
+- [`load_nhl_edge_skating_value()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_skating_value.md)
+  :
+
+  **Load NHL EDGE skating value from the SportsDataverse data repo**
+
+- [`load_nhl_pregame_snapshots()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_pregame_snapshots.md)
+  :
+
+  **Load NHL pregame goalie and injury snapshots from the
+  SportsDataverse data repo**
+
 ### NHL Conference and Division Reference
 
 Functions exported by fastRhockey which load season-by-season NHL

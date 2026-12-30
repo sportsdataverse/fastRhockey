@@ -53,8 +53,8 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_injuries())
 #> ── NHL Injuries data from ESPN.com ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 18:04:57 UTC
-#> # A tibble: 182 × 16
+#> ℹ Data updated: 2026-12-30 23:01:31 UTC
+#> # A tibble: 194 × 16
 #>    team_id team_display_name player_id player_display_name player_short_name
 #>    <chr>   <chr>             <chr>     <chr>               <chr>            
 #>  1 25      Anaheim Ducks     3151137   Ville Husso         V. Husso         
@@ -67,7 +67,7 @@ Saiem Gilani
 #>  8 25      Anaheim Ducks     4996085   Tim Washe           T. Washe         
 #>  9 1       Boston Bruins     3941946   Will Borgen         W. Borgen        
 #> 10 1       Boston Bruins     3941946   Will Borgen         W. Borgen        
-#> # ℹ 172 more rows
+#> # ℹ 184 more rows
 #> # ℹ 11 more variables: player_position <chr>, injury_id <chr>,
 #> #   injury_status <chr>, injury_date <chr>, injury_short_comment <chr>,
 #> #   injury_long_comment <chr>, injury_type <chr>, injury_abbreviation <chr>,

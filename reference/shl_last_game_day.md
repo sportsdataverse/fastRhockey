@@ -99,16 +99,16 @@ lists every function in this family.
 # \donttest{
   try(shl_last_game_day())
 #> ── SHL Last Game Day Information from www.shl.se ────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 18:22:27 UTC
+#> ℹ Data updated: 2026-12-30 23:17:26 UTC
 #> # A tibble: 6 × 39
 #>   game_uuid  start_date_time  state overtime shootout ssgt_uuid home_team_status
 #>   <chr>      <chr>            <chr> <lgl>    <lgl>    <chr>     <chr>           
-#> 1 cmhztdfp6a 2026-12-28T18:0… post… FALSE    FALSE    qa98unlb… LOSE            
-#> 2 gofxw5am9j 2026-12-28T18:0… post… FALSE    FALSE    qa98unlb… WIN             
-#> 3 q8r10nmm9v 2026-12-28T18:0… post… FALSE    FALSE    qa98unlb… LOSE            
-#> 4 qw9duyj67d 2026-12-28T18:0… post… FALSE    FALSE    qa98unlb… LOSE            
-#> 5 tguf8forci 2026-12-28T18:0… post… TRUE     FALSE    qa98unlb… WIN             
-#> 6 z24lvphze4 2026-12-28T18:0… post… FALSE    FALSE    qa98unlb… LOSE            
+#> 1 afh7o4dql1 2026-12-30T18:0… post… FALSE    FALSE    qa98unlb… WIN             
+#> 2 ke6vy8w7ea 2026-12-30T18:0… post… FALSE    TRUE     qa98unlb… LOSE            
+#> 3 okklybnb0i 2026-12-30T18:0… post… FALSE    FALSE    qa98unlb… WIN             
+#> 4 sskozrqaid 2026-12-30T18:0… post… FALSE    FALSE    qa98unlb… LOSE            
+#> 5 t2t3zvxcym 2026-12-30T18:0… post… FALSE    FALSE    qa98unlb… WIN             
+#> 6 zc316v7i9u 2026-12-30T18:0… post… FALSE    FALSE    qa98unlb… WIN             
 #> # ℹ 32 more variables: home_team_uuid <chr>, home_team_owner_instance_id <chr>,
 #> #   home_team_code <chr>, home_team_names_code <chr>,
 #> #   home_team_names_short <chr>, home_team_names_long <chr>,

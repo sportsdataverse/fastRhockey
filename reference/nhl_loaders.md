@@ -36,6 +36,10 @@ catalog table below.
 | [`load_nhl_shots_by_period()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_shots_by_period.md) | `nhl_shots_by_period` | `shots_by_period` |
 | [`load_nhl_shootout()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_shootout.md) | `nhl_shootout` | `shootout_summary` |
 
+The NHL EDGE season tables (`load_nhl_edge_*()`) and
+[`load_nhl_pregame_snapshots()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_pregame_snapshots.md)
+have the release tag as their file prefix.
+
 ### **DB helpers**
 
 |  |  |

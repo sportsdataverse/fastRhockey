@@ -54,7 +54,7 @@ Saiem Gilani
 # \donttest{
   try(pwhl_game_corsi(game_id = 42))
 #> ── PWHL Game Corsi from HockeyTech ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 18:20:40 UTC
+#> ℹ Data updated: 2026-12-30 23:15:54 UTC
 #> # A tibble: 39 × 10
 #>    player_id corsi_for corsi_against corsi_for_pct fenwick_for fenwick_against
 #>        <int>     <int>         <int>         <dbl>       <int>           <int>

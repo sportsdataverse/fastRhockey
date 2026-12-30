@@ -109,12 +109,13 @@ R/Python packages for sports analytics.
   [`nhl_goalie_summary_range()`](https://fastRhockey.sportsdataverse.org/reference/nhl_goalie_summary_range.md)
 - **[Full Season
   Loaders](https://fastRhockey.sportsdataverse.org/reference/index.html#nhl-data-loaders)**
-  – 34 NHL loaders covering play-by-play (full + lite), schedules,
+  – 39 NHL loaders covering play-by-play (full + lite), schedules,
   season + per-game rosters, player/skater/goalie/team boxscores, game
   info, scoring & penalty summaries, three stars, scratches, linescores,
   shifts, officials, shots-by-period, shootouts, player and team
-  ratings, game predictions, player projections, and conference /
-  division / team-name reference tables
+  ratings, game predictions, player projections, NHL EDGE tracking,
+  pregame goalie and injury snapshots, and conference / division /
+  team-name reference tables
   ([`load_nhl_pbp()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_pbp.md),
   [`load_nhl_pbp_lite()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_pbp_lite.md),
   [`load_nhl_schedule()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_schedule.md),
@@ -144,6 +145,11 @@ R/Python packages for sports analytics.
   [`load_nhl_score_distribution()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_score_distribution.md),
   [`load_nhl_total_goals_distribution()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_total_goals_distribution.md),
   [`load_nhl_player_props()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_player_props.md),
+  [`load_nhl_edge_skater_season()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_skater_season.md),
+  [`load_nhl_edge_goalie_season()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_goalie_season.md),
+  [`load_nhl_edge_team_season()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_team_season.md),
+  [`load_nhl_edge_skating_value()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_skating_value.md),
+  [`load_nhl_pregame_snapshots()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_pregame_snapshots.md),
   [`load_nhl_groups()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_groups.md),
   [`load_nhl_group_seasons()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_group_seasons.md),
   [`load_nhl_group_aliases()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_group_aliases.md),

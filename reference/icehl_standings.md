@@ -113,7 +113,7 @@ Other ICE Hockey League eSports functions:
 # \donttest{
   try(icehl_standings(season = 2027, league_id = 1))
 #> ── ICE Hockey League standings from the eSports hokejovyzapis bucket ───────────
-#> ℹ Data updated: 2026-12-30 18:07:12 UTC
+#> ℹ Data updated: 2026-12-30 23:03:32 UTC
 #> # A tibble: 14 × 31
 #>    group_id group_name complete team_id part_team_id name          team_original
 #>       <int> <chr>      <lgl>      <int>        <int> <chr>         <chr>        
@@ -123,8 +123,8 @@ Other ICE Hockey League eSports functions:
 #>  4       NA ""         TRUE          10          568 Olimpija Lju… Olimpija Lju…
 #>  5       NA ""         TRUE           9          558 Moser Medica… Moser Medica…
 #>  6       NA ""         TRUE           2          560 EC-KAC        EC-KAC       
-#>  7       NA ""         TRUE           4          562 FTC-Telekom   FTC-Telekom  
-#>  8       NA ""         TRUE           3          561 EC Red Bull … EC Red Bull …
+#>  7       NA ""         TRUE           3          561 EC Red Bull … EC Red Bull …
+#>  8       NA ""         TRUE           4          562 FTC-Telekom   FTC-Telekom  
 #>  9       NA ""         TRUE          12          571 Vienna Capit… Vienna Capit…
 #> 10       NA ""         TRUE           1          572 EC iDM Wärme… EC iDM Wärme…
 #> 11       NA ""         TRUE          85          559 Milano HC     Milano HC    

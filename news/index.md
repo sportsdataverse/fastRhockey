@@ -236,6 +236,19 @@ returned. Code that upgrades from 1.0.0 may need to change.
   published; until that one is, its loader returns an empty frame with a
   warning.
 
+- Five loaders for NHL releases that only the Python package could read.
+  NHL EDGE tracking by season, from 2021-22 on:
+  [`load_nhl_edge_skater_season()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_skater_season.md),
+  [`load_nhl_edge_goalie_season()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_goalie_season.md),
+  [`load_nhl_edge_team_season()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_team_season.md)
+  and
+  [`load_nhl_edge_skating_value()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_edge_skating_value.md)
+  (one skating score per skater).
+  [`load_nhl_pregame_snapshots()`](https://fastRhockey.sportsdataverse.org/reference/load_nhl_pregame_snapshots.md)
+  reads the starting goalies and injuries known before each game, from
+  2026-11-25 on; its files are Parquet only, so it needs the ‘arrow’
+  package. The Python twins have the same names.
+
 - [`nhl_pbp_game_story()`](https://fastRhockey.sportsdataverse.org/reference/nhl_pbp_game_story.md)
   reads its in-game win-probability model and home-ice prior from the
   sportsdataverse-data `nhl_xg_models` release instead of coefficients

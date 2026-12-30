@@ -44,14 +44,14 @@ Other OHL Functions:
 ``` r
  try(ohl_standings()) 
 #> ── OHL Standings from HockeyTech ────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 18:20:34 UTC
+#> ℹ Data updated: 2026-12-30 23:15:49 UTC
 #> # A tibble: 20 × 21
 #>    team_code wins  losses ot_losses ot_wins shootout_wins shootout_losses
 #>    <chr>     <chr>  <dbl> <chr>     <chr>   <chr>         <chr>          
-#>  1 KGN       22        11 2         2       0             1              
+#>  1 KGN       22        12 2         2       0             1              
 #>  2 BFD       21        10 3         1       2             2              
 #>  3 PBO       21        13 0         5       2             1              
-#>  4 OTT       14        14 4         3       1             1              
+#>  4 OTT       15        14 4         3       1             1              
 #>  5 OSH       10        19 5         1       1             1              
 #>  6 SBY       21        10 3         2       1             0              
 #>  7 NIAG      14        11 7         4       2             2              
