@@ -4,7 +4,12 @@
 \alias{nhl_game_feed}
 \title{\strong{NHL Game Feed}}
 \usage{
-nhl_game_feed(game_id, include_shifts = TRUE, raw = FALSE)
+nhl_game_feed(
+  game_id,
+  include_shifts = TRUE,
+  raw = FALSE,
+  include_source_event_id = FALSE
+)
 }
 \arguments{
 \item{game_id}{Game unique ID (e.g. 2024020001)}
@@ -14,6 +19,11 @@ player tracking. Default TRUE.}
 
 \item{raw}{Logical; if TRUE, return the unprocessed API response as a list
 instead of parsed/enriched data. Default FALSE.}
+
+\item{include_source_event_id}{Logical; if TRUE, keep the league's own play id
+(\code{eventId} in the feed) as \code{source_event_id} in \code{pbp}, right after \code{event_id}, which
+counts rows. It is unique within a game and \code{NA} on the shift changes. A feed
+with a missing or repeated id is an error. Default FALSE.}
 }
 \value{
 A named list of data frames: \code{pbp}, \code{game_info}, \code{rosters}. When

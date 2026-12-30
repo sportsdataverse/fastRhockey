@@ -45,6 +45,10 @@ Code that upgrades from 1.0.0 may need to change.
   (#103).
 ### New features
 
+* `nhl_game_pbp()` and `nhl_game_feed()` have `include_source_event_id = TRUE`,
+  which keeps the league's own play id as `source_event_id`, as in
+  sportsdataverse-py. It is unique within a game and `NA` on shift changes.
+  `event_id` counts rows, so it moves when the league corrects a game.
 * `follow_links = TRUE` in ESPN's NHL and college hockey lists. ESPN lists
   venues, athletes, coaches, teams, seasons, groups, weeks, games, awards,
   franchises, positions, providers and tournaments as links only, so those 61

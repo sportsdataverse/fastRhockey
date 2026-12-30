@@ -97,3 +97,40 @@ test_that("NHL - nhl_game_pbp counts a shift the chart lists twice once (offline
     }, integer(1))
     expect_equal(agree, c(home = 321L, away = 320L))
 })
+
+test_that("NHL - nhl_game_pbp keeps the league's play id on request (offline)", {
+    pbp_json <- readRDS(test_path("fixtures", "nhl", "pbp_2025021229.rds"))
+    shifts <- readRDS(test_path("fixtures", "nhl", "shifts_2025021229.rds"))
+    feed <- pbp_json
+    local_mocked_bindings(
+        .retry_request = function(...) NULL,
+        check_status = function(...) invisible(NULL),
+        .resp_text = function(...) feed,
+        nhl_game_shifts = function(...) shifts,
+        .load_xg_models = function() stop("no network in offline tests")
+    )
+    game <- function(...) suppressMessages(expect_xgboost_warning_if_absent(nhl_game_pbp(2025021229, ...)))
+    plain <- game()
+    pbp <- game(include_source_event_id = TRUE)
+    expect_false("source_event_id" %in% names(plain))
+    expect_equal(match("source_event_id", names(pbp)), match("event_id", names(pbp)) + 1L)
+    rest <- setdiff(names(pbp), "source_event_id")
+    expect_equal(as.data.frame(pbp[rest]), as.data.frame(plain), ignore_attr = TRUE)
+
+    # each id stands on its own play, and only the shift changes have none
+    plays <- jsonlite::fromJSON(pbp_json, flatten = TRUE)$plays
+    expect_type(pbp$source_event_id, "integer")
+    expect_equal(is.na(pbp$source_event_id), pbp$event_type == "CHANGE")
+    own <- pbp[!is.na(pbp$source_event_id), ]
+    own <- own[match(plays$eventId, own$source_event_id), ]
+    expect_equal(own$period_time, plays$timeInPeriod)
+    expect_equal(own$x, plays$details.xCoord)
+
+    # as sportsdataverse-py: a feed whose ids can't be a key is refused
+    first <- plays$eventId[1]
+    second <- plays$eventId[2]
+    feed <- sub(paste0("\"eventId\":", second, ","), paste0("\"eventId\":", first, ","), pbp_json, fixed = TRUE)
+    expect_error(nhl_game_feed(2025021229, include_source_event_id = TRUE), "is on two plays")
+    feed <- sub(paste0("\"eventId\":", second, ","), "\"eventId\":null,", pbp_json, fixed = TRUE)
+    expect_error(nhl_game_feed(2025021229, include_source_event_id = TRUE), "no valid eventId")
+})

@@ -93,7 +93,7 @@ A data frame (\code{fastRhockey_data}) with the following columns:\tabular{lll}{
    home_abbr \tab character \tab Home team abbreviation. \cr
    away_abbr \tab character \tab Away team abbreviation. \cr
    event_idx \tab integer \tab Sequential event index within the game. \cr
-   event_id \tab integer \tab NHL event identifier. \cr
+   event_id \tab integer \tab The row's number in the game, from 0 (the same as \code{event_idx}). \cr
    away_goalie_in \tab integer \tab Whether the away goalie is in net (1/0). \cr
    home_goalie_in \tab integer \tab Whether the home goalie is in net (1/0). \cr
    reason \tab character \tab Reason for the event (e.g. stoppage reason). \cr

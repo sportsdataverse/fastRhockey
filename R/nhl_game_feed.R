@@ -9,6 +9,10 @@
 #' player tracking. Default TRUE.
 #' @param raw Logical; if TRUE, return the unprocessed API response as a list
 #' instead of the parsed data frame. Default FALSE.
+#' @param include_source_event_id Logical; if TRUE, keep the league's own play id
+#' (`eventId` in the feed) as `source_event_id`, right after `event_id`, which
+#' counts rows. It is unique within a game and `NA` on the shift changes. A feed
+#' with a missing or repeated id is an error. Default FALSE.
 #' @section Shootouts:
 #' A game decided by a shootout logs every attempt as a row with
 #' `period_type` `"SHOOTOUT"` (period 5 of a regular-season or preseason game),
@@ -95,7 +99,7 @@
 #'    |home_abbr                |character |Home team abbreviation.                             |
 #'    |away_abbr                |character |Away team abbreviation.                             |
 #'    |event_idx                |integer   |Sequential event index within the game.             |
-#'    |event_id                 |integer   |Event identifier.                                   |
+#'    |event_id                 |integer   |The row's number in the game, from 0 (the same as `event_idx`). |
 #'    |pptReplayUrl             |character |URL to the play replay, if available.               |
 #'    |away_goalie_in           |integer   |Whether the away goalie is on the ice (1/0).        |
 #'    |home_goalie_in           |integer   |Whether the home goalie is on the ice (1/0).        |
@@ -142,11 +146,12 @@
 #' \donttest{
 #'   try(nhl_game_pbp(game_id = 2024020001))
 #' }
-nhl_game_pbp <- function(game_id, include_shifts = TRUE, raw = FALSE) {
+nhl_game_pbp <- function(game_id, include_shifts = TRUE, raw = FALSE, include_source_event_id = FALSE) {
     if (raw) {
         return(.get_raw_pbp(game_id))
     }
-    .get_pbp_data(game_id = game_id, include_shifts = include_shifts)
+    .get_pbp_data(game_id = game_id, include_shifts = include_shifts,
+                  include_source_event_id = include_source_event_id)
 }
 
 #' @title **NHL Game Feed**
@@ -158,6 +163,10 @@ nhl_game_pbp <- function(game_id, include_shifts = TRUE, raw = FALSE) {
 #' player tracking. Default TRUE.
 #' @param raw Logical; if TRUE, return the unprocessed API response as a list
 #' instead of parsed/enriched data. Default FALSE.
+#' @param include_source_event_id Logical; if TRUE, keep the league's own play id
+#' (`eventId` in the feed) as `source_event_id` in `pbp`, right after `event_id`, which
+#' counts rows. It is unique within a game and `NA` on the shift changes. A feed
+#' with a missing or repeated id is an error. Default FALSE.
 #' @return A named list of data frames: `pbp`, `game_info`, `rosters`. When
 #' `raw = TRUE`, returns the raw JSON response as a nested list.
 #'
@@ -204,7 +213,7 @@ nhl_game_pbp <- function(game_id, include_shifts = TRUE, raw = FALSE) {
 #' \donttest{
 #'   try(nhl_game_feed(game_id = 2024020001))
 #' }
-nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
+nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE, include_source_event_id = FALSE) {
     # Fetch raw API data
     pbp_url <- paste0(
         "https://api-web.nhle.com/v1/gamecenter/",
@@ -240,7 +249,7 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
     rosters <- .parse_game_rosters(raw_data)
 
     # Build PBP
-    pbp <- .build_pbp(raw_data, rosters, game_id, include_shifts)
+    pbp <- .build_pbp(raw_data, rosters, game_id, include_shifts, include_source_event_id)
 
     result <- list(
         pbp = pbp,
@@ -283,15 +292,32 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
     x[idx]
 }
 
+#' The league's play ids, as sportsdataverse-py's `nhl_game_pbp()` checks them
+#' @noRd
+.source_event_ids <- function(plays, game_id) {
+    ids <- plays[["eventId"]]
+    if (!is.numeric(ids) || anyNA(ids) || any(ids <= 0 | ids != trunc(ids) | ids > .Machine$integer.max)) {
+        stop(glue::glue("game {game_id}: a play has no valid eventId"), call. = FALSE)
+    }
+    if (anyDuplicated(ids)) {
+        stop(glue::glue("game {game_id}: eventId {ids[anyDuplicated(ids)]} is on two plays"), call. = FALSE)
+    }
+    as.integer(ids)
+}
+
 #' Build the full PBP data from raw API response
 #' @noRd
-.build_pbp <- function(raw, rosters, game_id, include_shifts) {
+.build_pbp <- function(raw, rosters, game_id, include_shifts, include_source_event_id = FALSE) {
     plays <- raw$plays
     if (is.null(plays) || length(plays) == 0) {
         message(glue::glue(
             "{Sys.time()}: No play data available for game {game_id}"
         ))
         return(dplyr::tibble())
+    }
+    if (include_source_event_id) {
+        # before the shift changes come in and the plays are sorted
+        plays$source_event_id <- .source_event_ids(plays, game_id)
     }
 
     # Core game metadata
@@ -1452,7 +1478,8 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
         "home_abbr",
         "away_abbr",
         "event_idx",
-        "event_id"
+        "event_id",
+        "source_event_id"
     )
 
     # Select available preferred columns first, then the rest
@@ -1592,10 +1619,11 @@ nhl_game_feed <- function(game_id, include_shifts = TRUE, raw = FALSE) {
 
 #' Get PBP data (internal worker)
 #' @noRd
-.get_pbp_data <- function(game_id, include_shifts = TRUE) {
+.get_pbp_data <- function(game_id, include_shifts = TRUE, include_source_event_id = FALSE) {
     feed <- nhl_game_feed(
         game_id = game_id,
-        include_shifts = include_shifts
+        include_shifts = include_shifts,
+        include_source_event_id = include_source_event_id
     )
     return(feed$pbp)
 }
