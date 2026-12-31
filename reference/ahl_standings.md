@@ -44,19 +44,19 @@ Other AHL Functions:
 ``` r
  try(ahl_standings()) 
 #> ── AHL Standings from HockeyTech ────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 22:59:48 UTC
+#> ℹ Data updated: 2026-12-31 16:26:24 UTC
 #> # A tibble: 32 × 19
 #>    team_code wins  losses ot_losses shootout_losses regulation_wins row   points
 #>    <chr>     <chr>  <dbl> <chr>     <chr>                     <dbl> <chr>  <dbl>
-#>  1 CLT       18        15 1         0                            14 17        37
-#>  2 WBS       17        12 3         0                            14 15        37
-#>  3 HER       18        12 0         0                            16 18        36
-#>  4 HFD       16        12 4         0                            14 15        36
-#>  5 PRO       16        13 1         1                            14 15        34
-#>  6 SPR       13        10 2         4                             9 12        32
+#>  1 WBS       18        12 3         0                            15 16        39
+#>  2 HER       19        12 0         0                            17 19        38
+#>  3 CLT       18        15 1         0                            14 17        37
+#>  4 HFD       16        13 4         0                            14 15        36
+#>  5 PRO       16        14 1         1                            14 15        34
+#>  6 SPR       14        10 2         4                            10 13        34
 #>  7 LV        10        17 3         1                             6 10        24
-#>  8 ROC       22         9 0         1                            19 21        45
-#>  9 LAV       18        10 3         1                            17 18        40
+#>  8 ROC       22        10 0         1                            19 21        45
+#>  9 LAV       18        11 3         1                            17 18        40
 #> 10 TOR       16         9 4         2                            12 15        38
 #> # ℹ 22 more rows
 #> # ℹ 11 more variables: penalty_minutes <chr>, streak <chr>, goals_for <chr>,

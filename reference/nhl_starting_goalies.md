@@ -71,19 +71,19 @@ try({
   goalies <- nhl_starting_goalies(2027)
   goalies[is.na(goalies$started), ] # each team's next game
 })
-#> # A tibble: 93 × 10
+#> # A tibble: 92 × 10
 #>    season    game_id game_date  team  opp_team is_home player_id player_name 
 #>     <int>      <int> <date>     <chr> <chr>    <lgl>       <int> <chr>       
-#>  1   2027 2026020637 2026-12-30 WSH   NYI      FALSE     8480313 L. Thompson 
-#>  2   2027 2026020637 2026-12-30 WSH   NYI      FALSE     8479292 C. Lindgren 
-#>  3   2027 2026020637 2026-12-30 WSH   NYI      FALSE     8483532 C. Stevenson
-#>  4   2027 2026020637 2026-12-30 NYI   WSH      TRUE      8473575 S. Varlamov 
-#>  5   2027 2026020637 2026-12-30 NYI   WSH      TRUE      8478009 I. Sorokin  
-#>  6   2027 2026020637 2026-12-30 NYI   WSH      TRUE      8486136 J. Kotai    
-#>  7   2027 2026020638 2026-12-30 BUF   FLA      FALSE     8479312 A. Lyon     
-#>  8   2027 2026020638 2026-12-30 BUF   FLA      FALSE     8481551 C. Ellis    
-#>  9   2027 2026020638 2026-12-30 BUF   FLA      FALSE     8480045 U. Luukkonen
-#> 10   2027 2026020638 2026-12-30 FLA   BUF      TRUE      8474593 J. Markstrom
-#> # ℹ 83 more rows
+#>  1   2027 2026020642 2026-12-31 PIT   OTT      FALSE     8481668 A. Silovs   
+#>  2   2027 2026020642 2026-12-31 PIT   OTT      FALSE     8483703 S. Murashov 
+#>  3   2027 2026020642 2026-12-31 OTT   PIT      TRUE      8476999 L. Ullmark  
+#>  4   2027 2026020642 2026-12-31 OTT   PIT      TRUE      8481035 S. Ersson   
+#>  5   2027 2026020642 2026-12-31 OTT   PIT      TRUE      8477992 J. Johansson
+#>  6   2027 2026020642 2026-12-31 OTT   PIT      TRUE      8485142 J. Parsons  
+#>  7   2027 2026020643 2026-12-31 CAR   DET      FALSE     8481611 P. Kochetkov
+#>  8   2027 2026020643 2026-12-31 CAR   DET      FALSE     8483548 B. Bussi    
+#>  9   2027 2026020643 2026-12-31 DET   CAR      TRUE      8485545 M. Postava  
+#> 10   2027 2026020643 2026-12-31 DET   CAR      TRUE      8480193 D. Tarasov  
+#> # ℹ 82 more rows
 #> # ℹ 2 more variables: start_prob <dbl>, started <lgl>
 ```

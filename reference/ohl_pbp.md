@@ -41,7 +41,7 @@ Other OHL Functions:
 ``` r
  try(ohl_pbp(game_id = 27225)) 
 #> ── OHL Play-by-Play from HockeyTech ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 23:15:46 UTC
+#> ℹ Data updated: 2026-12-31 16:43:37 UTC
 #> # A tibble: 149 × 107
 #>    game_id event team_id period_of_game time_of_period x_coord y_coord player_id
 #>      <int> <chr>   <int> <chr>          <chr>            <dbl>   <dbl>     <int>

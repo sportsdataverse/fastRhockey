@@ -40,6 +40,6 @@ Other WHL Functions:
 ``` r
  try(whl_player_stats(player_id = 1)) 
 #> ── WHL Player Stats from HockeyTech ─────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 23:18:53 UTC
+#> ℹ Data updated: 2026-12-31 16:47:00 UTC
 #> # A tibble: 0 × 0
 ```

@@ -73,7 +73,7 @@ lists every function in this family.
 # \donttest{
   try(shl_standings(ssgt_uuid = "iuzqg7dqk9"))
 #> ── SHL Standings Information from www.shl.se ────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 23:17:39 UTC
+#> ℹ Data updated: 2026-12-31 16:45:43 UTC
 #> # A tibble: 14 × 18
 #>    season ssgt_uuid  team_code team_uuid       team_name   team_short_name  rank
 #>     <int> <chr>      <chr>     <chr>           <chr>       <chr>           <int>

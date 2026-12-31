@@ -69,7 +69,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_edge_team_shot_speed_detail(team_id = 10))
 #> ── NHL Edge Team Shot Speed Detail ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 23:07:32 UTC
+#> ℹ Data updated: 2026-12-31 16:34:29 UTC
 #> # A tibble: 10 × 30
 #>    game_center_link    game_date game_type is_home_team time_in_period player_id
 #>    <chr>               <chr>         <int> <lgl>        <chr>              <int>
@@ -78,11 +78,11 @@ A data frame (`fastRhockey_data`) with the following columns:
 #>  3 /gamecenter/sjs-vs… 2026-10-…         2 TRUE         04:41            8478178
 #>  4 /gamecenter/nyr-vs… 2026-10-…         2 TRUE         09:02            8479772
 #>  5 /gamecenter/tor-vs… 2026-11-…         2 FALSE        06:18            8478178
-#>  6 /gamecenter/tor-vs… 2026-12-…         2 FALSE        18:49            8478178
-#>  7 /gamecenter/tor-vs… 2026-10-…         2 FALSE        18:05            8478178
-#>  8 /gamecenter/tor-vs… 2026-10-…         2 FALSE        18:18            8477939
-#>  9 /gamecenter/tor-vs… 2026-10-…         2 FALSE        16:25            8478178
-#> 10 /gamecenter/uta-vs… 2026-11-…         2 TRUE         04:02            8478178
+#>  6 /gamecenter/tor-vs… 2026-12-…         2 FALSE        08:04            8478178
+#>  7 /gamecenter/tor-vs… 2026-12-…         2 FALSE        18:49            8478178
+#>  8 /gamecenter/tor-vs… 2026-10-…         2 FALSE        18:05            8478178
+#>  9 /gamecenter/tor-vs… 2026-10-…         2 FALSE        18:18            8477939
+#> 10 /gamecenter/tor-vs… 2026-10-…         2 FALSE        16:25            8478178
 #> # ℹ 24 more variables: player_slug <chr>, player_first_name_default <chr>,
 #> #   player_last_name_default <chr>, player_last_name_cs <chr>,
 #> #   player_last_name_de <chr>, player_last_name_es <chr>,

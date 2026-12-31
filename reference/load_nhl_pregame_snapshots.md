@@ -79,7 +79,7 @@ Other NHL EDGE and Pregame Loaders:
 ``` r
 try(load_nhl_pregame_snapshots(2027))
 #> ─────────────────────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> # A tibble: 1,418 × 15
+#> # A tibble: 1,484 × 15
 #>    season game_date  game_id espn_event_id start_time_utc      team_id team_abbr
 #>     <int> <chr>        <int>         <int> <dttm>                <int> <chr>    
 #>  1   2027 2026-11-25  2.03e9     401892781 2026-11-26 00:00:00       6 BOS      
@@ -92,7 +92,7 @@ try(load_nhl_pregame_snapshots(2027))
 #>  8   2027 2026-11-25  2.03e9     401892782 2026-11-26 00:00:00       3 NYR      
 #>  9   2027 2026-11-25  2.03e9     401892782 2026-11-26 00:00:00       3 NYR      
 #> 10   2027 2026-11-25  2.03e9     401892782 2026-11-26 00:00:00       3 NYR      
-#> # ℹ 1,408 more rows
+#> # ℹ 1,474 more rows
 #> # ℹ 8 more variables: kind <chr>, player_id <int>, espn_athlete_id <int>,
 #> #   player_name <chr>, status <chr>, valid_from <dttm>, valid_to <dttm>,
 #> #   source <chr>

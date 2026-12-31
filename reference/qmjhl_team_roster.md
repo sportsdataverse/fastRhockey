@@ -48,8 +48,8 @@ Other QMJHL Functions:
 ``` r
  try(qmjhl_team_roster(team_id = 1)) 
 #> ── QMJHL Team Roster from HockeyTech ────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 23:17:15 UTC
-#> # A tibble: 24 × 46
+#> ℹ Data updated: 2026-12-31 16:45:19 UTC
+#> # A tibble: 23 × 46
 #>       id person_id active first_name last_name phonetic_name display_name shoots
 #>    <int>     <int> <chr>  <chr>      <chr>     <chr>         <chr>        <chr> 
 #>  1 24551     25541 1      Tommy      Coccaro   ""            ""           L     
@@ -62,7 +62,7 @@ Other QMJHL Functions:
 #>  8 23970     30194 1      Ethan      Dean      ""            ""           L     
 #>  9 24682     31263 1      Wyatt      Blace     ""            ""           R     
 #> 10 20445     25508 1      Shayne     Gould     ""            ""           L     
-#> # ℹ 14 more rows
+#> # ℹ 13 more rows
 #> # ℹ 38 more variables: hometown <chr>, homeprov <chr>, homecntry <chr>,
 #> #   homeplace <chr>, birthtown <chr>, birthprov <chr>, birthcntry <chr>,
 #> #   birthplace <chr>, height <chr>, weight <chr>, height_hyphenated <chr>,

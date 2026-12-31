@@ -65,7 +65,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_news(limit = 10))
 #> ── MENS-COLLEGE-HOCKEY News data from ESPN.com ──────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 23:00:46 UTC
+#> ℹ Data updated: 2026-12-31 16:27:22 UTC
 #> # A tibble: 10 × 12
 #>    article_id now_id     content_key    type  headline description last_modified
 #>    <chr>      <chr>      <chr>          <chr> <chr>    <chr>       <chr>        
@@ -85,7 +85,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_news(limit = 10))
 #> ── WOMENS-COLLEGE-HOCKEY News data from ESPN.com ────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 23:00:47 UTC
+#> ℹ Data updated: 2026-12-31 16:27:22 UTC
 #> # A tibble: 10 × 12
 #>    article_id now_id     content_key    type  headline description last_modified
 #>    <chr>      <chr>      <chr>          <chr> <chr>    <chr>       <chr>        

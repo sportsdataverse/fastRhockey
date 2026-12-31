@@ -97,20 +97,20 @@ A data frame (`fastRhockey_data`) with the following columns:
     sort_by = "total"
   ))
 #> ── NHL Edge Team Skating Distance Top 10 ────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 23:07:33 UTC
+#> ℹ Data updated: 2026-12-31 16:34:30 UTC
 #> # A tibble: 10 × 36
 #>    team_abbrev team_slug           team_common_name_def…¹ team_place_name_with…²
 #>    <chr>       <chr>               <chr>                  <chr>                 
 #>  1 SJS         san-jose-sharks-28  Sharks                 San Jose              
-#>  2 NJD         new-jersey-devils-1 Devils                 New Jersey            
-#>  3 VGK         vegas-golden-knigh… Golden Knights         Vegas                 
-#>  4 UTA         utah-mammoth-68     Mammoth                Utah                  
-#>  5 EDM         edmonton-oilers-22  Oilers                 Edmonton              
-#>  6 PHI         philadelphia-flyer… Flyers                 Philadelphia          
-#>  7 WPG         winnipeg-jets-52    Jets                   Winnipeg              
-#>  8 ANA         anaheim-ducks-24    Ducks                  Anaheim               
-#>  9 NSH         nashville-predator… Predators              Nashville             
-#> 10 MTL         montreal-canadiens… Canadiens              Montréal              
+#>  2 EDM         edmonton-oilers-22  Oilers                 Edmonton              
+#>  3 NJD         new-jersey-devils-1 Devils                 New Jersey            
+#>  4 VGK         vegas-golden-knigh… Golden Knights         Vegas                 
+#>  5 TOR         toronto-maple-leaf… Maple Leafs            Toronto               
+#>  6 VAN         vancouver-canucks-… Canucks                Vancouver             
+#>  7 UTA         utah-mammoth-68     Mammoth                Utah                  
+#>  8 PHI         philadelphia-flyer… Flyers                 Philadelphia          
+#>  9 WPG         winnipeg-jets-52    Jets                   Winnipeg              
+#> 10 ANA         anaheim-ducks-24    Ducks                  Anaheim               
 #> # ℹ abbreviated names: ¹​team_common_name_default,
 #> #   ²​team_place_name_with_preposition_default
 #> # ℹ 32 more variables: team_team_logo_light <chr>, team_team_logo_dark <chr>,

@@ -98,8 +98,22 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(shl_team_upcoming_games(team_uuid = "087a-087aTQv9u"))
-#> Error in .shl_check(url, route, raw, mapped$query, mapped$ssgt) : 
-#>   www.shl.se/api/sports-v2/upcoming-games/087a-087aTQv9u answered an empty
-#> body
+#> ── SHL Team Upcoming Games Information from www.shl.se ──── fastRhockey 1.1.0 ──
+#> ℹ Data updated: 2026-12-31 16:45:48 UTC
+#> # A tibble: 5 × 41
+#>   date   time  game_uuid  start_date_time      state overtime shootout ssgt_uuid
+#>   <chr>  <chr> <chr>      <chr>                <chr> <lgl>    <lgl>    <chr>    
+#> 1 2 jan  17:00 e7nsc6vwcs 2027-01-02T17:00:00… pre-… FALSE    FALSE    qa98unlb…
+#> 2 5 jan  18:00 mz71fn9bzd 2027-01-05T18:00:00… pre-… FALSE    FALSE    qa98unlb…
+#> 3 7 jan  18:00 w3dj6z6p8c 2027-01-07T18:00:00… pre-… FALSE    FALSE    qa98unlb…
+#> 4 9 jan  14:15 bd43uaaedg 2027-01-09T14:15:00… pre-… FALSE    FALSE    qa98unlb…
+#> 5 12 jan 18:00 du6f0f5l8x 2027-01-12T18:00:00… pre-… FALSE    FALSE    kkzere4w…
+#> # ℹ 33 more variables: home_team_status <chr>, home_team_uuid <chr>,
+#> #   home_team_owner_instance_id <chr>, home_team_code <chr>,
+#> #   home_team_names_code <chr>, home_team_names_short <chr>,
+#> #   home_team_names_long <chr>, home_team_names_full <chr>,
+#> #   home_team_names_code_site <chr>, home_team_names_short_site <chr>,
+#> #   home_team_names_full_site <chr>, home_team_names_long_site <chr>,
+#> #   home_team_score <int>, home_team_icon <chr>, away_team_status <chr>, …
 # }
 ```

@@ -47,21 +47,21 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(pwhl_scorebar(days_back = 7, days_ahead = 7))
 #> ── PWHL Scorebar ────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 23:16:54 UTC
-#> # A tibble: 27 × 15
+#> ℹ Data updated: 2026-12-31 16:44:55 UTC
+#> # A tibble: 25 × 15
 #>    game_id season_id date       game_date   status home_team        home_team_id
 #>      <int>     <int> <chr>      <chr>       <chr>  <chr>                   <int>
-#>  1     388        11 2026-12-20 Sun, Dec 20 4      Minnesota Frost             2
-#>  2     544        11 2026-12-20 Sun, Dec 20 4      Toronto Sceptres            6
-#>  3     376        11 2026-12-20 Sun, Dec 20 4      Seattle Torrent             8
-#>  4     389        11 2026-12-22 Tue, Dec 22 4      Toronto Sceptres            6
-#>  5     390        11 2026-12-22 Tue, Dec 22 4      Vancouver Golde…            9
-#>  6     391        11 2026-12-23 Wed, Dec 23 4      Ottawa Charge               5
-#>  7     392        11 2026-12-23 Wed, Dec 23 4      Seattle Torrent             8
-#>  8     393        11 2026-12-26 Sat, Dec 26 4      Montréal Victoi…            3
-#>  9     394        11 2026-12-26 Sat, Dec 26 4      Hamilton Havoc             11
-#> 10     395        11 2026-12-26 Sat, Dec 26 4      Vegas Vanguards            12
-#> # ℹ 17 more rows
+#>  1     389        11 2026-12-22 Tue, Dec 22 4      Toronto Sceptres            6
+#>  2     390        11 2026-12-22 Tue, Dec 22 4      Vancouver Golde…            9
+#>  3     391        11 2026-12-23 Wed, Dec 23 4      Ottawa Charge               5
+#>  4     392        11 2026-12-23 Wed, Dec 23 4      Seattle Torrent             8
+#>  5     393        11 2026-12-26 Sat, Dec 26 4      Montréal Victoi…            3
+#>  6     394        11 2026-12-26 Sat, Dec 26 4      Hamilton Havoc             11
+#>  7     395        11 2026-12-26 Sat, Dec 26 4      Vegas Vanguards            12
+#>  8     396        11 2026-12-27 Sun, Dec 27 4      San Jose Sea Li…           13
+#>  9     397        11 2026-12-27 Sun, Dec 27 4      Seattle Torrent             8
+#> 10     398        11 2026-12-28 Mon, Dec 28 4      Detroit Clutch             10
+#> # ℹ 15 more rows
 #> # ℹ 8 more variables: home_team_code <chr>, home_score <chr>, away_team <chr>,
 #> #   away_team_id <int>, away_team_code <chr>, away_score <chr>, period <chr>,
 #> #   clock <chr>

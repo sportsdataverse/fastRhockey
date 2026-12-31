@@ -45,20 +45,20 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_transactions())
 #> ── NHL Transactions data from ESPN.com ──────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 23:02:21 UTC
+#> ℹ Data updated: 2026-12-31 16:29:03 UTC
 #> # A tibble: 25 × 8
 #>    date            description team_id team_location team_name team_abbreviation
 #>    <chr>           <chr>       <chr>   <chr>         <chr>     <chr>            
 #>  1 2026-12-30T08:… Recalled F… 30      Minnesota     Wild      MIN              
-#>  2 2026-12-30T08:… Assigned D… 14      Ottawa        Senators  OTT              
-#>  3 2026-12-30T08:… Placed RW … 13      New York      Rangers   NYR              
-#>  4 2026-12-30T08:… Assigned G… 9       Dallas        Stars     DAL              
-#>  5 2026-12-30T08:… Placed D S… 6       Edmonton      Oilers    EDM              
-#>  6 2026-12-29T08:… Reinstated… 124292  Seattle       Kraken    SEA              
-#>  7 2026-12-29T08:… Reinstated… 28      Winnipeg      Jets      WPG              
-#>  8 2026-12-29T08:… Placed F M… 27      Nashville     Predators NSH              
-#>  9 2026-12-29T08:… Recalled F… 20      Tampa Bay     Lightning TB               
-#> 10 2026-12-29T08:… Placed G M… 17      Colorado      Avalanche COL              
+#>  2 2026-12-30T08:… Suspended … 20      Tampa Bay     Lightning TB               
+#>  3 2026-12-30T08:… Assigned D… 14      Ottawa        Senators  OTT              
+#>  4 2026-12-30T08:… Placed F T… 13      New York      Rangers   NYR              
+#>  5 2026-12-30T08:… Assigned G… 9       Dallas        Stars     DAL              
+#>  6 2026-12-30T08:… Placed D S… 6       Edmonton      Oilers    EDM              
+#>  7 2026-12-30T08:… Reinstated… 2       Buffalo       Sabres    BUF              
+#>  8 2026-12-29T08:… Reinstated… 124292  Seattle       Kraken    SEA              
+#>  9 2026-12-29T08:… Reinstated… 28      Winnipeg      Jets      WPG              
+#> 10 2026-12-29T08:… Placed F M… 27      Nashville     Predators NSH              
 #> # ℹ 15 more rows
 #> # ℹ 2 more variables: team_display_name <chr>, team_color <chr>
 # }

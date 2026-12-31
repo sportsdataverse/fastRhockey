@@ -137,7 +137,7 @@ Returns `NULL` on failure / empty response.
       sort_by = "total"
   ))
 #> ── NHL Edge Skater Distance Top 10 ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 23:07:24 UTC
+#> ℹ Data updated: 2026-12-31 16:34:20 UTC
 #> # A tibble: 10 × 47
 #>    player_slug             player_headshot player_position player_sweater_number
 #>    <chr>                   <chr>           <chr>                           <int>
@@ -147,8 +147,8 @@ Returns `NULL` on failure / empty response.
 #>  4 kyle-connor-8478398     https://assets… L                                  81
 #>  5 mark-scheifele-8476460  https://assets… C                                  55
 #>  6 jack-eichel-8478403     https://assets… C                                   9
-#>  7 leon-draisaitl-8477934  https://assets… C                                  29
-#>  8 auston-matthews-8479318 https://assets… C                                  34
+#>  7 auston-matthews-8479318 https://assets… C                                  34
+#>  8 leon-draisaitl-8477934  https://assets… C                                  29
 #>  9 tim-stützle-8482116     https://assets… C                                  18
 #> 10 matt-boldy-8481557      https://assets… L                                  12
 #> # ℹ 43 more variables: player_first_name_default <chr>,

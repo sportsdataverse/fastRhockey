@@ -107,7 +107,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 ``` r
 # \donttest{
   try(nhl_records_player())
-#> 2026-12-30 23:09:26.68167: Error fetching records resource 'player': HTTP 404 Not Found from https://records.nhl.com/site/api/player
+#> 2026-12-31 16:36:28.033638: Error fetching records resource 'player': HTTP 404 Not Found from https://records.nhl.com/site/api/player
 #> NULL
 # }
 ```

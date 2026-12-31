@@ -56,7 +56,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_all_players_by_season(season = 2024))
 #> ── NHL All Players by Season ────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 23:06:32 UTC
+#> ℹ Data updated: 2026-12-31 16:33:26 UTC
 #> # A tibble: 853 × 15
 #>    player_id first_name last_name  full_name        sweater_number position_code
 #>        <int> <chr>      <chr>      <chr>                     <int> <chr>        

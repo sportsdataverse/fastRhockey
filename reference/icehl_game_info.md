@@ -111,7 +111,7 @@ Other ICE Hockey League eSports functions:
 # \donttest{
   try(icehl_game_info(match_id = 8161))
 #> ── ICE Hockey League game_info from the eSports hokejovyzapis bucket ───────────
-#> ℹ Data updated: 2026-12-30 23:03:24 UTC
+#> ℹ Data updated: 2026-12-31 16:30:08 UTC
 #> # A tibble: 1 × 34
 #>   actual_time_name actual_time_alias status      stadium      number_of_viewers
 #>   <chr>            <chr>             <chr>       <chr>                    <int>

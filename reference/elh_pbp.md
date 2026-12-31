@@ -117,7 +117,7 @@ Other ELH Functions:
 # \donttest{
   try(elh_pbp(season = 2027, match_id = 2928321))
 #> ── ELH Pbp Information from hokej.cz ────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 23:00:18 UTC
+#> ℹ Data updated: 2026-12-31 16:26:53 UTC
 #> # A tibble: 119 × 39
 #>    comment_id  sort_order event_type label2 time_type phase clock game_seconds
 #>         <int>       <dbl> <chr>      <chr>  <chr>     <chr> <chr>        <int>

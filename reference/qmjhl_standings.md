@@ -44,27 +44,27 @@ Other QMJHL Functions:
 ``` r
  try(qmjhl_standings()) 
 #> ── QMJHL Standings from HockeyTech ──────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-30 23:17:14 UTC
+#> ℹ Data updated: 2026-12-31 16:45:18 UTC
 #> # A tibble: 18 × 20
 #>    team_code wins  losses ot_losses ot_wins shootout_wins shootout_losses row  
 #>    <chr>     <chr>  <dbl> <chr>     <chr>   <chr>         <chr>           <chr>
-#>  1 Que       26         6 1         2       0             0               26   
-#>  2 SNB       23         7 1         1       2             2               21   
-#>  3 Hal       19         9 3         2       2             1               17   
-#>  4 NFL       17        14 2         2       1             2               16   
-#>  5 Cap       15        12 2         1       1             3               14   
+#>  1 Que       27         6 1         2       0             0               27   
+#>  2 SNB       23         7 2         1       2             2               21   
+#>  3 Hal       19        10 3         2       2             1               17   
+#>  4 NFL       18        14 2         3       1             2               17   
+#>  5 Cap       16        12 2         1       1             3               15   
 #>  6 Chi       15        13 3         1       1             1               14   
 #>  7 Cha       15        17 2         2       3             0               12   
-#>  8 Rim       13        14 3         3       1             2               12   
+#>  8 Rim       13        15 3         3       1             2               12   
 #>  9 Mon       14        19 0         3       3             1               11   
 #> 10 BaC       7         23 1         1       1             2               6    
-#> 11 VdO       22         7 1         2       2             2               20   
+#> 11 VdO       23         7 1         3       2             2               21   
 #> 12 Vic       21        11 0         1       1             1               20   
-#> 13 Gat       19        12 3         3       1             1               18   
+#> 13 Gat       19        13 3         3       1             1               18   
 #> 14 She       17        11 3         1       0             1               17   
-#> 15 Rou       15        12 4         3       1             2               14   
-#> 16 BLB       15        16 2         3       2             1               13   
-#> 17 Dru       15        17 0         1       1             2               14   
+#> 15 Rou       15        12 5         3       1             2               14   
+#> 16 Dru       16        17 0         1       1             2               15   
+#> 17 BLB       15        16 2         3       2             1               13   
 #> 18 Sha       12        17 3         3       1             0               11   
 #> # ℹ 12 more variables: points <dbl>, penalty_minutes <chr>, streak <chr>,
 #> #   goals_for <chr>, goals_against <chr>, goals_diff <chr>, percentage <chr>,
