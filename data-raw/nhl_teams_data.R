@@ -50,4 +50,4 @@ active    <- active[order(active$team_abbr), ]
 relocated <- relocated[order(relocated$team_abbr), ]
 nhl_team_logos <- dplyr::bind_rows(active, relocated)
 
-usethis::use_data(nhl_team_logos, overwrite = TRUE)
+usethis::use_data(nhl_team_logos, overwrite = TRUE, version = 2)
