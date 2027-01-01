@@ -44,3 +44,7 @@ The seven games of `../nhl_rapm/` (plays, line changes and first-model xG) are t
 
 sportsdataverse-py's constants for the microstats, ratings and forecasts are the released ones, in
 `../nhl/model_constants/`.
+
+`adj_gf` and `adj_ga` of `team_ratings` and `ratings_history` were computed again on 2026-12-31 from the same inputs, with
+sportsdataverse-py c29b57546 (sportsdataverse-py #2376: goals centered on the even-strength level). Both moved by -1.055 in
+every row; every other column is unchanged.

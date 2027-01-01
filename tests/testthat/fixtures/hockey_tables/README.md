@@ -5,6 +5,9 @@ Inputs and oracles for `test-nhl_game_tables.R`, `test-nhl_player_forecasts.R` a
 a47ea574 (polars 2.2.0, numpy 2.5.5, scikit-learn 1.10.0, xgboost 3.5.0). The folder is not in the source package
 (`.Rbuildignore`), so the tests that read it skip there.
 
+`pwhl_ratings` was recomputed on 2026-12-31 from the same inputs after sportsdataverse-py #2376 put the goal ratings on the
+even-strength level (`avg_xgf`): `adj_gf` and `adj_ga` are 0.8 lower in every row, and no other column or file changed.
+
 Every input is real. The release files, from sportsdataverse-data, with the first 16 digits of their sha256:
 
 | File | Release asset | sha256 |
