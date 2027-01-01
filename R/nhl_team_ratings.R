@@ -99,7 +99,7 @@
 
 .ratings_from_rates <- function(rates, const, season = rates$season[1]) {
   xg <- .adjust_rates(rates, "xgf", "xga", const$hfa, const$avg_xgf, const$shrink_k)
-  goals <- .adjust_rates(rates, "gf", "ga", const$hfa, const$avg_total_goals / 2, const$shrink_k)
+  goals <- .adjust_rates(rates, "gf", "ga", const$hfa, const$avg_xgf, const$shrink_k)
   net <- xg$adj_for - xg$adj_against
   spread <- stats::sd(net)
   place <- function(v) as.integer(rank(v, ties.method = "first"))
