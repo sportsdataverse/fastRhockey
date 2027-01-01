@@ -55,7 +55,7 @@ lists every function in this family.
 # \donttest{
   try(liiga_gameweeks(season = 2026))
 #> ── Liiga game weeks Information from liiga.fi ───────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:31:08 UTC
+#> ℹ Data updated: 2027-01-01 01:58:10 UTC
 #> # A tibble: 1 × 3
 #>   season serie      nb_weeks
 #>    <int> <chr>         <int>

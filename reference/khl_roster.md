@@ -81,8 +81,8 @@ lists every function in this family.
 # \donttest{
   try(khl_roster(club_id = 7))
 #> ── KHL Roster from khl.ru ───────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:30:39 UTC
-#> # A tibble: 26 × 10
+#> ℹ Data updated: 2027-01-01 01:57:42 UTC
+#> # A tibble: 25 × 10
 #>    group   player_id photo country lastname firstname    jn   age favorite link 
 #>    <chr>       <int> <chr> <chr>   <chr>    <chr>     <int> <int> <lgl>    <chr>
 #>  1 goalke…     21376 //im… Россия  Георгиев Александр    40    30 FALSE    /pla…
@@ -95,6 +95,6 @@ lists every function in this family.
 #>  8 defend…     29100 //im… Россия  Князев   Артемий       8    25 FALSE    /pla…
 #>  9 defend…     22177 //im… Россия  Мироман… Даниил       53    29 FALSE    /pla…
 #> 10 defend…     17624 //im… Россия  Миронов  Андрей А.    94    32 FALSE    /pla…
-#> # ℹ 16 more rows
+#> # ℹ 15 more rows
 # }
 ```

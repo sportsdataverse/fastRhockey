@@ -67,7 +67,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_player_overview(athlete_id = "5149125"))
 #> ── NHL Player Overview data from ESPN.com ───────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:28:17 UTC
+#> ℹ Data updated: 2027-01-01 01:55:18 UTC
 #> # A tibble: 3 × 23
 #>   athlete_id athlete_espn_id athlete_display_name athlete_short_name
 #>   <chr>      <chr>           <chr>                <chr>             

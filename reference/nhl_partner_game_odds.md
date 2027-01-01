@@ -24,10 +24,10 @@ Returns a list with game odds data.
 # \donttest{
 try(nhl_partner_game_odds())
 #> $currentOddsDate
-#> [1] "2026-12-30"
+#> [1] "2026-12-31"
 #> 
 #> $lastUpdatedUTC
-#> [1] "2026-12-31T04:30:37Z"
+#> [1] "2027-01-01T02:00:38Z"
 #> 
 #> $bettingPartner
 #> $bettingPartner$partnerId
@@ -57,47 +57,68 @@ try(nhl_partner_game_odds())
 #> 
 #> $games
 #>       gameId gameType         startTimeUTC homeTeam.id homeTeam.abbrev
-#> 1 2026020637        2 2026-12-30T21:00:00Z           2             NYI
-#> 2 2026020638        2 2026-12-31T00:00:00Z          13             FLA
-#> 3 2026020639        2 2026-12-31T00:30:00Z           6             BOS
-#> 4 2026020640        2 2026-12-31T02:30:00Z          23             VAN
-#> 5 2026020641        2 2026-12-31T03:00:00Z          26             LAK
+#> 1 2026020642        2 2026-12-31T19:00:00Z           9             OTT
+#> 2 2026020643        2 2026-12-31T19:00:00Z          17             DET
+#> 3 2026020644        2 2026-12-31T19:00:00Z          14             TBL
+#> 4 2026020645        2 2026-12-31T19:00:00Z          29             CBJ
+#> 5 2026020646        2 2026-12-31T20:00:00Z          54             VGK
+#> 6 2026020647        2 2026-12-31T23:00:00Z          68             UTA
+#> 7 2026020648        2 2027-01-01T01:00:00Z          20             CGY
+#> 8 2026020649        2 2027-01-01T02:00:00Z          25             DAL
 #>                                         homeTeam.logo
-#> 1 https://assets.nhle.com/logos/nhl/svg/NYI_light.svg
-#> 2 https://assets.nhle.com/logos/nhl/svg/FLA_light.svg
-#> 3 https://assets.nhle.com/logos/nhl/svg/BOS_light.svg
-#> 4 https://assets.nhle.com/logos/nhl/svg/VAN_light.svg
-#> 5 https://assets.nhle.com/logos/nhl/svg/LAK_light.svg
-#>                                                                                                                                                  homeTeam.odds
-#> 1   MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY_TNB, 750, 170, 8000, 400, -125, 5000, , O6.5, , Draw, +1.5, 
-#> 2    MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_2_WAY_TNB, 145, 140, 240, -145, 650, -188, , Draw, O7.5, , -1.5, 
-#> 3   MONEY_LINE_2_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, 325, -245, -145, 215, 1300, 800, , O4.5, +1.5, Draw, , 
-#> 4   MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_2_WAY_TNB, -140, 135, 190, -280, 154, -550, , -1.5, Draw, , O5.5, 
-#> 5 PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY_TNB, -145, -1450, 380, 1100, -188, 800, +2.5, , Draw, , O4.5, 
-#>   homeTeam.name.default awayTeam.id awayTeam.abbrev
-#> 1             Islanders          15             WSH
-#> 2              Panthers           7             BUF
-#> 3                Bruins          22             EDM
-#> 4               Canucks          55             SEA
-#> 5                 Kings          10             TOR
+#> 1 https://assets.nhle.com/logos/nhl/svg/OTT_light.svg
+#> 2 https://assets.nhle.com/logos/nhl/svg/DET_light.svg
+#> 3 https://assets.nhle.com/logos/nhl/svg/TBL_light.svg
+#> 4 https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg
+#> 5 https://assets.nhle.com/logos/nhl/svg/VGK_light.svg
+#> 6 https://assets.nhle.com/logos/nhl/svg/UTA_light.svg
+#> 7 https://assets.nhle.com/logos/nhl/svg/CGY_light.svg
+#> 8 https://assets.nhle.com/logos/nhl/svg/DAL_light.svg
+#>                                                                                                                                                       homeTeam.odds
+#> 1 PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, 130, -130, 30000, -3200, -1400, -20000, -5.5, O6.5, Draw, , , 
+#> 2         MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_2_WAY_TNB, 1200, -160, 295, 650, 100, 850, , O8.5, Draw, , +1.5, 
+#> 3       MONEY_LINE_3_WAY, PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 500, -160, -345, 2200, 650, 1600, Draw, +3.5, O5.5, , , 
+#> 4      PUCK_LINE, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, 520, 8000, 165, 7000, 1400, 4000, +4.5, , O11.5, , Draw, 
+#> 5        MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 3500, 100, -160, 235, 400, 2000, , O6.5, +1.5, Draw, , 
+#> 6        OVER_UNDER, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, 165, 100, -8500, 225, 1100, 650, O3.5, , +1.5, Draw, , 
+#> 7      MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 340, -110, -215, -145, -395, -625, Draw, O6.5, , -1.5, , 
+#> 8                                       OVER_UNDER, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, 110, -155, 164, 115, 280, O6.5, , -1.5, , Draw
+#>   homeTeam.name.default homeTeam.name.fr awayTeam.id awayTeam.abbrev
+#> 1              Senators        Sénateurs           5             PIT
+#> 2             Red Wings             <NA>          12             CAR
+#> 3             Lightning             <NA>           8             MTL
+#> 4          Blue Jackets             <NA>          15             WSH
+#> 5        Golden Knights             <NA>          19             STL
+#> 6               Mammoth             <NA>          21             COL
+#> 7                Flames             <NA>          52             WPG
+#> 8                 Stars             <NA>           3             NYR
 #>                                                   awayTeam.logo
-#> 1 https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg
-#> 2           https://assets.nhle.com/logos/nhl/svg/BUF_light.svg
-#> 3           https://assets.nhle.com/logos/nhl/svg/EDM_light.svg
-#> 4           https://assets.nhle.com/logos/nhl/svg/SEA_light.svg
-#> 5           https://assets.nhle.com/logos/nhl/svg/TOR_light.svg
-#>                                                                                                                                                     awayTeam.odds
-#> 1 MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY_TNB, -1450, -220, -500, 400, -105, -2e+05, , U6.5, , Draw, -1.5, 
-#> 2      MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_2_WAY_TNB, 300, 140, -330, 114, -1150, 145, , Draw, U7.5, , +1.5, 
-#> 3     MONEY_LINE_2_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, -475, 185, 114, 215, -200, -1600, , U4.5, -1.5, Draw, , 
-#> 4       MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_2_WAY_TNB, 600, -175, 190, 210, -200, 360, , +1.5, Draw, , U5.5, 
-#> 5      PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_2_WAY_TNB, 114, 750, 380, -320, 145, -1600, -2.5, , Draw, , U4.5, 
+#> 1           https://assets.nhle.com/logos/nhl/svg/PIT_light.svg
+#> 2           https://assets.nhle.com/logos/nhl/svg/CAR_light.svg
+#> 3           https://assets.nhle.com/logos/nhl/svg/MTL_light.svg
+#> 4 https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg
+#> 5           https://assets.nhle.com/logos/nhl/svg/STL_light.svg
+#> 6           https://assets.nhle.com/logos/nhl/svg/COL_light.svg
+#> 7           https://assets.nhle.com/logos/nhl/svg/WPG_light.svg
+#> 8           https://assets.nhle.com/logos/nhl/svg/NYR_light.svg
+#>                                                                                                                                                        awayTeam.odds
+#> 1     PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, -166, 100, 30000, 1300, 35000, 2500, +5.5, U6.5, Draw, , , 
+#> 2      MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_2_WAY_TNB, -265, 124, 295, -1150, -130, -1750, , U8.5, Draw, , -1.5, 
+#> 3       MONEY_LINE_3_WAY, PUCK_LINE, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 500, 124, 250, -550, -1150, -5000, Draw, -3.5, U5.5, , , 
+#> 4 PUCK_LINE, MONEY_LINE_2_WAY, OVER_UNDER, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, -850, -4800, -215, -1800, 1400, -1e+05, -4.5, , U11.5, , Draw, 
+#> 5      MONEY_LINE_3_WAY, OVER_UNDER, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, -265, -130, 124, 235, -620, -10000, , U6.5, -1.5, Draw, , 
+#> 6      OVER_UNDER, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, MONEY_LINE_2_WAY_TNB, -215, -130, 2000, 225, -200, -1200, U3.5, , -1.5, Draw, , 
+#> 7           MONEY_LINE_3_WAY, OVER_UNDER, MONEY_LINE_3_WAY, PUCK_LINE, MONEY_LINE_2_WAY, MONEY_LINE_2_WAY_TNB, 340, -120, 550, 114, 280, 400, Draw, U6.5, , +1.5, , 
+#> 8                                       OVER_UNDER, MONEY_LINE_2_WAY, PUCK_LINE, MONEY_LINE_3_WAY, MONEY_LINE_3_WAY, -130, 130, -198, 180, 280, U6.5, , +1.5, , Draw
 #>   awayTeam.name.default
-#> 1              Capitals
-#> 2                Sabres
-#> 3                Oilers
-#> 4                Kraken
-#> 5           Maple Leafs
+#> 1              Penguins
+#> 2            Hurricanes
+#> 3             Canadiens
+#> 4              Capitals
+#> 5                 Blues
+#> 6             Avalanche
+#> 7                  Jets
+#> 8               Rangers
 #> 
 # }
 ```

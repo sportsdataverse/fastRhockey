@@ -63,7 +63,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_edge_goalie_5v5_detail(player_id = 8475883))
 #> ── NHL Edge Goalie 5v5 Detail ───────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:34:15 UTC
+#> ℹ Data updated: 2027-01-01 02:01:11 UTC
 #> # A tibble: 10 × 19
 #>    game_center_link             save_pctg game_date player_on_home_team decision
 #>    <chr>                            <dbl> <chr>     <lgl>               <chr>   

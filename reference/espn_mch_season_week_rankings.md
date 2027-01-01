@@ -69,7 +69,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_season_week_rankings(season = 2026, season_type = 2, week = 3))
 #> ── MENS-COLLEGE-HOCKEY Week Rankings data from ESPN core-v2 ────────────────────
-#> ℹ Data updated: 2026-12-31 16:27:41 UTC
+#> ℹ Data updated: 2027-01-01 01:54:37 UTC
 #> # A tibble: 2 × 5
 #>   ref                                        ranking_id season season_type  week
 #>   <chr>                                      <chr>       <int>       <int> <int>
@@ -79,7 +79,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_season_week_rankings(season = 2026, season_type = 2, week = 3))
 #> ── WOMENS-COLLEGE-HOCKEY Week Rankings data from ESPN core-v2 ──────────────────
-#> ℹ Data updated: 2026-12-31 16:27:41 UTC
+#> ℹ Data updated: 2027-01-01 01:54:37 UTC
 #> # A tibble: 2 × 5
 #>   ref                                        ranking_id season season_type  week
 #>   <chr>                                      <chr>       <int>       <int> <int>

@@ -131,15 +131,15 @@ Other EIHL eSports functions:
 # \donttest{
   try(eihl_team_player_stats(season = 2027, team_id = 96, league_id = 3))
 #> ── EIHL team_player_stats from the eSports hokejovyzapis bucket ────────────────
-#> ℹ Data updated: 2026-12-31 16:26:47 UTC
+#> ℹ Data updated: 2027-01-01 01:53:36 UTC
 #> # A tibble: 28 × 70
 #>    player_id name       firstname surname birthdate active position stick weight
 #>        <int> <chr>      <chr>     <chr>   <chr>     <lgl>  <chr>    <chr>  <int>
 #>  1      5075 Brady Risk Brady     Risk    1999-03-… TRUE   FW       right      0
 #>  2      4898 Cade Neil… Cade      Neilson 2001-05-… TRUE   FW       left      89
 #>  3      5193 Chris Dod… Chris     Dodero  1996-06-… TRUE   FW       left      80
-#>  4      5087 Mick Mess… Mick      Messner 1999-04-… TRUE   FW       left      88
-#>  5      5013 Tristin L… Tristin   Langan  1998-12-… TRUE   FW       left      88
+#>  4      5013 Tristin L… Tristin   Langan  1998-12-… TRUE   FW       left      88
+#>  5      5087 Mick Mess… Mick      Messner 1999-04-… TRUE   FW       left      88
 #>  6      5154 Cole Kodsi Cole      Kodsi   2000-06-… TRUE   FW       left      91
 #>  7      5155 Juho Raut… Juho      Rautan… 1997-05-… TRUE   DE       left      83
 #>  8      4892 Steven Se… Steven    Seigo   1990-08-… TRUE   DE       right     85

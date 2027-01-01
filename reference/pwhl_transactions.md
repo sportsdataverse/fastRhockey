@@ -55,7 +55,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(pwhl_transactions(season = 2025))
 #> ── PWHL Transactions ────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:45:12 UTC
+#> ℹ Data updated: 2027-01-01 02:11:44 UTC
 #> # A tibble: 20 × 22
 #>    transaction_type title     ttype ttype_text transaction_date transaction_time
 #>    <chr>            <chr>     <chr> <chr>      <chr>            <chr>           

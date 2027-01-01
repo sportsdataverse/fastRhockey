@@ -43,7 +43,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_calendar_ondays())
 #> ── NHL Calendar On-Days data from ESPN core-v2 ──────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:27:53 UTC
+#> ℹ Data updated: 2027-01-01 01:54:51 UTC
 #> # A tibble: 193 × 4
 #>    date              date_type start_date        end_date         
 #>    <chr>             <chr>     <chr>             <chr>            

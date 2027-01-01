@@ -124,7 +124,7 @@ Saiem Gilani
                                  group_id = grps$group_id[1])
   })
 #> ── NHL Season Group Teams data from ESPN core-v2 ────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:28:29 UTC
+#> ℹ Data updated: 2027-01-01 01:55:30 UTC
 #> # A tibble: 16 × 5
 #>    ref                                       team_id season season_type group_id
 #>    <chr>                                     <chr>    <int>       <int>    <int>

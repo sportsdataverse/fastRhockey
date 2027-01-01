@@ -205,7 +205,7 @@ lists every function in this family.
 # \donttest{
   try(nl_standings(phase = 4940, season = 2026))
 #> ── National League Standings Information from nationalleague.ch ────────────────
-#> ℹ Data updated: 2026-12-31 16:43:28 UTC
+#> ℹ Data updated: 2027-01-01 02:10:07 UTC
 #> # A tibble: 14 × 123
 #>     rank team_id name      short_name streak    gp    gw  gwot  gwpe    gl  glot
 #>    <int>   <dbl> <chr>     <chr>      <chr>  <int> <int> <int> <int> <int> <int>

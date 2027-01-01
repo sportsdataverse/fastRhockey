@@ -71,7 +71,7 @@ Saiem Gilani
     espn_mch_game(event_id = sb$game_id[1])
   })
 #> ── MENS-COLLEGE-HOCKEY Game data from ESPN core-v2 ──────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:27:02 UTC
+#> ℹ Data updated: 2027-01-01 01:53:52 UTC
 #> # A tibble: 1 × 14
 #>   event_id  id        uid       date  name  short_name time_valid competition_id
 #>   <chr>     <chr>     <chr>     <chr> <chr> <chr>      <lgl>      <chr>         
@@ -85,7 +85,7 @@ Saiem Gilani
     espn_wch_game(event_id = sb$game_id[1])
   })
 #> ── WOMENS-COLLEGE-HOCKEY Game data from ESPN core-v2 ────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:27:03 UTC
+#> ℹ Data updated: 2027-01-01 01:53:52 UTC
 #> # A tibble: 1 × 14
 #>   event_id  id        uid       date  name  short_name time_valid competition_id
 #>   <chr>     <chr>     <chr>     <chr> <chr> <chr>      <lgl>      <chr>         

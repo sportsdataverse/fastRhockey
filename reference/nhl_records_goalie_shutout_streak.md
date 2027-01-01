@@ -58,7 +58,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_records_goalie_shutout_streak(limit = 5))
 #> ── NHL Records Goalie Shutout Streak ────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:36:26 UTC
+#> ℹ Data updated: 2027-01-01 02:03:19 UTC
 #> # A tibble: 5 × 17
 #>      id active_player active_streak duration_min_sec duration_seconds end_date  
 #>   <int> <lgl>         <lgl>         <chr>                       <int> <chr>     

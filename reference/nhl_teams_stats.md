@@ -83,20 +83,20 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_teams_stats(team_abbr = "TBL"))
 #> ── NHL Teams Stats Information from NHL.com ─────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:42:49 UTC
+#> ℹ Data updated: 2027-01-01 02:09:28 UTC
 #> # A tibble: 32 × 45
 #>    player_id headshot position_code games_played goals assists points plus_minus
 #>        <int> <chr>    <chr>                <int> <int>   <int>  <int>      <int>
-#>  1   8474151 https:/… D                       40     3       6      9          8
-#>  2   8474590 https:/… D                       40     9      21     30         -6
-#>  3   8475167 https:/… D                       35     6       4     10         -1
+#>  1   8474151 https:/… D                       41     3       6      9          7
+#>  2   8474590 https:/… D                       41     9      21     30         -6
+#>  3   8475167 https:/… D                       36     6       4     10         -2
 #>  4   8476453 https:/… R                       33    13      29     42          7
 #>  5   8476826 https:/… C                       17     2       2      4         -5
-#>  6   8476878 https:/… C                       35     2       6      8         -2
-#>  7   8477149 https:/… R                       24     2       3      5          6
-#>  8   8477404 https:/… C                       39    19      21     40         11
-#>  9   8478010 https:/… C                       37     8      19     27          2
-#> 10   8478416 https:/… D                       31     0      12     12         12
+#>  6   8476878 https:/… C                       36     2       6      8         -2
+#>  7   8477149 https:/… R                       25     2       3      5          4
+#>  8   8477404 https:/… C                       40    20      21     41         11
+#>  9   8478010 https:/… C                       38     8      19     27          2
+#> 10   8478416 https:/… D                       32     0      12     12         11
 #> # ℹ 22 more rows
 #> # ℹ 37 more variables: penalty_minutes <int>, power_play_goals <int>,
 #> #   shorthanded_goals <int>, game_winning_goals <int>, overtime_goals <int>,

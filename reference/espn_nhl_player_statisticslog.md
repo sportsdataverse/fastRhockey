@@ -49,7 +49,7 @@ Saiem Gilani
 # \donttest{
   try(espn_nhl_player_statisticslog(athlete_id = "4024820"))
 #> ── NHL Player Statisticslog data from ESPN core-v2 ──────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:28:23 UTC
+#> ℹ Data updated: 2027-01-01 01:55:24 UTC
 #> # A tibble: 10 × 6
 #>    athlete_id season season_ref          total_stats_ref team_stats_ref team_ref
 #>    <chr>       <int> <chr>               <chr>           <chr>          <chr>   

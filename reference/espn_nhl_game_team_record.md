@@ -67,7 +67,7 @@ Saiem Gilani
     tms <- espn_nhl_game_teams(event_id = eid)
     espn_nhl_game_team_record(event_id = eid, team_id = tms$team_id[1])
   })
-#> ✖ 2026-12-31 16:28:06.916878: Invalid arguments or no ESPN nhl game record for event 401688263 / team 5 available!
+#> ✖ 2027-01-01 01:55:06.798735: Invalid arguments or no ESPN nhl game record for event 401688263 / team 5 available!
 #> ✖ Args: league = "nhl", event_id = "401688263", cid = "401688263", team_id = "5"
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events/401688263/competitions/401688263/competitors/5/record
 #> data frame with 0 columns and 0 rows

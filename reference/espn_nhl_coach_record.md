@@ -52,7 +52,7 @@ Saiem Gilani
     ccs <- espn_nhl_coaches(season = 2026)
     espn_nhl_coach_record(coach_id = ccs$coach_id[1])
   })
-#> ! 2026-12-31 16:27:54.7605: ESPN nhl coach record for coach 900 is not available (HTTP 404 is normal for NHL).
+#> ! 2027-01-01 01:54:53.045899: ESPN nhl coach record for coach 900 is not available (HTTP 404 is normal for NHL).
 #> ! Warning: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/coaches/900/record
 #> data frame with 0 columns and 0 rows
 # }

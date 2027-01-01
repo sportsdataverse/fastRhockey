@@ -64,8 +64,8 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_stats_goalie_milestones())
 #> ── NHL Stats Goalie Milestones ──────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:42:15 UTC
-#> # A tibble: 54 × 17
+#> ℹ Data updated: 2027-01-01 02:08:58 UTC
+#> # A tibble: 55 × 17
 #>       id current_team_id first_name game_type_id games_played last_name 
 #>    <int>           <int> <chr>             <int>        <int> <chr>     
 #>  1   535              18 Juuse                 2          497 Saros     
@@ -74,11 +74,11 @@ A data frame (`fastRhockey_data`) with the following columns:
 #>  4   607              26 Darcy                 2          510 Kuemper   
 #>  5   627              26 Darcy                 3           40 Kuemper   
 #>  6   636               1 Jake                  2          512 Allen     
-#>  7   640              15 Charlie               2          178 Lindgren  
+#>  7   640              15 Charlie               2          179 Lindgren  
 #>  8   655              21 Mackenzie             2          311 Blackwood 
 #>  9   664               2 Ilya                  2          335 Sorokin   
 #> 10   668              17 John                  2          582 Gibson    
-#> # ℹ 44 more rows
+#> # ℹ 45 more rows
 #> # ℹ 11 more variables: milestone <chr>, milestone_amount <int>,
 #> #   player_full_name <chr>, player_id <int>, so <int>, team_abbrev <chr>,
 #> #   team_common_name <chr>, team_full_name <chr>, team_place_name <chr>,

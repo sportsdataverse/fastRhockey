@@ -65,7 +65,7 @@ Saiem Gilani
     espn_nhl_game_teams(event_id = sb$game_id[1])
   })
 #> ── NHL Game Teams data from ESPN core-v2 ────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:28:08 UTC
+#> ℹ Data updated: 2027-01-01 01:55:08 UTC
 #> # A tibble: 2 × 16
 #>   event_id  cid    team_id uid   type  order home_away winner team_ref score_ref
 #>   <chr>     <chr>  <chr>   <chr> <chr> <int> <chr>     <lgl>  <chr>    <chr>    

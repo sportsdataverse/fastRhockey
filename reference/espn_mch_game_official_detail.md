@@ -84,7 +84,7 @@ Saiem Gilani
       espn_mch_game_official_detail(event_id = eid, official_id = offs$official_id[1])
     }
   })
-#> ! 2026-12-31 16:27:06.70311: No officials returned for event 401715296.
+#> ! 2027-01-01 01:53:56.730613: No officials returned for event 401715296.
 # }
 # \donttest{
   try({
@@ -95,6 +95,6 @@ Saiem Gilani
       espn_wch_game_official_detail(event_id = eid, official_id = offs$official_id[1])
     }
   })
-#> ! 2026-12-31 16:27:06.905558: No officials returned for event 401814005.
+#> ! 2027-01-01 01:53:56.992739: No officials returned for event 401814005.
 # }
 ```

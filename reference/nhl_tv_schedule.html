@@ -131,115 +131,111 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">nhl_tv_schedule</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $date</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-31"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2027-01-01"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $startDate</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-17"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-18"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $endDate</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2027-01-14"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $broadcasts</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>              startTime             endTime durationSeconds</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  2026-12-31T00:00:00 2026-12-31T01:00:00            3600</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2026-12-31T01:00:00 2026-12-31T01:30:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2026-12-31T01:30:00 2026-12-31T02:00:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  2026-12-31T02:00:00 2026-12-31T02:30:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  2026-12-31T02:30:00 2026-12-31T03:00:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  2026-12-31T03:00:00 2026-12-31T03:30:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  2026-12-31T03:30:00 2026-12-31T04:00:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  2026-12-31T04:00:00 2026-12-31T04:30:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  2026-12-31T04:30:00 2026-12-31T05:00:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 2026-12-31T05:00:00 2026-12-31T05:30:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 2026-12-31T05:30:00 2026-12-31T06:00:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 2026-12-31T06:00:00 2026-12-31T06:30:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 2026-12-31T06:30:00 2026-12-31T07:00:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 2026-12-31T07:00:00 2026-12-31T07:30:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15 2026-12-31T07:30:00 2026-12-31T08:00:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 2026-12-31T08:00:00 2026-12-31T08:30:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 2026-12-31T08:30:00 2026-12-31T10:30:00            7200</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 2026-12-31T10:30:00 2026-12-31T12:30:00            7200</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19 2026-12-31T12:30:00 2026-12-31T13:00:00            1800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 2026-12-31T13:00:00 2026-12-31T15:30:00            9000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21 2026-12-31T15:30:00 2026-12-31T18:00:00            9000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22 2026-12-31T18:00:00 2026-12-31T20:30:00            9000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23 2026-12-31T20:30:00 2026-12-31T23:00:00            9000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24 2026-12-31T23:00:00 2027-01-01T00:00:00            3600</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                  title</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       On The Fly With Bonus Coverage</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2                           On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3                           On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4                           On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5                           On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6                           On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7                           On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8                           On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9                           On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10                          On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11                          On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12                          On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13                          On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14                          On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15                          On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16                          On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17                            NHL Game</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18                            NHL Game</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19                          On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 IIHF World Junior Championship Game</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21                         NHL Tonight</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22 IIHF World Junior Championship Game</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23      IIHF World Junior Championship</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24      On The Fly With Bonus Coverage</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                                                                                                                                                  description</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  Missed the game? On The Fly conveniently recaps all games, every night. Post game interviews, highlights, expert analysis, and press conferences keep you in touch with the latest headlines after every game. (Live with bonus coverage)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2                                                                                                                                                                                                                                 On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3                                                                                                                                                                                                                                 On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4                                                                                                                                                                                                                                 On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                                                                                                                                                                                                                 On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6                                                                                                                                                                                                                                 On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7                                                                                                                                                                                                                                 On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8                                                                                                                                                                                                                                 On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                                                                                                                                                                                                                 On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10                                                                                                                                                                                                                                On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11                                                                                                                                                                                                                                On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12                                                                                                                                                                                                                                On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13                                                                                                                                                                                                                                On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14                                                                                                                                                                                                                                On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15                                                                                                                                                                                                                                On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16                                                                                                                                                                                                                                On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17                                                                                                                                                              Toronto Maple Leafs at Los Angeles Kings on 12/30/2026 From Crypto.com Arena</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18                                                                                                                                                                  Buffalo Sabres at Florida Panthers on 12/30/2026 From Amerant Bank Arena</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19                                                                                                                                                                                                                                On The Fly</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20                                                                                                                                                                                     Switzerland at Latvia on 12/31/2026 From Rogers Place</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21                                                                                                                                                                                                                               NHL Tonight</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22                                                                                                                                                                                         Canada at Czechia on 12/31/2026 From Rogers Place</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23                                                                                                                                                                                    Sweden at United States on 12/31/2026 From WP Centrium</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24 Missed the game? On The Fly conveniently recaps all games, every night. Post game interviews, highlights, expert analysis, and press conferences keep you in touch with the latest headlines after every game. (Live with bonus coverage)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  2027-01-01T00:00:00 2027-01-01T01:00:00            3600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2027-01-01T01:00:00 2027-01-01T02:00:00            3600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2027-01-01T02:00:00 2027-01-01T03:00:00            3600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  2027-01-01T03:00:00 2027-01-01T04:00:00            3600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  2027-01-01T04:00:00 2027-01-01T05:00:00            3600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  2027-01-01T05:00:00 2027-01-01T06:00:00            3600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  2027-01-01T06:00:00 2027-01-01T07:00:00            3600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  2027-01-01T07:00:00 2027-01-01T08:00:00            3600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  2027-01-01T08:00:00 2027-01-01T09:00:00            3600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 2027-01-01T09:00:00 2027-01-01T10:00:00            3600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 2027-01-01T10:00:00 2027-01-01T11:00:00            3600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12 2027-01-01T11:00:00 2027-01-01T12:00:00            3600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 2027-01-01T12:00:00 2027-01-01T13:00:00            3600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 2027-01-01T13:00:00 2027-01-01T14:30:00            5400</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 2027-01-01T14:30:00 2027-01-01T15:00:00            1800</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 2027-01-01T15:00:00 2027-01-01T17:00:00            7200</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 2027-01-01T17:00:00 2027-01-01T18:00:00            3600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 2027-01-01T18:00:00 2027-01-01T21:00:00           10800</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 2027-01-01T21:00:00 2027-01-01T21:30:00            1800</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 2027-01-01T21:30:00 2027-01-01T22:00:00            1800</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 2027-01-01T22:00:00 2027-01-01T22:30:00            1800</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22 2027-01-01T22:30:00 2027-01-01T23:00:00            1800</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23 2027-01-01T23:00:00 2027-01-02T01:00:00            7200</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                           title</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                                    On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                                                    On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                                                    On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                                                    On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                                    On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6                                                    On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7                                                    On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8                                                    On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                                    On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10                                                   On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11                                                   On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12                                                   On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13                                                   On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 Fight For Life with Tony Granato: Ep 5 - The Journey Forward</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15                                   USHL: Players First - Ep 4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16                                                     NHL Game</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17      Never Offside with Julie &amp; Cat - Ep 6 - Scott Wedgewood</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18                         Regular Season Hockey on NHL Network</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19                                                   On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20                                                   On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21                                                   On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22                                                   On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23                                                     NHL Game</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                description</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14                                            Denna, Matt, AJ, and Jake each experienced life-altering spinal cord injuries that changed far more than their hockey careers. In an instant, the futures they had imagined looked completely different, and each was faced with the challenge of rebuilding a life on new terms. In this episode of Fight for Life, they share the realities of that journey, the unique gym that brought them together, and the friendships that have helped them navigate the challenges, find community, and discover a new way forward.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              USHL: Players First - Ep 4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16                                                                                                                                                                                                                                                                                                                                                                                                                                                                          2027 Winter Classic: Colorado Avalanche at Utah Mammoth on 12/31/2026 From Rice-Eccles Stadium</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 Cat and Julie are joined by Colorado Avalanche goaltender Scott Wedgewood and his wife, Brittany, to discuss life as an NHL goalie, superstitions of a goalie's wife, and their fast-growing book club Wedge's Book Wall, a favorite among Avs fans. The conversation covers the origin of their love story, how the couple bonded over reading, Scott's favorite times to squeeze in a few game-day chapters, the founding of their book club, and upcoming Book Nights at Ball Arena, while Cat and Julie enjoy a few late-night sips of their new favorite beverage.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Minnesota Wild at Pittsburgh Penguins on 1/1/2027 From PPG Paints Arena</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              On The Fly</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Minnesota Wild at Pittsburgh Penguins on 1/1/2027 From PPG Paints Arena</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           houseNumber broadcastType broadcastStatus broadcastImageUrl</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1   H60TORLAK12302026            HD            LIVE      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2    HOTF27R123026SOR            HD            LIVE      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3     HOTF27R123026CC            HD                      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4     HOTF27R123026CC            HD                      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5     HOTF27R123026CC            HD                      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6     HOTF27R123026CC            HD                      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7     HOTF27R123026CC            HD                      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8     HOTF27R123026CC            HD                      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9     HOTF27R123026CC            HD                      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10    HOTF27R123026CC            HD                      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11    HOTF27R123026CC            HD                      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12    HOTF27R123026CC            HD                      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13    HOTF27R123026CC            HD                      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14    HOTF27R123026CC            HD                      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15    HOTF27R123026CC            HD                      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16    HOTF27R123026CC            HD                      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 H120TORLAK12302026            HD                           nhl.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 H120BUFFLA12302026            HD                           nhl.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19    HOTF27R123026CC            HD                      onthefly.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 H150SUILAT12312026            HD            LIVE    nhlnetwork.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21  HNHLT27RS123126LV            HD            LIVE    nhltonight.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22 H150CANCZE12312026            HD            LIVE    nhlnetwork.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23 H150SWEUSA12312026            HD            LIVE    nhlnetwork.png</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24  H60NYRDAL12312026            HD            LIVE      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    HOTF27R123126SOR            HD            LIVE      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     HOTF27R123126CC            HD                      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     HOTF27R123126CC            HD                      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     HOTF27R123126CC            HD                      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     HOTF27R123126CC            HD                      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     HOTF27R123126CC            HD                      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7     HOTF27R123126CC            HD                      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8     HOTF27R123126CC            HD                      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9     HOTF27R123126CC            HD                      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10    HOTF27R123126CC            HD                      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11    HOTF27R123126CC            HD                      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12    HOTF27R123126CC            HD                      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13    HOTF27R123126CC            HD                      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14        HNHLFFLEP05            HD                    nhlnetwork.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15       HNHLUSHLEP04            HD                    nhlnetwork.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 H120COLUTA12312026            HD                           nhl.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 HNHLNEVOFFSIDES3E6            HD                    nhlnetwork.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 H180MINPIT01012027            HD            LIVE           nhl.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19   HOTF27R010127SOR            HD            LIVE      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20    HOTF27R010127CC            HD                      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21    HOTF27R010127CC            HD                      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22    HOTF27R010127CC            HD                      onthefly.png</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23 H120MINPIT01012027            HD                           nhl.png</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>

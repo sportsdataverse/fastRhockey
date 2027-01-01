@@ -66,15 +66,15 @@ A data frame (`fastRhockey_data`) with the following columns:
 # \donttest{
   try(nhl_standings())
 #> ── NHL Standings ────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:42:06 UTC
+#> ℹ Data updated: 2027-01-01 02:08:49 UTC
 #> # A tibble: 32 × 36
 #>    team_abbr team_name            team_common_name team_logo     conference_name
 #>    <chr>     <chr>                <chr>            <chr>         <chr>          
 #>  1 CAR       Carolina Hurricanes  Hurricanes       https://asse… Eastern        
 #>  2 EDM       Edmonton Oilers      Oilers           https://asse… Western        
 #>  3 MIN       Minnesota Wild       Wild             https://asse… Western        
-#>  4 NJD       New Jersey Devils    Devils           https://asse… Eastern        
-#>  5 OTT       Ottawa Senators      Senators         https://asse… Eastern        
+#>  4 OTT       Ottawa Senators      Senators         https://asse… Eastern        
+#>  5 NJD       New Jersey Devils    Devils           https://asse… Eastern        
 #>  6 FLA       Florida Panthers     Panthers         https://asse… Eastern        
 #>  7 VGK       Vegas Golden Knights Golden Knights   https://asse… Western        
 #>  8 COL       Colorado Avalanche   Avalanche        https://asse… Western        
@@ -89,7 +89,7 @@ A data frame (`fastRhockey_data`) with the following columns:
 #> #   goals_against <int>, goal_differential <int>, home_wins <int>, …
   try(nhl_standings(date = "2024-03-01"))
 #> ── NHL Standings ────────────────────────────────────────── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:42:06 UTC
+#> ℹ Data updated: 2027-01-01 02:08:49 UTC
 #> # A tibble: 32 × 36
 #>    team_abbr team_name            team_common_name team_logo     conference_name
 #>    <chr>     <chr>                <chr>            <chr>         <chr>          

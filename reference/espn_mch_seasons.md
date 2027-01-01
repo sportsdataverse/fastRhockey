@@ -105,7 +105,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mch_seasons(limit = 10))
 #> ── MENS-COLLEGE-HOCKEY Seasons List data from ESPN core-v2 ─────────────────────
-#> ℹ Data updated: 2026-12-31 16:27:42 UTC
+#> ℹ Data updated: 2027-01-01 01:54:37 UTC
 #> # A tibble: 10 × 4
 #>    ref                                                   season count page_count
 #>    <chr>                                                  <int> <int>      <int>
@@ -123,7 +123,7 @@ Saiem Gilani
 # \donttest{
   try(espn_wch_seasons(limit = 10))
 #> ── WOMENS-COLLEGE-HOCKEY Seasons List data from ESPN core-v2 ───────────────────
-#> ℹ Data updated: 2026-12-31 16:27:42 UTC
+#> ℹ Data updated: 2027-01-01 01:54:38 UTC
 #> # A tibble: 10 × 4
 #>    ref                                                   season count page_count
 #>    <chr>                                                  <int> <int>      <int>

@@ -103,7 +103,7 @@ Other EIHL eSports functions:
 # \donttest{
   try(eihl_game_info(match_id = 4440))
 #> ── EIHL game_info from the eSports hokejovyzapis bucket ─── fastRhockey 1.1.0 ──
-#> ℹ Data updated: 2026-12-31 16:26:40 UTC
+#> ℹ Data updated: 2027-01-01 01:53:29 UTC
 #> # A tibble: 1 × 29
 #>   actual_time_name actual_time_alias stadium        number_of_viewers
 #>   <chr>            <chr>             <chr>                      <int>
